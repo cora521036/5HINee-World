@@ -1,0 +1,91 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Inter", "PingFang TC", "Noto Sans TC", "Noto Sans KR", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+  background-color: #eef4f2;
+  color: #0f172a;
+}
+.hidden { display: none !important; }
+/* ==================== 應援法 (Fanchant) Scoped Styles ==================== */
+    .f-wrapper { width: 100%; max-width: 672px; margin: 0 auto; padding: 18px 14px 36px; }
+    .f-hero-card {
+      background: linear-gradient(135deg, #aef0df 0%, #d8f8ef 100%);
+      border: 1px solid #9be7d4;
+      border-radius: 16px;
+      padding: 16px 18px;
+      box-shadow: 0 4px 14px rgba(20, 184, 166, 0.12);
+      margin-bottom: 18px;
+    }
+    .f-hero-title { font-size: 1.05rem; font-weight: 800; color: #0f5148; margin-bottom: 4px; }
+    .f-hero-sub { font-size: 0.85rem; color: #115e59; font-weight: 500; }
+    .f-hero-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .f-legend-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: #0e9584; color: #ffffff;
+      font-size: 0.78rem; font-weight: 600;
+      padding: 3px 10px; border-radius: 999px;
+    }
+    .f-section-title { font-size: 0.95rem; font-weight: 800; color: #0f5148; margin: 0 0 10px; }
+    .f-member-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; }
+    .f-member-card {
+      background: #ffffff; border: 1.5px solid #d5f2ea; border-radius: 12px;
+      padding: 10px 6px; text-align: center; cursor: pointer;
+      transition: all 0.15s ease; box-shadow: 0 2px 6px rgba(15, 118, 110, 0.04);
+    }
+    .f-member-card:hover { background: #f0fdfa; }
+    .f-member-card.active {
+      background: #cef5eb; border-color: #2ebfa5;
+      box-shadow: 0 4px 12px rgba(46, 191, 165, 0.22);
+    }
+    .f-member-name { font-size: 0.85rem; font-weight: 700; color: #0f766e; margin-bottom: 2px; }
+    .f-member-count { font-size: 0.9rem; font-weight: 800; color: #0f172a; }
+    .f-song-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .f-song-card-btn {
+      background: #ffffff; border: 1.5px solid #d5f2ea; border-radius: 12px;
+      padding: 14px 12px; text-align: center; cursor: pointer;
+      transition: all 0.15s ease; box-shadow: 0 2px 6px rgba(15, 118, 110, 0.04);
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+    }
+    .f-song-card-btn:hover { border-color: #2ebfa5; background: #f4fcfa; transform: translateY(-1px); }
+    .f-song-card-title { font-size: 0.95rem; font-weight: 800; color: #0f172a; }
+    .f-song-card-sub { font-size: 0.75rem; color: #0f766e; font-weight: 600; }
+    .f-empty-box {
+      grid-column: 1 / -1; background: #ffffff; border: 1.5px dashed #b9ebde;
+      border-radius: 12px; padding: 28px 16px; text-align: center; color: #64748b; font-size: 0.85rem;
+    }
+    .f-detail-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .f-back-btn {
+      padding: 6px 14px; border-radius: 999px; border: 1.5px solid #99e6d5;
+      background: #ffffff; color: #0f766e; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .f-back-btn:hover { background: #e6faf5; }
+    .f-detail-tag {
+      font-size: 12px; font-weight: 700; color: #0f766e;
+      background: #d5f5ec; padding: 4px 12px; border-radius: 999px;
+    }
+    .f-poster-card {
+      background: #0e9584; border-radius: 12px; padding: 10px;
+      box-shadow: 0 12px 32px -8px rgba(15, 118, 110, 0.28);
+    }
+    .f-poster-inner { border: 2px dashed rgba(255, 255, 255, 0.82); border-radius: 8px; padding: 16px 14px; }
+    .f-sheet-title {
+      margin: 0 0 14px; text-align: center; font-size: 1.55rem; font-weight: 800;
+      font-style: italic; letter-spacing: 0.03em; color: #ffffff;
+    }
+    .f-sheet-columns {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px;
+      font-size: 10.5px; line-height: 1.52; color: #ffffff; text-align: left;
+    }
+    .f-col { display: flex; flex-direction: column; gap: 12px; }
+    .chant { color: #ff9ec7; font-weight: 800; }
+    .cue { color: #fef08a; font-weight: 700; }
+    @media (min-width: 640px) {
+      .f-song-grid { grid-template-columns: repeat(3, 1fr); }
+      .f-poster-card { padding: 12px; }
+      .f-poster-inner { padding: 20px 24px; }
+      .f-sheet-title { font-size: 1.85rem; }
+      .f-sheet-columns { gap: 16px 32px; font-size: 12.5px; }
+    }
+
+    

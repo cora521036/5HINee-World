@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💎 SHINee 應援交換收錄</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="stylesheet" href="exchange.css" />
+</head>
+<body>
+  <section id="hub-exchange" class="hub-section">
+    <div id="coverView" class="max-w-4xl mx-auto px-4 pt-5 space-y-6">
+      <div class="flex items-center justify-between gap-2">
+        <div class="text-xs font-medium text-slate-500 flex items-center gap-1.5">
+          <span>💎</span>
+          <span>SHINee WORLD 專屬交換管理</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="syncMenuBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-teal-800 bg-white/85 hover:bg-white border border-teal-200 transition-colors">
+            <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-slate-300"></span>
+            <span id="syncBtnLabel">朋友同步</span>
+          </button>
+          <button id="backupMenuBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-slate-700 bg-white/80 hover:bg-white border border-slate-200 transition-colors">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span>匯出 / 匯入</span>
+          </button>
+        </div>
+      </div>
+
+      <section class="cover-banner rounded-2xl p-5 sm:p-6 shadow-sm">
+        <div class="flex items-start justify-between gap-3">
+          <div class="min-w-0 flex-1">
+            <h1 id="eventTitleDisplay" class="text-lg sm:text-xl font-bold text-slate-900 truncate">💎 SHINee 應援交換收錄</h1>
+            <p id="eventSubtitleDisplay" class="text-xs sm:text-sm text-slate-800/90 mt-1">
+              目前已收錄 <span id="coverProjectCount" class="font-bold">0</span> 個交換專案，點選成員或專案即可進入勾選管理
+            </p>
+            <div class="flex flex-wrap items-center gap-2 mt-3.5">
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-teal-700 text-white shadow-xs">
+                待交換 <span id="coverTotalPending" class="mx-1">0</span> 筆
+              </span>
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-amber-500 text-white shadow-xs">
+                已交換 <span id="coverTotalDone" class="mx-1">0</span> 筆
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-sm font-bold text-slate-800 flex items-center gap-1.5"><span>💎</span><span>成員分類</span></h2>
+        <div id="memberGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+      </section>
+
+      <section class="space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-sm font-bold text-slate-800 flex items-center gap-1.5">
+            <span>🎵</span>
+            <span id="projectSectionTitle">SHINee 交換專案（全部）</span>
+          </h2>
+          <button id="addProjectBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-teal-600 hover:bg-teal-700 shadow-sm transition-colors">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>新增交換專案</span>
+          </button>
+        </div>
+
+        <div id="projectGrid" class="grid grid-cols-1 sm:grid-cols-3 gap-3"></div>
+
+        <div id="emptyProjectsState" class="hidden bg-white/70 rounded-2xl border border-dashed border-teal-300 p-8 text-center">
+          <p class="text-sm font-semibold text-slate-700">這個分類目前還沒有交換專案</p>
+          <p class="text-xs text-slate-500 mt-1 mb-4">點擊右上角「新增交換專案」建立你的第一個場次或應援清單！</p>
+          <button id="emptyAddProjectBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-teal-600 hover:bg-teal-700">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>新增交換專案</span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <div id="detailView" class="hidden">
+      <header class="bg-white/95 border-b border-teal-100">
+        <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+          <div class="min-w-0 flex-1 flex items-center gap-2.5">
+            <button id="backToCoverBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold text-teal-800 bg-teal-50 hover:bg-teal-100 border border-teal-200/70 transition-colors shrink-0">
+              <i data-lucide="arrow-left" class="w-4 h-4"></i>
+              <span>返回封面</span>
+            </button>
+            <div class="min-w-0 flex-1">
+              <h2 id="detailProjectTitle" class="text-base sm:text-lg font-bold text-slate-900 truncate">專案名稱</h2>
+              <p id="detailProjectMember" class="text-[11px] text-teal-700 font-medium truncate">💎 SHINee</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="openAddModalBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-teal-600 hover:bg-teal-700 shadow-sm shadow-teal-200 transition-colors">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>新增交換</span>
+            </button>
+          </div>
+        </div>
+        <div class="max-w-4xl mx-auto px-4 pb-2.5 flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <div id="customTabsBar" class="flex items-center gap-1.5"></div>
+          <button id="addCustomTabBtn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold text-teal-700 bg-teal-50 hover:bg-teal-100 border border-dashed border-teal-300 shrink-0 transition-colors">
+            <i data-lucide="folder-plus" class="w-3.5 h-3.5"></i>
+            <span>新增專案</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="max-w-4xl mx-auto px-4 pt-4 space-y-4">
+        <section class="bg-gradient-to-r from-teal-500/10 via-cyan-500/10 to-emerald-500/10 rounded-2xl border border-teal-200/80 px-4 py-3 flex items-center justify-between gap-3">
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-2">
+              <span id="activeTabBadge" class="inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold bg-teal-600 text-white shrink-0">專案</span>
+              <span class="text-xs font-semibold text-teal-900">我的專屬應援資訊</span>
+            </div>
+            <p id="activeTabNoteDisplay" class="text-xs sm:text-sm text-slate-700 mt-1 truncate">尚未設定此專案的應援說明，點擊右側編輯可填寫你準備的應援物或公告</p>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button id="editActiveTabBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-medium text-teal-800 bg-white/80 hover:bg-white border border-teal-200/80 transition-colors">
+              <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+              <span>編輯專案</span>
+            </button>
+            <button id="deleteActiveTabBtn" type="button" title="刪除此專案" class="p-1.5 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-white/80 transition-colors">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </section>
+
+        <section class="bg-white rounded-2xl border border-teal-100 p-4 sm:p-5 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <div class="flex items-center gap-4 sm:gap-6">
+              <div><div class="text-xs font-medium text-slate-500">本專案總數</div><div id="statTotal" class="text-2xl font-bold text-slate-900">0</div></div>
+              <div class="h-8 w-px bg-slate-200"></div>
+              <div><div class="text-xs font-medium text-amber-600">待交換</div><div id="statPending" class="text-2xl font-bold text-amber-600">0</div></div>
+              <div class="h-8 w-px bg-slate-200"></div>
+              <div><div class="text-xs font-medium text-teal-600">已交換</div><div id="statDone" class="text-2xl font-bold text-teal-600">0</div></div>
+            </div>
+            <div class="text-right">
+              <span id="statPercent" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-teal-50 text-teal-700">完成率 0%</span>
+            </div>
+          </div>
+          <div class="w-full h-2.5 bg-teal-50 rounded-full overflow-hidden">
+            <div id="progressBar" class="h-full pearl-aqua-gradient rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </section>
+
+        <section class="space-y-3">
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <div class="relative flex-1">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input id="searchInput" type="text" placeholder="搜尋對方暱稱、成員、應援物、地點或備註..." class="w-full pl-10 pr-9 py-2.5 bg-white border border-teal-200/80 rounded-xl text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-transparent" />
+              <button id="clearSearchBtn" type="button" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-4 h-4"></i></button>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <select id="sortSelect" aria-label="排序方式" class="px-3 py-2.5 bg-white border border-teal-200/80 rounded-xl text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                <option value="pending_first">待交換優先</option>
+                <option value="time_asc">依約定時間</option>
+                <option value="newest">最新新增優先</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="inline-flex p-1 bg-teal-100/70 rounded-xl" role="tablist">
+              <button type="button" data-filter="all" class="filter-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-white text-slate-900 shadow-sm">全部 (<span class="count-all">0</span>)</button>
+              <button type="button" data-filter="pending" class="filter-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-slate-900">待交換 (<span class="count-pending">0</span>)</button>
+              <button type="button" data-filter="done" class="filter-tab px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all text-slate-600 hover:text-slate-900">已交換 (<span class="count-done">0</span>)</button>
+            </div>
+            <button id="copyPendingSummaryBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-teal-700 bg-teal-50 hover:bg-teal-100 border border-teal-200/60 transition-colors">
+              <i data-lucide="clipboard-list" class="w-3.5 h-3.5"></i>
+              <span>複製本專案待交換</span>
+            </button>
+          </div>
+        </section>
+
+        <section id="exchangeList" class="space-y-3" aria-live="polite"></section>
+
+        <section id="emptyState" class="hidden bg-white rounded-2xl border border-dashed border-teal-300 p-8 text-center">
+          <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-500 flex items-center justify-center mx-auto mb-3"><i data-lucide="gem" class="w-6 h-6"></i></div>
+          <h2 id="emptyTitle" class="text-base font-semibold text-slate-800 mb-1">目前這個專案還沒有交換紀錄</h2>
+          <p id="emptyDesc" class="text-sm text-slate-500 mb-4">點擊「新增交換」把要交換 SHINee 應援的人與網址加進來吧！</p>
+          <button id="emptyAddBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold text-white bg-teal-600 hover:bg-teal-700 transition-colors">
+            <i data-lucide="plus" class="w-4 h-4"></i><span>新增第一筆交換</span>
+          </button>
+        </section>
+      </main>
+
+      <button id="mobileFabBtn" type="button" aria-label="新增交換" class="sm:hidden fixed right-4 bottom-5 z-30 w-14 h-14 rounded-full bg-teal-600 text-white shadow-lg shadow-teal-300 flex items-center justify-center hover:bg-teal-700 active:scale-95 transition-transform">
+        <i data-lucide="plus" class="w-6 h-6"></i>
+      </button>
+    </div>
+  </section>
+
+  
+  <!-- Add / Edit Exchange Item Modal -->
+  <div id="itemModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl shadow-xl border border-teal-100 overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h2 id="modalTitle" class="text-base font-bold text-slate-900">新增交換對象</h2>
+        <button id="closeItemModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="itemForm" class="p-5 space-y-4 overflow-y-auto">
+        <input type="hidden" id="editItemId" value="" />
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label for="partnerName" class="block text-xs font-semibold text-slate-700 mb-1.5">交換人暱稱 / 帳號 <span class="text-rose-500">*</span></label>
+            <input id="partnerName" type="text" required placeholder="例如：小晴 / @shawol_sunny" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+          <div>
+            <label for="memberTag" class="block text-xs font-semibold text-slate-700 mb-1.5">應援成員</label>
+            <select id="memberTag" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <option value="SHINee">💎 SHINee</option>
+              <option value="溫流">🐰 溫流</option>
+              <option value="KEY">🦊 KEY</option>
+              <option value="珉豪">🔥 珉豪</option>
+              <option value="泰民">🐥 泰民</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="partnerUrl" class="block text-xs font-semibold text-slate-700 mb-1.5">交換人網址（Threads / IG / X / Plurk 等）</label>
+          <input id="partnerUrl" type="text" placeholder="https://www.threads.net/@..." class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div><label for="myItem" class="block text-xs font-semibold text-slate-700 mb-1.5">我給對方的應援</label><input id="myItem" type="text" placeholder="例如：泰民透卡組" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500" /></div>
+          <div><label for="theirItem" class="block text-xs font-semibold text-slate-700 mb-1.5">對方給我的應援</label><input id="theirItem" type="text" placeholder="例如：KEY 手幅 + 貼紙" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500" /></div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div><label for="meetTime" class="block text-xs font-semibold text-slate-700 mb-1.5">約定時間</label><input id="meetTime" type="text" placeholder="例如：14:30" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500" /></div>
+          <div><label for="meetLocation" class="block text-xs font-semibold text-slate-700 mb-1.5">面交地點</label><input id="meetLocation" type="text" placeholder="例如：場外 2 號門大樹旁" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500" /></div>
+        </div>
+        <div><label for="itemNotes" class="block text-xs font-semibold text-slate-700 mb-1.5">備註（穿著特徵 / 聯絡暗號）</label><textarea id="itemNotes" rows="2" placeholder="例如：對方拿珍珠湖水綠手燈" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500 resize-none"></textarea></div>
+        <label class="flex items-center gap-2.5 pt-1 cursor-pointer select-none"><input id="itemExchanged" type="checkbox" class="w-4 h-4 rounded text-teal-600 focus:ring-teal-500 border-slate-300" /><span class="text-sm font-medium text-slate-700">標記為「已交換」</span></label>
+        <div class="pt-2 flex items-center justify-end gap-2 border-t border-slate-100">
+          <button id="cancelItemModalBtn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">取消</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-teal-600 hover:bg-teal-700">儲存</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add / Edit Exchange Project Modal -->
+  <div id="tabModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-xl border border-teal-100 overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h2 id="tabModalTitle" class="text-base font-bold text-slate-900">新增交換專案</h2>
+        <button id="closeTabModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="tabForm" class="p-5 space-y-4">
+        <input type="hidden" id="editTabId" value="" />
+        <div><label for="tabNameInput" class="block text-xs font-semibold text-slate-700 mb-1.5">專案名稱 <span class="text-rose-500">*</span></label><input id="tabNameInput" type="text" required placeholder="例如：Atmos 台北場" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500" /></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="tabMemberInput" class="block text-xs font-semibold text-slate-700 mb-1.5">所屬成員分類</label>
+            <select id="tabMemberInput" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <option value="SHINee">💎 SHINee</option>
+              <option value="溫流">🐰 溫流</option>
+              <option value="KEY">🦊 KEY</option>
+              <option value="珉豪">🔥 珉豪</option>
+              <option value="泰民">🐥 泰民</option>
+            </select>
+          </div>
+          <div><label for="tabSubtitleInput" class="block text-xs font-semibold text-slate-700 mb-1.5">副標題（選填）</label><input id="tabSubtitleInput" type="text" placeholder="例如：Day 1 面交" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500" /></div>
+        </div>
+        <div><label for="tabNoteInput" class="block text-xs font-semibold text-slate-700 mb-1.5">我的專屬應援說明（選填）</label><textarea id="tabNoteInput" rows="2" placeholder="例如：我發 5HINee 珍珠湖水綠透卡組" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500 resize-none"></textarea></div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="cancelTabModalBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">取消</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-teal-600 hover:bg-teal-700">儲存專案</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Backup Modal -->
+  <div id="backupModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-xl border border-teal-100 overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h2 class="text-base font-bold text-slate-900">資料備份與管理</h2>
+        <button id="closeBackupModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="p-5 space-y-3">
+        <button id="exportJsonBtn" type="button" class="w-full flex items-center justify-between px-4 py-3 rounded-xl border border-slate-200 hover:border-teal-300 hover:bg-teal-50/50 text-left">
+          <div class="flex items-center gap-3"><i data-lucide="file-down" class="w-5 h-5 text-teal-600"></i><div><div class="text-sm font-semibold text-slate-800">匯出全部交換專案 (JSON)</div><div class="text-xs text-slate-500">下載備份檔</div></div></div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+        </button>
+        <label class="w-full flex items-center justify-between px-4 py-3 rounded-xl border border-slate-200 hover:border-teal-300 hover:bg-teal-50/50 text-left cursor-pointer">
+          <div class="flex items-center gap-3"><i data-lucide="file-up" class="w-5 h-5 text-emerald-600"></i><div><div class="text-sm font-semibold text-slate-800">匯入清單 (JSON)</div><div class="text-xs text-slate-500">從備份檔還原</div></div></div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+          <input id="importJsonInput" type="file" accept="application/json,.json" class="hidden" />
+        </label>
+        <div class="pt-2 border-t border-slate-100">
+          <button id="clearAllDataBtn" type="button" class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100">
+            <i data-lucide="trash-2" class="w-4 h-4"></i><span>清空目前專案紀錄</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Delete Modal -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-2xl shadow-xl border border-slate-200 p-5 space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0"><i data-lucide="alert-triangle" class="w-5 h-5"></i></div>
+        <div><h3 id="confirmTitle" class="text-base font-bold text-slate-900">確定要刪除嗎？</h3><p id="confirmMessage" class="text-xs text-slate-500 mt-1">刪除後將無法復原此筆紀錄。</p></div>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button id="confirmCancelBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">取消</button>
+        <button id="confirmOkBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700">確定刪除</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Friend Sync Modal -->
+  <div id="syncModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-xl border border-teal-100 overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h2 class="text-base font-bold text-slate-900 flex items-center gap-2"><span>☁️</span><span>朋友即時同步（免登入）</span></h2>
+        <button id="closeSyncModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="syncForm" class="p-5 space-y-4 overflow-y-auto">
+        <div id="syncStatusBanner" class="rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-xs text-slate-600">
+          <span id="syncStatusText">目前為本機模式（資料只存在這台裝置）</span>
+        </div>
+        <div>
+          <label for="syncDbUrlInput" class="block text-xs font-semibold text-slate-700 mb-1.5">Firebase Realtime Database 網址 <span class="text-rose-500">*</span></label>
+          <input id="syncDbUrlInput" type="url" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        </div>
+        <div>
+          <label for="syncRoomInput" class="block text-xs font-semibold text-slate-700 mb-1.5">共用房間代碼 <span class="text-rose-500">*</span></label>
+          <div class="flex items-center gap-2">
+            <input id="syncRoomInput" type="text" required placeholder="例如：shinee-525" class="flex-1 px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            <button id="genRoomBtn" type="button" class="px-3 py-2.5 rounded-xl text-xs font-semibold text-teal-700 bg-teal-50 hover:bg-teal-100 border border-teal-200 shrink-0">隨機代碼</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <button type="submit" class="flex-1 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-teal-600 hover:bg-teal-700 shadow-sm">連線並同步</button>
+          <button id="copySyncInviteBtn" type="button" class="px-3.5 py-2.5 rounded-xl text-xs font-semibold text-teal-800 bg-teal-50 hover:bg-teal-100 border border-teal-200">複製給朋友</button>
+        </div>
+        <button id="disconnectSyncBtn" type="button" class="hidden w-full px-4 py-2 rounded-xl text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100">斷開雲端同步（切回本機模式）</button>
+      </form>
+    </div>
+  </div>
+
+  
+  <div id="toastContainer" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none"></div>
+  <script src="exchange.js"></script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💎 5HINee World Wallet 記帳本</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="budget.css" />
+</head>
+<body>
+  <section id="hub-budget" class="hub-section px-3">
+    <div class="b-container">
+      <h2 class="b-title">💎 5HINee World Wallet</h2>
+      <p id="b-dailyQuote" class="b-daily-quote" title="點我換一句">載入中...</p>
+
+      <div id="b-authView" class="b-auth-card">
+        <h3>💎 選擇使用身分</h3>
+        <div class="b-form-group">
+          <label for="b-authUsername">你的暱稱（自動連線 Firebase 雲端同步）</label>
+          <input type="text" id="b-authUsername" placeholder="輸入你的名字（例如：mina）">
+        </div>
+        <button id="b-enterBtn" class="b-primary-btn" type="button">進入錢包</button>
+        <div id="b-authMsg" class="b-msg"></div>
+      </div>
+
+      <div id="b-appView" style="display: none;">
+        <div class="b-sync-bar">
+          <div class="b-user-info">
+            <span id="b-userBadge" class="b-user-badge">👤 未選擇</span>
+            <span id="b-syncStatus" class="b-sync-status">準備中</span>
+          </div>
+          <div class="b-sync-actions">
+            <button id="b-syncNowBtn" class="b-sync-btn" type="button">🔄 同步</button>
+            <button id="b-logoutBtn" class="b-sync-btn" type="button">切換名字</button>
+          </div>
+        </div>
+
+        <div class="b-tabs">
+          <button class="b-tab-btn active" data-b-tab="input" type="button">✏️ 輸入</button>
+          <button class="b-tab-btn" data-b-tab="list" type="button">📋 紀錄</button>
+          <button class="b-tab-btn" data-b-tab="cal" type="button">📅 行事曆</button>
+          <button class="b-tab-btn" data-b-tab="stats" type="button">📊 總花費</button>
+          <button class="b-tab-btn" data-b-tab="fx" type="button">💱 換算</button>
+        </div>
+
+        <div id="b-tab-input" class="b-tab-content active">
+          <div class="b-form-group"><label for="b-date">日期</label><input type="date" id="b-date"></div>
+          <div class="b-form-group">
+            <label for="b-member">成員</label>
+            <select id="b-member">
+              <option value="💎 SHINee">💎 SHINee</option>
+              <option value="🐰 溫流">🐰 溫流</option>
+              <option value="🐶 鐘鉉">🐶 鐘鉉</option>
+              <option value="🐹 KEY">🐹 KEY</option>
+              <option value="🐿️ 珉豪">🐿️ 珉豪</option>
+              <option value="🐥 泰民">🐥 泰民</option>
+            </select>
+          </div>
+          <div class="b-form-group">
+            <label for="b-category">分類</label>
+            <select id="b-category">
+              <option value="💿 專輯">💿 專輯</option>
+              <option value="🎁 周邊">🎁 周邊</option>
+              <option value="🎬 電影">🎬 電影</option>
+              <option value="📣 應援">📣 應援</option>
+              <option value="📖 年曆">📖 年曆</option>
+              <option value="🎫 會員">🎫 會員</option>
+              <option value="💬 泡泡">💬 泡泡</option>
+              <option value="🏨 飯店">🏨 飯店</option>
+              <option value="🚆 交通">🚆 交通</option>
+              <option value="🎶 演唱會">🎶 演唱會</option>
+              <option value="⭐ 代言商品">⭐ 代言商品</option>
+            </select>
+          </div>
+          <div class="b-form-group"><label for="b-source">購買來源／代購</label><input type="text" id="b-source" placeholder="例如：五大唱片、官網、某某代購"></div>
+          <div class="b-form-row">
+            <div class="b-form-group">
+              <label for="b-payMethod">付款方式</label>
+              <select id="b-payMethod">
+                <option value="💰 匯款">💰 匯款</option>
+                <option value="💳 刷卡">💳 刷卡</option>
+                <option value="💵 貨到付款">💵 貨到付款</option>
+              </select>
+            </div>
+            <div class="b-form-group">
+              <label for="b-settled">結清狀態</label>
+              <select id="b-settled">
+                <option value="🔸 未結清">🔸 未結清</option>
+                <option value="✅ 已結清">✅ 已結清</option>
+              </select>
+            </div>
+          </div>
+          <div class="b-form-group"><label for="b-item">品項名稱</label><input type="text" id="b-item" placeholder="例如：手燈、正規專輯、應援棒"></div>
+          <div class="b-form-group"><label for="b-price">本體金額 (NT$)</label><input type="number" id="b-price" placeholder="請輸入台幣金額"></div>
+          <button id="b-addBtn" class="b-primary-btn" type="button">加入紀錄</button>
+          <div id="b-msg" class="b-msg"></div>
+        </div>
+
+        <div id="b-tab-list" class="b-tab-content">
+          <input type="text" id="b-searchInput" class="b-search-input" placeholder="🔍 搜尋品項、代購或成員...">
+          <div class="b-filter-bar">
+            <button class="b-filter-btn active" data-b-filter="all" type="button">全部</button>
+            <button class="b-filter-btn" data-b-filter="unarrived" type="button">未到貨</button>
+            <button class="b-filter-btn" data-b-filter="unsettled" type="button">未結清</button>
+          </div>
+          <div id="b-list" class="b-record-list"></div>
+          <button id="b-exportBtn" class="b-secondary-btn" type="button">📥 匯出我的 CSV 備份</button>
+        </div>
+
+        <div id="b-tab-cal" class="b-tab-content">
+          <div class="b-cal-header">
+            <button id="b-calPrevBtn" class="b-sync-btn" type="button">◀ 上個月</button>
+            <span id="b-calMonthLabel" class="b-cal-month-label"></span>
+            <button id="b-calNextBtn" class="b-sync-btn" type="button">下個月 ▶</button>
+          </div>
+          <div class="b-cal-weekdays"><div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div></div>
+          <div id="b-calGrid" class="b-cal-grid"></div>
+
+          <div class="b-cal-panel">
+            <h3 id="b-calSelectedDateLabel">📌 當日進度</h3>
+            <div id="b-calDayList" class="b-record-list"></div>
+          </div>
+
+          <div class="b-cal-add-box">
+            <h3>➕ 新增共用進度／搶票</h3>
+            <div class="b-form-row">
+              <div class="b-form-group"><label for="b-calDate">日期</label><input type="date" id="b-calDate"></div>
+              <div class="b-form-group">
+                <label for="b-calType">類型</label>
+                <select id="b-calType">
+                  <option value="🎫 搶票">🎫 搶票</option>
+                  <option value="📝 代購開團">📝 代購開團</option>
+                  <option value="✈️ 韓國發貨">✈️ 韓國發貨</option>
+                  <option value="🇹🇼 抵台／二補">🇹🇼 抵台／二補</option>
+                  <option value="📦 到貨／面交">📦 到貨／面交</option>
+                  <option value="📌 其他提醒">📌 其他提醒</option>
+                </select>
+              </div>
+            </div>
+            <div class="b-form-row">
+              <div class="b-form-group"><label for="b-calTitle">事項內容</label><input type="text" id="b-calTitle" placeholder="例如：泰民演唱會搶票"></div>
+              <div class="b-form-group">
+                <label for="b-calStatus">目前狀態</label>
+                <select id="b-calStatus">
+                  <option value="⏳ 未開始">⏳ 未開始</option>
+                  <option value="🔥 進行中">🔥 進行中</option>
+                  <option value="✅ 已完成">✅ 已完成</option>
+                </select>
+              </div>
+            </div>
+            <button id="b-addCalBtn" class="b-primary-btn" type="button">發布到共用行事曆</button>
+            <div id="b-calMsg" class="b-msg"></div>
+          </div>
+
+          <div class="b-cal-panel">
+            <h3>🗓️ 本月進度總覽</h3>
+            <div id="b-calMonthList" class="b-record-list"></div>
+          </div>
+        </div>
+
+        <div id="b-tab-stats" class="b-tab-content">
+          <div id="b-yearWrapped" class="b-wrapped-card"></div>
+          <div class="b-total-box"><div>我的累積總花費</div><div id="b-total" class="b-total-amount">NT$ 0</div></div>
+          <h3>📅 各年度統計</h3>
+          <div id="b-yearStats" class="b-stats-grid two-col"></div>
+          <h3>💎 成員統計</h3>
+          <div id="b-memberStats" class="b-stats-grid three-col"></div>
+          <h3>📦 分類統計</h3>
+          <div id="b-categoryStats" class="b-stats-grid three-col"></div>
+          <p class="b-note-box">本篇為追星歷程的數字紀錄，不是檢討，也不是比較。</p>
+        </div>
+
+        <div id="b-tab-fx" class="b-tab-content">
+          <div class="b-form-group">
+            <label for="b-fxCurrency">外幣幣別</label>
+            <select id="b-fxCurrency">
+              <option value="KRW">🇰🇷 韓元 (KRW)</option>
+              <option value="JPY">🇯🇵 日圓 (JPY)</option>
+              <option value="USD">🇺🇸 美元 (USD)</option>
+              <option value="CNY">🇨🇳 人民幣 (CNY)</option>
+            </select>
+          </div>
+          <div class="b-form-group">
+            <label for="b-fxRate">匯率（1 外幣 ≈ 幾台幣，可手動微調）</label>
+            <input type="number" id="b-fxRate" step="0.0001">
+            <div id="b-fxStatus" class="b-fx-status">正在取得最新匯率...</div>
+          </div>
+          <div class="b-form-group"><label for="b-fxAmount">外幣金額</label><input type="number" id="b-fxAmount" placeholder="輸入外幣價格"></div>
+          <div class="b-fx-result-box"><div>約合台幣</div><div id="b-fxResult" class="b-fx-result">NT$ 0</div></div>
+          <button id="b-useFxBtn" class="b-primary-btn" type="button">帶入記帳金額</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <script src="budget.js"></script>
+</body>
+</html>

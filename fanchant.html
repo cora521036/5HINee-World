@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💎 SHINee 應援法收錄</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="fanchant.css" />
+</head>
+<body>
+  <section id="hub-fanchant" class="hub-section">
+    <div class="f-wrapper">
+      <div id="f-listView">
+        <header class="f-hero-card">
+          <div class="f-hero-title">💎 SHINee 應援法收錄</div>
+          <div id="f-totalCountText" class="f-hero-sub">目前已收錄 0 首應援曲</div>
+          <div class="f-hero-legend">
+            <span class="f-legend-chip"><span class="chant">粉色</span> 大聲喊應援</span>
+            <span class="f-legend-chip"><span class="cue">黃色</span> 跟著唱／合聲</span>
+          </div>
+        </header>
+
+        <h2 class="f-section-title">💎 成員分類</h2>
+        <div id="f-memberGrid" class="f-member-grid"></div>
+
+        <h2 id="f-songSectionTitle" class="f-section-title">🎵 應援歌單</h2>
+        <div id="f-songGrid" class="f-song-grid"></div>
+      </div>
+
+      <div id="f-detailView" class="hidden">
+        <div class="f-detail-bar">
+          <button id="f-backBtn" class="f-back-btn" type="button">← 返回歌單</button>
+          <span id="f-detailMemberTag" class="f-detail-tag"></span>
+        </div>
+        <main class="f-poster-card">
+          <div class="f-poster-inner">
+            <h1 id="f-sheetTitle" class="f-sheet-title"></h1>
+            <div class="f-sheet-columns">
+              <div id="f-colLeft" class="f-col"></div>
+              <div id="f-colRight" class="f-col"></div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </section>
+
+  
+  <script src="fanchant.js"></script>
+</body>
+</html>
