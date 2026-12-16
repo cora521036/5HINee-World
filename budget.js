@@ -73,10 +73,10 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
           const [uRes, cRes] = await Promise.all([fetch(userEndpoint()), fetch(calEndpoint())]);
           const uData = await uRes.json();
           const cData = await cRes.json();
-          if (Array.isArray(uData)) records = uData.map(normalizeRecord);
-          else if (uData && Array.isArray(uData.records)) records = uData.records.map(normalizeRecord);
-          if (Array.isArray(cData)) calendarEvents = cData.map(normalizeCal);
-          else if (cData && Array.isArray(cData.events)) calendarEvents = cData.events.map(normalizeCal);
+          if (Array.isArray(uData) && uData.length) records = uData.map(normalizeRecord);
+          else if (uData && Array.isArray(uData.records) && uData.records.length) records = uData.records.map(normalizeRecord);
+          if (Array.isArray(cData) && cData.length) calendarEvents = cData.map(normalizeCal);
+          else if (cData && Array.isArray(cData.events) && cData.events.length) calendarEvents = cData.events.map(normalizeCal);
           saveLocalCache(); renderList(); renderStats(); renderCalendar();
           const now = new Date();
           setSyncStatus(`☁️ Firebase 已同步 (${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')})`);
@@ -143,7 +143,7 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
           if (currentFilter === 'unsettled' && r.settled === '✅ 已結清') return false;
           if (keyword && !`${r.item} ${r.source} ${r.member} ${r.category}`.toLowerCase().includes(keyword)) return false;
           return true;
-        });
+        }).sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || String(b.id || '').localeCompare(String(a.id || '')));
         if (!filtered.length) { listEl.innerHTML = '<div class="b-empty-state">目前沒有符合條件的紀錄 💎</div>'; return; }
         listEl.innerHTML = filtered.map(r => {
           const sum = (Number(r.price) || 0) + (Number(r.extra) || 0);
@@ -170,7 +170,7 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
       });
 
       function renderCalItem(ev) {
-        return `<div class="b-record-item"><div class="b-record-top"><div class="b-record-title">${escapeHtml(ev.type)} · ${escapeHtml(ev.title)}</div><button class="b-small-btn b-del-btn" type="button" data-cal-act="delete" data-id="${ev.id}">刪除</button></div><div class="b-record-meta">${escapeHtml(ev.date)} · 發布人：${escapeHtml(ev.author)}</div><div class="b-record-badges"><button class="b-badge b-badge-btn" type="button" data-cal-act="status" data-id="${ev.id}">${escapeHtml(ev.status)}（點我切換）</button></div></div>`;
+        return `<div class="b-record-item"><div class="b-record-top"><div class="b-record-title">${escapeHtml(ev.type)} · ${escapeHtml(ev.title)}</div><button class="b-small-btn b-del-btn" type="button" data-cal-act="delete" data-id="${ev.id}">刪除</button></div><div class="b-record-meta">${escapeHtml(ev.date)} · 發布人：${escapeHtml(ev.author)}</div><div class="b-record-badges"><button class="b-badge b-badge-btn" type="button" data-cal-act="status" data-id="${ev.id}">${escapeHtml(ev.status)}</button></div></div>`;
       }
 
       function renderCalendar() {
@@ -302,6 +302,74 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
       });
       fetchRates();
       try { const savedUser = localStorage.getItem(USER_KEY); if (savedUser) { currentUser = savedUser; loadLocalCache(); enterApp(); } } catch (e) {}
-    })();
+    
+      const importCsvInput = document.getElementById('b-importCsvInput');
+      if (importCsvInput) {
+        importCsvInput.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const text = String(reader.result || '').replace(/^\uFEFF/, '');
+              const lines = text.split(/\r?\n/).filter(l => l.trim());
+              if (lines.length < 2) { showMsg('b-msg', 'CSV 沒有資料列'); return; }
+              const parseCsvLine = (line) => {
+                const res = []; let cur = ''; let inQ = false;
+                for (let i = 0; i < line.length; i++) {
+                  const ch = line[i];
+                  if (ch === '"') {
+                    if (inQ && line[i + 1] === '"') { cur += '"'; i++; }
+                    else inQ = !inQ;
+                  } else if (ch === ',' && !inQ) { res.push(cur.trim()); cur = ''; }
+                  else cur += ch;
+                }
+                res.push(cur.trim());
+                return res;
+              };
+              const headers = parseCsvLine(lines[0]);
+              const idxOf = (keys) => headers.findIndex(h => keys.some(k => h.includes(k)));
+              const iDate = idxOf(['日期', 'date']);
+              const iMember = idxOf(['成員', 'member']);
+              const iCat = idxOf(['分類', '類別', 'category']);
+              const iItem = idxOf(['品項', '項目', '名稱', 'item']);
+              const iSource = idxOf(['購買處', '來源', 'source']);
+              const iPay = idxOf(['付款', 'pay']);
+              const iProg = idxOf(['進度', 'progress']);
+              const iSettled = idxOf(['結清', 'settled']);
+              const iPrice = idxOf(['金額', '價格', 'price']);
+              const iExtra = idxOf(['二補', 'extra']);
+
+              let added = 0;
+              for (let r = 1; r < lines.length; r++) {
+                const cols = parseCsvLine(lines[r]);
+                const itemVal = iItem >= 0 ? cols[iItem] : cols[3];
+                if (!itemVal) continue;
+                const rec = normalizeRecord({
+                  date: (iDate >= 0 ? cols[iDate] : cols[0] || getTodayStr()).replace(/\./g, '-').replace(/\//g, '-'),
+                  member: iMember >= 0 ? cols[iMember] : '💎 SHINee',
+                  category: iCat >= 0 ? cols[iCat] : '💿 專輯',
+                  item: itemVal,
+                  source: iSource >= 0 ? cols[iSource] : '',
+                  payMethod: iPay >= 0 ? cols[iPay] : '💰 匯款',
+                  progress: iProg >= 0 ? cols[iProg] : '📝 已跟團',
+                  settled: iSettled >= 0 ? cols[iSettled] : '🔸 未結清',
+                  price: iPrice >= 0 ? Number(String(cols[iPrice]).replace(/[^0-9.-]/g, '')) : 0,
+                  extra: iExtra >= 0 ? Number(String(cols[iExtra]).replace(/[^0-9.-]/g, '')) : 0
+                });
+                const dup = records.some(x => x.date === rec.date && x.item === rec.item && x.price === rec.price);
+                if (!dup) { records.unshift(rec); added++; }
+              }
+              saveLocalCache(); renderList(); renderStats(); pushUserRecords();
+              showMsg('b-msg', `已匯入 ${added} 筆紀錄並同步到 Firebase！`);
+            } catch (err) {
+              showMsg('b-msg', 'CSV 格式讀取失敗，請確認檔案格式');
+            }
+            importCsvInput.value = '';
+          };
+          reader.readAsText(file, 'UTF-8');
+        });
+      }
+})();
 
     
