@@ -169,7 +169,7 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
         } else if (act === 'delete') { records = records.filter(r => r.id !== id); editingId = null; saveLocalCache(); renderList(); renderStats(); pushUserRecords(); }
       });
 
-      const calTypes = ['🎤 演唱會', '🎂 生日', '🎫 搶票', '📝 代購開團', '✈️ 韓國發貨', '🇹🇼 抵台／二補', '📦 到貨／面交'];
+      const calTypes = ['🎤 演唱會', '🎂 生日', '🎫 搶票', '📝 代購開團', '✈️ 韓國發貨', '🇹🇼 抵台', '💰 二補', '📦 到貨'];
       let editingCalId = null;
       let editingCalScope = '';
 
