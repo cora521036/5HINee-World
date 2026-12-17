@@ -169,8 +169,27 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
         } else if (act === 'delete') { records = records.filter(r => r.id !== id); editingId = null; saveLocalCache(); renderList(); renderStats(); pushUserRecords(); }
       });
 
-      function renderCalItem(ev) {
-        return `<div class="b-record-item"><div class="b-record-top"><div class="b-record-title">${escapeHtml(ev.type)} · ${escapeHtml(ev.title)}</div><button class="b-small-btn b-del-btn" type="button" data-cal-act="delete" data-id="${ev.id}">刪除</button></div><div class="b-record-meta">${escapeHtml(ev.date)} · 發布人：${escapeHtml(ev.author)}</div><div class="b-record-badges"><button class="b-badge b-badge-btn" type="button" data-cal-act="status" data-id="${ev.id}">${escapeHtml(ev.status)}</button></div></div>`;
+      const calTypes = ['🎤 演唱會', '🎂 生日', '🎫 搶票', '📝 代購開團', '✈️ 韓國發貨', '🇹🇼 抵台／二補', '📦 到貨／面交'];
+      let editingCalId = null;
+      let editingCalScope = '';
+
+      function renderCalItem(ev, scope = 'month') {
+        const isEdit = editingCalId === ev.id && editingCalScope === scope;
+        const typeOpts = calTypes.includes(ev.type) ? calTypes : [ev.type, ...calTypes];
+        const editHtml = isEdit ? `
+          <div class="b-edit-box">
+            <div class="b-form-row">
+              <input type="date" class="b-cal-edit-date" value="${escapeHtml(ev.date)}">
+              <select class="b-cal-edit-type">${typeOpts.map(t => `<option value="${escapeHtml(t)}" ${t === ev.type ? 'selected' : ''}>${escapeHtml(t)}</option>`).join('')}</select>
+            </div>
+            <input type="text" class="b-cal-edit-title" value="${escapeHtml(ev.title)}" placeholder="事項內容">
+            <select class="b-cal-edit-status">${calStatuses.map(st => `<option value="${escapeHtml(st)}" ${st === ev.status ? 'selected' : ''}>${escapeHtml(st)}</option>`).join('')}</select>
+            <div class="b-edit-actions">
+              <button class="b-small-btn" type="button" data-cal-act="cancel-edit" data-id="${ev.id}" data-scope="${scope}">取消</button>
+              <button class="b-small-btn" type="button" style="background:#79e5cb;color:#083d35;" data-cal-act="save-edit" data-id="${ev.id}" data-scope="${scope}">儲存修改</button>
+            </div>
+          </div>` : '';
+        return `<div class="b-record-item"><div class="b-record-top"><div class="b-record-title">${escapeHtml(ev.type)} · ${escapeHtml(ev.title)}</div><div style="display:flex;gap:5px;flex-shrink:0;"><button class="b-small-btn" type="button" data-cal-act="toggle-edit" data-id="${ev.id}" data-scope="${scope}">編輯</button><button class="b-small-btn b-del-btn" type="button" data-cal-act="delete" data-id="${ev.id}" data-scope="${scope}">刪除</button></div></div><div class="b-record-meta">${escapeHtml(ev.date)} · 發布人：${escapeHtml(ev.author)}</div><div class="b-record-badges"><button class="b-badge b-badge-btn" type="button" data-cal-act="status" data-id="${ev.id}" data-scope="${scope}">${escapeHtml(ev.status)}</button></div>${editHtml}</div>`;
       }
 
       function renderCalendar() {
@@ -190,9 +209,9 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
         grid.innerHTML = html;
         document.getElementById('b-calSelectedDateLabel').textContent = `📌 ${selectedCalDate} 進度`;
         const dayEvs = calendarEvents.filter(ev => ev.date === selectedCalDate);
-        document.getElementById('b-calDayList').innerHTML = dayEvs.length ? dayEvs.map(renderCalItem).join('') : '<div class="b-empty-state">這天還沒有安排進度</div>';
+        document.getElementById('b-calDayList').innerHTML = dayEvs.length ? dayEvs.map(ev => renderCalItem(ev, 'day')).join('') : '<div class="b-empty-state">這天還沒有安排進度</div>';
         const monthEvs = calendarEvents.filter(ev => (ev.date || '').startsWith(prefix)).sort((a, b) => a.date.localeCompare(b.date));
-        document.getElementById('b-calMonthList').innerHTML = monthEvs.length ? monthEvs.map(renderCalItem).join('') : '<div class="b-empty-state">本月還沒有共用進度</div>';
+        document.getElementById('b-calMonthList').innerHTML = monthEvs.length ? monthEvs.map(ev => renderCalItem(ev, 'month')).join('') : '<div class="b-empty-state">本月還沒有共用進度</div>';
       }
 
       document.getElementById('b-calGrid').addEventListener('click', e => {
@@ -204,12 +223,33 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
         document.getElementById(id).addEventListener('click', e => {
           const btn = e.target.closest('button[data-cal-act]'); if (!btn) return;
           const evId = btn.dataset.id;
-          if (btn.dataset.calAct === 'status') {
+          const act = btn.dataset.calAct;
+          const scope = btn.dataset.scope || (id === 'b-calDayList' ? 'day' : 'month');
+          if (act === 'status') {
             const ev = calendarEvents.find(c => c.id === evId); if (!ev) return;
             ev.status = calStatuses[(calStatuses.indexOf(ev.status) + 1) % calStatuses.length];
             saveLocalCache(); renderCalendar(); pushCalendar();
-          } else if (btn.dataset.calAct === 'delete') {
+          } else if (act === 'toggle-edit') {
+            if (editingCalId === evId && editingCalScope === scope) { editingCalId = null; editingCalScope = ''; }
+            else { editingCalId = evId; editingCalScope = scope; }
+            renderCalendar();
+          } else if (act === 'cancel-edit') {
+            editingCalId = null; editingCalScope = '';
+            renderCalendar();
+          } else if (act === 'save-edit') {
+            const ev = calendarEvents.find(c => c.id === evId); if (!ev) return;
+            const card = btn.closest('.b-record-item');
+            const newDate = card.querySelector('.b-cal-edit-date').value.trim();
+            const newType = card.querySelector('.b-cal-edit-type').value;
+            const newTitle = card.querySelector('.b-cal-edit-title').value.trim();
+            const newStatus = card.querySelector('.b-cal-edit-status').value;
+            if (!newDate || !newTitle) return;
+            ev.date = newDate; ev.type = newType; ev.title = newTitle; ev.status = newStatus;
+            editingCalId = null; editingCalScope = '';
+            saveLocalCache(); renderCalendar(); pushCalendar();
+          } else if (act === 'delete') {
             calendarEvents = calendarEvents.filter(c => c.id !== evId);
+            if (editingCalId === evId) { editingCalId = null; editingCalScope = ''; }
             saveLocalCache(); renderCalendar(); pushCalendar();
           }
         });
@@ -371,5 +411,3 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
         });
       }
 })();
-
-    
