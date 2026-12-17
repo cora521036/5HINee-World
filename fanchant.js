@@ -10,8 +10,136 @@
       ];
       const SONGS = {
         shinee: [
-          { id: 'atmos', title: 'Atmos', note: '응원법', stanzas: [['[1 2 3 4 5 6 7 사랑해/샤이니/영원해/샤이니 빛나는/샤이니/Atmos]'],['넌 빛났고','대기는 가벼워져','I get so close','부드럽게 흘러와 머무는 미래'],['Some kind of vibe [vibe]','춤을 추듯, 떠오른 다시 맨발로 걷듯','소리조차 아득하게 {감긴}'],['Feels like I, 뭐든 가능하니'],['Slow it down (Yeah)','빛처럼 온 뒤','Stay in this moment for life (For life)','머물러 줘'],['내 손끝부터','의식 저 끝까지 느끼게 [샤이니/Atmos]'],['So,','{Atmos}, 애써 맞추지 않아',"Before the night's gone",'둘은 하나','이 몰입 속의 Mood, mood','{Live like, love like}'],['색은 번져가 {Omy, omy, omy, omy}','열기 휘감아 {Omy, omy, omy, omy}','귀는 열려가 {Omy, omy, omy, omy}','몸에 다가와 {Omy, omy, omy, omy}','머문 미래'],['빈칸들이 분명해져','투명함 그 너머로 다 {보여}','지문처럼, 틀림없이',"다가오잖아 And I'm {losing my mind}"],['이대로 {Sync} 눈 맞추니',"Oh we're back in phase yeah"],['우린 뭐든 가능하니'],['Slow it down (Yeah)','난 여기 있어','Stay in this moment for life (For life)','피어날게'],['셀 수도 없이 긴 시간 흐르겠지만','(시간 흐르겠지만) [샤이니/Atmos]'],['So, (반복)','색은 번져가 {Omy, omy, omy, omy}','몸에 다가와 {Omy, omy, omy, omy}','머문 미래'],['차오르는 너의 존재 이루어 내듯','Stay right here'],['쏟아내자 지금이 마지막인 듯한 순간','Before the night is gone,',"night is gone (It's alright woo oh)",'(반복)']] },
-          { id: 'poet-artist', title: 'Poet | Artist', note: 'Single Album', stanzas: [['Call me poet, artist','Call me call me call me poet, artist [빛나는]','Call me poet, artist','Call me call me call me poet, artist [샤이니]'],['나를 기다려 왔다 말해줘','왜 이제 왔냐 투정 부려줘','내가 네 꿈이라 말해줘','유일한 {빛이야} 넌 활짝 핀 {꽃이야}','시적 허용이 가능해 너의 아름다움에','지쳐 어지러워 난 Woo yeah'],['파이란 {하늘이} 빨이알간 {입술이}','까이야만 {눈빛이} 날 바라 보고 있어','오해하지 마 날 틀에 가두지 마','하이얀 손끝 마주친 그 순간에'],['가만있지 마 넌 또 나랑 있잖아','다 모여 모여 {라 Lala lala louder}','마지막처럼 바람도 사이 좋게 불잖아 아주 좋아','{Lalala lalala louder}'],['Call me poet, artist','Call me call me call me poet, artist','Call me poet, artist'],['벽이 없어 우리 사이엔','남들 눈에 뭐라 보이든 간에 Yeah','눈치도 보지 말아줘 우물쭈물 대지 말아줘 Yeah','{내게 반응해 네게 반응해}','내가 없는 이곳은 하이아암 하품 났다고','하이얀 백지 같았다고'],['파이란 {하늘이} 빨이알간 {입술이}','까이야만 {눈빛이} 날 바라 보고 있어','오해하지 마 날 틀에 가두지 마','하이얀 손끝 마주친 그 순간에'],['가만있지 마 넌 또 나랑 있잖아','다 모여 모여 {라 Lala lala louder}','마지막처럼 바람도 사이 좋게 불잖아 아주 좋아','{Lalala lalala louder}'],['Call me poet, artist','Oh something 난 새로운 걸 항상 원해','Call me call me call me poet, artist','틀이란 건 날 가둘 수 없는 걸 알아','전부 다 {늘려 늘려} 발음해 운율을 {좀 더 살려줘}','Call me poet, artist','Call me call me call me poet, artist [샤이니 사랑해]'],['가만있지 마 넌 또 나랑 있잖아','다 모여 모여 {라 Lala lala louder}','마지막처럼 바람도 사이 좋게 불잖아 아주 좋아','{Lalala lalala louder}'],['Call me poet, artist','Call me call me call me poet, artist [샤이니]','Call me poet, artist','Call me call me call me poet, artist [영원해]','Call me poet, artist']] }
+          {
+            id: 'replay',
+            title: 'Replay (누난 너무 예뻐)',
+            note: '1st Mini Album < Replay > 2008/05/25',
+            stanzas: [
+              ['[샤이니 (SHINee) × 15]'],
+              [
+                '누난 너무 예뻐서',
+                '남자들이 가만 안 둬',
+                '흔들리는 그녀의 맘 사실 알고 있어',
+                '그녀에게 사랑은 한순간의 느낌일 뿐',
+                '뭐라 해도 나에겐 삶의 [everything]'
+              ],
+              [
+                '아마 그녀는 어린 내가 부담스러운가봐',
+                '날 바라보는 눈빛이 말해주잖아',
+                'and I think I\'m gonna hate it girl',
+                '끝이 다가 오는 걸',
+                '가슴이 말해준다 누가 뭐래도'
+              ],
+              [
+                '누난 너무 [예뻐]',
+                '(그 그녀를 보는 나는)',
+                '[미쳐]',
+                '(하 하지만 이젠 지쳐)',
+                '[Replay Replay Replay]',
+                '추억이 내 맘을 [할퀴어]',
+                '(아 아파서 이젠 맘을)',
+                '[고쳐]',
+                '(다 다가올 이별에 난)',
+                '[Replay Replay Replay]'
+              ],
+              [
+                '누난 나의 [M.V.P.]',
+                '부러움에 뿌듯했지',
+                '늘 시선집중',
+                '그녀와 함께 있는 난 So cool',
+                '제발 이 손을 놓지 말자 던 나의 다짐은',
+                '어느 순간부터 거짓인걸 알아'
+              ],
+              [
+                '아마 그녀는 착한 내가 별 재미없었나 봐',
+                '날 대하는 몸짓이 말하고 있잖아',
+                'and I think I\'m gonna hate it girl',
+                '끝이 다가 오는 걸',
+                '가슴이 소리친다 이별 앞에서'
+              ],
+              [
+                '누난 너무 [예뻐]',
+                '(그 그녀를 보는 나는)',
+                '[미쳐]',
+                '(하 하지만 이젠 지쳐)',
+                '[Make up Shake up Break up]',
+                '추억이 내 맘을 [할퀴어]',
+                '(아 아파서 이젠 맘을)',
+                '[고쳐]',
+                '(다 다가올 이별에 난)',
+                '[Make up Shake up Break up]'
+              ],
+              [
+                '[아 아 아름다운 그녀는 아 아 아직까지 누구와]',
+                '진실 된 사랑의 맛을',
+                '본적이 없는 게 분명해',
+                '[아 아 아쉽게도 그녀는 아 아 아직 어린 나에겐]',
+                '진실 된 사랑의 마음을 받을 수 없는지'
+              ],
+              [
+                '누난 너무 [예뻐]',
+                '(그 그녀를 보는 나는)',
+                '[미쳐]',
+                '(하 하지만 이젠 지쳐)',
+                '[Replay Replay Replay]',
+                '추억이 내 맘을 [할퀴어]',
+                '(아 아파서 이젠 맘을)',
+                '[고쳐]',
+                '(다 다가올 이별에 난)',
+                '[Replay Replay Replay]'
+              ],
+              [
+                '누난 너무 예뻐',
+                '(그 그녀를 보는 나는)',
+                '미쳐',
+                '(하 하지만 이젠 지쳐)',
+                'Replay Replay Replay',
+                '추억이 내 맘을 할퀴어',
+                '(아 아파서 이젠 맘을)',
+                '고쳐',
+                '(다 다가올 이별에 난)',
+                'Replay Replay Replay'
+              ],
+              [
+                '누난 너무 예뻐 (I keep thinking about you)',
+                '누난 예뻐 (I keep dreaming about you)',
+                '진실된 사랑의 맛을 본 적이',
+                '누난 너무 예뻐 (I keep thinking about you)',
+                '누난 예뻐 (I keep dreaming about you)',
+                '진실된 사랑의 마음을'
+              ]
+            ]
+          },
+          { id: 'love-like-oxygen', title: 'Love Like Oxygen', note: '1st Album < SHINee WORLD > 2008/08/28', stanzas: [['應援詞整理中，之後補上 💎']] },
+          { id: 'amigo', title: 'AMIGO', note: '1st Repackage Album < AMIGO > 2008/10/29', stanzas: [['應援詞整理中，之後補上 💎']] },
+          { id: 'juliette', title: 'Juliette', note: '2nd MINI Album < Romeo > 2009/05/25', stanzas: [['應援詞整理中，之後補上 💎']] },
+          { id: 'ring-ding-dong', title: 'Ring Ding Dong', note: '3rd MINI Album < 2009,Year Of Us > 2009/10/19', stanzas: [['應援詞整理中，之後補上 💎']] },
+          { id: 'jo-jo', title: 'Jo Jo', note: '3rd MINI Album < 2009,Year Of Us > 2009/10/19', stanzas: [['應援詞整理中，之後補上 💎']] },
+          { id: 'lucifer', title: 'Lucifer', note: '2nd Album < Lucifer > 2010/07/19', stanzas: [['應援詞整理中，之後補上 💎']] },
+          { id: 'hello', title: 'HELLO', note: '2nd Repackage Album < HELLO > 2010/09/30', stanzas: [['應援詞整理中，之後補上 💎']] },
+          { id: 'sherlock', title: 'Sherlock ( Clue + Note )', note: '4th MINI Album < Sherlock > 2012/03/21', stanzas: [['應援詞整理中，之後補上 💎']] },
+          { id: 'stranger', title: 'Stranger', note: '4th MINI Album < Sherlock > 2012/03/21', stanzas: [['應援詞整理中，之後補上 💎']] },
+          { id: 'dream-girl', title: 'Dream Girl', note: '3rd Album Chapter 1 < Dream Girl - The Misconceptions Of You > 2013/02/20', stanzas: [['應援詞整理中，之後補上 💎']] },
+          { id: 'beautiful', title: 'Beautiful', note: '3rd Album Chapter 1 < Dream Girl - The Misconceptions Of You > 2013/02/20', stanzas: [['應援詞整理中，之後補上 💎']] },
+          { id: 'why-so-serious', title: 'Why So Serious?', note: '3rd Album Chapter 2 < Why So Serious? - The Misconceptions Of Me > 2013/04/29', stanzas: [['應援詞整理中，之後補上 💎']] },
+          { id: 'everybody', title: 'Everybody', note: '5th MINI Album < Everybody > 2013/10/14', stanzas: [['應援詞整理中，之後補上 💎']] },
+          { id: 'odd-eye', title: 'Odd Eye', note: '4th Album < Odd > 2015/05/18', stanzas: [['應援詞整理中，之後補上 💎']] },
+          { id: 'love-sick', title: 'Love Sick', note: '4th Album < Odd > 2015/05/18', stanzas: [['應援詞整理中，之後補上 💎']] },
+          { id: 'view', title: 'View', note: '4th Album < Odd > 2015/05/18', stanzas: [['應援詞整理中，之後補上 💎']] },
+          { id: 'married-to-the-music', title: 'Married To The Music', note: '4th Repackage Album < Married To The Music > 2015/08/03', stanzas: [['應援詞整理中，之後補上 💎']] },
+          { id: 'prism', title: 'Prism', note: '5th Album < 1 of 1 > 2016/10/05', stanzas: [['應援詞整理中，之後補上 💎']] },
+          { id: '1-of-1', title: '1 of 1', note: '5th Album < 1 of 1 > 2016/10/05', stanzas: [['應援詞整理中，之後補上 💎']] },
+          { id: 'tell-me-what-to-do', title: 'Tell Me What To Do', note: '5th Repackage Album < 1 and 1 > 2016/11/15', stanzas: [['應援詞整理中，之後補上 💎']] },
+          { id: 'all-day-all-night', title: 'All Day All Night', note: '6th Album < The Story of Light > EP.1 2018/05/28', stanzas: [['應援詞整理中，之後補上 💎']] },
+          { id: 'good-evening', title: 'Good Evening', note: '6th Album < The Story of Light > EP.1 2018/05/28', stanzas: [['應援詞整理中，之後補上 💎']] },
+          { id: 'i-want-you', title: 'I Want You', note: '6th Album < The Story of Light > EP.2 2018/06/11', stanzas: [['應援詞整理中，之後補上 💎']] },
+          { id: 'our-page', title: 'Our Page', note: '6th Album < The Story of Light > EP.3 2018/06/25', stanzas: [['應援詞整理中，之後補上 💎']] },
+          { id: 'dont-call-me', title: 'Don\'t Call Me', note: '7th Album < Don\'t Call Me > 2021/02/22', stanzas: [['應援詞整理中，之後補上 💎']] },
+          { id: 'atlantis', title: 'Atlantis', note: '7th Repackage Album < Atlantis > 2021/04/12', stanzas: [['應援詞整理中，之後補上 💎']] },
+          { id: 'hard', title: 'HARD', note: '8th Album < HARD > 2023/06/26', stanzas: [['應援詞整理中，之後補上 💎']] },
+          { id: 'juice', title: 'JUICE', note: '8th Album < HARD > 2023/06/26', stanzas: [['應援詞整理中，之後補上 💎']] },
+          { id: 'poet-artist', title: 'Poet | Artist', note: '1st Single Album < Poet | Artist > 2025/05/25', stanzas: [['Call me poet, artist','Call me call me call me poet, artist [빛나는]','Call me poet, artist','Call me call me call me poet, artist [샤이니]'],['나를 기다려 왔다 말해줘','왜 이제 왔냐 투정 부려줘','내가 네 꿈이라 말해줘','유일한 {빛이야} 넌 활짝 핀 {꽃이야}','시적 허용이 가능해 너의 아름다움에','지쳐 어지러워 난 Woo yeah'],['파이란 {하늘이} 빨이알간 {입술이}','까이야만 {눈빛이} 날 바라 보고 있어','오해하지 마 날 틀에 가두지 마','하이얀 손끝 마주친 그 순간에'],['가만있지 마 넌 또 나랑 있잖아','다 모여 모여 {라 Lala lala louder}','마지막처럼 바람도 사이 좋게 불잖아 아주 좋아','{Lalala lalala louder}'],['Call me poet, artist','Call me call me call me poet, artist','Call me poet, artist'],['벽이 없어 우리 사이엔','남들 눈에 뭐라 보이든 간에 Yeah','눈치도 보지 말아줘 우물쭈물 대지 말아줘 Yeah','{내게 반응해 네게 반응해}','내가 없는 이곳은 하이아암 하품 났다고','하이얀 백지 같았다고'],['파이란 {하늘이} 빨이알간 {입술이}','까이야만 {눈빛이} 날 바라 보고 있어','오해하지 마 날 틀에 가두지 마','하이얀 손끝 마주친 그 순간에'],['가만있지 마 넌 또 나랑 있잖아','다 모여 모여 {라 Lala lala louder}','마지막처럼 바람도 사이 좋게 불잖아 아주 좋아','{Lalala lalala louder}'],['Call me poet, artist','Oh something 난 새로운 걸 항상 원해','Call me call me call me poet, artist','틀이란 건 날 가둘 수 없는 걸 알아','전부 다 {늘려 늘려} 발음해 운율을 {좀 더 살려줘}','Call me poet, artist','Call me call me call me poet, artist [샤이니 사랑해]'],['가만있지 마 넌 또 나랑 있잖아','다 모여 모여 {라 Lala lala louder}','마지막처럼 바람도 사이 좋게 불잖아 아주 좋아','{Lalala lalala louder}'],['Call me poet, artist','Call me call me call me poet, artist [샤이니]','Call me poet, artist','Call me call me call me poet, artist [영원해]','Call me poet, artist']] },
+          { id: 'atmos', title: 'Atmos', note: '6th MINI Album < Atmos > 2026/06/01', stanzas: [['[1 2 3 4 5 6 7 사랑해/샤이니/영원해/샤이니 빛나는/샤이니/Atmos]'],['넌 빛났고','대기는 가벼워져','I get so close','부드럽게 흘러와 머무는 미래'],['Some kind of vibe [vibe]','춤을 추듯, 떠오른 다시 맨발로 걷듯','소리조차 아득하게 {감긴}'],['Feels like I, 뭐든 가능하니'],['Slow it down (Yeah)','빛처럼 온 뒤','Stay in this moment for life (For life)','머물러 줘'],['내 손끝부터','의식 저 끝까지 느끼게 [샤이니/Atmos]'],['So,','{Atmos}, 애써 맞추지 않아',"Before the night's gone",'둘은 하나','이 몰입 속의 Mood, mood','{Live like, love like}'],['색은 번져가 {Omy, omy, omy, omy}','열기 휘감아 {Omy, omy, omy, omy}','귀는 열려가 {Omy, omy, omy, omy}','몸에 다가와 {Omy, omy, omy, omy}','머문 미래'],['빈칸들이 분명해져','투명함 그 너머로 다 {보여}','지문처럼, 틀림없이',"다가오잖아 And I'm {losing my mind}"],['이대로 {Sync} 눈 맞추니',"Oh we're back in phase yeah"],['우린 뭐든 가능하니'],['Slow it down (Yeah)','난 여기 있어','Stay in this moment for life (For life)','피어날게'],['셀 수도 없이 긴 시간 흐르겠지만','(시간 흐르겠지만) [샤이니/Atmos]'],['So, (반복)','색은 번져가 {Omy, omy, omy, omy}','몸에 다가와 {Omy, omy, omy, omy}','머문 미래'],['차오르는 너의 존재 이루어 내듯','Stay right here'],['쏟아내자 지금이 마지막인 듯한 순간','Before the night is gone,',"night is gone (It's alright woo oh)",'(반복)']] }
         ],
         onew: [], jonghyun: [], key: [],
         minho: [
