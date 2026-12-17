@@ -1,8 +1,9 @@
 (function () {
   const PAGES = {
+    home: 'home.html',
+    budget: 'budget.html',
     exchange: 'exchange.html',
     fanchant: 'fanchant.html',
-    budget: 'budget.html',
     pilgrimage: 'pilgrimage.html'
   };
 
@@ -10,7 +11,7 @@
   const btns = document.querySelectorAll('.hub-nav-btn');
 
   function setActive(tab) {
-    if (!PAGES[tab]) tab = 'exchange';
+    if (!PAGES[tab]) tab = 'home';
     frame.src = PAGES[tab];
     btns.forEach(btn => {
       const isActive = btn.dataset.hubTab === tab;
@@ -27,6 +28,12 @@
 
   btns.forEach(btn => {
     btn.addEventListener('click', () => setActive(btn.dataset.hubTab));
+  });
+
+  window.addEventListener('message', (e) => {
+    if (e.data && e.data.type === 'hub-navigate' && PAGES[e.data.tab]) {
+      setActive(e.data.tab);
+    }
   });
 
   const initial = (window.location.hash || '').replace('#', '');
