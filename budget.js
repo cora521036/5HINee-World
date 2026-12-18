@@ -118,7 +118,13 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
         document.getElementById('b-date').value = getTodayStr();
         document.getElementById('b-calDate').value = selectedCalDate;
         renderList(); renderStats(); renderCalendar(); fetchCloudSync(false);
+        const hSub = (window.location.hash || '').replace('#', '');
+        if (['input', 'list', 'cal', 'stats', 'fx'].includes(hSub)) switchTab(hSub);
       }
+      window.addEventListener('hashchange', () => {
+        const hSub = (window.location.hash || '').replace('#', '');
+        if (['input', 'list', 'cal', 'stats', 'fx'].includes(hSub)) switchTab(hSub);
+      });
 
       function addRecord() {
         const item = document.getElementById('b-item').value.trim();
@@ -411,3 +417,5 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
         });
       }
 })();
+
+    

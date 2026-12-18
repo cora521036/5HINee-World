@@ -10,9 +10,9 @@
   const frame = document.getElementById('moduleFrame');
   const btns = document.querySelectorAll('.hub-nav-btn');
 
-  function setActive(tab) {
+  function setActive(tab, sub) {
     if (!PAGES[tab]) tab = 'home';
-    frame.src = PAGES[tab];
+    frame.src = sub ? `${PAGES[tab]}#${sub}` : PAGES[tab];
     btns.forEach(btn => {
       const isActive = btn.dataset.hubTab === tab;
       btn.classList.toggle('bg-teal-600', isActive);
@@ -32,7 +32,7 @@
 
   window.addEventListener('message', (e) => {
     if (e.data && e.data.type === 'hub-navigate' && PAGES[e.data.tab]) {
-      setActive(e.data.tab);
+      setActive(e.data.tab, e.data.sub || '');
     }
   });
 

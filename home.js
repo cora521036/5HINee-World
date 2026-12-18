@@ -188,10 +188,11 @@
   document.querySelectorAll('[data-go-tab]').forEach(btn => {
     btn.addEventListener('click', () => {
       const tab = btn.dataset.goTab;
+      const sub = btn.dataset.goSub || '';
       if (window.parent && window.parent !== window) {
-        window.parent.postMessage({ type: 'hub-navigate', tab }, '*');
+        window.parent.postMessage({ type: 'hub-navigate', tab, sub }, '*');
       } else {
-        window.location.href = `${tab}.html`;
+        window.location.href = sub ? `${tab}.html#${sub}` : `${tab}.html`;
       }
     });
   });
