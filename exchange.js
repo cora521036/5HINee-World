@@ -9,8 +9,8 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
         { key: 'SHINee', label: 'SHINee', emoji: '💎' },
         { key: '溫流', label: '溫流', emoji: '🐰' },
         { key: '鐘鉉', label: '鐘鉉', emoji: '🐶' },
-        { key: 'KEY', label: 'KEY', emoji: '🦊' },
-        { key: '珉豪', label: '珉豪', emoji: '🔥' },
+        { key: 'KEY', label: 'KEY', emoji: '🐹' },
+        { key: '珉豪', label: '珉豪', emoji: '🐿️' },
         { key: '泰民', label: '泰民', emoji: '🐥' }
       ];
 
