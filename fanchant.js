@@ -191,7 +191,13 @@
           songGrid.innerHTML = '<div class="f-empty-box">這個分類還沒有放歌曲，之後找到歌詞就能隨時加進來！</div>';
           return;
         }
-        songGrid.innerHTML = list.map(s => `<button type="button" data-song="${s.id}" class="f-song-card-btn"><span class="f-song-card-title">${esc(s.title)}</span>${s.note ? `<span class="f-song-card-sub">${esc(s.note)}</span>` : ''}</button>`).join('');
+        songGrid.innerHTML = list.map(s => {
+          const noteStr = s.note || '';
+          const m = noteStr.match(/^(.*?)\s*(\d{4}\/\d{2}\/\d{2})$/);
+          const albumText = m ? m[1].trim() : noteStr;
+          const dateText = m ? m[2] : '';
+          return `<button type="button" data-song="${s.id}" class="f-song-card-btn"><span class="f-song-card-title">${esc(s.title)}</span>${albumText ? `<span class="f-song-card-sub">${esc(albumText)}</span>` : ''}${dateText ? `<span class="f-song-card-date">${esc(dateText)}</span>` : ''}</button>`;
+        }).join('');
         songGrid.querySelectorAll('.f-song-card-btn').forEach(btn => btn.addEventListener('click', () => openSongDetail(btn.dataset.song)));
       }
 
