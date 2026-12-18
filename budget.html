@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>💎 5HINee World Wallet 記帳本</title>
+  <title>budget</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="stylesheet" href="budget.css" />
 </head>
@@ -39,7 +39,6 @@
         <div class="b-tabs">
           <button class="b-tab-btn active" data-b-tab="input" type="button">✏️ 輸入</button>
           <button class="b-tab-btn" data-b-tab="list" type="button">📋 紀錄</button>
-          <button class="b-tab-btn" data-b-tab="cal" type="button">📅 行事曆</button>
           <button class="b-tab-btn" data-b-tab="stats" type="button">📊 總花費</button>
           <button class="b-tab-btn" data-b-tab="fx" type="button">💱 換算</button>
         </div>
@@ -106,59 +105,6 @@
           </div>
           <div id="b-list" class="b-record-list"></div>
           <button id="b-exportBtn" class="b-secondary-btn" type="button">📥 匯出我的 CSV 備份</button>
-        </div>
-
-        <div id="b-tab-cal" class="b-tab-content">
-          <div class="b-cal-header">
-            <button id="b-calPrevBtn" class="b-sync-btn" type="button">◀ 上個月</button>
-            <span id="b-calMonthLabel" class="b-cal-month-label"></span>
-            <button id="b-calNextBtn" class="b-sync-btn" type="button">下個月 ▶</button>
-          </div>
-          <div class="b-cal-weekdays"><div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div></div>
-          <div id="b-calGrid" class="b-cal-grid"></div>
-
-          <div class="b-cal-panel">
-            <h3 id="b-calSelectedDateLabel">📌 當日進度</h3>
-            <div id="b-calDayList" class="b-record-list"></div>
-          </div>
-
-          <div class="b-cal-add-box">
-            <h3>➕ 新增共用進度／搶票</h3>
-            <div class="b-form-row">
-              <div class="b-form-group"><label for="b-calDate">日期</label><input type="date" id="b-calDate"></div>
-              <div class="b-form-group">
-                <label for="b-calType">類型</label>
-                <select id="b-calType">
-                  <option value="🎤 演唱會">🎤 演唱會</option>
-                  <option value="🎂 生日">🎂 生日</option>
-                  <option value="🎫 搶票">🎫 搶票</option>
-                  <option value="📝 代購開團">📝 代購開團</option>
-                  <option value="✈️ 韓國發貨">✈️ 韓國發貨</option>
-                  <option value="🇹🇼 抵台">🇹🇼 抵台</option>
-                  <option value="💰 二補">💰 二補</option>
-                  <option value="📦 到貨">📦 到貨</option>
-                </select>
-              </div>
-            </div>
-            <div class="b-form-row">
-              <div class="b-form-group"><label for="b-calTitle">事項內容</label><input type="text" id="b-calTitle" placeholder="例如：泰民演唱會搶票"></div>
-              <div class="b-form-group">
-                <label for="b-calStatus">目前狀態</label>
-                <select id="b-calStatus">
-                  <option value="⏳ 未開始">⏳ 未開始</option>
-                  <option value="🔥 進行中">🔥 進行中</option>
-                  <option value="✅ 已完成">✅ 已完成</option>
-                </select>
-              </div>
-            </div>
-            <button id="b-addCalBtn" class="b-primary-btn" type="button">發布到共用行事曆</button>
-            <div id="b-calMsg" class="b-msg"></div>
-          </div>
-
-          <div class="b-cal-panel">
-            <h3>🗓️ 本月進度總覽</h3>
-            <div id="b-calMonthList" class="b-record-list"></div>
-          </div>
         </div>
 
         <div id="b-tab-stats" class="b-tab-content">

@@ -2,7 +2,6 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
 // ==================== 3. 記帳本 (5HINeeWorld Wallet -> Firebase 版) ====================
     (function () {
       const RECORDS_KEY = 'shinee_records';
-      const CAL_KEY = 'shinee_calendar';
       const USER_KEY = 'shinee_current_user';
       const quotes = [
         '💎 只要我們在一起，SHINee World 就會一直閃耀。',
@@ -13,19 +12,14 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
         '💎 錢包雖然變薄了，但心靈的幸福感滿出來了！'
       ];
       const progressStages = ['📝 已跟團', '✈️ 韓國已發', '🇹🇼 抵台待寄', '📦 已到貨'];
-      const calStatuses = ['⏳ 未開始', '🔥 進行中', '✅ 已完成'];
       const defaultRates = { KRW: 0.024, JPY: 0.215, USD: 32.5, CNY: 4.5 };
 
       let currentUser = '';
       let records = [];
-      let calendarEvents = [];
       let currentFilter = 'all';
       let editingId = null;
       let quoteIndex = Math.floor(Math.random() * quotes.length);
       let liveRates = { ...defaultRates };
-      let calYear = new Date().getFullYear();
-      let calMonth = new Date().getMonth();
-      let selectedCalDate = getTodayStr();
 
       function generateId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
       function getTodayStr() {
@@ -41,13 +35,9 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
           item: r.item || '', price: Number(r.price) || 0, extra: Number(r.extra) || 0
         };
       }
-      function normalizeCal(ev) {
-        return { id: ev.id ? String(ev.id) : generateId(), date: ev.date || getTodayStr(), type: ev.type || '🎫 搶票', title: ev.title || '', status: ev.status || '⏳ 未開始', author: ev.author || currentUser || '' };
-      }
       function saveLocalCache() {
         try {
           if (currentUser) localStorage.setItem(`${RECORDS_KEY}_${currentUser}`, JSON.stringify(records));
-          localStorage.setItem(CAL_KEY, JSON.stringify(calendarEvents));
         } catch (e) {}
       }
       function loadLocalCache() {
@@ -56,28 +46,22 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
             const rawR = localStorage.getItem(`${RECORDS_KEY}_${currentUser}`);
             records = rawR ? JSON.parse(rawR).map(normalizeRecord) : [];
           }
-          const rawC = localStorage.getItem(CAL_KEY);
-          calendarEvents = rawC ? JSON.parse(rawC).map(normalizeCal) : [];
-        } catch (e) { records = []; calendarEvents = []; }
+        } catch (e) { records = []; }
       }
       function setSyncStatus(t) { const el = document.getElementById('b-syncStatus'); if (el) el.textContent = t; }
       function showMsg(id, t) { const el = document.getElementById(id); if (el) { el.textContent = t; setTimeout(() => { el.textContent = ''; }, 2500); } }
 
       function userEndpoint() { return `${FIREBASE_BASE_URL}/wallet/users/${encodeURIComponent(currentUser.replace(/[^a-zA-Z0-9_\u4e00-\u9fa5-]/g, '_'))}.json`; }
-      function calEndpoint() { return `${FIREBASE_BASE_URL}/wallet/calendar.json`; }
 
       async function fetchCloudSync(showToast = false) {
         if (!currentUser) return;
         setSyncStatus('🔄 同步中...');
         try {
-          const [uRes, cRes] = await Promise.all([fetch(userEndpoint()), fetch(calEndpoint())]);
+          const uRes = await fetch(userEndpoint());
           const uData = await uRes.json();
-          const cData = await cRes.json();
           if (Array.isArray(uData) && uData.length) records = uData.map(normalizeRecord);
           else if (uData && Array.isArray(uData.records) && uData.records.length) records = uData.records.map(normalizeRecord);
-          if (Array.isArray(cData) && cData.length) calendarEvents = cData.map(normalizeCal);
-          else if (cData && Array.isArray(cData.events) && cData.events.length) calendarEvents = cData.events.map(normalizeCal);
-          saveLocalCache(); renderList(); renderStats(); renderCalendar();
+          saveLocalCache(); renderList(); renderStats();
           const now = new Date();
           setSyncStatus(`☁️ Firebase 已同步 (${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')})`);
           if (showToast) showMsg('b-msg', '已完成 Firebase 雲端同步！');
@@ -94,14 +78,6 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
         } catch (e) { setSyncStatus('⚠️ 連線失敗，暫存本機'); }
       }
 
-      async function pushCalendar() {
-        setSyncStatus('🔄 同步中...');
-        try {
-          await fetch(calEndpoint(), { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(calendarEvents) });
-          const now = new Date();
-          setSyncStatus(`☁️ Firebase 已同步 (${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')})`);
-        } catch (e) { setSyncStatus('⚠️ 連線失敗，暫存本機'); }
-      }
 
       function enterWithUsername() {
         const username = document.getElementById('b-authUsername').value.trim();
@@ -116,14 +92,13 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
         document.getElementById('b-appView').style.display = 'block';
         document.getElementById('b-userBadge').textContent = `👤 ${currentUser}`;
         document.getElementById('b-date').value = getTodayStr();
-        document.getElementById('b-calDate').value = selectedCalDate;
-        renderList(); renderStats(); renderCalendar(); fetchCloudSync(false);
+        renderList(); renderStats(); fetchCloudSync(false);
         const hSub = (window.location.hash || '').replace('#', '');
-        if (['input', 'list', 'cal', 'stats', 'fx'].includes(hSub)) switchTab(hSub);
+        if (['input', 'list', 'stats', 'fx'].includes(hSub)) switchTab(hSub);
       }
       window.addEventListener('hashchange', () => {
         const hSub = (window.location.hash || '').replace('#', '');
-        if (['input', 'list', 'cal', 'stats', 'fx'].includes(hSub)) switchTab(hSub);
+        if (['input', 'list', 'stats', 'fx'].includes(hSub)) switchTab(hSub);
       });
 
       function addRecord() {
@@ -173,92 +148,6 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
           rec.item = ni; rec.source = document.getElementById(`b-edit-source-${id}`).value.trim(); rec.price = np;
           editingId = null; saveLocalCache(); renderList(); renderStats(); pushUserRecords();
         } else if (act === 'delete') { records = records.filter(r => r.id !== id); editingId = null; saveLocalCache(); renderList(); renderStats(); pushUserRecords(); }
-      });
-
-      const calTypes = ['🎤 演唱會', '🎂 生日', '🎫 搶票', '📝 代購開團', '✈️ 韓國發貨', '🇹🇼 抵台', '💰 二補', '📦 到貨'];
-      let editingCalId = null;
-      let editingCalScope = '';
-
-      function renderCalItem(ev, scope = 'month') {
-        const isEdit = editingCalId === ev.id && editingCalScope === scope;
-        const typeOpts = calTypes.includes(ev.type) ? calTypes : [ev.type, ...calTypes];
-        const editHtml = isEdit ? `
-          <div class="b-edit-box">
-            <div class="b-form-row">
-              <input type="date" class="b-cal-edit-date" value="${escapeHtml(ev.date)}">
-              <select class="b-cal-edit-type">${typeOpts.map(t => `<option value="${escapeHtml(t)}" ${t === ev.type ? 'selected' : ''}>${escapeHtml(t)}</option>`).join('')}</select>
-            </div>
-            <input type="text" class="b-cal-edit-title" value="${escapeHtml(ev.title)}" placeholder="事項內容">
-            <select class="b-cal-edit-status">${calStatuses.map(st => `<option value="${escapeHtml(st)}" ${st === ev.status ? 'selected' : ''}>${escapeHtml(st)}</option>`).join('')}</select>
-            <div class="b-edit-actions">
-              <button class="b-small-btn" type="button" data-cal-act="cancel-edit" data-id="${ev.id}" data-scope="${scope}">取消</button>
-              <button class="b-small-btn" type="button" style="background:#79e5cb;color:#083d35;" data-cal-act="save-edit" data-id="${ev.id}" data-scope="${scope}">儲存修改</button>
-            </div>
-          </div>` : '';
-        return `<div class="b-record-item"><div class="b-record-top"><div class="b-record-title">${escapeHtml(ev.type)} · ${escapeHtml(ev.title)}</div><div style="display:flex;gap:5px;flex-shrink:0;"><button class="b-small-btn" type="button" data-cal-act="toggle-edit" data-id="${ev.id}" data-scope="${scope}">編輯</button><button class="b-small-btn b-del-btn" type="button" data-cal-act="delete" data-id="${ev.id}" data-scope="${scope}">刪除</button></div></div><div class="b-record-meta">${escapeHtml(ev.date)} · 發布人：${escapeHtml(ev.author)}</div><div class="b-record-badges"><button class="b-badge b-badge-btn" type="button" data-cal-act="status" data-id="${ev.id}" data-scope="${scope}">${escapeHtml(ev.status)}</button></div>${editHtml}</div>`;
-      }
-
-      function renderCalendar() {
-        document.getElementById('b-calMonthLabel').textContent = `${calYear} 年 ${calMonth + 1} 月`;
-        const grid = document.getElementById('b-calGrid');
-        const firstDay = new Date(calYear, calMonth, 1).getDay();
-        const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
-        const todayStr = getTodayStr();
-        const prefix = `${calYear}-${String(calMonth + 1).padStart(2, '0')}`;
-        let html = '';
-        for (let i = 0; i < firstDay; i++) html += '<div class="b-cal-cell empty"></div>';
-        for (let d = 1; d <= daysInMonth; d++) {
-          const ds = `${prefix}-${String(d).padStart(2, '0')}`;
-          const evs = calendarEvents.filter(ev => ev.date === ds);
-          html += `<div class="b-cal-cell ${ds === todayStr ? 'today' : ''} ${ds === selectedCalDate ? 'selected' : ''}" data-cal-date="${ds}"><div class="b-cal-day-num">${d}</div><div class="b-cal-dot-row">${evs.slice(0, 4).map(() => '<span class="b-cal-dot"></span>').join('')}</div></div>`;
-        }
-        grid.innerHTML = html;
-        document.getElementById('b-calSelectedDateLabel').textContent = `📌 ${selectedCalDate} 進度`;
-        const dayEvs = calendarEvents.filter(ev => ev.date === selectedCalDate);
-        document.getElementById('b-calDayList').innerHTML = dayEvs.length ? dayEvs.map(ev => renderCalItem(ev, 'day')).join('') : '<div class="b-empty-state">這天還沒有安排進度</div>';
-        const monthEvs = calendarEvents.filter(ev => (ev.date || '').startsWith(prefix)).sort((a, b) => a.date.localeCompare(b.date));
-        document.getElementById('b-calMonthList').innerHTML = monthEvs.length ? monthEvs.map(ev => renderCalItem(ev, 'month')).join('') : '<div class="b-empty-state">本月還沒有共用進度</div>';
-      }
-
-      document.getElementById('b-calGrid').addEventListener('click', e => {
-        const cell = e.target.closest('[data-cal-date]'); if (!cell) return;
-        selectedCalDate = cell.dataset.calDate; document.getElementById('b-calDate').value = selectedCalDate; renderCalendar();
-      });
-
-      ['b-calDayList', 'b-calMonthList'].forEach(id => {
-        document.getElementById(id).addEventListener('click', e => {
-          const btn = e.target.closest('button[data-cal-act]'); if (!btn) return;
-          const evId = btn.dataset.id;
-          const act = btn.dataset.calAct;
-          const scope = btn.dataset.scope || (id === 'b-calDayList' ? 'day' : 'month');
-          if (act === 'status') {
-            const ev = calendarEvents.find(c => c.id === evId); if (!ev) return;
-            ev.status = calStatuses[(calStatuses.indexOf(ev.status) + 1) % calStatuses.length];
-            saveLocalCache(); renderCalendar(); pushCalendar();
-          } else if (act === 'toggle-edit') {
-            if (editingCalId === evId && editingCalScope === scope) { editingCalId = null; editingCalScope = ''; }
-            else { editingCalId = evId; editingCalScope = scope; }
-            renderCalendar();
-          } else if (act === 'cancel-edit') {
-            editingCalId = null; editingCalScope = '';
-            renderCalendar();
-          } else if (act === 'save-edit') {
-            const ev = calendarEvents.find(c => c.id === evId); if (!ev) return;
-            const card = btn.closest('.b-record-item');
-            const newDate = card.querySelector('.b-cal-edit-date').value.trim();
-            const newType = card.querySelector('.b-cal-edit-type').value;
-            const newTitle = card.querySelector('.b-cal-edit-title').value.trim();
-            const newStatus = card.querySelector('.b-cal-edit-status').value;
-            if (!newDate || !newTitle) return;
-            ev.date = newDate; ev.type = newType; ev.title = newTitle; ev.status = newStatus;
-            editingCalId = null; editingCalScope = '';
-            saveLocalCache(); renderCalendar(); pushCalendar();
-          } else if (act === 'delete') {
-            calendarEvents = calendarEvents.filter(c => c.id !== evId);
-            if (editingCalId === evId) { editingCalId = null; editingCalScope = ''; }
-            saveLocalCache(); renderCalendar(); pushCalendar();
-          }
-        });
       });
 
       function renderStats() {
@@ -329,14 +218,6 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
         const rows = records.map(r => [r.date, r.member, r.category, r.source || '', r.item, r.payMethod, r.progress, r.settled, r.price, r.extra || 0, (Number(r.price) || 0) + (Number(r.extra) || 0)].map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
         const blob = new Blob(['\uFEFF' + header + rows], { type: 'text/csv;charset=utf-8;' });
         const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `5HINeeWorld_${currentUser}_${getTodayStr()}.csv`; a.click(); URL.revokeObjectURL(url);
-      });
-      document.getElementById('b-calPrevBtn').addEventListener('click', () => { calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; } renderCalendar(); });
-      document.getElementById('b-calNextBtn').addEventListener('click', () => { calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } renderCalendar(); });
-      document.getElementById('b-addCalBtn').addEventListener('click', () => {
-        const title = document.getElementById('b-calTitle').value.trim(); if (!title) { showMsg('b-calMsg', '請輸入事項內容！'); return; }
-        const date = document.getElementById('b-calDate').value || selectedCalDate;
-        calendarEvents.push(normalizeCal({ id: generateId(), date, type: document.getElementById('b-calType').value, title, status: document.getElementById('b-calStatus').value, author: currentUser }));
-        selectedCalDate = date; saveLocalCache(); renderCalendar(); document.getElementById('b-calTitle').value = ''; showMsg('b-calMsg', '已發布到共用行事曆！'); pushCalendar();
       });
       document.getElementById('b-fxCurrency').addEventListener('change', updateFxRateInput);
       document.getElementById('b-fxRate').addEventListener('input', calcFx);

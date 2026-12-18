@@ -41,7 +41,7 @@ html, body {
       border-radius: 8px; cursor: pointer; white-space: nowrap;
     }
     .b-sync-btn:hover { background: #d2f4ea; }
-    .b-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin-bottom: 16px; }
+    .b-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 16px; }
     .b-tab-btn {
       padding: 9px 2px; border: none; border-radius: 10px; background: #e3f7f1;
       color: #0d5c50; font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.2s;

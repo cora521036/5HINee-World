@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>calendar</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="stylesheet" href="calendar.css" />
+</head>
+<body>
+  <section class="c-section px-3">
+    <div class="c-container">
+      <h2 class="c-title">📅 5HINee World 行事曆</h2>
+      <p class="c-subtitle">搶票、演唱會、生日與代購進度共用看板</p>
+
+      <div class="c-sync-bar">
+        <div class="c-user-info">
+          <button id="c-userBadge" class="c-user-badge" type="button" title="點我設定暱稱">👤 訪客</button>
+          <span id="c-syncStatus" class="c-sync-status">準備中</span>
+        </div>
+        <div class="c-sync-actions">
+          <button id="c-syncNowBtn" class="c-sync-btn" type="button">🔄 同步</button>
+        </div>
+      </div>
+
+      <div class="c-cal-header">
+        <button id="c-calPrevBtn" class="c-sync-btn" type="button">◀ 上個月</button>
+        <span id="c-calMonthLabel" class="c-cal-month-label"></span>
+        <button id="c-calNextBtn" class="c-sync-btn" type="button">下個月 ▶</button>
+      </div>
+      <div class="c-cal-weekdays"><div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div></div>
+      <div id="c-calGrid" class="c-cal-grid"></div>
+
+      <div class="c-cal-panel">
+        <h3 id="c-calSelectedDateLabel">📌 當日進度</h3>
+        <div id="c-calDayList" class="c-record-list"></div>
+      </div>
+
+      <div class="c-cal-add-box">
+        <h3>➕ 新增共用進度／搶票</h3>
+        <div class="c-form-row">
+          <div class="c-form-group"><label for="c-calDate">日期</label><input type="date" id="c-calDate"></div>
+          <div class="c-form-group">
+            <label for="c-calType">類型</label>
+            <select id="c-calType">
+              <option value="🎤 演唱會">🎤 演唱會</option>
+              <option value="🎂 生日">🎂 生日</option>
+              <option value="🎫 搶票">🎫 搶票</option>
+              <option value="📝 代購開團">📝 代購開團</option>
+              <option value="✈️ 韓國發貨">✈️ 韓國發貨</option>
+              <option value="🇹🇼 抵台">🇹🇼 抵台</option>
+              <option value="💰 二補">💰 二補</option>
+              <option value="📦 到貨">📦 到貨</option>
+            </select>
+          </div>
+        </div>
+        <div class="c-form-row">
+          <div class="c-form-group"><label for="c-calTitle">事項內容</label><input type="text" id="c-calTitle" placeholder="例如：泰民演唱會搶票"></div>
+          <div class="c-form-group">
+            <label for="c-calStatus">目前狀態</label>
+            <select id="c-calStatus">
+              <option value="⏳ 未開始">⏳ 未開始</option>
+              <option value="🔥 進行中">🔥 進行中</option>
+              <option value="✅ 已完成">✅ 已完成</option>
+            </select>
+          </div>
+        </div>
+        <button id="c-addCalBtn" class="c-primary-btn" type="button">發布到共用行事曆</button>
+        <div id="c-calMsg" class="c-msg"></div>
+      </div>
+
+      <div class="c-cal-panel">
+        <h3>🗓️ 本月進度總覽</h3>
+        <div id="c-calMonthList" class="c-record-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <script src="calendar.js"></script>
+</body>
+</html>

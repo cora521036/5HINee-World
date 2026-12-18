@@ -1,6 +1,7 @@
 (function () {
   const PAGES = {
     home: 'home.html',
+    calendar: 'calendar.html',
     budget: 'budget.html',
     exchange: 'exchange.html',
     fanchant: 'fanchant.html',
