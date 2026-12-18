@@ -176,11 +176,19 @@
       }
 
       function parseNote(noteStr) {
-        const raw = noteStr || '其他收錄';
-        const m = raw.match(/^(.*?)\s*(\d{4}\/\d{2}\/\d{2})$/);
-        const album = (m ? m[1].trim() : raw).replace(/<\s+/g, '<\u00A0').replace(/\s+>/g, '\u00A0>');
-        const date = m ? m[2] : '';
-        return { album: album || raw, date, key: `${album}||${date}` };
+        const raw = String(noteStr || '其他收錄').trim();
+        const dm = raw.match(/^(.*?)\s*(\d{4}\/\d{2}\/\d{2})$/);
+        const textPart = dm ? dm[1].trim() : raw;
+        const date = dm ? dm[2] : '';
+        const am = textPart.match(/^(.*?)\s*<\s*([^>]+?)\s*>\s*$/);
+        let type = '';
+        let name = textPart;
+        if (am) {
+          type = am[1].trim();
+          name = `《\u00A0${am[2].trim()}\u00A0》`;
+        }
+        const label = [type, name].filter(Boolean).join(' ');
+        return { type, name, label: label || raw, date, key: `${label}||${date}` };
       }
 
       function getAlbumsForMember(memberId) {
@@ -189,7 +197,7 @@
         list.forEach(s => {
           const info = parseNote(s.note);
           if (!map.has(info.key)) {
-            map.set(info.key, { key: info.key, album: info.album, date: info.date, songs: [] });
+            map.set(info.key, { key: info.key, type: info.type, name: info.name, album: info.label, date: info.date, songs: [] });
           }
           map.get(info.key).songs.push(s);
         });
@@ -229,9 +237,10 @@
         if (!state.currentAlbumKey) {
           songSectionTitle.textContent = `💿 ${info.label} 專輯列表（${albums.length} 張）`;
           songGrid.innerHTML = albums.map(a => `
-            <button type="button" data-album="${esc(a.key)}" class="f-song-card-btn">
+            <button type="button" data-album="${esc(a.key)}" class="f-song-card-btn f-album-card-btn">
               <span class="f-song-badge fanchant">${a.songs.length} 首</span>
-              <span class="f-song-card-title">${esc(a.album)}</span>
+              ${a.type ? `<span class="f-album-type">${esc(a.type)}</span>` : ''}
+              <span class="f-song-card-title">${esc(a.name)}</span>
               ${a.date ? `<span class="f-song-card-date">${esc(a.date)}</span>` : ''}
             </button>`).join('');
           songGrid.querySelectorAll('[data-album]').forEach(btn => btn.addEventListener('click', () => {
