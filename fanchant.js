@@ -196,9 +196,23 @@
           const m = noteStr.match(/^(.*?)\s*(\d{4}\/\d{2}\/\d{2})$/);
           const albumText = (m ? m[1].trim() : noteStr).replace(/<\s+/g, '<\u00A0').replace(/\s+>/g, '\u00A0>');
           const dateText = m ? m[2] : '';
-          return `<button type="button" data-song="${s.id}" class="f-song-card-btn"><span class="f-song-card-title">${esc(s.title)}</span>${albumText ? `<span class="f-song-card-sub">${esc(albumText)}</span>` : ''}${dateText ? `<span class="f-song-card-date">${esc(dateText)}</span>` : ''}</button>`;
+          const badgeType = getSongBadgeType(s);
+          const badgeHtml = badgeType === 'fanchant'
+            ? '<span class="f-song-badge fanchant">📣 應援</span>'
+            : badgeType === 'lyrics'
+              ? '<span class="f-song-badge lyrics">🎵 純歌詞</span>'
+              : '';
+          return `<button type="button" data-song="${s.id}" class="f-song-card-btn">${badgeHtml}<span class="f-song-card-title">${esc(s.title)}</span>${albumText ? `<span class="f-song-card-sub">${esc(albumText)}</span>` : ''}${dateText ? `<span class="f-song-card-date">${esc(dateText)}</span>` : ''}</button>`;
         }).join('');
         songGrid.querySelectorAll('.f-song-card-btn').forEach(btn => btn.addEventListener('click', () => openSongDetail(btn.dataset.song)));
+      }
+
+      function getSongBadgeType(s) {
+        if (s.type === 'lyrics') return 'lyrics';
+        if (s.type === 'fanchant') return 'fanchant';
+        const first = s.stanzas && s.stanzas[0] && s.stanzas[0][0];
+        if (!first || String(first).includes('應援詞整理中')) return 'pending';
+        return 'fanchant';
       }
 
       function renderStanzaList(stanzas) {
@@ -208,7 +222,9 @@
       function openSongDetail(songId) {
         const song = (SONGS[state.currentMember] || []).find(s => s.id === songId); if (!song) return;
         const mInfo = MEMBERS.find(m => m.id === state.currentMember);
-        detailMemberTag.textContent = `${mInfo.emoji} ${mInfo.label}`;
+        const bt = getSongBadgeType(song);
+        const btLabel = bt === 'fanchant' ? ' · 📣 應援' : bt === 'lyrics' ? ' · 🎵 純歌詞' : '';
+        detailMemberTag.textContent = `${mInfo.emoji} ${mInfo.label}${btLabel}`;
         sheetTitle.textContent = song.title;
         const mid = Math.ceil(song.stanzas.length / 2);
         colLeft.innerHTML = renderStanzaList(song.stanzas.slice(0, mid));
