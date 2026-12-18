@@ -263,16 +263,6 @@
       ]
     },
     {
-      "id": "replay-2",
-      "title": "누난 너무 예뻐 (Replay)",
-      "note": "1st Album < The SHINee World > 2008/08/28",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
       "id": "amigo",
       "title": "아.미.고 (Amigo)",
       "note": "1st Repackage Album < AMIGO > 2008/10/29",
@@ -285,16 +275,6 @@
     {
       "id": "forever-or-never",
       "title": "Forever or Never",
-      "note": "1st Repackage Album < AMIGO > 2008/10/29",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
-      "id": "love-like-oxygen-2",
-      "title": "산소같은 너 (Love Like Oxygen)",
       "note": "1st Repackage Album < AMIGO > 2008/10/29",
       "stanzas": [
         [
@@ -1789,16 +1769,6 @@
       ]
     },
     {
-      "id": "the-feeling-2",
-      "title": "The Feeling",
-      "note": "8th Album < HARD > 2023/06/26",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
       "id": "like-it",
       "title": "Like It",
       "note": "8th Album < HARD > 2023/06/26",
@@ -2127,28 +2097,8 @@
       ]
     },
     {
-      "id": "lucifer-jp-ver-2",
-      "title": "Lucifer (JP Ver.)",
-      "note": "JP 1st Album < The First > 2011/12/07",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
       "id": "amigo-jp-ver",
       "title": "Amigo (JP Ver.)",
-      "note": "JP 1st Album < The First > 2011/12/07",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
-      "id": "juliette-jp-ver-2",
-      "title": "Juliette (JP Ver.)",
       "note": "JP 1st Album < The First > 2011/12/07",
       "stanzas": [
         [
@@ -2187,38 +2137,8 @@
       ]
     },
     {
-      "id": "replay-everything-2",
-      "title": "Replay -君は僕のeverything-",
-      "note": "JP 1st Album < The First > 2011/12/07",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
       "id": "start",
       "title": "Start",
-      "note": "JP 1st Album < The First > 2011/12/07",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
-      "id": "love-like-oxygen-jp-ver-2",
-      "title": "Love Like Oxygen (JP Ver.)",
-      "note": "JP 1st Album < The First > 2011/12/07",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
-      "id": "hello-jp-ver-2",
-      "title": "Hello (JP Ver.)",
       "note": "JP 1st Album < The First > 2011/12/07",
       "stanzas": [
         [
@@ -2367,36 +2287,6 @@
       ]
     },
     {
-      "id": "dazzling-girl-2",
-      "title": "Dazzling Girl",
-      "note": "JP 2nd Album < Boys Meet U > 2013/06/26",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
-      "id": "1000-2",
-      "title": "1000年、ずっとそばにいて…",
-      "note": "JP 2nd Album < Boys Meet U > 2013/06/26",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
-      "id": "run-with-me-2",
-      "title": "Run with Me",
-      "note": "JP 2nd Album < Boys Meet U > 2013/06/26",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
       "id": "kiss-yo",
       "title": "Kiss Yo",
       "note": "JP 2nd Album < Boys Meet U > 2013/06/26",
@@ -2407,48 +2297,8 @@
       ]
     },
     {
-      "id": "song",
-      "title": "君がいる世界",
-      "note": "JP 2nd Album < Boys Meet U > 2013/06/26",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
-      "id": "keeping-love-again-2",
-      "title": "Keeping Love Again",
-      "note": "JP 2nd Album < Boys Meet U > 2013/06/26",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
       "id": "burning-up",
       "title": "Burning Up!",
-      "note": "JP 2nd Album < Boys Meet U > 2013/06/26",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
-      "id": "sherlock-jp-ver-2",
-      "title": "Sherlock (JP Ver.)",
-      "note": "JP 2nd Album < Boys Meet U > 2013/06/26",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
-      "id": "fire-2",
-      "title": "Fire",
       "note": "JP 2nd Album < Boys Meet U > 2013/06/26",
       "stanzas": [
         [
@@ -2557,38 +2407,8 @@
       ]
     },
     {
-      "id": "lucky-star-2",
-      "title": "Lucky Star",
-      "note": "JP 3rd Album < I'm Your Boy > 2014/09/24",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
-      "id": "everybody-jp-ver-2",
-      "title": "Everybody (JP Ver.)",
-      "note": "JP 3rd Album < I'm Your Boy > 2014/09/24",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
       "id": "picasso",
       "title": "Picasso",
-      "note": "JP 3rd Album < I'm Your Boy > 2014/09/24",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
-      "id": "3-2-1-2",
-      "title": "3 2 1",
       "note": "JP 3rd Album < I'm Your Boy > 2014/09/24",
       "stanzas": [
         [
@@ -2607,58 +2427,8 @@
       ]
     },
     {
-      "id": "sunny-day-hero-2",
-      "title": "Sunny Day Hero",
-      "note": "JP 3rd Album < I'm Your Boy > 2014/09/24",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
       "id": "perfect-10",
       "title": "Perfect 10",
-      "note": "JP 3rd Album < I'm Your Boy > 2014/09/24",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
-      "id": "bounce-2",
-      "title": "Bounce",
-      "note": "JP 3rd Album < I'm Your Boy > 2014/09/24",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
-      "id": "dream-girl-jp-ver-2",
-      "title": "Dream Girl (JP Ver.)",
-      "note": "JP 3rd Album < I'm Your Boy > 2014/09/24",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
-      "id": "colors-of-the-season-2",
-      "title": "Colors of the Season",
-      "note": "JP 3rd Album < I'm Your Boy > 2014/09/24",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
-      "id": "boys-meet-u-2",
-      "title": "Boys Meet U",
       "note": "JP 3rd Album < I'm Your Boy > 2014/09/24",
       "stanzas": [
         [
@@ -2757,26 +2527,6 @@
       ]
     },
     {
-      "id": "your-number-2",
-      "title": "Your Number",
-      "note": "JP 4th Album < D×D×D > 2016/01/01",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
-      "id": "good-good-feeling-2",
-      "title": "Good Good Feeling",
-      "note": "JP 4th Album < D×D×D > 2016/01/01",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
       "id": "photograph",
       "title": "Photograph",
       "note": "JP 4th Album < D×D×D > 2016/01/01",
@@ -2797,28 +2547,8 @@
       ]
     },
     {
-      "id": "sing-your-song-2",
-      "title": "Sing Your Song",
-      "note": "JP 4th Album < D×D×D > 2016/01/01",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
       "id": "moon-drop",
       "title": "Moon Drop",
-      "note": "JP 4th Album < D×D×D > 2016/01/01",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
-      "id": "love-2",
-      "title": "Love",
       "note": "JP 4th Album < D×D×D > 2016/01/01",
       "stanzas": [
         [
@@ -2897,16 +2627,6 @@
       ]
     },
     {
-      "id": "kimi-no-seide-2",
-      "title": "君のせいで (Kimi no Seide)",
-      "note": "JP 5th Album < Five > 2017/02/22",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
       "id": "do-me-right",
       "title": "Do Me Right",
       "note": "JP 5th Album < Five > 2017/02/22",
@@ -2939,36 +2659,6 @@
     {
       "id": "1-of-1-jp-ver",
       "title": "1 of 1 (JP Ver.)",
-      "note": "JP 5th Album < Five > 2017/02/22",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
-      "id": "nothing-to-lose-2",
-      "title": "Nothing to Lose",
-      "note": "JP 5th Album < Five > 2017/02/22",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
-      "id": "melody-2",
-      "title": "Melody",
-      "note": "JP 5th Album < Five > 2017/02/22",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
-      "id": "winter-wonderland-2",
-      "title": "Winter Wonderland",
       "note": "JP 5th Album < Five > 2017/02/22",
       "stanzas": [
         [
@@ -3079,16 +2769,6 @@
     {
       "id": "don-t-call-me-jp-ver",
       "title": "Don't Call Me (JP Ver.)",
-      "note": "JP 1st Mini Album < Superstar > 2021/07/28",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
-      "id": "atlantis-2",
-      "title": "Atlantis",
       "note": "JP 1st Mini Album < Superstar > 2021/07/28",
       "stanzas": [
         [
@@ -3559,16 +3239,6 @@
       ]
     },
     {
-      "id": "all-day-2",
-      "title": "All Day (월화수목금토일)",
-      "note": "3rd Mini Album < Flow > 2024/09/03",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
       "id": "focus",
       "title": "Focus",
       "note": "3rd Mini Album < Flow > 2024/09/03",
@@ -3639,16 +3309,6 @@
       ]
     },
     {
-      "id": "yay-2",
-      "title": "Yay (만세)",
-      "note": "4th Mini Album < Connection > 2025/01/06",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
       "id": "mad",
       "title": "Mad",
       "note": "Digital Single < Mad > 2025/04/21",
@@ -3709,16 +3369,6 @@
       ]
     },
     {
-      "id": "confidence-2",
-      "title": "Confidence",
-      "note": "2nd Album < Percent > 2025/07/15",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
       "id": "oreo-cake-ok",
       "title": "Oreo Cake (오래 OKㅋ)",
       "note": "2nd Album < Percent > 2025/07/15",
@@ -3731,16 +3381,6 @@
     {
       "id": "far-away",
       "title": "Far Away",
-      "note": "2nd Album < Percent > 2025/07/15",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
-      "id": "mad-2",
-      "title": "Mad",
       "note": "2nd Album < Percent > 2025/07/15",
       "stanzas": [
         [
@@ -3951,26 +3591,6 @@
     {
       "id": "illusion-2",
       "title": "Illusion (착각)",
-      "note": "1st Single Album < Illusion > 2026/10/20",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
-      "id": "tic-tac-toe-with-zico-2",
-      "title": "Tic Tac Toe (with Zico)",
-      "note": "1st Single Album < Illusion > 2026/10/20",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
-      "id": "mind-games-with-yuju-2",
-      "title": "Mind Games (with Yuju)",
       "note": "1st Single Album < Illusion > 2026/10/20",
       "stanzas": [
         [
@@ -4513,16 +4133,6 @@
       ]
     },
     {
-      "id": "forever-yours-feat-soyou-2",
-      "title": "Forever Yours (feat. Soyou)",
-      "note": "1st Album < Face > 2018/11/26",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
       "id": "imagine",
       "title": "Imagine",
       "note": "1st Album < Face > 2018/11/26",
@@ -4663,16 +4273,6 @@
       ]
     },
     {
-      "id": "cold-feat-hanhae-2",
-      "title": "Cold (feat. Hanhae)",
-      "note": "1st Repackage Album < I Wanna Be > 2019/03/04",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
       "id": "hate-that-feat-taeyeon",
       "title": "Hate That... (feat. Taeyeon)",
       "note": "Digital Single < Hate That... > 2021/08/30",
@@ -4695,16 +4295,6 @@
     {
       "id": "yellow-tape",
       "title": "Yellow Tape",
-      "note": "1st Mini Album < Bad Love > 2021/09/27",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
-      "id": "hate-that-feat-taeyeon-2",
-      "title": "Hate That... (feat. Taeyeon)",
       "note": "1st Mini Album < Bad Love > 2021/09/27",
       "stanzas": [
         [
@@ -5207,16 +4797,6 @@
     {
       "id": "choice",
       "title": "Choice",
-      "note": "1st Mini Album < CHASE > 2022/12/06",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
-      "id": "heartbreak-2",
-      "title": "Heartbreak",
       "note": "1st Mini Album < CHASE > 2022/12/06",
       "stanzas": [
         [
@@ -6033,16 +5613,6 @@
       ]
     },
     {
-      "id": "press-your-number-jp-ver-2",
-      "title": "Press Your Number (JP Ver.)",
-      "note": "JP 1st Mini Album < さよならひとり > 2016/07/27",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
       "id": "tiger",
       "title": "TIGER",
       "note": "JP 1st Mini Album < さよならひとり > 2016/07/27",
@@ -6293,16 +5863,6 @@
       ]
     },
     {
-      "id": "eclipse-2",
-      "title": "ECLIPSE",
-      "note": "JP 1st Album < TAEMIN > 2018/11/05",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
       "id": "into-the-rhythm",
       "title": "Into The Rhythm",
       "note": "JP 1st Album < TAEMIN > 2018/11/05",
@@ -6315,16 +5875,6 @@
     {
       "id": "drip-drop-jp-ver",
       "title": "Drip Drop (JP Ver.)",
-      "note": "JP 1st Album < TAEMIN > 2018/11/05",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
-      "id": "flame-of-love-2",
-      "title": "Flame of Love",
       "note": "JP 1st Album < TAEMIN > 2018/11/05",
       "stanzas": [
         [
@@ -6363,26 +5913,6 @@
       ]
     },
     {
-      "id": "press-your-number-jp-ver-3",
-      "title": "Press Your Number (JP Ver.)",
-      "note": "JP 1st Album < TAEMIN > 2018/11/05",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
-      "id": "mars-2",
-      "title": "MARS",
-      "note": "JP 1st Album < TAEMIN > 2018/11/05",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
       "id": "what-s-this-feeling",
       "title": "What's This Feeling",
       "note": "JP 1st Album < TAEMIN > 2018/11/05",
@@ -6395,16 +5925,6 @@
     {
       "id": "holy-water",
       "title": "HOLY WATER",
-      "note": "JP 1st Album < TAEMIN > 2018/11/05",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
-      "id": "song-4",
-      "title": "さよならひとり",
       "note": "JP 1st Album < TAEMIN > 2018/11/05",
       "stanzas": [
         [
@@ -6625,16 +6145,6 @@
     {
       "id": "nemo",
       "title": "네모 (NEMO)",
-      "note": "3rd Album Act 1 < Never Gonna Dance Again : Act 1 > 2020/09/07",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
-      "id": "2-kids-2",
-      "title": "2 KIDS",
       "note": "3rd Album Act 1 < Never Gonna Dance Again : Act 1 > 2020/09/07",
       "stanzas": [
         [
@@ -7058,16 +6568,6 @@
     {
       "id": "let-me-be-the-one",
       "title": "Let Me Be The One",
-      "note": "6th Mini Album < PHASE 1 : Soft Violence > 2026/08/31",
-      "stanzas": [
-        [
-          "應援詞／歌詞整理中，之後補上 💎"
-        ]
-      ]
-    },
-    {
-      "id": "permission-2",
-      "title": "PERMISSION",
       "note": "6th Mini Album < PHASE 1 : Soft Violence > 2026/08/31",
       "stanzas": [
         [
