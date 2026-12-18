@@ -42,11 +42,19 @@ body {
     .f-member-count { font-size: 0.9rem; font-weight: 800; color: #0f172a; }
     .f-song-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     .f-song-card-btn {
+      position: relative;
       background: #ffffff; border: 1.5px solid #d5f2ea; border-radius: 12px;
-      padding: 14px 10px; text-align: center; cursor: pointer;
+      padding: 24px 10px 14px; text-align: center; cursor: pointer;
       transition: all 0.15s ease; box-shadow: 0 2px 6px rgba(15, 118, 110, 0.04);
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
     }
+    .f-song-badge {
+      position: absolute; top: 6px; right: 7px;
+      font-size: 0.6rem; font-weight: 700; line-height: 1;
+      padding: 3px 6px; border-radius: 999px; letter-spacing: 0.01em;
+    }
+    .f-song-badge.fanchant { background: #d5f5ec; color: #0f766e; border: 1px solid #99e6d5; }
+    .f-song-badge.lyrics { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
     .f-song-card-btn:hover { border-color: #2ebfa5; background: #f4fcfa; transform: translateY(-1px); box-shadow: 0 6px 14px rgba(20, 184, 166, 0.12); }
     .f-song-card-title {
       font-size: 1rem; font-weight: 800; color: #0b463d;
@@ -99,3 +107,9 @@ body {
     }
 
     
+.f-section-title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.f-inline-back-btn {
+  padding: 4px 10px; border-radius: 999px; border: 1.5px solid #99e6d5;
+  background: #ffffff; color: #0f766e; font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.f-inline-back-btn:hover { background: #e6faf5; }

@@ -154,7 +154,7 @@
         ]
       };
 
-      const state = { currentMember: 'shinee' };
+      const state = { currentMember: 'shinee', currentAlbumKey: null };
       const listView = document.getElementById('f-listView');
       const detailView = document.getElementById('f-detailView');
       const totalCountText = document.getElementById('f-totalCountText');
@@ -167,7 +167,7 @@
       const colLeft = document.getElementById('f-colLeft');
       const colRight = document.getElementById('f-colRight');
 
-      function esc(str) { return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+      function esc(str) { return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
       function fmt(line) {
         return esc(line)
           .replace(/\[([^\]]+)\]/g, '<span class="chant">[$1]</span>')
@@ -175,36 +175,25 @@
           .replace(/\{([^}]+)\}/g, '<span class="cue">$1</span>');
       }
 
-      function renderListView() {
-        const totalSongs = Object.values(SONGS).reduce((sum, arr) => sum + arr.length, 0);
-        totalCountText.textContent = `目前已收錄 ${totalSongs} 首應援曲，點選成員與歌名即可查看`;
-        memberGrid.innerHTML = MEMBERS.map(m => {
-          const count = (SONGS[m.id] || []).length;
-          return `<button type="button" data-member="${m.id}" class="f-member-card ${m.id === state.currentMember ? 'active' : ''}"><div class="f-member-name">${m.emoji} ${m.label}</div><div class="f-member-count">${count} 首</div></button>`;
-        }).join('');
-        memberGrid.querySelectorAll('.f-member-card').forEach(btn => btn.addEventListener('click', () => { state.currentMember = btn.dataset.member; renderListView(); }));
+      function parseNote(noteStr) {
+        const raw = noteStr || '其他收錄';
+        const m = raw.match(/^(.*?)\s*(\d{4}\/\d{2}\/\d{2})$/);
+        const album = (m ? m[1].trim() : raw).replace(/<\s+/g, '<\u00A0').replace(/\s+>/g, '\u00A0>');
+        const date = m ? m[2] : '';
+        return { album: album || raw, date, key: `${album}||${date}` };
+      }
 
-        const info = MEMBERS.find(m => m.id === state.currentMember);
-        songSectionTitle.textContent = `🎵 ${info.label} 應援歌單`;
-        const list = SONGS[state.currentMember] || [];
-        if (list.length === 0) {
-          songGrid.innerHTML = '<div class="f-empty-box">這個分類還沒有放歌曲，之後找到歌詞就能隨時加進來！</div>';
-          return;
-        }
-        songGrid.innerHTML = list.map(s => {
-          const noteStr = s.note || '';
-          const m = noteStr.match(/^(.*?)\s*(\d{4}\/\d{2}\/\d{2})$/);
-          const albumText = (m ? m[1].trim() : noteStr).replace(/<\s+/g, '<\u00A0').replace(/\s+>/g, '\u00A0>');
-          const dateText = m ? m[2] : '';
-          const badgeType = getSongBadgeType(s);
-          const badgeHtml = badgeType === 'fanchant'
-            ? '<span class="f-song-badge fanchant">📣 應援</span>'
-            : badgeType === 'lyrics'
-              ? '<span class="f-song-badge lyrics">🎵 純歌詞</span>'
-              : '';
-          return `<button type="button" data-song="${s.id}" class="f-song-card-btn">${badgeHtml}<span class="f-song-card-title">${esc(s.title)}</span>${albumText ? `<span class="f-song-card-sub">${esc(albumText)}</span>` : ''}${dateText ? `<span class="f-song-card-date">${esc(dateText)}</span>` : ''}</button>`;
-        }).join('');
-        songGrid.querySelectorAll('.f-song-card-btn').forEach(btn => btn.addEventListener('click', () => openSongDetail(btn.dataset.song)));
+      function getAlbumsForMember(memberId) {
+        const list = SONGS[memberId] || [];
+        const map = new Map();
+        list.forEach(s => {
+          const info = parseNote(s.note);
+          if (!map.has(info.key)) {
+            map.set(info.key, { key: info.key, album: info.album, date: info.date, songs: [] });
+          }
+          map.get(info.key).songs.push(s);
+        });
+        return Array.from(map.values());
       }
 
       function getSongBadgeType(s) {
@@ -213,6 +202,63 @@
         const first = s.stanzas && s.stanzas[0] && s.stanzas[0][0];
         if (!first || String(first).includes('應援詞整理中')) return 'pending';
         return 'fanchant';
+      }
+
+      function renderListView() {
+        const totalSongs = Object.values(SONGS).reduce((sum, arr) => sum + arr.length, 0);
+        totalCountText.textContent = `目前已收錄 ${totalSongs} 首歌曲，點選成員與專輯即可查看`;
+        memberGrid.innerHTML = MEMBERS.map(m => {
+          const count = (SONGS[m.id] || []).length;
+          return `<button type="button" data-member="${m.id}" class="f-member-card ${m.id === state.currentMember ? 'active' : ''}"><div class="f-member-name">${m.emoji} ${m.label}</div><div class="f-member-count">${count} 首</div></button>`;
+        }).join('');
+        memberGrid.querySelectorAll('.f-member-card').forEach(btn => btn.addEventListener('click', () => {
+          state.currentMember = btn.dataset.member;
+          state.currentAlbumKey = null;
+          renderListView();
+        }));
+
+        const info = MEMBERS.find(m => m.id === state.currentMember);
+        const albums = getAlbumsForMember(state.currentMember);
+
+        if (albums.length === 0) {
+          songSectionTitle.textContent = `💿 ${info.label} 專輯列表`;
+          songGrid.innerHTML = '<div class="f-empty-box">這個分類還沒有放歌曲，之後找到歌詞就能隨時加進來！</div>';
+          return;
+        }
+
+        if (!state.currentAlbumKey) {
+          songSectionTitle.textContent = `💿 ${info.label} 專輯列表（${albums.length} 張）`;
+          songGrid.innerHTML = albums.map(a => `
+            <button type="button" data-album="${esc(a.key)}" class="f-song-card-btn">
+              <span class="f-song-badge fanchant">${a.songs.length} 首</span>
+              <span class="f-song-card-title">${esc(a.album)}</span>
+              ${a.date ? `<span class="f-song-card-date">${esc(a.date)}</span>` : ''}
+            </button>`).join('');
+          songGrid.querySelectorAll('[data-album]').forEach(btn => btn.addEventListener('click', () => {
+            state.currentAlbumKey = btn.dataset.album;
+            renderListView();
+          }));
+        } else {
+          const activeAlbum = albums.find(a => a.key === state.currentAlbumKey) || albums[0];
+          songSectionTitle.innerHTML = `<button type="button" id="f-backToAlbumsBtn" class="f-inline-back-btn">← 返回專輯</button> <span>${esc(activeAlbum.album)}${activeAlbum.date ? ` (${esc(activeAlbum.date)})` : ''}</span>`;
+          const backToAlbumsBtn = document.getElementById('f-backToAlbumsBtn');
+          if (backToAlbumsBtn) {
+            backToAlbumsBtn.addEventListener('click', () => {
+              state.currentAlbumKey = null;
+              renderListView();
+            });
+          }
+          songGrid.innerHTML = activeAlbum.songs.map(s => {
+            const badgeType = getSongBadgeType(s);
+            const badgeHtml = badgeType === 'fanchant'
+              ? '<span class="f-song-badge fanchant">📣 應援</span>'
+              : badgeType === 'lyrics'
+                ? '<span class="f-song-badge lyrics">🎵 純歌詞</span>'
+                : '';
+            return `<button type="button" data-song="${s.id}" class="f-song-card-btn">${badgeHtml}<span class="f-song-card-title">${esc(s.title)}</span></button>`;
+          }).join('');
+          songGrid.querySelectorAll('[data-song]').forEach(btn => btn.addEventListener('click', () => openSongDetail(btn.dataset.song)));
+        }
       }
 
       function renderStanzaList(stanzas) {
@@ -237,5 +283,3 @@
       backBtn.addEventListener('click', () => { detailView.classList.add('hidden'); listView.classList.remove('hidden'); });
       renderListView();
     })();
-
-    
