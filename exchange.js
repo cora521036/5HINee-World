@@ -8,6 +8,7 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
       const MEMBERS = [
         { key: 'SHINee', label: 'SHINee', emoji: '💎' },
         { key: '溫流', label: '溫流', emoji: '🐰' },
+        { key: '鐘鉉', label: '鐘鉉', emoji: '🐶' },
         { key: 'KEY', label: 'KEY', emoji: '🦊' },
         { key: '珉豪', label: '珉豪', emoji: '🔥' },
         { key: '泰民', label: '泰民', emoji: '🐥' }
@@ -17,7 +18,7 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
 
       let state = loadState();
       let currentView = 'cover';
-      let selectedCoverMember = 'SHINee';
+      let selectedCoverMember = '';
       let currentFilter = 'all';
       let searchQuery = '';
       let sortMode = 'pending_first';
@@ -297,12 +298,12 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
 
         el.memberGrid.innerHTML = MEMBERS.map(m => {
           const isSel = selectedCoverMember === m.key;
-          const count = m.key === 'SHINee' ? state.tabs.length : state.tabs.filter(t => (t.member || 'SHINee') === m.key).length;
+          const count = state.tabs.filter(t => (t.member || 'SHINee') === m.key).length;
           return `<button type="button" data-cover-member="${escapeHtml(m.key)}" class="rounded-2xl p-3.5 text-center transition-all ${isSel ? 'cover-card-active shadow-xs' : 'cover-card'}"><div class="text-xs sm:text-sm font-semibold text-slate-800 flex items-center justify-center gap-1.5"><span>${m.emoji}</span><span>${escapeHtml(m.label)}</span></div><div class="text-sm sm:text-base font-bold text-slate-900 mt-1">${count} 個</div></button>`;
         }).join('');
 
-        const visibleTabs = selectedCoverMember === 'SHINee' ? state.tabs : state.tabs.filter(t => (t.member || 'SHINee') === selectedCoverMember);
-        el.projectSectionTitle.textContent = selectedCoverMember === 'SHINee' ? 'SHINee 交換專案（全部）' : `${selectedCoverMember} 交換專案`;
+        const visibleTabs = !selectedCoverMember ? state.tabs : state.tabs.filter(t => (t.member || 'SHINee') === selectedCoverMember);
+        el.projectSectionTitle.textContent = !selectedCoverMember ? '全部交換專案' : `${selectedCoverMember} 交換專案`;
 
         if (visibleTabs.length === 0) {
           el.projectGrid.innerHTML = '';
@@ -422,7 +423,7 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
         pendingConfirmAction = onConfirm; el.confirmModal.classList.remove('hidden');
       }
 
-      el.memberGrid.addEventListener('click', e => { const b = e.target.closest('button[data-cover-member]'); if (b) { selectedCoverMember = b.dataset.coverMember; render(); } });
+      el.memberGrid.addEventListener('click', e => { const b = e.target.closest('button[data-cover-member]'); if (b) { const k = b.dataset.coverMember; selectedCoverMember = selectedCoverMember === k ? '' : k; render(); } });
       el.projectGrid.addEventListener('click', e => { const c = e.target.closest('[data-open-project]'); if (c && state.tabs.some(t => t.id === c.dataset.openProject)) { state.activeTabId = c.dataset.openProject; currentView = 'detail'; saveState(); render(); } });
       el.backToCoverBtn.addEventListener('click', () => { currentView = 'cover'; render(); });
       el.addProjectBtn.addEventListener('click', openAddTabModal);
