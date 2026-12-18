@@ -31,10 +31,14 @@ html, body {
     .b-user-info { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .b-user-badge { font-size: 12px; font-weight: 700; background: #d2f4ea; color: #083d35; padding: 3px 8px; border-radius: 8px; }
     .b-sync-status { font-size: 12px; color: #1c7c6d; font-weight: 600; }
-    .b-sync-actions { display: flex; gap: 5px; flex-wrap: wrap; }
-    .b-sync-btn {
+    .b-sync-actions { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .b-sync-btn,
+    .b-container label.b-sync-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+      height: 30px; margin: 0; padding: 0 9px;
       border: 1px solid #88d8c0; background: #ffffff; color: #0d5c50;
-      font-size: 12px; font-weight: 600; padding: 4px 8px; border-radius: 8px; cursor: pointer;
+      font-size: 12px; font-weight: 600; line-height: 1;
+      border-radius: 8px; cursor: pointer; white-space: nowrap;
     }
     .b-sync-btn:hover { background: #d2f4ea; }
     .b-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; margin-bottom: 16px; }
