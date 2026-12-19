@@ -13,7 +13,7 @@
 
   function setActive(tab, sub) {
     if (!PAGES[tab]) tab = 'home';
-    frame.src = sub ? `${PAGES[tab]}#${sub}` : PAGES[tab];
+    frame.src = `${PAGES[tab]}?t=${Date.now()}${sub ? '#' + sub : ''}`;
     btns.forEach(btn => {
       const isActive = btn.dataset.hubTab === tab;
       btn.classList.toggle('bg-teal-600', isActive);
@@ -38,5 +38,5 @@
   });
 
   const initial = (window.location.hash || '').replace('#', '');
-  if (PAGES[initial]) setActive(initial);
+  setActive(PAGES[initial] ? initial : 'home');
 })();
