@@ -9,7 +9,7 @@
     { id: '珉豪', emoji: '🐿️', label: '珉豪' },
     { id: '泰民', emoji: '🐥', label: '泰民' }
   ];
-  const REGIONS = ['ALL', '首爾', '韓國其他', '日本', '台灣', '其他'];
+  const REGIONS = ['ALL', '韓國', '日本', '台灣'];
   const TYPES = ['ALL', '☕ 咖啡廳', '🍜 餐廳', '🎬 拍攝地', '🏢 地標', '🛍️ 快閃／周邊', '✨ 其他'];
 
   let spots = [];
@@ -38,7 +38,7 @@
       id: s.id || ('p-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6)),
       name: s.name || '',
       member: s.member || 'SHINee',
-      region: s.region || '首爾',
+      region: (s.region === '首爾' || s.region === '韓國其他' || !s.region || s.region === '其他') ? '韓國' : s.region,
       type: s.type || '✨ 其他',
       area: s.area || '',
       station: s.station || '',
