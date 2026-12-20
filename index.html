@@ -12,23 +12,97 @@
   <script>document.write('<link rel="stylesheet" href="hub.css?t=' + Date.now() + '" />');</script>
 </head>
 <body class="h-screen flex flex-col overflow-hidden bg-[#eef4f2]">
+  <!-- 簡潔頂欄：品牌 + 首頁 + 漢堡選單 -->
   <nav class="shrink-0 z-40 bg-white/95 backdrop-blur border-b border-teal-200/80 shadow-xs">
     <div class="max-w-5xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2 shrink-0">
+      <button data-hub-tab="home" type="button" class="flex items-center gap-2 shrink-0 text-left cursor-pointer">
         <span class="text-lg">💎</span>
         <span class="font-extrabold text-sm sm:text-base tracking-tight text-teal-900">5HINee WORLD</span>
-      </div>
-      <div class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar py-1">
-        <button data-hub-tab="home" type="button" class="hub-nav-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-teal-600 text-white shadow-xs">🏠 首頁</button>
-        <button data-hub-tab="calendar" type="button" class="hub-nav-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all text-teal-800 hover:bg-teal-50">📅 行事曆</button>
-        <button data-hub-tab="budget" type="button" class="hub-nav-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all text-teal-800 hover:bg-teal-50">💰 記帳本</button>
-        <button data-hub-tab="exchange" type="button" class="hub-nav-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all text-teal-800 hover:bg-teal-50">🎁 應援交換</button>
-        <button data-hub-tab="fanchant" type="button" class="hub-nav-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all text-teal-800 hover:bg-teal-50">📣 應援法</button>
-        <button data-hub-tab="pilgrimage" type="button" class="hub-nav-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all text-teal-800 hover:bg-teal-50">📍 聖地巡遊</button>
-        <button data-hub-tab="checklist" type="button" class="hub-nav-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all text-teal-800 hover:bg-teal-50">🧳 行前清單</button>
+      </button>
+      <div class="flex items-center gap-2 shrink-0">
+        <button data-hub-tab="home" type="button" class="hub-home-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-teal-600 text-white shadow-xs">
+          🏠 首頁
+        </button>
+        <button id="hubMenuOpenBtn" type="button" aria-label="開啟功能選單" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-teal-200 bg-teal-50/80 text-teal-900 hover:bg-teal-100 transition-colors cursor-pointer">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
       </div>
     </div>
   </nav>
+
+  <!-- 側邊滑出選單遮罩 -->
+  <div id="hubDrawerBackdrop" class="hub-backdrop hidden" aria-hidden="true"></div>
+
+  <!-- 側邊滑出功能選單 -->
+  <aside id="hubDrawer" class="hub-drawer" aria-label="功能選單">
+    <div class="px-5 py-4 border-b border-teal-100 flex items-center justify-between bg-gradient-to-r from-[#c8f7ec] to-[#e9fbf6]">
+      <div class="flex items-center gap-2">
+        <span class="text-lg">💎</span>
+        <div>
+          <div class="text-sm font-extrabold text-teal-950">功能選單</div>
+          <div id="hubCurrentLabel" class="text-[11px] font-semibold text-teal-700">目前：首頁</div>
+        </div>
+      </div>
+      <button id="hubMenuCloseBtn" type="button" aria-label="關閉選單" class="w-8 h-8 rounded-full flex items-center justify-center text-teal-900 hover:bg-white/70 transition-colors cursor-pointer">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <div id="hubDrawerContent" class="flex-1 overflow-y-auto px-4 py-4 space-y-5">
+      <!-- 1. 日常工具 -->
+      <div>
+        <div class="hub-group-title">日常工具</div>
+        <div class="space-y-1.5">
+          <button data-hub-tab="calendar" type="button" class="hub-drawer-item">
+            <span class="text-base">📅</span>
+            <span class="flex-1 text-left">行事曆</span>
+          </button>
+          <button data-hub-tab="budget" type="button" class="hub-drawer-item">
+            <span class="text-base">💰</span>
+            <span class="flex-1 text-left">記帳本</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2. 應援與收藏 -->
+      <div>
+        <div class="hub-group-title">應援與收藏</div>
+        <div class="space-y-1.5">
+          <button data-hub-tab="exchange" type="button" class="hub-drawer-item">
+            <span class="text-base">🎁</span>
+            <span class="flex-1 text-left">應援交換</span>
+          </button>
+          <button data-hub-tab="fanchant" type="button" class="hub-drawer-item">
+            <span class="text-base">📣</span>
+            <span class="flex-1 text-left">應援法</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3. 出門旅遊 -->
+      <div>
+        <div class="hub-group-title">出門旅遊</div>
+        <div class="space-y-1.5">
+          <button data-hub-tab="pilgrimage" type="button" class="hub-drawer-item">
+            <span class="text-base">📍</span>
+            <span class="flex-1 text-left">聖地巡遊</span>
+          </button>
+          <button data-hub-tab="checklist" type="button" class="hub-drawer-item">
+            <span class="text-base">🧳</span>
+            <span class="flex-1 text-left">行前清單</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4. 演唱會現場 -->
+      <div>
+        <div class="hub-group-title">演唱會現場</div>
+        <div class="px-3 py-2.5 rounded-xl border border-dashed border-teal-200 bg-teal-50/40 text-xs font-medium text-teal-800/75 leading-relaxed">
+          搶票面板、Dress Code 等現場專屬功能製作後會放這裡 ✨
+        </div>
+      </div>
+    </div>
+  </aside>
 
   <main class="flex-1 w-full overflow-hidden">
     <iframe id="moduleFrame" src="home.html" title="SHINee WORLD 模組視窗" class="w-full h-full border-0 block"></iframe>
