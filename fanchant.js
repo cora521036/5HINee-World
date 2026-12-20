@@ -7005,7 +7005,7 @@
       }
 
       function renderStanzaList(stanzas) {
-        return stanzas.map(lines => `<div>${lines.map(l => renderLine(l)).join('')}</div>`).join('');
+        return stanzas.map(lines => `<div class="f-stanza${lines.length <= 6 ? ' keep' : ''}">${lines.map(l => renderLine(l)).join('')}</div>`).join('');
       }
 
       function openSongDetail(songId) {
@@ -7015,7 +7015,31 @@
         const btLabel = bt === 'fanchant' ? ' · 📣 應援' : bt === 'lyrics' ? ' · 🎵 純歌詞' : '';
         detailMemberTag.textContent = `${mInfo.emoji} ${mInfo.label}${btLabel}`;
         sheetTitle.textContent = song.title;
-        const mid = Math.ceil(song.stanzas.length / 2);
+        // 依實際預估高度平衡左右兩欄，避免左欄下方留大片空白
+        const weights = song.stanzas.map(lines => {
+          let w = 0.7; // 段落間距權重
+          lines.forEach(l => {
+            const parts = String(l).split('||');
+            const kr = parts[0].trim();
+            const ko = (parts[1] || '').trim();
+            const krWrap = Math.max(1, Math.ceil(kr.length / 24));
+            const koWrap = (ko && ko !== kr) ? Math.max(1, Math.ceil(ko.length / 28)) * 0.82 : 0;
+            w += krWrap + koWrap + 0.15;
+          });
+          return w;
+        });
+        const totalW = weights.reduce((a, b) => a + b, 0);
+        let acc = 0;
+        let mid = 1;
+        let bestDiff = Infinity;
+        for (let i = 0; i < weights.length - 1; i++) {
+          acc += weights[i];
+          const diff = Math.abs(totalW - 2 * acc);
+          if (diff < bestDiff) {
+            bestDiff = diff;
+            mid = i + 1;
+          }
+        }
         colLeft.innerHTML = renderStanzaList(song.stanzas.slice(0, mid));
         colRight.innerHTML = renderStanzaList(song.stanzas.slice(mid));
         listView.classList.add('hidden');
