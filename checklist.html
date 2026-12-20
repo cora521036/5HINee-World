@@ -14,112 +14,178 @@
 <body>
   <section id="hub-checklist" class="hub-section">
     <div class="max-w-4xl mx-auto px-4 pt-5 pb-14 space-y-4">
-      <!-- Hero Banner -->
-      <section class="c-hero-card rounded-2xl p-5 shadow-sm space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-3">
+
+      <!-- ===== 第一層：行程總覽（像歌曲一樣點卡片進去） ===== -->
+      <div id="c-homeView" class="space-y-4">
+        <section class="c-hero-card rounded-2xl p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-lg sm:text-xl font-extrabold text-teal-950">🧳 行前準備清單</h2>
             <p class="text-xs sm:text-sm text-teal-900/90 mt-1 font-medium">
-              <span id="c-heroLabel">台灣清單</span> · 已完成 <span id="c-checkedCount" class="font-extrabold">0</span> / <span id="c-totalCount" class="font-extrabold">0</span> 項
+              已建立 <span id="c-tripTotalCount" class="font-extrabold">0</span> 趟行程 · 點擊卡片進去勾選，每次都會自動留存
             </p>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="c-openSaveBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-teal-800 bg-white/90 hover:bg-white border border-teal-200 shadow-xs transition-colors">
-              <i data-lucide="bookmark-check" class="w-4 h-4"></i>
-              <span>儲存這次紀錄</span>
+          <button id="c-openNewTripBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-teal-600 hover:bg-teal-700 shadow-sm transition-colors">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>建立新行程</span>
+          </button>
+        </section>
+
+        <!-- 預設範本區 -->
+        <div class="space-y-2">
+          <h3 class="text-sm font-extrabold text-teal-950">⚙️ 我的預設範本（新行程會自動套用）</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button type="button" data-c-open-tpl="tw" class="c-tpl-card">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="text-xl shrink-0">🇹🇼</span>
+                <div class="text-left min-w-0">
+                  <div class="font-extrabold text-sm text-teal-950">台灣預設清單</div>
+                  <div id="c-tplCount-tw" class="text-[11px] font-semibold text-teal-700">0 項</div>
+                </div>
+              </div>
+              <span class="text-xs font-bold text-teal-700 bg-teal-50 border border-teal-200 px-2.5 py-1 rounded-full shrink-0">編輯 →</span>
             </button>
-            <button id="c-openAddBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-teal-600 hover:bg-teal-700 shadow-sm transition-colors">
+            <button type="button" data-c-open-tpl="abroad" class="c-tpl-card">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="text-xl shrink-0">✈️</span>
+                <div class="text-left min-w-0">
+                  <div class="font-extrabold text-sm text-teal-950">出國預設清單</div>
+                  <div id="c-tplCount-abroad" class="text-[11px] font-semibold text-teal-700">0 項</div>
+                </div>
+              </div>
+              <span class="text-xs font-bold text-teal-700 bg-teal-50 border border-teal-200 px-2.5 py-1 rounded-full shrink-0">編輯 →</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 行程篩選 -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <h3 class="text-sm font-extrabold text-teal-950">📋 我的行程紀錄</h3>
+          <div class="flex items-center gap-1.5">
+            <button type="button" data-c-trip-filter="ALL" class="c-filter-btn active">全部</button>
+            <button type="button" data-c-trip-filter="tw" class="c-filter-btn">🇹🇼 台灣</button>
+            <button type="button" data-c-trip-filter="abroad" class="c-filter-btn">✈️ 出國</button>
+          </div>
+        </div>
+
+        <!-- 行程卡片列表 -->
+        <div id="c-tripGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        <div id="c-tripEmpty" class="hidden bg-white/80 rounded-2xl border border-dashed border-teal-300 p-8 text-center">
+          <p class="text-sm font-semibold text-slate-700">還沒有建立任何行程清單</p>
+          <p class="text-xs text-slate-500 mt-1">點右上角「建立新行程」，會自動從預設清單複製一份讓你打勾，之後隨時點回來都能看當時帶了什麼！</p>
+        </div>
+      </div>
+
+      <!-- ===== 第二層：點進去某趟行程 或 編輯預設範本 ===== -->
+      <div id="c-detailView" class="hidden space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <button id="c-backBtn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold text-teal-800 bg-white border border-teal-200 hover:bg-teal-50 shadow-xs transition-colors">
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            <span>返回清單</span>
+          </button>
+          <div class="flex items-center gap-1.5">
+            <button id="c-copyBtn" type="button" class="c-action-btn" title="複製文字">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>複製</span>
+            </button>
+            <button id="c-deleteTripBtn" type="button" class="c-action-btn text-rose-600 hover:bg-rose-50 hover:border-rose-200" title="刪除行程">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              <span>刪除</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 詳情 Banner -->
+        <section class="c-hero-card rounded-2xl p-5 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="c-detailBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/85 text-teal-900 border border-teal-200"></span>
+                <span id="c-detailDate" class="text-xs font-semibold text-teal-900/80"></span>
+              </div>
+              <h2 id="c-detailTitle" class="text-lg sm:text-xl font-extrabold text-teal-950 mt-1.5 break-words"></h2>
+              <p id="c-detailSub" class="text-xs sm:text-sm text-teal-900/90 mt-0.5 font-medium"></p>
+            </div>
+            <button id="c-openAddItemBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-teal-600 hover:bg-teal-700 shadow-sm transition-colors shrink-0">
               <i data-lucide="plus" class="w-4 h-4"></i>
               <span>新增項目</span>
             </button>
           </div>
-        </div>
-        <!-- 進度條 -->
-        <div class="w-full h-2.5 bg-white/70 rounded-full overflow-hidden border border-teal-200/60">
-          <div id="c-progressBar" class="h-full bg-teal-600 rounded-full transition-all duration-300" style="width: 0%"></div>
-        </div>
-      </section>
-
-      <!-- 雙清單切換 -->
-      <div class="grid grid-cols-2 gap-2.5">
-        <button id="c-tab-tw" type="button" data-c-list="tw" class="c-list-tab active">
-          <span class="text-base sm:text-lg">🇹🇼</span>
-          <span class="font-extrabold text-sm sm:text-base">台灣清單</span>
-          <span id="c-tabCount-tw" class="c-tab-count">0/0</span>
-        </button>
-        <button id="c-tab-abroad" type="button" data-c-list="abroad" class="c-list-tab">
-          <span class="text-base sm:text-lg">✈️</span>
-          <span class="font-extrabold text-sm sm:text-base">出國清單</span>
-          <span id="c-tabCount-abroad" class="c-tab-count">0/0</span>
-        </button>
-      </div>
-
-      <!-- 上次紀錄提醒條 -->
-      <div id="c-lastBanner" class="hidden bg-white rounded-2xl border border-teal-200/90 px-4 py-3 shadow-xs flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2 min-w-0">
-          <span class="text-base shrink-0">📜</span>
-          <p id="c-lastBannerText" class="text-xs sm:text-sm font-semibold text-teal-950 truncate"></p>
-        </div>
-        <button id="c-jumpHistoryBtn" type="button" class="text-xs font-bold text-teal-700 hover:text-teal-900 bg-teal-50 hover:bg-teal-100 px-3 py-1.5 rounded-full transition-colors shrink-0">
-          查看紀錄 →
-        </button>
-      </div>
-
-      <!-- 篩選與操作列 -->
-      <div class="bg-white rounded-2xl border border-teal-100 p-3 shadow-xs flex flex-wrap items-center justify-between gap-2">
-        <div class="flex flex-wrap items-center gap-1.5">
-          <button type="button" data-c-filter="ALL" class="c-filter-btn active">全部</button>
-          <button type="button" data-c-filter="todo" class="c-filter-btn">未完成</button>
-          <button type="button" data-c-filter="done" class="c-filter-btn">已完成</button>
-          <button type="button" data-c-filter="last" class="c-filter-btn">上次有帶</button>
-        </div>
-        <div class="flex flex-wrap items-center gap-1.5">
-          <button id="c-copyBtn" type="button" class="c-action-btn" title="複製清單文字">
-            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-            <span>複製</span>
-          </button>
-          <button id="c-uncheckAllBtn" type="button" class="c-action-btn" title="全部取消勾選">
-            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-            <span>全部重勾</span>
-          </button>
-          <button id="c-resetDefaultBtn" type="button" class="c-action-btn text-rose-600 hover:bg-rose-50 hover:border-rose-200" title="恢復預設清單">
-            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-            <span>恢復預設</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- 分類清單 -->
-      <div id="c-categories" class="space-y-3"></div>
-
-      <div id="c-empty" class="hidden bg-white/80 rounded-2xl border border-dashed border-teal-300 p-8 text-center">
-        <p class="text-sm font-semibold text-slate-700">目前沒有符合篩選條件的項目</p>
-        <p class="text-xs text-slate-500 mt-1">可以切換篩選按鈕，或點右上角「新增項目」自己加上去。</p>
-      </div>
-
-      <!-- 歷史紀錄區塊 -->
-      <section id="c-historySection" class="pt-3 space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h3 class="text-sm sm:text-base font-extrabold text-teal-950">📜 歷史紀錄（上次帶了什麼）</h3>
-          <div class="flex items-center gap-1.5">
-            <button type="button" data-c-hist="current" class="c-hist-filter active">只看目前清單</button>
-            <button type="button" data-c-hist="all" class="c-hist-filter">全部紀錄</button>
+          <div id="c-detailProgressWrap" class="w-full h-2.5 bg-white/70 rounded-full overflow-hidden border border-teal-200/60">
+            <div id="c-detailProgressBar" class="h-full bg-teal-600 rounded-full transition-all duration-300" style="width: 0%"></div>
           </div>
+        </section>
+
+        <!-- 詳情篩選列 -->
+        <div id="c-detailToolbar" class="bg-white rounded-2xl border border-teal-100 p-3 shadow-xs flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-c-item-filter="ALL" class="c-filter-btn active">全部</button>
+            <button type="button" data-c-item-filter="todo" class="c-filter-btn">未帶</button>
+            <button type="button" data-c-item-filter="done" class="c-filter-btn">已帶</button>
+          </div>
+          <span class="text-[11px] font-semibold text-teal-700">勾選後會自動存進這趟行程</span>
         </div>
-        <div id="c-historyList" class="space-y-2.5"></div>
-        <div id="c-historyEmpty" class="hidden bg-white/80 rounded-2xl border border-dashed border-teal-200 p-6 text-center">
-          <p class="text-sm font-semibold text-slate-600">還沒有儲存的行前紀錄</p>
-          <p class="text-xs text-slate-500 mt-1">出發前打好勾，按右上角「儲存這次紀錄」就能留下每次帶了什麼！</p>
+
+        <!-- 範本說明條 -->
+        <div id="c-tplHintBar" class="hidden bg-teal-50/90 border border-teal-200 rounded-2xl px-4 py-2.5 text-xs font-semibold text-teal-900">
+          💡 在這裡新增、修改或刪除的項目會自動成為預設範本，<strong>以後新建的行程</strong>就會直接帶入（不會影響已經建好的舊行程）。
         </div>
-      </section>
+
+        <!-- 分類清單 -->
+        <div id="c-categories" class="space-y-3"></div>
+        <div id="c-itemEmpty" class="hidden bg-white/80 rounded-2xl border border-dashed border-teal-300 p-8 text-center">
+          <p class="text-sm font-semibold text-slate-700">目前沒有符合條件的項目</p>
+          <p class="text-xs text-slate-500 mt-1">可以切換篩選按鈕，或點右上角「新增項目」自己加上去。</p>
+        </div>
+      </div>
+
     </div>
   </section>
+
+  <!-- 建立新行程 Modal -->
+  <div id="c-tripModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-xl border border-teal-100 overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h2 class="text-base font-bold text-slate-900">建立新行程清單</h2>
+        <button id="c-closeTripModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="c-tripForm" class="p-5 space-y-3.5">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">選擇要套用的預設清單</label>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-c-new-type="tw" class="c-type-pick active">🇹🇼 台灣清單</button>
+            <button type="button" data-c-new-type="abroad" class="c-type-pick">✈️ 出國清單</button>
+          </div>
+        </div>
+        <div>
+          <label for="c-tripTitleInput" class="block text-xs font-semibold text-slate-700 mb-1">行程名稱 <span class="text-rose-500">*</span></label>
+          <input id="c-tripTitleInput" type="text" required placeholder="例如：2026 台北場 / 2026 首爾巡禮" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label for="c-tripDateInput" class="block text-xs font-semibold text-slate-700 mb-1">日期（選填）</label>
+            <input id="c-tripDateInput" type="date" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+          <div>
+            <label for="c-tripNoteInput" class="block text-xs font-semibold text-slate-700 mb-1">備註（選填）</label>
+            <input id="c-tripNoteInput" type="text" placeholder="例如：3天2夜、微冷" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+        </div>
+        <p id="c-newTripHint" class="text-[11px] text-teal-700 font-medium bg-teal-50 border border-teal-100 rounded-xl px-3 py-2"></p>
+        <div class="flex justify-end gap-2 pt-1">
+          <button id="c-cancelTripBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">取消</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-teal-600 hover:bg-teal-700">建立並開始勾選</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <!-- 新增／編輯項目 Modal -->
   <div id="c-itemModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-md rounded-2xl shadow-xl border border-teal-100 overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-        <h2 id="c-itemModalTitle" class="text-base font-bold text-slate-900">新增清單項目</h2>
+        <h2 id="c-itemModalTitle" class="text-base font-bold text-slate-900">新增項目</h2>
         <button id="c-closeItemModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
@@ -129,18 +195,9 @@
           <label for="c-nameInput" class="block text-xs font-semibold text-slate-700 mb-1">項目名稱 <span class="text-rose-500">*</span></label>
           <input id="c-nameInput" type="text" required placeholder="例如：備用隱形眼鏡 / 應援扇" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500" />
         </div>
-        <div class="grid grid-cols-2 gap-2.5">
-          <div>
-            <label for="c-listInput" class="block text-xs font-semibold text-slate-700 mb-1">所屬清單</label>
-            <select id="c-listInput" class="w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
-              <option value="tw">🇹🇼 台灣清單</option>
-              <option value="abroad">✈️ 出國清單</option>
-            </select>
-          </div>
-          <div>
-            <label for="c-catInput" class="block text-xs font-semibold text-slate-700 mb-1">分類</label>
-            <select id="c-catInput" class="w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500"></select>
-          </div>
+        <div>
+          <label for="c-catInput" class="block text-xs font-semibold text-slate-700 mb-1">分類</label>
+          <select id="c-catInput" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500"></select>
         </div>
         <div>
           <label for="c-noteInput" class="block text-xs font-semibold text-slate-700 mb-1">備註（選填）</label>
@@ -148,34 +205,7 @@
         </div>
         <div class="flex justify-end gap-2 pt-2">
           <button id="c-cancelItemBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">取消</button>
-          <button id="c-submitItemBtn" type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-teal-600 hover:bg-teal-700">儲存項目</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- 儲存這次紀錄 Modal -->
-  <div id="c-saveModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-md rounded-2xl shadow-xl border border-teal-100 overflow-hidden">
-      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-        <h2 class="text-base font-bold text-slate-900">💾 儲存這次準備紀錄</h2>
-        <button id="c-closeSaveModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      <form id="c-saveForm" class="p-5 space-y-3.5">
-        <div id="c-saveSummary" class="rounded-xl bg-teal-50 border border-teal-200 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-teal-900"></div>
-        <div>
-          <label for="c-tripTitleInput" class="block text-xs font-semibold text-slate-700 mb-1">行程名稱 <span class="text-rose-500">*</span></label>
-          <input id="c-tripTitleInput" type="text" required placeholder="例如：2026 台北場 / 2026 首爾巡禮" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500" />
-        </div>
-        <div>
-          <label for="c-tripNoteInput" class="block text-xs font-semibold text-slate-700 mb-1">備註（選填）</label>
-          <input id="c-tripNoteInput" type="text" placeholder="例如：天氣微冷、多帶了一件發熱衣" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500" />
-        </div>
-        <div class="flex justify-end gap-2 pt-2">
-          <button id="c-cancelSaveBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">取消</button>
-          <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-teal-600 hover:bg-teal-700">存進歷史紀錄</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-teal-600 hover:bg-teal-700">儲存項目</button>
         </div>
       </form>
     </div>
