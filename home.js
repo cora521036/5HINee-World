@@ -5,6 +5,7 @@
   const RECORDS_KEY = 'shinee_records';
   const EX_KEY = 'shinee_exchange_cover_v4';
   const PIL_KEY = 'shinee_pilgrimage_v1';
+  const CHECK_TRIPS_KEY = 'shinee_checklist_trips_v2';
 
   const MEMBERS = [
     { name: 'SHINee', emoji: '💎', quotes: ['只要我們在一起，SHINee World 就會一直閃耀。', '五道光芒聚在一起，才是完整的珍珠湖水綠。'] },
@@ -96,7 +97,7 @@
     `).join('');
   }
 
-  // 3. 四合一即時數據摘要
+  // 3. 五合一即時數據摘要
   function renderSummaryCards() {
     try {
       const user = localStorage.getItem(USER_KEY) || '';
@@ -125,6 +126,21 @@
       const spots = rawPil ? JSON.parse(rawPil) : [];
       const visited = spots.filter(s => s.visited).length;
       document.getElementById('h-pilTotal').textContent = `${visited} / ${spots.length} 踩點`;
+    } catch (e) {}
+
+    try {
+      const rawCheck = localStorage.getItem(CHECK_TRIPS_KEY);
+      const trips = rawCheck ? JSON.parse(rawCheck) : [];
+      const arr = Array.isArray(trips) ? trips : [];
+      document.getElementById('h-checkTotal').textContent = `${arr.length} 趟行程`;
+      const subEl = document.getElementById('h-checkSub');
+      if (arr.length > 0 && arr[0].title) {
+        const done = Array.isArray(arr[0].items) ? arr[0].items.filter(i => i.checked).length : 0;
+        const total = Array.isArray(arr[0].items) ? arr[0].items.length : 0;
+        subEl.textContent = `${arr[0].title} (${done}/${total})`;
+      } else {
+        subEl.textContent = '點擊建立與勾選';
+      }
     } catch (e) {}
   }
 
