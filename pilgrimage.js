@@ -63,7 +63,6 @@
   } catch (e) { spots = []; }
 
   const pMemberGrid = document.getElementById('p-memberGrid');
-  const pMemberHint = document.getElementById('p-memberHint');
   const pRegionChips = document.getElementById('p-regionChips');
   const pTypeChips = document.getElementById('p-typeChips');
   const pListTitle = document.getElementById('p-listTitle');
@@ -85,9 +84,6 @@
         <div class="p-member-count">${cnt} 個</div>
       </button>`;
     }).join('');
-    pMemberHint.textContent = selectedMember === 'ALL'
-      ? '目前顯示全部地點（點卡片可篩選）'
-      : `已篩選：${memberEmoji(selectedMember)}（再點一次顯示全部）`;
 
     // Region chips
     pRegionChips.innerHTML = REGIONS.map(r => {
