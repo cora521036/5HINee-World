@@ -6994,9 +6994,14 @@
       function renderLine(l) {
         const parts = String(l).split('||');
         if (parts.length >= 2) {
-          return `<div class="f-line-pair"><div class="f-line-kr">${fmt(parts[0].trim())}</div><div class="f-line-ko">${fmt(parts[1].trim())}</div></div>`;
+          const kr = parts[0].trim();
+          const ko = parts[1].trim();
+          if (!ko || ko === kr) {
+            return `<div class="f-line-pair"><div class="f-line-kr">${fmt(kr)}</div></div>`;
+          }
+          return `<div class="f-line-pair"><div class="f-line-kr">${fmt(kr)}</div><div class="f-line-ko">${fmt(ko)}</div></div>`;
         }
-        return `<div>${fmt(l)}</div>`;
+        return `<div class="f-line-pair"><div class="f-line-kr">${fmt(l)}</div></div>`;
       }
 
       function renderStanzaList(stanzas) {
