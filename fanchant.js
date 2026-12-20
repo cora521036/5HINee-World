@@ -7047,6 +7047,49 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
+      // 版面與字體大小控制（純 CSS 變數與 class 切換，放大完全不卡頓）
+      const PREF_KEY = 'shinee_fanchant_prefs_v1';
+      const defaultFs = window.innerWidth >= 640 ? 12.5 : 10.5;
+      let prefs = { cols: 2, fs: defaultFs };
+      try {
+        const saved = JSON.parse(localStorage.getItem(PREF_KEY) || 'null');
+        if (saved && (saved.cols === 1 || saved.cols === 2)) prefs.cols = saved.cols;
+        if (saved && typeof saved.fs === 'number' && saved.fs >= 9 && saved.fs <= 20) prefs.fs = saved.fs;
+      } catch (e) {}
+
+      const posterCard = document.getElementById('f-posterCard');
+      const sheetCols = document.getElementById('f-sheetCols');
+      const mode2Btn = document.getElementById('f-mode2Col');
+      const mode1Btn = document.getElementById('f-mode1Col');
+      const fontDownBtn = document.getElementById('f-fontDown');
+      const fontUpBtn = document.getElementById('f-fontUp');
+      const fontLabel = document.getElementById('f-fontLabel');
+
+      function applyPrefs() {
+        if (posterCard) posterCard.style.setProperty('--f-poster-fs', prefs.fs + 'px');
+        if (sheetCols) sheetCols.classList.toggle('single-col', prefs.cols === 1);
+        if (mode2Btn) mode2Btn.classList.toggle('active', prefs.cols === 2);
+        if (mode1Btn) mode1Btn.classList.toggle('active', prefs.cols === 1);
+        if (fontLabel) fontLabel.textContent = (Number.isInteger(prefs.fs) ? prefs.fs : prefs.fs.toFixed(1)) + 'px';
+        try { localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); } catch (e) {}
+      }
+
+      if (mode2Btn) mode2Btn.addEventListener('click', () => { prefs.cols = 2; applyPrefs(); });
+      if (mode1Btn) mode1Btn.addEventListener('click', () => {
+        prefs.cols = 1;
+        if (prefs.fs < 13) prefs.fs = 13.5;
+        applyPrefs();
+      });
+      if (fontDownBtn) fontDownBtn.addEventListener('click', () => {
+        prefs.fs = Math.max(9, Math.round((prefs.fs - 1) * 10) / 10);
+        applyPrefs();
+      });
+      if (fontUpBtn) fontUpBtn.addEventListener('click', () => {
+        prefs.fs = Math.min(20, Math.round((prefs.fs + 1) * 10) / 10);
+        applyPrefs();
+      });
+      applyPrefs();
+
       backBtn.addEventListener('click', () => { detailView.classList.add('hidden'); listView.classList.remove('hidden'); });
       renderListView();
     })();

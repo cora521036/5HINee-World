@@ -35,10 +35,21 @@
           <button id="f-backBtn" class="f-back-btn" type="button">← 返回歌單</button>
           <span id="f-detailMemberTag" class="f-detail-tag"></span>
         </div>
-        <main class="f-poster-card">
+        <div class="f-view-controls">
+          <div class="f-ctrl-group">
+            <button id="f-mode2Col" type="button" class="f-ctrl-btn active">雙欄</button>
+            <button id="f-mode1Col" type="button" class="f-ctrl-btn">單欄大字</button>
+          </div>
+          <div class="f-ctrl-group">
+            <button id="f-fontDown" type="button" class="f-ctrl-btn" aria-label="縮小字體">A−</button>
+            <span id="f-fontLabel" class="f-font-label">10.5px</span>
+            <button id="f-fontUp" type="button" class="f-ctrl-btn" aria-label="放大字體">A+</button>
+          </div>
+        </div>
+        <main id="f-posterCard" class="f-poster-card">
           <div class="f-poster-inner">
             <h1 id="f-sheetTitle" class="f-sheet-title"></h1>
-            <div class="f-sheet-columns">
+            <div id="f-sheetCols" class="f-sheet-columns">
               <div id="f-colLeft" class="f-col"></div>
               <div id="f-colRight" class="f-col"></div>
             </div>
