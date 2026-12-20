@@ -5,6 +5,7 @@
     budget: 'budget.html',
     exchange: 'exchange.html',
     fanchant: 'fanchant.html',
+    passport: 'passport.html',
     pilgrimage: 'pilgrimage.html',
     checklist: 'checklist.html'
   };
@@ -15,6 +16,7 @@
     budget: '記帳本',
     exchange: '應援交換',
     fanchant: '應援法',
+    passport: '觀演護照',
     pilgrimage: '聖地巡遊',
     checklist: '行前清單'
   };

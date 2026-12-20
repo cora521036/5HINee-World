@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>passport</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>document.write('<link rel="stylesheet" href="passport.css?t=' + Date.now() + '" />');</script>
+</head>
+<body>
+  <section id="hub-passport" class="hub-section">
+    <div class="max-w-4xl mx-auto px-4 pt-5 pb-14 space-y-4">
+      <!-- Hero Banner（不統計票價，專注見面次數與地區） -->
+      <section class="ps-hero-card rounded-2xl p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-teal-950">🎫 5HINee 觀演護照</h2>
+          <p class="text-xs sm:text-sm text-teal-900/90 mt-1 font-medium">
+            共見面 <span id="ps-seenCount" class="font-extrabold">0</span> 次
+            <span id="ps-upcomingWrap" class="hidden">（即將出發 <span id="ps-upcomingCount" class="font-extrabold">0</span> 場）</span>
+            · 去過 <span id="ps-regionCount" class="font-extrabold">0</span> 個地區
+          </p>
+        </div>
+        <button id="ps-openAddBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-teal-600 hover:bg-teal-700 shadow-sm transition-colors">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span>新增場次</span>
+        </button>
+      </section>
+
+      <!-- 6 張成員分類卡 -->
+      <div>
+        <h3 class="text-sm font-extrabold text-teal-950 mb-2">💎 成員分類</h3>
+        <div id="ps-memberGrid" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
+      </div>
+
+      <!-- 篩選與檢視切換列 -->
+      <div class="bg-white rounded-2xl border border-teal-100 p-3.5 shadow-xs space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-[11px] font-bold text-teal-800 mr-0.5">地區</span>
+            <div id="ps-regionChips" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <select id="ps-yearSelect" class="px-2.5 py-1 bg-slate-50 border border-teal-200 rounded-full text-xs font-bold text-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-500">
+            <option value="ALL">全部年份</option>
+          </select>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-ps-status="ALL" class="ps-pill-btn active">全部</button>
+            <button type="button" data-ps-status="seen" class="ps-pill-btn">✅ 已看完</button>
+            <button type="button" data-ps-status="upcoming" class="ps-pill-btn">⏳ 即將出發</button>
+          </div>
+          <div class="inline-flex items-center gap-1 bg-teal-50/70 border border-teal-200 rounded-full p-0.5">
+            <button id="ps-viewTicketsBtn" type="button" class="ps-view-btn active">🎫 票根</button>
+            <button id="ps-viewTimelineBtn" type="button" class="ps-view-btn">🗓️ 時間軸</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 清單標題 -->
+      <div class="flex items-center justify-between">
+        <h3 id="ps-listTitle" class="text-sm font-extrabold text-teal-950">🎫 全部觀演紀錄</h3>
+        <span id="ps-filteredCount" class="text-xs font-semibold text-teal-700"></span>
+      </div>
+
+      <!-- 兩種檢視容器 -->
+      <div id="ps-ticketList" class="space-y-3"></div>
+      <div id="ps-timelineList" class="hidden space-y-5"></div>
+
+      <div id="ps-empty" class="hidden bg-white/80 rounded-2xl border border-dashed border-teal-300 p-8 text-center">
+        <p class="text-sm font-semibold text-slate-700">目前還沒有符合條件的觀演紀錄</p>
+        <p class="text-xs text-slate-500 mt-1">點右上角「新增場次」，把看過或即將出發的演唱會存成專屬票根吧！</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 新增／編輯場次 Modal -->
+  <div id="ps-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl shadow-xl border border-teal-100">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white z-10">
+        <h2 id="ps-modalTitle" class="text-base font-bold text-slate-900">新增觀演紀錄</h2>
+        <button id="ps-closeModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="ps-form" class="p-5 space-y-3">
+        <div>
+          <label for="ps-titleInput" class="block text-xs font-semibold text-slate-700 mb-1">演出名稱 <span class="text-rose-500">*</span></label>
+          <input id="ps-titleInput" type="text" required placeholder="例如：SHINee WORLD VII in Taipei" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label for="ps-memberInput" class="block text-xs font-semibold text-slate-700 mb-1">成員</label>
+            <select id="ps-memberInput" class="w-full px-2 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <option value="SHINee">💎 SHINee</option>
+              <option value="溫流">🐰 溫流</option>
+              <option value="鐘鉉">🐶 鐘鉉</option>
+              <option value="KEY">🐹 KEY</option>
+              <option value="珉豪">🐿️ 珉豪</option>
+              <option value="泰民">🐥 泰民</option>
+            </select>
+          </div>
+          <div>
+            <label for="ps-regionInput" class="block text-xs font-semibold text-slate-700 mb-1">地區</label>
+            <select id="ps-regionInput" class="w-full px-2 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <option value="台灣">台灣</option>
+              <option value="韓國">韓國</option>
+              <option value="日本">日本</option>
+            </select>
+          </div>
+          <div>
+            <label for="ps-statusInput" class="block text-xs font-semibold text-slate-700 mb-1">狀態</label>
+            <select id="ps-statusInput" class="w-full px-2 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <option value="seen">✅ 已看完</option>
+              <option value="upcoming">⏳ 即將出發</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="ps-dateInput" class="block text-xs font-semibold text-slate-700 mb-1">日期 <span class="text-rose-500">*</span></label>
+            <input id="ps-dateInput" type="date" required class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+          <div>
+            <label for="ps-typeInput" class="block text-xs font-semibold text-slate-700 mb-1">活動類型</label>
+            <select id="ps-typeInput" class="w-full px-2.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <option value="🎤 演唱會">🎤 演唱會</option>
+              <option value="✨ 見面會 FM">✨ 見面會 FM</option>
+              <option value="🎉 拼盤／音樂節">🎉 拼盤／音樂節</option>
+              <option value="🎬 電影／直播">🎬 電影／直播</option>
+              <option value="📺 其他活動">📺 其他活動</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label for="ps-venueInput" class="block text-xs font-semibold text-slate-700 mb-1">場館／城市</label>
+            <input id="ps-venueInput" type="text" placeholder="例如：台北小巨蛋 / KSPO DOME" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+          <div>
+            <label for="ps-seatInput" class="block text-xs font-semibold text-slate-700 mb-1">座位區域</label>
+            <input id="ps-seatInput" type="text" placeholder="例如：紫2B 3排 / 搖滾A區" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="ps-priceInput" class="block text-xs font-semibold text-slate-700 mb-1">票價（僅顯示在票根）</label>
+            <input id="ps-priceInput" type="text" placeholder="例如：NT$ 6,800" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+          <div>
+            <label for="ps-friendInput" class="block text-xs font-semibold text-slate-700 mb-1">同行朋友</label>
+            <input id="ps-friendInput" type="text" placeholder="例如：自己 / 小美" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+        </div>
+
+        <div>
+          <label for="ps-noteInput" class="block text-xs font-semibold text-slate-700 mb-1">難忘心得／亮點曲目</label>
+          <textarea id="ps-noteInput" rows="2" placeholder="例如：安可彩帶超美、聽到 Replay 全場大合唱哭出來" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500 resize-none"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="ps-cancelBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">取消</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-teal-600 hover:bg-teal-700">儲存票根</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast 提示 -->
+  <div id="ps-toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-teal-950/90 text-white text-xs sm:text-sm font-semibold shadow-lg pointer-events-none"></div>
+
+  <script>document.write('<script src="passport.js?t=' + Date.now() + '"><\/script>');</script>
+</body>
+</html>
