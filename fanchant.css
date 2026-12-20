@@ -121,3 +121,16 @@ body {
   background: #ffffff; color: #0f766e; font-size: 12px; font-weight: 700; cursor: pointer;
 }
 .f-inline-back-btn:hover { background: #e6faf5; }
+
+.f-line-pair { margin-bottom: 5px; }
+.f-line-pair:last-child { margin-bottom: 0; }
+.f-line-kr { line-height: 1.38; font-weight: 600; }
+.f-line-ko {
+  font-size: 0.86em;
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.32;
+  margin-top: 1px;
+  letter-spacing: 0.01em;
+}
+.f-line-ko .chant { color: #ffc2dc; font-weight: 700; }
+.f-line-ko .cue { color: #fef08a; font-weight: 600; }
