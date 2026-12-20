@@ -5,7 +5,8 @@
     budget: 'budget.html',
     exchange: 'exchange.html',
     fanchant: 'fanchant.html',
-    pilgrimage: 'pilgrimage.html'
+    pilgrimage: 'pilgrimage.html',
+    checklist: 'checklist.html'
   };
 
   const frame = document.getElementById('moduleFrame');
