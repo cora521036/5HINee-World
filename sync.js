@@ -112,8 +112,38 @@
         pull(true);
       });
 
+      const right = document.createElement('div');
+      right.style.cssText = 'display:flex;align-items:center;gap:6px;';
+
+      const exportBtn = document.createElement('button');
+      exportBtn.type = 'button';
+      exportBtn.textContent = '⬇️ 備份';
+      exportBtn.title = '下載此頁資料的 JSON 備份檔';
+      exportBtn.style.cssText = 'font-size:12px;font-weight:700;background:#f0fdfa;color:#0f766e;border:1px solid #99f6e4;border-radius:10px;padding:4px 9px;cursor:pointer;white-space:nowrap;';
+      exportBtn.addEventListener('click', () => {
+        try {
+          const d = new Date();
+          const ds = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+          const blob = new Blob([JSON.stringify(getData(), null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `shinee_${moduleName}_${ds}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          setStatus(`✅ 已下載備份 (${timeStr()})`);
+        } catch (e) {
+          setStatus('⚠️ 備份匯出失敗');
+        }
+      });
+
+      right.appendChild(exportBtn);
+      right.appendChild(syncBtn);
+
       bar.appendChild(left);
-      bar.appendChild(syncBtn);
+      bar.appendChild(right);
 
       const wrap = document.createElement('div');
       wrap.style.cssText = 'padding:0 12px;';

@@ -150,9 +150,15 @@
       const rawTk = localStorage.getItem(TICKETING_KEY);
       const tkEvents = rawTk ? JSON.parse(rawTk) : [];
       const arr = Array.isArray(tkEvents) ? tkEvents : [];
+      const ongoing = arr.filter(ev => ev.status === 'ongoing').length;
       const upcoming = arr.filter(ev => ev.status === 'upcoming').length;
-      document.getElementById('h-ticketingTotal').textContent = `${upcoming} 場即將開搶`;
-      document.getElementById('h-ticketingSub').textContent = arr.length ? `共 ${arr.length} 場搶票紀錄` : '點擊準備搶票';
+      if (ongoing > 0) {
+        document.getElementById('h-ticketingTotal').textContent = `${ongoing} 場正在進行`;
+        document.getElementById('h-ticketingSub').textContent = `${upcoming} 場即將開搶 · 共 ${arr.length} 場`;
+      } else {
+        document.getElementById('h-ticketingTotal').textContent = `${upcoming} 場即將開搶`;
+        document.getElementById('h-ticketingSub').textContent = arr.length ? `共 ${arr.length} 場搶票紀錄` : '點擊準備搶票';
+      }
     } catch (e) {}
 
     try {

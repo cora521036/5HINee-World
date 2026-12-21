@@ -71,7 +71,10 @@
     confirmMessage: document.getElementById('confirmMessage'),
     confirmCancelBtn: document.getElementById('confirmCancelBtn'),
     confirmOkBtn: document.getElementById('confirmOkBtn'),
-    toastContainer: document.getElementById('toastContainer')
+    toastContainer: document.getElementById('toastContainer'),
+    photoLightbox: document.getElementById('photoLightbox'),
+    lightboxImg: document.getElementById('lightboxImg'),
+    closeLightboxBtn: document.getElementById('closeLightboxBtn')
   };
 
   function loadOutfits() {
@@ -243,7 +246,7 @@
         const img = new Image();
         img.onerror = () => reject(new Error('無法解析圖片'));
         img.onload = () => {
-          const maxSide = 840;
+          const maxSide = 720;
           let { width, height } = img;
           if (width > maxSide || height > maxSide) {
             const ratio = Math.min(maxSide / width, maxSide / height);
@@ -257,7 +260,7 @@
           ctx.fillStyle = '#ffffff';
           ctx.fillRect(0, 0, width, height);
           ctx.drawImage(img, 0, 0, width, height);
-          resolve(canvas.toDataURL('image/jpeg', 0.74));
+          resolve(canvas.toDataURL('image/jpeg', 0.68));
         };
         img.src = reader.result;
       };
@@ -309,7 +312,7 @@
 
       const visual = o.photo
         ? `<div class="relative bg-slate-100 overflow-hidden">
-             <img src="${o.photo}" alt="${escapeHtml(o.title)}" class="w-full h-64 object-cover" />
+             <img src="${o.photo}" data-zoom-photo="${escapeHtml(o.id)}" alt="${escapeHtml(o.title)}" title="點一下放大檢視" class="w-full h-64 object-cover cursor-zoom-in" />
              <div class="absolute bottom-2.5 left-2.5 flex items-center gap-1 bg-white/90 backdrop-blur px-2.5 py-1 rounded-full shadow-xs">
                ${colors.map(c => `<span class="w-3.5 h-3.5 rounded-full border border-slate-300" title="${escapeHtml(c.name || c.hex)}" style="background:${escapeHtml(getSwatchBg(c))}"></span>`).join('')}
              </div>
@@ -487,7 +490,25 @@
     showToast(existingIdx >= 0 ? '已更新穿搭紀錄！' : '已新增穿搭紀錄！');
   });
 
+  if (el.photoLightbox) {
+    el.photoLightbox.addEventListener('click', e => {
+      if (e.target.dataset.closeModal === 'photoLightbox') el.photoLightbox.classList.add('hidden');
+    });
+  }
+  if (el.closeLightboxBtn) {
+    el.closeLightboxBtn.addEventListener('click', () => el.photoLightbox.classList.add('hidden'));
+  }
+
   el.outfitGrid.addEventListener('click', e => {
+    const zoomImg = e.target.closest('[data-zoom-photo]');
+    if (zoomImg && el.photoLightbox && el.lightboxImg) {
+      const outfit = outfits.find(o => o.id === zoomImg.dataset.zoomPhoto);
+      if (outfit && outfit.photo) {
+        el.lightboxImg.src = outfit.photo;
+        el.photoLightbox.classList.remove('hidden');
+      }
+      return;
+    }
     const editBtn = e.target.closest('[data-edit-outfit]');
     if (editBtn) {
       const outfit = outfits.find(o => o.id === editBtn.dataset.editOutfit);

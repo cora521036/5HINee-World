@@ -22,7 +22,7 @@
             <h1 class="text-lg sm:text-xl font-extrabold text-teal-950 tracking-tight">Dress Code 應援穿搭</h1>
           </div>
           <p class="text-xs text-teal-900/80 mt-1 leading-relaxed">
-            紀錄每一場自己的應援穿搭照、指定色與心得，所有照片<strong>僅存本機</strong>不上雲端。
+            紀錄每一場自己的應援穿搭照、指定色與心得，設定暱稱後自動<strong>雲端同步</strong>，點照片可放大檢視。
           </p>
           <div class="flex flex-wrap items-center gap-1.5 mt-2.5">
             <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-teal-700 text-white">
@@ -90,7 +90,7 @@
         <!-- 穿搭照片放最上面當主角 -->
         <div class="space-y-2">
           <div class="flex items-center justify-between gap-2">
-            <label class="text-xs font-bold text-slate-700">📸 我的穿搭照（僅存本機）</label>
+            <label class="text-xs font-bold text-slate-700">📸 我的穿搭照（會自動壓縮同步）</label>
             <button id="removePhotoBtn" type="button" class="hidden text-[11px] font-bold text-rose-600 hover:underline cursor-pointer">移除照片</button>
           </div>
           <div id="photoPreviewWrap" class="hidden relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-50">
@@ -174,6 +174,15 @@
         <button id="confirmCancelBtn" type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-600 bg-white border border-slate-200 cursor-pointer">取消</button>
         <button id="confirmOkBtn" type="button" class="px-3.5 py-1.5 rounded-xl text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 cursor-pointer">確定刪除</button>
       </div>
+    </div>
+  </div>
+
+  <!-- 照片放大預覽 Lightbox -->
+  <div id="photoLightbox" class="dc-modal hidden" role="dialog" aria-modal="true" aria-label="穿搭照放大預覽">
+    <div class="dc-modal-backdrop" data-close-modal="photoLightbox"></div>
+    <div class="relative z-10 max-w-2xl w-full p-2 flex flex-col items-center gap-2">
+      <img id="lightboxImg" src="" alt="穿搭照放大" class="max-h-[82vh] w-auto rounded-2xl shadow-2xl bg-white" />
+      <button id="closeLightboxBtn" type="button" class="px-4 py-1.5 rounded-full text-xs font-bold bg-white/95 text-slate-800 shadow-md cursor-pointer">關閉預覽</button>
     </div>
   </div>
 
