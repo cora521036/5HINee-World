@@ -88,7 +88,6 @@
     detailPhaseList: document.getElementById('detailPhaseList'),
     detailPriorityList: document.getElementById('detailPriorityList'),
     detailMetaRow: document.getElementById('detailMetaRow'),
-    detailNotesBox: document.getElementById('detailNotesBox'),
     detailManageVaultBtn: document.getElementById('detailManageVaultBtn'),
     detailVaultGrid: document.getElementById('detailVaultGrid'),
     resetChecksBtn: document.getElementById('resetChecksBtn'),
@@ -114,7 +113,6 @@
     evQty: document.getElementById('evQty'),
     evBudget: document.getElementById('evBudget'),
     evCompanions: document.getElementById('evCompanions'),
-    evNotes: document.getElementById('evNotes'),
     vaultModal: document.getElementById('vaultModal'),
     closeVaultModalBtn: document.getElementById('closeVaultModalBtn'),
     vaultManageList: document.getElementById('vaultManageList'),
@@ -546,13 +544,6 @@
     if (ev.companions) meta.push(`<span>👯 同行／幫搶：${escapeHtml(ev.companions)}</span>`);
     el.detailMetaRow.innerHTML = meta.join('');
 
-    if (ev.notes) {
-      el.detailNotesBox.textContent = ev.notes;
-      el.detailNotesBox.classList.remove('hidden');
-    } else {
-      el.detailNotesBox.classList.add('hidden');
-    }
-
     renderDetailVault();
     renderDetailChecks(ev);
   }
@@ -744,7 +735,6 @@
     el.evQty.value = ev.qty || '';
     el.evBudget.value = ev.budget || '';
     el.evCompanions.value = ev.companions || '';
-    el.evNotes.value = ev.notes || '';
     modalPhases = structuredClone(getEventPhases(ev));
     if (!modalPhases.length) {
       modalPhases = [{ id: 'ph-' + Date.now(), name: '一般公售', saleTime: '', endTime: '', code: '' }];
@@ -843,8 +833,7 @@
       priorities,
       qty: el.evQty.value.trim(),
       budget: el.evBudget.value.trim(),
-      companions: el.evCompanions.value.trim(),
-      notes: el.evNotes.value.trim()
+      companions: el.evCompanions.value.trim()
     };
     const editId = el.editEventId.value;
     if (editId) {
