@@ -9,7 +9,8 @@
     fanchant: 'fanchant.html',
     passport: 'passport.html',
     pilgrimage: 'pilgrimage.html',
-    checklist: 'checklist.html'
+    checklist: 'checklist.html',
+    phrases: 'phrases.html'
   };
 
   const PAGE_LABELS = {
@@ -22,7 +23,8 @@
     fanchant: '應援法',
     passport: '觀演護照',
     pilgrimage: '聖地巡遊',
-    checklist: '行前清單'
+    checklist: '行前清單',
+    phrases: '追星急救卡'
   };
 
   const frame = document.getElementById('moduleFrame');

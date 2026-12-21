@@ -1,0 +1,122 @@
+/* 🗣️ 韓／日文追星急救卡樣式 */
+* {
+  box-sizing: border-box;
+}
+
+.ph-hero {
+  background: linear-gradient(135deg, #c2f5e9 0%, #defaf3 55%, #f0fdf9 100%);
+}
+
+.ph-lang-btn {
+  padding: 0.35rem 0.8rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #475569;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.ph-lang-btn.active {
+  background: #0f766e;
+  color: #ffffff;
+  box-shadow: 0 1px 3px rgba(15, 118, 110, 0.28);
+}
+
+.ph-cat-btn {
+  flex-shrink: 0;
+  padding: 0.32rem 0.72rem;
+  border-radius: 9999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #334155;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.ph-cat-btn:hover {
+  background: #f0fdfa;
+  color: #0f766e;
+  border-color: #99f6e4;
+}
+
+.ph-cat-btn.active {
+  background: #0f766e;
+  color: #ffffff;
+  border-color: #0f766e;
+}
+
+.ph-scroll-hide {
+  scrollbar-width: none;
+}
+
+.ph-scroll-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.ph-card {
+  background: #ffffff;
+  border: 1px solid #d5eee8;
+  border-radius: 1.25rem;
+  padding: 0.9rem 1rem;
+  box-shadow: 0 2px 10px rgba(13, 92, 80, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+
+.ph-card:hover {
+  border-color: #5eead4;
+}
+
+.ph-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem;
+}
+
+.ph-modal.hidden {
+  display: none;
+}
+
+.ph-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+.ph-big-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 42rem;
+  min-height: 55vh;
+  max-height: 88vh;
+  background: #ffffff;
+  border-radius: 1.75rem;
+  padding: 1.25rem 1.4rem;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.3);
+  display: flex;
+  flex-direction: column;
+}
+
+.ph-toast {
+  padding: 0.45rem 0.9rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: #0f766e;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22);
+}
