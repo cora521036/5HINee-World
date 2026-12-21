@@ -83,7 +83,7 @@
 
       <div id="emptyEventsState" class="hidden bg-white/80 rounded-2xl border border-dashed border-teal-300 p-8 text-center">
         <p class="text-sm font-bold text-slate-700">目前還沒有搶票場次</p>
-        <p class="text-xs text-slate-500 mt-1 mb-4">點擊「新增場次」填入開搶時間、售票網站與志願序，開搶當天點進去就能一鍵開搶與複製！</p>
+        <p class="text-xs text-slate-500 mt-1 mb-4">點擊「新增場次」填入會員優先購、合作優先購與公售時間，開搶當天點進去就能一鍵開搶與複製！</p>
         <button id="emptyAddEventBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white bg-teal-600 hover:bg-teal-700 cursor-pointer">
           <i data-lucide="plus" class="w-4 h-4"></i>
           <span>新增第一個場次</span>
@@ -129,10 +129,14 @@
         </select>
       </div>
 
+      <!-- 多波次切換膠囊 -->
+      <div id="detailPhaseTabs" class="flex flex-wrap items-center gap-1.5"></div>
+
       <div class="bg-white/15 rounded-xl px-4 py-3 text-center backdrop-blur-xs">
         <div id="detailCountdownLabel" class="text-[11px] font-semibold text-white/85">距離開搶倒數</div>
         <div id="detailCountdownTimer" class="text-3xl sm:text-4xl font-black tracking-wide tabular-nums mt-0.5">--:--:--</div>
         <div id="detailSaleTimeText" class="text-[11px] font-medium text-white/90 mt-1"></div>
+        <div id="detailPhaseNoteText" class="hidden text-[11px] font-semibold text-amber-200 mt-1"></div>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
@@ -145,6 +149,15 @@
           <span>複製網址</span>
         </button>
       </div>
+    </section>
+
+    <!-- 售票波次時間表 -->
+    <section id="detailPhasesCard" class="tk-card p-4 space-y-2.5">
+      <h3 class="text-sm font-extrabold text-slate-800 flex items-center gap-1.5">
+        <span>🗓️</span>
+        <span>售票波次一覽</span>
+      </h3>
+      <div id="detailPhaseList" class="space-y-1.5"></div>
     </section>
 
     <!-- 志願序與場次備忘 -->
@@ -225,20 +238,26 @@
             <select id="evPlatform" class="w-full px-2.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500"></select>
           </div>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <div class="min-w-0">
-            <label for="evSaleTime" class="block text-xs font-bold text-slate-700 mb-1">開搶時間（填台灣時間 TST）</label>
-            <input id="evSaleTime" type="datetime-local" class="tk-input-date px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500" />
-          </div>
-          <div class="min-w-0">
-            <label for="evStatus" class="block text-xs font-bold text-slate-700 mb-1">狀態</label>
-            <select id="evStatus" class="w-full h-[40px] px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+
+        <!-- 售票波次編輯區 -->
+        <div class="bg-teal-50/55 border border-teal-200/80 rounded-xl p-3 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <label class="text-xs font-extrabold text-teal-950">🗓️ 售票波次（填台灣時間 TST）</label>
+            <select id="evStatus" aria-label="狀態" class="px-2 py-1 bg-white border border-teal-200 rounded-lg text-xs font-bold text-teal-900">
               <option value="upcoming">⏳ 即將開搶</option>
               <option value="won">🎉 已搶到</option>
               <option value="ended">📁 已結束</option>
             </select>
           </div>
+          <div id="evPhasesContainer" class="space-y-2"></div>
+          <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+            <button type="button" data-add-phase="會員優先購" data-add-phase-note="Weverse 登記驗證" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-teal-800 border border-teal-200 hover:bg-teal-100 cursor-pointer">＋ 會員優先購</button>
+            <button type="button" data-add-phase="合作／聯名優先" data-add-phase-note="例：遠傳／卡友優先購" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-amber-800 border border-amber-200 hover:bg-amber-50 cursor-pointer">＋ 合作優先購</button>
+            <button type="button" data-add-phase="一般公售" data-add-phase-note="" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 cursor-pointer">＋ 一般公售</button>
+            <button type="button" data-add-phase="" data-add-phase-note="" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-slate-700 border border-dashed border-slate-300 hover:bg-slate-100 cursor-pointer">＋ 自訂波次</button>
+          </div>
         </div>
+
         <div>
           <label for="evUrl" class="block text-xs font-bold text-slate-700 mb-1">專屬搶票網址（選填，留空則連到平台首頁）</label>
           <input id="evUrl" type="text" placeholder="https://..." class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500" />

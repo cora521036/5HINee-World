@@ -48,6 +48,8 @@
   let vault = loadJson(VAULT_KEY, DEFAULT_VAULT);
   let currentView = 'cover';
   let activeEventId = '';
+  let activePhaseId = '';
+  let modalPhases = [];
   let statusFilter = 'all';
   let pendingConfirmAction = null;
   let countdownTimer = null;
@@ -74,11 +76,15 @@
     detailPlatformBadge: document.getElementById('detailPlatformBadge'),
     detailEventTitle: document.getElementById('detailEventTitle'),
     detailStatusSelect: document.getElementById('detailStatusSelect'),
+    detailPhaseTabs: document.getElementById('detailPhaseTabs'),
     detailCountdownLabel: document.getElementById('detailCountdownLabel'),
     detailCountdownTimer: document.getElementById('detailCountdownTimer'),
     detailSaleTimeText: document.getElementById('detailSaleTimeText'),
+    detailPhaseNoteText: document.getElementById('detailPhaseNoteText'),
     detailLaunchBtn: document.getElementById('detailLaunchBtn'),
     detailCopyUrlBtn: document.getElementById('detailCopyUrlBtn'),
+    detailPhasesCard: document.getElementById('detailPhasesCard'),
+    detailPhaseList: document.getElementById('detailPhaseList'),
     detailPriorityList: document.getElementById('detailPriorityList'),
     detailMetaRow: document.getElementById('detailMetaRow'),
     detailNotesBox: document.getElementById('detailNotesBox'),
@@ -96,8 +102,8 @@
     evMember: document.getElementById('evMember'),
     evRegion: document.getElementById('evRegion'),
     evPlatform: document.getElementById('evPlatform'),
-    evSaleTime: document.getElementById('evSaleTime'),
     evStatus: document.getElementById('evStatus'),
+    evPhasesContainer: document.getElementById('evPhasesContainer'),
     evUrl: document.getElementById('evUrl'),
     evPriorities: document.getElementById('evPriorities'),
     evQty: document.getElementById('evQty'),
@@ -164,6 +170,36 @@
 
   function getPlatformById(id) {
     return platforms.find(p => p.id === id) || null;
+  }
+
+  // 向下相容：舊資料沒有 phases 時自動轉成單一波次
+  function getEventPhases(ev) {
+    if (!ev) return [];
+    if (Array.isArray(ev.phases) && ev.phases.length > 0) return ev.phases;
+    if (ev.saleTime) {
+      return [{ id: 'ph-legacy', name: '一般公售', saleTime: ev.saleTime, note: '' }];
+    }
+    return [];
+  }
+
+  // 找出下一場即將開搶的波次（若都已過則回傳最後一波）
+  function getNextPhase(ev) {
+    const phases = getEventPhases(ev);
+    if (!phases.length) return null;
+    const now = Date.now();
+    const timedFuture = phases
+      .filter(p => p.saleTime && !Number.isNaN(new Date(p.saleTime).getTime()) && new Date(p.saleTime).getTime() > now)
+      .sort((a, b) => new Date(a.saleTime).getTime() - new Date(b.saleTime).getTime());
+    if (timedFuture.length > 0) return timedFuture[0];
+    const timedAny = phases
+      .filter(p => p.saleTime && !Number.isNaN(new Date(p.saleTime).getTime()))
+      .sort((a, b) => new Date(a.saleTime).getTime() - new Date(b.saleTime).getTime());
+    return timedAny.length > 0 ? timedAny[timedAny.length - 1] : phases[0];
+  }
+
+  function getNextSaleTimeValue(ev) {
+    const p = getNextPhase(ev);
+    return p && p.saleTime ? p.saleTime : '';
   }
 
   function showToast(msg, type = 'success') {
@@ -260,13 +296,14 @@
   function renderCover() {
     const upcomingEvents = events
       .filter(e => e.status === 'upcoming')
-      .sort((a, b) => (a.saleTime || '9999').localeCompare(b.saleTime || '9999'));
+      .sort((a, b) => (getNextSaleTimeValue(a) || '9999').localeCompare(getNextSaleTimeValue(b) || '9999'));
     el.coverUpcomingCount.textContent = upcomingEvents.length;
 
-    const nextTimed = upcomingEvents.find(e => e.saleTime);
+    const nextTimed = upcomingEvents.find(e => getNextSaleTimeValue(e));
     if (nextTimed) {
-      const cd = formatCountdown(nextTimed.saleTime);
-      el.coverNearestBadge.textContent = `最近：${nextTimed.title.slice(0, 12)}${nextTimed.title.length > 12 ? '…' : ''} · ${cd.short}`;
+      const np = getNextPhase(nextTimed);
+      const cd = formatCountdown(np.saleTime);
+      el.coverNearestBadge.textContent = `最近：${np.name} · ${cd.short}`;
     } else {
       el.coverNearestBadge.textContent = upcomingEvents.length ? '點場次卡片進入面板' : '尚無倒數場次';
     }
@@ -279,7 +316,7 @@
       .sort((a, b) => {
         if (a.status === 'upcoming' && b.status !== 'upcoming') return -1;
         if (a.status !== 'upcoming' && b.status === 'upcoming') return 1;
-        return (a.saleTime || '9999').localeCompare(b.saleTime || '9999');
+        return (getNextSaleTimeValue(a) || '9999').localeCompare(getNextSaleTimeValue(b) || '9999');
       });
 
     if (!filtered.length) {
@@ -291,13 +328,22 @@
     el.emptyEventsState.classList.add('hidden');
     el.eventGrid.innerHTML = filtered.map(ev => {
       const plat = getPlatformById(ev.platformId);
-      const cd = ev.status === 'upcoming' ? formatCountdown(ev.saleTime) : null;
+      const phases = getEventPhases(ev);
+      const nextPhase = getNextPhase(ev);
+      const cd = ev.status === 'upcoming' && nextPhase ? formatCountdown(nextPhase.saleTime) : null;
       let statusBadge = '';
       if (ev.status === 'won') statusBadge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700">🎉 已搶到</span>`;
       else if (ev.status === 'ended') statusBadge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 text-slate-600">已結束</span>`;
-      else statusBadge = `<span data-card-cd="${escapeHtml(ev.id)}" class="px-2 py-0.5 rounded-full text-[11px] font-bold ${cd.passed ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800'}">${cd.short}</span>`;
+      else if (cd) statusBadge = `<span data-card-cd="${escapeHtml(ev.id)}" class="px-2 py-0.5 rounded-full text-[11px] font-bold ${cd.passed ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800'}">${escapeHtml(nextPhase.name)} · ${cd.short}</span>`;
+      else statusBadge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">未設時間</span>`;
 
-      const targetTimeText = ev.saleTime ? formatDisplayTime(ev.saleTime, ev.region) : '尚未設定開搶時間';
+      const targetTimeText = nextPhase && nextPhase.saleTime
+        ? `${nextPhase.name}：${formatDisplayTime(nextPhase.saleTime, ev.region)}`
+        : '尚未設定開搶時間';
+      const waveCountBadge = phases.length > 1
+        ? `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-teal-50 text-teal-700 border border-teal-200 shrink-0">共 ${phases.length} 波</span>`
+        : '';
+
       return `
         <div data-open-event="${escapeHtml(ev.id)}" role="button" tabindex="0" class="tk-card p-4 cursor-pointer flex flex-col justify-between gap-2.5">
           <div class="space-y-1.5">
@@ -312,7 +358,10 @@
             <p class="text-xs text-slate-500">${escapeHtml(targetTimeText)}</p>
           </div>
           <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs">
-            <span class="font-bold text-teal-700 truncate">${plat ? escapeHtml(plat.name) : '自訂售票'}</span>
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="font-bold text-teal-700 truncate">${plat ? escapeHtml(plat.name) : '自訂售票'}</span>
+              ${waveCountBadge}
+            </div>
             <span class="font-bold text-teal-600 shrink-0">進入搶票 →</span>
           </div>
         </div>
@@ -325,6 +374,12 @@
     if (!ev) { currentView = 'cover'; render(); return; }
     const plat = getPlatformById(ev.platformId);
     const launchUrl = normalizeUrl(ev.url || (plat ? plat.url : ''));
+    const phases = getEventPhases(ev);
+
+    if (!activePhaseId || !phases.some(p => p.id === activePhaseId)) {
+      const next = getNextPhase(ev);
+      activePhaseId = next ? next.id : '';
+    }
 
     el.detailMemberBadge.textContent = `${getMemberEmoji(ev.member)} ${ev.member || 'SHINee'}`;
     el.detailRegionBadge.textContent = `${REGION_EMOJI[ev.region] || '🌍'} ${ev.region || '台灣'}`;
@@ -336,7 +391,43 @@
     if (ev.status === 'won') el.detailCountdownCard.classList.add('done');
     else if (ev.status === 'ended') el.detailCountdownCard.classList.add('ended');
 
+    // 波次切換膠囊
+    if (phases.length > 0) {
+      el.detailPhaseTabs.innerHTML = phases.map(p => {
+        const isActive = p.id === activePhaseId;
+        return `<button type="button" data-select-phase="${escapeHtml(p.id)}" class="px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer ${isActive ? 'bg-white text-teal-800 shadow-sm' : 'bg-white/20 text-white hover:bg-white/30'}">${escapeHtml(p.name || '未命名波次')}</button>`;
+      }).join('');
+      el.detailPhaseTabs.classList.remove('hidden');
+    } else {
+      el.detailPhaseTabs.innerHTML = '';
+      el.detailPhaseTabs.classList.add('hidden');
+    }
+
     updateDetailCountdownText(ev);
+
+    // 售票波次時間表
+    if (phases.length > 0) {
+      el.detailPhasesCard.classList.remove('hidden');
+      el.detailPhaseList.innerHTML = phases.map(p => {
+        const isSel = p.id === activePhaseId;
+        const cd = p.saleTime ? formatCountdown(p.saleTime) : null;
+        return `
+          <button type="button" data-select-phase="${escapeHtml(p.id)}" class="w-full text-left flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border transition-all cursor-pointer ${isSel ? 'bg-teal-50 border-teal-400' : 'bg-slate-50 border-slate-200 hover:border-teal-200'}">
+            <div class="min-w-0 flex-1">
+              <div class="text-xs sm:text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
+                <span>${escapeHtml(p.name || '售票波次')}</span>
+                ${isSel ? `<span class="text-[10px] px-1.5 py-0.5 rounded-md bg-teal-600 text-white">倒數中</span>` : ''}
+              </div>
+              <div class="text-[11px] text-slate-600 mt-0.5">${p.saleTime ? escapeHtml(formatDisplayTime(p.saleTime, ev.region)) : '未設定開搶時間'}</div>
+              ${p.note ? `<div class="text-[11px] text-amber-700 font-semibold mt-0.5">備註：${escapeHtml(p.note)}</div>` : ''}
+            </div>
+            <span class="text-[11px] font-bold shrink-0 ${cd && cd.passed ? 'text-rose-600' : 'text-teal-700'}">${cd ? cd.short : '—'}</span>
+          </button>
+        `;
+      }).join('');
+    } else {
+      el.detailPhasesCard.classList.add('hidden');
+    }
 
     el.detailLaunchBtn.href = launchUrl || '#';
     el.detailLaunchBtn.classList.toggle('opacity-50', !launchUrl);
@@ -370,22 +461,36 @@
 
   function updateDetailCountdownText(ev) {
     if (!ev) return;
+    const phases = getEventPhases(ev);
+    const curPhase = phases.find(p => p.id === activePhaseId) || getNextPhase(ev);
+    const pName = curPhase && curPhase.name ? curPhase.name : '開搶';
+    const pTime = curPhase && curPhase.saleTime ? curPhase.saleTime : '';
+
     if (ev.status === 'won') {
       el.detailCountdownLabel.textContent = '搶票結果';
       el.detailCountdownTimer.textContent = '🎉 恭喜搶到票！';
-      el.detailSaleTimeText.textContent = ev.saleTime ? formatDisplayTime(ev.saleTime, ev.region) : '';
+      el.detailSaleTimeText.textContent = pTime ? `${pName}：${formatDisplayTime(pTime, ev.region)}` : '';
+      el.detailPhaseNoteText.classList.add('hidden');
       return;
     }
     if (ev.status === 'ended') {
       el.detailCountdownLabel.textContent = '場次狀態';
       el.detailCountdownTimer.textContent = '已結束';
-      el.detailSaleTimeText.textContent = ev.saleTime ? formatDisplayTime(ev.saleTime, ev.region) : '';
+      el.detailSaleTimeText.textContent = pTime ? `${pName}：${formatDisplayTime(pTime, ev.region)}` : '';
+      el.detailPhaseNoteText.classList.add('hidden');
       return;
     }
-    const cd = formatCountdown(ev.saleTime);
-    el.detailCountdownLabel.textContent = cd.passed ? '開搶狀態' : '距離開搶倒數';
+    const cd = formatCountdown(pTime);
+    el.detailCountdownLabel.textContent = cd.passed ? `${pName} 狀態` : `距離「${pName}」倒數`;
     el.detailCountdownTimer.textContent = cd.text;
-    el.detailSaleTimeText.textContent = ev.saleTime ? formatDisplayTime(ev.saleTime, ev.region) : '點右上角「編輯」補上開搶時間';
+    el.detailSaleTimeText.textContent = pTime ? formatDisplayTime(pTime, ev.region) : '點右上角「編輯」補上開搶時間';
+
+    if (curPhase && curPhase.note) {
+      el.detailPhaseNoteText.textContent = `⚠️ ${curPhase.note}`;
+      el.detailPhaseNoteText.classList.remove('hidden');
+    } else {
+      el.detailPhaseNoteText.classList.add('hidden');
+    }
   }
 
   function renderDetailVault() {
@@ -416,6 +521,24 @@
         </label>
       `;
     }).join('');
+  }
+
+  function renderModalPhases() {
+    el.evPhasesContainer.innerHTML = modalPhases.map((p, idx) => `
+      <div class="bg-white border border-teal-200/80 rounded-xl p-2.5 space-y-2">
+        <div class="flex items-center gap-2">
+          <input type="text" data-ph-idx="${idx}" data-ph-field="name" value="${escapeHtml(p.name)}" placeholder="波次名稱（例：遠傳優先購）" class="flex-1 min-w-0 px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-1 focus:ring-teal-500" />
+          <button type="button" data-ph-del="${idx}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 shrink-0 cursor-pointer" title="刪除此波次">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <input type="datetime-local" data-ph-idx="${idx}" data-ph-field="saleTime" value="${escapeHtml(p.saleTime)}" class="tk-input-date px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-teal-500" />
+          <input type="text" data-ph-idx="${idx}" data-ph-field="note" value="${escapeHtml(p.note)}" placeholder="備註（例：遠傳幣序號）" class="w-full h-[40px] px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-teal-500" />
+        </div>
+      </div>
+    `).join('');
+    if (window.lucide) lucide.createIcons();
   }
 
   function renderVaultManageList() {
@@ -454,18 +577,22 @@
       } else {
         const upcomingEvents = events
           .filter(e => e.status === 'upcoming')
-          .sort((a, b) => (a.saleTime || '9999').localeCompare(b.saleTime || '9999'));
-        const nextTimed = upcomingEvents.find(e => e.saleTime);
+          .sort((a, b) => (getNextSaleTimeValue(a) || '9999').localeCompare(getNextSaleTimeValue(b) || '9999'));
+        const nextTimed = upcomingEvents.find(e => getNextSaleTimeValue(e));
         if (nextTimed) {
-          const cd = formatCountdown(nextTimed.saleTime);
-          el.coverNearestBadge.textContent = `最近：${nextTimed.title.slice(0, 12)}${nextTimed.title.length > 12 ? '…' : ''} · ${cd.short}`;
+          const np = getNextPhase(nextTimed);
+          const cd = formatCountdown(np.saleTime);
+          el.coverNearestBadge.textContent = `最近：${np.name} · ${cd.short}`;
         }
         document.querySelectorAll('[data-card-cd]').forEach(node => {
           const ev = events.find(e => e.id === node.dataset.cardCd);
           if (ev && ev.status === 'upcoming') {
-            const cd = formatCountdown(ev.saleTime);
-            node.textContent = cd.short;
-            node.className = `px-2 py-0.5 rounded-full text-[11px] font-bold ${cd.passed ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800'}`;
+            const np = getNextPhase(ev);
+            if (np) {
+              const cd = formatCountdown(np.saleTime);
+              node.textContent = `${np.name} · ${cd.short}`;
+              node.className = `px-2 py-0.5 rounded-full text-[11px] font-bold ${cd.passed ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800'}`;
+            }
           }
         });
       }
@@ -480,6 +607,11 @@
     el.evMember.value = 'SHINee';
     el.evRegion.value = '台灣';
     el.evStatus.value = 'upcoming';
+    modalPhases = [
+      { id: 'ph-' + Date.now() + '-1', name: '會員優先購', saleTime: '', note: '' },
+      { id: 'ph-' + Date.now() + '-2', name: '一般公售', saleTime: '', note: '' }
+    ];
+    renderModalPhases();
     el.eventModal.classList.remove('hidden');
   }
 
@@ -491,7 +623,6 @@
     el.evMember.value = ev.member || 'SHINee';
     el.evRegion.value = ev.region || '台灣';
     el.evPlatform.value = ev.platformId || (platforms[0] ? platforms[0].id : '');
-    el.evSaleTime.value = ev.saleTime || '';
     el.evStatus.value = ev.status || 'upcoming';
     el.evUrl.value = ev.url || '';
     el.evPriorities.value = (ev.priorities || []).join(', ');
@@ -499,6 +630,11 @@
     el.evBudget.value = ev.budget || '';
     el.evCompanions.value = ev.companions || '';
     el.evNotes.value = ev.notes || '';
+    modalPhases = structuredClone(getEventPhases(ev));
+    if (!modalPhases.length) {
+      modalPhases = [{ id: 'ph-' + Date.now(), name: '一般公售', saleTime: '', note: '' }];
+    }
+    renderModalPhases();
     el.eventModal.classList.remove('hidden');
   }
 
@@ -508,6 +644,34 @@
     pendingConfirmAction = onConfirm;
     el.confirmModal.classList.remove('hidden');
   }
+
+  // Modal phase editor events
+  el.evPhasesContainer.addEventListener('input', e => {
+    const inp = e.target.closest('[data-ph-idx]');
+    if (!inp) return;
+    const idx = Number(inp.dataset.phIdx);
+    const field = inp.dataset.phField;
+    if (modalPhases[idx]) modalPhases[idx][field] = inp.value;
+  });
+
+  el.evPhasesContainer.addEventListener('click', e => {
+    const del = e.target.closest('[data-ph-del]');
+    if (!del) return;
+    modalPhases.splice(Number(del.dataset.phDel), 1);
+    renderModalPhases();
+  });
+
+  document.querySelectorAll('[data-add-phase]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      modalPhases.push({
+        id: 'ph-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+        name: btn.dataset.addPhase || '',
+        saleTime: '',
+        note: ''
+      });
+      renderModalPhases();
+    });
+  });
 
   // Events binding
   el.addEventBtn.addEventListener('click', openAddEventModal);
@@ -523,13 +687,24 @@
       .split(/[,，\n]/)
       .map(s => s.trim())
       .filter(Boolean);
+
+    const cleanedPhases = modalPhases
+      .map(p => ({
+        id: p.id || ('ph-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5)),
+        name: (p.name || '').trim(),
+        saleTime: p.saleTime || '',
+        note: (p.note || '').trim()
+      }))
+      .filter(p => p.name || p.saleTime || p.note);
+
     const payload = {
       title,
       member: el.evMember.value,
       region: el.evRegion.value,
       platformId: el.evPlatform.value,
-      saleTime: el.evSaleTime.value || '',
       status: el.evStatus.value || 'upcoming',
+      phases: cleanedPhases,
+      saleTime: cleanedPhases.find(p => p.saleTime)?.saleTime || '',
       url: normalizeUrl(el.evUrl.value),
       priorities,
       qty: el.evQty.value.trim(),
@@ -542,12 +717,14 @@
       const idx = events.findIndex(x => x.id === editId);
       if (idx !== -1) {
         events[idx] = { ...events[idx], ...payload };
+        activePhaseId = '';
         showToast('已更新搶票場次');
       }
     } else {
       const newId = 'tk-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5);
       events.unshift({ id: newId, ...payload, checks: {} });
       activeEventId = newId;
+      activePhaseId = '';
       currentView = 'detail';
       showToast('已新增搶票場次');
     }
@@ -567,6 +744,7 @@
     const card = e.target.closest('[data-open-event]');
     if (!card) return;
     activeEventId = card.dataset.openEvent;
+    activePhaseId = '';
     currentView = 'detail';
     render();
   });
@@ -587,6 +765,7 @@
     openConfirm('確定要刪除這個場次嗎？', `即將刪除「${ev.title}」的搶票面板紀錄。`, () => {
       events = events.filter(x => x.id !== ev.id);
       activeEventId = '';
+      activePhaseId = '';
       currentView = 'cover';
       saveEvents();
       render();
@@ -611,6 +790,12 @@
   });
 
   el.detailView.addEventListener('click', e => {
+    const phaseBtn = e.target.closest('[data-select-phase]');
+    if (phaseBtn) {
+      activePhaseId = phaseBtn.dataset.selectPhase;
+      renderDetail();
+      return;
+    }
     const copyBtn = e.target.closest('[data-copy-val]');
     if (copyBtn) {
       copyText(copyBtn.dataset.copyVal, copyBtn.dataset.copyLabel);
