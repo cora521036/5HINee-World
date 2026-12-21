@@ -192,7 +192,7 @@
     if (!ev) return [];
     if (Array.isArray(ev.phases) && ev.phases.length > 0) return ev.phases;
     if (ev.saleTime) {
-      return [{ id: 'ph-legacy', name: '一般公售', saleTime: ev.saleTime, note: '' }];
+      return [{ id: 'ph-legacy', name: '一般公售', saleTime: ev.saleTime, endTime: ev.endTime || '', note: '' }];
     }
     return [];
   }
@@ -201,6 +201,15 @@
     const phases = getEventPhases(ev);
     if (!phases.length) return null;
     const now = Date.now();
+    const ongoing = phases
+      .filter(p => {
+        if (!p.saleTime || !p.endTime) return false;
+        const s = new Date(p.saleTime).getTime();
+        const e = new Date(p.endTime).getTime();
+        return !Number.isNaN(s) && !Number.isNaN(e) && s <= now && now <= e;
+      })
+      .sort((a, b) => new Date(a.endTime).getTime() - new Date(b.endTime).getTime());
+    if (ongoing.length > 0) return ongoing[0];
     const timedFuture = phases
       .filter(p => p.saleTime && !Number.isNaN(new Date(p.saleTime).getTime()) && new Date(p.saleTime).getTime() > now)
       .sort((a, b) => new Date(a.saleTime).getTime() - new Date(b.saleTime).getTime());
@@ -260,16 +269,62 @@
     return { text, short, passed: false };
   }
 
-  function formatDisplayTime(iso, region) {
-    if (!iso) return '尚未設定開搶時間';
-    const d = new Date(iso);
-    if (Number.isNaN(d.getTime())) return iso;
-    const tw = d.toLocaleString('zh-TW', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Taipei' });
+  function formatPartsInTz(date, timeZone) {
+    const parts = new Intl.DateTimeFormat('en-GB', {
+      year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', hour12: false, timeZone
+    }).formatToParts(date);
+    const map = {};
+    parts.forEach(p => { map[p.type] = p.value; });
+    if (map.hour === '24') map.hour = '00';
+    return { date: `${map.year}/${map.month}/${map.day}`, md: `${map.month}/${map.day}`, time: `${map.hour}:${map.minute}` };
+  }
+
+  function formatRangeInTz(startDate, endDate, timeZone, fullDate = true) {
+    const s = formatPartsInTz(startDate, timeZone);
+    const startStr = fullDate ? `${s.date} ${s.time}` : `${s.md} ${s.time}`;
+    if (!endDate || Number.isNaN(endDate.getTime())) return startStr;
+    const e = formatPartsInTz(endDate, timeZone);
+    if (s.date === e.date) return `${startStr}~${e.time}`;
+    const endStr = fullDate ? `${e.date} ${e.time}` : `${e.md} ${e.time}`;
+    return `${startStr}~${endStr}`;
+  }
+
+  function formatCountdownRange(startIso, endIso) {
+    if (!startIso) return { text: '未設定時間', short: '未設時間', passed: false, active: false };
+    const start = new Date(startIso).getTime();
+    if (Number.isNaN(start)) return { text: '時間格式錯誤', short: '格式錯誤', passed: false, active: false };
+    const now = Date.now();
+    const end = endIso ? new Date(endIso).getTime() : NaN;
+    if (now < start) {
+      const cd = formatCountdown(startIso);
+      return { ...cd, active: false };
+    }
+    if (!Number.isNaN(end) && now <= end) {
+      const cdEnd = formatCountdown(endIso);
+      return { text: `剩 ${cdEnd.text} 截止`, short: '販售中', passed: false, active: true };
+    }
+    if (!Number.isNaN(end) && now > end) {
+      return { text: '已截止', short: '已截止', passed: true, active: false };
+    }
+    return { text: '已開搶！衝啊', short: '已開搶', passed: true, active: false };
+  }
+
+  function formatDisplayRange(startIso, endIso, region) {
+    if (!startIso) return '尚未設定開搶時間';
+    const sd = new Date(startIso);
+    if (Number.isNaN(sd.getTime())) return startIso;
+    const ed = endIso ? new Date(endIso) : null;
+    const tw = formatRangeInTz(sd, ed, 'Asia/Taipei', true);
     if (region === '韓國') {
-      const kr = d.toLocaleString('zh-TW', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Seoul' });
+      const kr = formatRangeInTz(sd, ed, 'Asia/Seoul', false);
       return `台灣 ${tw} ｜ 韓國 ${kr} (KST)`;
     }
-    return `台灣時間 ${tw}`;
+    return tw;
+  }
+
+  function formatDisplayTime(iso, region) {
+    return formatDisplayRange(iso, '', region);
   }
 
   function getActiveEvent() {
@@ -319,7 +374,7 @@
     const nextTimed = upcomingEvents.find(e => getNextSaleTimeValue(e));
     if (nextTimed) {
       const np = getNextPhase(nextTimed);
-      const cd = formatCountdown(np.saleTime);
+      const cd = formatCountdownRange(np.saleTime, np.endTime);
       el.coverNearestBadge.textContent = `最近：${np.name} · ${cd.short}`;
     } else {
       el.coverNearestBadge.textContent = upcomingEvents.length ? '點場次卡片進入面板' : '尚無倒數場次';
@@ -347,7 +402,7 @@
       const plat = getPlatformById(ev.platformId);
       const phases = getEventPhases(ev);
       const nextPhase = getNextPhase(ev);
-      const cd = ev.status === 'upcoming' && nextPhase ? formatCountdown(nextPhase.saleTime) : null;
+      const cd = ev.status === 'upcoming' && nextPhase ? formatCountdownRange(nextPhase.saleTime, nextPhase.endTime) : null;
       let statusBadge = '';
       if (ev.status === 'won') statusBadge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700">🎉 已搶到</span>`;
       else if (ev.status === 'ended') statusBadge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 text-slate-600">已結束</span>`;
@@ -452,7 +507,7 @@
       el.detailPhasesCard.classList.remove('hidden');
       el.detailPhaseList.innerHTML = phases.map(p => {
         const isSel = p.id === activePhaseId;
-        const cd = p.saleTime ? formatCountdown(p.saleTime) : null;
+        const cd = p.saleTime ? formatCountdownRange(p.saleTime, p.endTime) : null;
         return `
           <button type="button" data-select-phase="${escapeHtml(p.id)}" class="w-full text-left flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border transition-all cursor-pointer ${isSel ? 'bg-teal-50 border-teal-400' : 'bg-slate-50 border-slate-200 hover:border-teal-200'}">
             <div class="min-w-0 flex-1">
@@ -460,7 +515,7 @@
                 <span>${escapeHtml(p.name || '售票波次')}</span>
                 ${isSel ? `<span class="text-[10px] px-1.5 py-0.5 rounded-md bg-teal-600 text-white">倒數中</span>` : ''}
               </div>
-              <div class="text-[11px] text-slate-600 mt-0.5">${p.saleTime ? escapeHtml(formatDisplayTime(p.saleTime, ev.region)) : '未設定開搶時間'}</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">${p.saleTime ? escapeHtml(formatDisplayRange(p.saleTime, p.endTime, ev.region)) : '未設定開搶時間'}</div>
               ${p.note ? `<div class="text-[11px] text-amber-700 font-semibold mt-0.5">備註：${escapeHtml(p.note)}</div>` : ''}
             </div>
             <span class="text-[11px] font-bold shrink-0 ${cd && cd.passed ? 'text-rose-600' : 'text-teal-700'}">${cd ? cd.short : '—'}</span>
@@ -507,25 +562,26 @@
     const curPhase = phases.find(p => p.id === activePhaseId) || getNextPhase(ev);
     const pName = curPhase && curPhase.name ? curPhase.name : '開搶';
     const pTime = curPhase && curPhase.saleTime ? curPhase.saleTime : '';
+    const pEnd = curPhase && curPhase.endTime ? curPhase.endTime : '';
 
     if (ev.status === 'won') {
       el.detailCountdownLabel.textContent = '搶票結果';
       el.detailCountdownTimer.textContent = '🎉 恭喜搶到票！';
-      el.detailSaleTimeText.textContent = pTime ? `${pName}：${formatDisplayTime(pTime, ev.region)}` : '';
+      el.detailSaleTimeText.textContent = pTime ? `${pName}：${formatDisplayRange(pTime, pEnd, ev.region)}` : '';
       el.detailPhaseNoteText.classList.add('hidden');
       return;
     }
     if (ev.status === 'ended') {
       el.detailCountdownLabel.textContent = '場次狀態';
       el.detailCountdownTimer.textContent = '已結束';
-      el.detailSaleTimeText.textContent = pTime ? `${pName}：${formatDisplayTime(pTime, ev.region)}` : '';
+      el.detailSaleTimeText.textContent = pTime ? `${pName}：${formatDisplayRange(pTime, pEnd, ev.region)}` : '';
       el.detailPhaseNoteText.classList.add('hidden');
       return;
     }
-    const cd = formatCountdown(pTime);
-    el.detailCountdownLabel.textContent = cd.passed ? `${pName} 狀態` : `距離「${pName}」倒數`;
+    const cd = formatCountdownRange(pTime, pEnd);
+    el.detailCountdownLabel.textContent = cd.active ? `「${pName}」進行中` : cd.passed ? `${pName} 狀態` : `距離「${pName}」倒數`;
     el.detailCountdownTimer.textContent = cd.text;
-    el.detailSaleTimeText.textContent = pTime ? formatDisplayTime(pTime, ev.region) : '點右上角「編輯」補上開搶時間';
+    el.detailSaleTimeText.textContent = pTime ? formatDisplayRange(pTime, pEnd, ev.region) : '點右上角「編輯」補上開搶時間';
 
     if (curPhase && curPhase.note) {
       el.detailPhaseNoteText.textContent = `⚠️ ${curPhase.note}`;
@@ -575,9 +631,16 @@
           </button>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <input type="datetime-local" data-ph-idx="${idx}" data-ph-field="saleTime" value="${escapeHtml(p.saleTime)}" class="tk-input-date px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-teal-500" />
-          <input type="text" data-ph-idx="${idx}" data-ph-field="note" value="${escapeHtml(p.note)}" placeholder="備註（例：遠傳幣序號）" class="w-full h-[40px] px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-teal-500" />
+          <div class="min-w-0">
+            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">開始時間</label>
+            <input type="datetime-local" data-ph-idx="${idx}" data-ph-field="saleTime" value="${escapeHtml(p.saleTime)}" class="tk-input-date px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-teal-500" />
+          </div>
+          <div class="min-w-0">
+            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">結束時間（選填，可跨日）</label>
+            <input type="datetime-local" data-ph-idx="${idx}" data-ph-field="endTime" value="${escapeHtml(p.endTime || '')}" min="${escapeHtml(p.saleTime || '')}" class="tk-input-date px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-teal-500" />
+          </div>
         </div>
+        <input type="text" data-ph-idx="${idx}" data-ph-field="note" value="${escapeHtml(p.note)}" placeholder="備註（例：遠傳幣序號）" class="w-full h-[38px] px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-teal-500" />
       </div>
     `).join('');
     if (window.lucide) lucide.createIcons();
@@ -631,9 +694,9 @@
           if (ev && ev.status === 'upcoming') {
             const np = getNextPhase(ev);
             if (np) {
-              const cd = formatCountdown(np.saleTime);
+              const cd = formatCountdownRange(np.saleTime, np.endTime);
               node.textContent = `${np.name} · ${cd.short}`;
-              node.className = `px-2 py-0.5 rounded-full text-[11px] font-bold ${cd.passed ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800'}`;
+              node.className = `px-2 py-0.5 rounded-full text-[11px] font-bold ${cd.active ? 'bg-emerald-100 text-emerald-700' : cd.passed ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800'}`;
             }
           }
         });
@@ -654,8 +717,8 @@
     el.evAuthDone.checked = false;
     syncModalAuthUi();
     modalPhases = [
-      { id: 'ph-' + Date.now() + '-1', name: '會員優先購', saleTime: '', note: '' },
-      { id: 'ph-' + Date.now() + '-2', name: '一般公售', saleTime: '', note: '' }
+      { id: 'ph-' + Date.now() + '-1', name: '會員優先購', saleTime: '', endTime: '', note: '' },
+      { id: 'ph-' + Date.now() + '-2', name: '一般公售', saleTime: '', endTime: '', note: '' }
     ];
     renderModalPhases();
     el.eventModal.classList.remove('hidden');
@@ -682,7 +745,7 @@
     el.evNotes.value = ev.notes || '';
     modalPhases = structuredClone(getEventPhases(ev));
     if (!modalPhases.length) {
-      modalPhases = [{ id: 'ph-' + Date.now(), name: '一般公售', saleTime: '', note: '' }];
+      modalPhases = [{ id: 'ph-' + Date.now(), name: '一般公售', saleTime: '', endTime: '', note: '' }];
     }
     renderModalPhases();
     el.eventModal.classList.remove('hidden');
@@ -703,7 +766,18 @@
     if (!inp) return;
     const idx = Number(inp.dataset.phIdx);
     const field = inp.dataset.phField;
-    if (modalPhases[idx]) modalPhases[idx][field] = inp.value;
+    if (!modalPhases[idx]) return;
+    modalPhases[idx][field] = inp.value;
+    if (field === 'saleTime') {
+      const endInp = el.evPhasesContainer.querySelector(`[data-ph-idx="${idx}"][data-ph-field="endTime"]`);
+      if (endInp) {
+        endInp.min = inp.value || '';
+        if (endInp.value && inp.value && endInp.value < inp.value) {
+          endInp.value = '';
+          modalPhases[idx].endTime = '';
+        }
+      }
+    }
   });
 
   el.evPhasesContainer.addEventListener('click', e => {
@@ -719,6 +793,7 @@
         id: 'ph-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
         name: btn.dataset.addPhase || '',
         saleTime: '',
+        endTime: '',
         note: ''
       });
       renderModalPhases();
@@ -745,9 +820,10 @@
         id: p.id || ('ph-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5)),
         name: (p.name || '').trim(),
         saleTime: p.saleTime || '',
+        endTime: p.endTime || '',
         note: (p.note || '').trim()
       }))
-      .filter(p => p.name || p.saleTime || p.note);
+      .filter(p => p.name || p.saleTime || p.endTime || p.note);
 
     const needAuth = el.evNeedAuth.value === 'required';
     const payload = {
