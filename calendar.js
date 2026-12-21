@@ -5,7 +5,7 @@
   const USER_KEY = 'shinee_current_user';
   const CUSTOM_TAGS_KEY = 'shinee_cal_custom_tags_v1';
 
-  const calTypes = ['🎤 演唱會', '🎂 生日', '🎫 搶票', '📝 代購開團', '✈️ 韓國發貨', '🇹🇼 抵台', '💰 二補', '📦 到貨'];
+  const calTypes = ['🎤 演唱會', '🎪 拼盤', '🎂 生日', '🎫 搶票', '📝 代購開團', '✈️ 韓國發貨', '💰 二補下單', '📦 抵台／到貨'];
   const calStatuses = ['⏳ 未開始', '🔥 進行中', '✅ 已完成'];
 
   const PRESET_TAGS = [
@@ -15,9 +15,7 @@
     { name: '🐹 KEY', color: '#a855f7' },
     { name: '🐿️ 珉豪', color: '#f97316' },
     { name: '🐥 泰民', color: '#eab308' },
-    { name: '🎫 搶票／活動', color: '#ec4899' },
-    { name: '🛍️ 代購進度', color: '#6366f1' },
-    { name: '👤 個人行程', color: '#64748b' }
+    { name: '🛍️ 代購進度', color: '#6366f1' }
   ];
 
   const CUSTOM_COLORS = ['#e11d48', '#2563eb', '#059669', '#d97706', '#7c3aed', '#0891b2', '#db2777', '#4f46e5'];
