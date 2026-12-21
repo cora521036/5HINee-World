@@ -13,19 +13,21 @@
 </head>
 <body class="pb-16">
   <!-- ===== 第一層：場次總覽封面 ===== -->
-  <div id="coverView" class="max-w-4xl mx-auto px-4 pt-5 space-y-5">
-    <!-- 頂部 Hero Banner -->
-    <section class="tk-hero-card rounded-2xl p-5 shadow-sm">
-      <div class="flex flex-wrap items-start justify-between gap-3">
-        <div class="min-w-0 flex-1">
-          <h1 class="text-lg sm:text-xl font-extrabold text-teal-950 flex items-center gap-2">
-            <span>⚡</span>
-            <span>搶票面板</span>
-          </h1>
-          <p class="text-xs sm:text-sm text-teal-900/85 mt-1">
-            所有搶票個資與備忘<span class="font-bold">僅存本機不上雲端</span>，安全又即時
-          </p>
-          <div class="flex flex-wrap items-center gap-2 mt-3">
+  <div id="coverView" class="max-w-4xl mx-auto px-4 pt-4 space-y-4">
+    <!-- 頂部 Hero Banner（手機上下堆疊不擠壓） -->
+    <section class="tk-hero-card rounded-2xl p-4 sm:p-5 shadow-sm space-y-3.5">
+      <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+        <div class="min-w-0 flex-1 space-y-2">
+          <div>
+            <h1 class="text-lg sm:text-xl font-extrabold text-teal-950 flex items-center gap-1.5">
+              <span>⚡</span>
+              <span>搶票面板</span>
+            </h1>
+            <p class="text-xs sm:text-sm text-teal-900/85 mt-1">
+              個資與備忘<span class="font-bold">僅存本機不上雲端</span>，安全又即時
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
             <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-teal-700 text-white shadow-xs">
               即將開搶 <span id="coverUpcomingCount" class="mx-1">0</span> 場
             </span>
@@ -34,12 +36,12 @@
             </span>
           </div>
         </div>
-        <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <button id="openVaultBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold text-teal-900 bg-white/90 hover:bg-white border border-teal-200 shadow-xs cursor-pointer">
+        <div class="grid grid-cols-2 sm:flex sm:items-center gap-2 shrink-0">
+          <button id="openVaultBtn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:py-2 rounded-xl text-xs font-bold text-teal-900 bg-white/95 hover:bg-white border border-teal-200 shadow-xs cursor-pointer">
             <span>📋</span>
             <span>常用資料庫</span>
           </button>
-          <button id="addEventBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-teal-700 hover:bg-teal-800 shadow-sm cursor-pointer">
+          <button id="addEventBtn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-teal-700 hover:bg-teal-800 shadow-sm cursor-pointer">
             <i data-lucide="plus" class="w-4 h-4"></i>
             <span>新增場次</span>
           </button>
@@ -134,7 +136,7 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <a id="detailLaunchBtn" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[160px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-extrabold bg-white text-teal-800 hover:bg-teal-50 shadow-sm transition-colors">
+        <a id="detailLaunchBtn" href="#" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="flex-1 min-w-[160px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-extrabold bg-white text-teal-800 hover:bg-teal-50 shadow-sm transition-colors">
           <span>🚀 一鍵開搶</span>
           <i data-lucide="external-link" class="w-4 h-4"></i>
         </a>

@@ -1,6 +1,7 @@
 (function () {
   const EVENTS_KEY = 'shinee_ticketing_events_v1';
-  const PLATFORMS_KEY = 'shinee_ticketing_platforms_v1';
+  const OLD_PLATFORMS_KEY = 'shinee_ticketing_platforms_v1';
+  const PLATFORMS_KEY = 'shinee_ticketing_platforms_v2';
   const VAULT_KEY = 'shinee_ticketing_vault_v1';
 
   const MEMBERS = [
@@ -20,10 +21,10 @@
     { id: 'tw-ticketplus', name: '遠大 Ticket Plus', region: '台灣', url: 'https://ticketplus.com.tw/', builtin: true },
     { id: 'tw-kham', name: '寬宏 KHAM', region: '台灣', url: 'https://kham.com.tw/', builtin: true },
     { id: 'tw-ibon', name: 'ibon 售票', region: '台灣', url: 'https://ticket.ibon.com.tw/', builtin: true },
-    { id: 'kr-nol', name: 'NOL World (Interpark)', region: '韓國', url: 'https://world.nol.com/', builtin: true },
-    { id: 'kr-melon', name: 'Melon Ticket', region: '韓國', url: 'https://tkglobal.melon.com/', builtin: true },
+    { id: 'kr-nol', name: 'NOL World', region: '韓國', url: 'https://world.nol.com/', builtin: true },
+    { id: 'kr-melon', name: 'Melon 國際版', region: '韓國', url: 'https://tkglobal.melon.com/', builtin: true },
     { id: 'kr-yes24', name: 'YES24 Ticket', region: '韓國', url: 'https://ticket.yes24.com/English', builtin: true },
-    { id: 'kr-ticketlink', name: 'Ticketlink', region: '韓國', url: 'https://www.ticketlink.co.kr/global', builtin: true },
+    { id: 'kr-ticketlink', name: 'Ticketlink 國際版', region: '韓國', url: 'https://www.ticketlink.co.kr/global/en', builtin: true },
     { id: 'kr-weverse', name: 'Weverse', region: '韓國', url: 'https://weverse.io/', builtin: true }
   ];
 
@@ -135,7 +136,11 @@
   function loadPlatforms() {
     const saved = loadJson(PLATFORMS_KEY, null);
     if (Array.isArray(saved) && saved.length > 0) return saved;
-    return structuredClone(DEFAULT_PLATFORMS);
+    const oldSaved = loadJson(OLD_PLATFORMS_KEY, []);
+    const customOnly = Array.isArray(oldSaved) ? oldSaved.filter(p => p && !p.builtin) : [];
+    const merged = [...structuredClone(DEFAULT_PLATFORMS), ...customOnly];
+    try { localStorage.setItem(PLATFORMS_KEY, JSON.stringify(merged)); } catch (e) {}
+    return merged;
   }
 
   function saveEvents() { try { localStorage.setItem(EVENTS_KEY, JSON.stringify(events)); } catch (e) {} }
@@ -233,7 +238,7 @@
   function renderPlatformQuickGrid() {
     const groups = [
       { key: '台灣', label: '🇹🇼 台灣售票平台' },
-      { key: '韓國', label: '🇰🇷 韓國售票平台' },
+      { key: '韓國', label: '🇰🇷 韓國售票平台（海外建議國際版）' },
       { key: '其他', label: '🌍 自訂／其他平台' }
     ];
     el.platformQuickGrid.innerHTML = groups.map(g => {
@@ -241,7 +246,7 @@
       if (!list.length) return '';
       const btns = list.map(p => `
         <div class="relative group flex items-center">
-          <a href="${escapeHtml(normalizeUrl(p.url))}" target="_blank" rel="noopener noreferrer" class="tk-platform-btn w-full pr-7">
+          <a href="${escapeHtml(normalizeUrl(p.url))}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="tk-platform-btn w-full ${p.builtin ? '' : 'pr-7'}">
             <span class="truncate">${escapeHtml(p.name)}</span>
             <i data-lucide="external-link" class="w-3.5 h-3.5 text-teal-600 shrink-0"></i>
           </a>
