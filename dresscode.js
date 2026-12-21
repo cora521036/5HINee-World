@@ -85,9 +85,11 @@
     return [];
   }
 
-  function saveOutfits() {
+  let cloudSync = null;
+  function saveOutfits(skipCloud = false) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(outfits));
+      if (!skipCloud && cloudSync) cloudSync.schedulePush();
       return true;
     } catch (e) {
       showToast('本機空間不足，建議移除較大的照片再試', 'error');
@@ -507,4 +509,18 @@
 
   renderMemberSelect();
   render();
+  if (window.ShineeSync) {
+    cloudSync = window.ShineeSync.create({
+      moduleName: 'dresscode',
+      mountSelector: 'main',
+      getData: () => outfits,
+      applyData: (cloud) => {
+        if (Array.isArray(cloud)) {
+          outfits = cloud;
+          saveOutfits(true);
+          render();
+        }
+      }
+    });
+  }
 })();

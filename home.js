@@ -269,9 +269,37 @@
     });
   });
 
+
+  async function syncPersonalSummary() {
+    let user = '';
+    try { user = (localStorage.getItem(USER_KEY) || '').trim(); } catch (e) {}
+    if (!user) return;
+    const safe = encodeURIComponent(user.replace(/[^a-zA-Z0-9_\u4e00-\u9fa5-]/g, '_'));
+    try {
+      const [wRes, hRes] = await Promise.all([
+        fetch(`${FIREBASE_BASE_URL}/wallet/users/${safe}.json`),
+        fetch(`${FIREBASE_BASE_URL}/hub/users/${safe}.json`)
+      ]);
+      const wData = await wRes.json();
+      if (Array.isArray(wData)) {
+        try { localStorage.setItem(`${RECORDS_KEY}_${user}`, JSON.stringify(wData)); } catch (e) {}
+      }
+      const hData = await hRes.json();
+      if (hData && typeof hData === 'object') {
+        if (Array.isArray(hData.passport)) { try { localStorage.setItem(PASSPORT_KEY, JSON.stringify(hData.passport)); } catch (e) {} }
+        if (hData.ticketing && Array.isArray(hData.ticketing.events)) { try { localStorage.setItem(TICKETING_KEY, JSON.stringify(hData.ticketing.events)); } catch (e) {} }
+        if (Array.isArray(hData.dresscode)) { try { localStorage.setItem(DRESSCODE_KEY, JSON.stringify(hData.dresscode)); } catch (e) {} }
+        if (Array.isArray(hData.pilgrimage)) { try { localStorage.setItem(PIL_KEY, JSON.stringify(hData.pilgrimage)); } catch (e) {} }
+        if (hData.checklist && Array.isArray(hData.checklist.trips)) { try { localStorage.setItem(CHECK_TRIPS_KEY, JSON.stringify(hData.checklist.trips)); } catch (e) {} }
+      }
+      renderSummaryCards();
+    } catch (e) {}
+  }
+
   const today = getTodayInfo();
   drawFortune();
   renderCountdowns(today);
   renderSummaryCards();
   loadCalendar(today);
+  syncPersonalSummary();
 })();

@@ -53,8 +53,10 @@
     if (!u) return '';
     return /^https?:\/\//i.test(u) ? u : 'https://' + u;
   }
-  function save() {
+  let cloudSync = null;
+  function save(skipCloud = false) {
     try { localStorage.setItem(P_KEY, JSON.stringify(spots)); } catch (e) {}
+    if (!skipCloud && cloudSync) cloudSync.schedulePush();
   }
 
   try {
@@ -289,4 +291,18 @@
   });
 
   renderAll();
+  if (window.ShineeSync) {
+    cloudSync = window.ShineeSync.create({
+      moduleName: 'pilgrimage',
+      mountSelector: 'main, .p-container, section',
+      getData: () => spots,
+      applyData: (cloud) => {
+        if (Array.isArray(cloud)) {
+          spots = cloud;
+          save(true);
+          renderAll();
+        }
+      }
+    });
+  }
 })();

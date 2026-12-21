@@ -23,8 +23,10 @@
     }
   }
 
-  function saveShows() {
+  let cloudSync = null;
+  function saveShows(skipCloud = false) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(shows));
+    if (!skipCloud && cloudSync) cloudSync.schedulePush();
   }
 
   function loadViewMode() {
@@ -422,4 +424,18 @@
   });
 
   render();
+  if (window.ShineeSync) {
+    cloudSync = window.ShineeSync.create({
+      moduleName: 'passport',
+      mountSelector: 'main',
+      getData: () => shows,
+      applyData: (cloud) => {
+        if (Array.isArray(cloud)) {
+          shows = cloud;
+          saveShows(true);
+          render();
+        }
+      }
+    });
+  }
 })();

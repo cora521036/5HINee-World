@@ -119,8 +119,10 @@
     }
   }
 
-  function saveTemplates() {
+  let cloudSync = null;
+  function saveTemplates(skipCloud = false) {
     localStorage.setItem(TPL_KEY, JSON.stringify(templates));
+    if (!skipCloud && cloudSync) cloudSync.schedulePush();
   }
 
   function loadTrips() {
@@ -133,8 +135,9 @@
     }
   }
 
-  function saveTrips() {
+  function saveTrips(skipCloud = false) {
     localStorage.setItem(TRIPS_KEY, JSON.stringify(trips));
+    if (!skipCloud && cloudSync) cloudSync.schedulePush();
   }
 
   let templates = loadTemplates();
@@ -708,4 +711,18 @@
   });
 
   render();
+  if (window.ShineeSync) {
+    cloudSync = window.ShineeSync.create({
+      moduleName: 'checklist',
+      mountSelector: 'main, #coverView, section',
+      getData: () => ({ templates, trips }),
+      applyData: (cloud) => {
+        if (cloud && typeof cloud === 'object') {
+          if (Array.isArray(cloud.templates)) { templates = cloud.templates; saveTemplates(true); }
+          if (Array.isArray(cloud.trips)) { trips = cloud.trips; saveTrips(true); }
+          render();
+        }
+      }
+    });
+  }
 })();

@@ -158,9 +158,10 @@
     return merged;
   }
 
-  function saveEvents() { try { localStorage.setItem(EVENTS_KEY, JSON.stringify(events)); } catch (e) {} }
-  function savePlatforms() { try { localStorage.setItem(PLATFORMS_KEY, JSON.stringify(platforms)); } catch (e) {} }
-  function saveVault() { try { localStorage.setItem(VAULT_KEY, JSON.stringify(vault)); } catch (e) {} }
+  let cloudSync = null;
+  function saveEvents(skipCloud = false) { try { localStorage.setItem(EVENTS_KEY, JSON.stringify(events)); } catch (e) {} if (!skipCloud && cloudSync) cloudSync.schedulePush(); }
+  function savePlatforms(skipCloud = false) { try { localStorage.setItem(PLATFORMS_KEY, JSON.stringify(platforms)); } catch (e) {} if (!skipCloud && cloudSync) cloudSync.schedulePush(); }
+  function saveVault(skipCloud = false) { try { localStorage.setItem(VAULT_KEY, JSON.stringify(vault)); } catch (e) {} if (!skipCloud && cloudSync) cloudSync.schedulePush(); }
 
   function escapeHtml(s) {
     return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -1049,4 +1050,19 @@
 
   render();
   startCountdownLoop();
+  if (window.ShineeSync) {
+    cloudSync = window.ShineeSync.create({
+      moduleName: 'ticketing',
+      mountSelector: '#coverView',
+      getData: () => ({ events, platforms, vault }),
+      applyData: (cloud) => {
+        if (cloud && typeof cloud === 'object') {
+          if (Array.isArray(cloud.events)) { events = cloud.events; saveEvents(true); }
+          if (Array.isArray(cloud.platforms) && cloud.platforms.length) { platforms = cloud.platforms; savePlatforms(true); }
+          if (Array.isArray(cloud.vault)) { vault = cloud.vault; saveVault(true); }
+          render();
+        }
+      }
+    });
+  }
 })();
