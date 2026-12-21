@@ -1,7 +1,7 @@
 (function () {
   const EVENTS_KEY = 'shinee_ticketing_events_v1';
-  const OLD_PLATFORMS_KEY = 'shinee_ticketing_platforms_v1';
-  const PLATFORMS_KEY = 'shinee_ticketing_platforms_v2';
+  const OLD_PLATFORMS_KEYS = ['shinee_ticketing_platforms_v2', 'shinee_ticketing_platforms_v1'];
+  const PLATFORMS_KEY = 'shinee_ticketing_platforms_v3';
   const VAULT_KEY = 'shinee_ticketing_vault_v1';
 
   const MEMBERS = [
@@ -22,7 +22,7 @@
     { id: 'tw-kham', name: '寬宏 KHAM', region: '台灣', url: 'https://kham.com.tw/', builtin: true },
     { id: 'tw-ibon', name: 'ibon 售票', region: '台灣', url: 'https://ticket.ibon.com.tw/', builtin: true },
     { id: 'kr-nol', name: 'NOL World', region: '韓國', url: 'https://world.nol.com/', builtin: true },
-    { id: 'kr-melon', name: 'Melon 國際版', region: '韓國', url: 'https://tkglobal.melon.com/', builtin: true },
+    { id: 'kr-melon', name: 'Melon 國際版', region: '韓國', url: 'https://tkglobal.melon.com/main/index.htm?langCd=CN', builtin: true },
     { id: 'kr-yes24', name: 'YES24 Ticket', region: '韓國', url: 'https://ticket.yes24.com/English', builtin: true },
     { id: 'kr-ticketlink', name: 'Ticketlink 國際版', region: '韓國', url: 'https://www.ticketlink.co.kr/global/en', builtin: true },
     { id: 'kr-weverse', name: 'Weverse', region: '韓國', url: 'https://weverse.io/', builtin: true }
@@ -83,6 +83,7 @@
     detailPhaseNoteText: document.getElementById('detailPhaseNoteText'),
     detailLaunchBtn: document.getElementById('detailLaunchBtn'),
     detailCopyUrlBtn: document.getElementById('detailCopyUrlBtn'),
+    detailAuthBanner: document.getElementById('detailAuthBanner'),
     detailPhasesCard: document.getElementById('detailPhasesCard'),
     detailPhaseList: document.getElementById('detailPhaseList'),
     detailPriorityList: document.getElementById('detailPriorityList'),
@@ -102,6 +103,10 @@
     evMember: document.getElementById('evMember'),
     evRegion: document.getElementById('evRegion'),
     evPlatform: document.getElementById('evPlatform'),
+    evNeedAuth: document.getElementById('evNeedAuth'),
+    evAuthDetails: document.getElementById('evAuthDetails'),
+    evAuthDeadline: document.getElementById('evAuthDeadline'),
+    evAuthDone: document.getElementById('evAuthDone'),
     evStatus: document.getElementById('evStatus'),
     evPhasesContainer: document.getElementById('evPhasesContainer'),
     evUrl: document.getElementById('evUrl'),
@@ -142,8 +147,14 @@
   function loadPlatforms() {
     const saved = loadJson(PLATFORMS_KEY, null);
     if (Array.isArray(saved) && saved.length > 0) return saved;
-    const oldSaved = loadJson(OLD_PLATFORMS_KEY, []);
-    const customOnly = Array.isArray(oldSaved) ? oldSaved.filter(p => p && !p.builtin) : [];
+    let customOnly = [];
+    for (const k of OLD_PLATFORMS_KEYS) {
+      const oldSaved = loadJson(k, null);
+      if (Array.isArray(oldSaved) && oldSaved.length > 0) {
+        customOnly = oldSaved.filter(p => p && !p.builtin);
+        break;
+      }
+    }
     const merged = [...structuredClone(DEFAULT_PLATFORMS), ...customOnly];
     try { localStorage.setItem(PLATFORMS_KEY, JSON.stringify(merged)); } catch (e) {}
     return merged;
@@ -172,6 +183,10 @@
     return platforms.find(p => p.id === id) || null;
   }
 
+  function syncModalAuthUi() {
+    el.evAuthDetails.classList.toggle('hidden', el.evNeedAuth.value !== 'required');
+  }
+
   // 向下相容：舊資料沒有 phases 時自動轉成單一波次
   function getEventPhases(ev) {
     if (!ev) return [];
@@ -182,7 +197,6 @@
     return [];
   }
 
-  // 找出下一場即將開搶的波次（若都已過則回傳最後一波）
   function getNextPhase(ev) {
     const phases = getEventPhases(ev);
     if (!phases.length) return null;
@@ -281,12 +295,15 @@
       const list = platforms.filter(p => (p.region || '其他') === g.key);
       if (!list.length) return '';
       const btns = list.map(p => `
-        <div class="relative group flex items-center">
-          <a href="${escapeHtml(normalizeUrl(p.url))}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="tk-platform-btn w-full ${p.builtin ? '' : 'pr-7'}">
+        <div class="flex items-stretch gap-1">
+          <a href="${escapeHtml(normalizeUrl(p.url))}" target="_blank" rel="noopener noreferrer" class="tk-platform-btn flex-1 min-w-0">
             <span class="truncate">${escapeHtml(p.name)}</span>
             <i data-lucide="external-link" class="w-3.5 h-3.5 text-teal-600 shrink-0"></i>
           </a>
-          ${p.builtin ? '' : `<button type="button" data-delete-plat="${escapeHtml(p.id)}" title="移除自訂平台" class="absolute right-1.5 top-1/2 -translate-y-1/2 p-1 rounded-md text-slate-300 hover:text-rose-500 cursor-pointer"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>`}
+          <button type="button" data-copy-plat-url="${escapeHtml(normalizeUrl(p.url))}" data-copy-plat-name="${escapeHtml(p.name)}" title="複製網址" class="px-2 rounded-xl border border-teal-200/80 bg-white hover:bg-teal-50 text-slate-500 hover:text-teal-700 shrink-0 flex items-center justify-center cursor-pointer transition-colors">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          </button>
+          ${p.builtin ? '' : `<button type="button" data-delete-plat="${escapeHtml(p.id)}" title="移除自訂平台" class="px-1.5 rounded-xl border border-slate-200 bg-white hover:bg-rose-50 text-slate-400 hover:text-rose-500 shrink-0 flex items-center justify-center cursor-pointer transition-colors"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>`}
         </div>
       `).join('');
       return `<div><div class="text-[11px] font-bold text-slate-500 mb-1.5">${g.label}</div><div class="grid grid-cols-2 sm:grid-cols-3 gap-2">${btns}</div></div>`;
@@ -343,6 +360,11 @@
       const waveCountBadge = phases.length > 1
         ? `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-teal-50 text-teal-700 border border-teal-200 shrink-0">共 ${phases.length} 波</span>`
         : '';
+      const authBadge = ev.needAuth
+        ? (ev.authDone
+            ? `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 text-emerald-700 shrink-0">✅ 已認證</span>`
+            : `<span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-amber-100 text-amber-800 shrink-0">🔐 待認證</span>`)
+        : '';
 
       return `
         <div data-open-event="${escapeHtml(ev.id)}" role="button" tabindex="0" class="tk-card p-4 cursor-pointer flex flex-col justify-between gap-2.5">
@@ -358,9 +380,10 @@
             <p class="text-xs text-slate-500">${escapeHtml(targetTimeText)}</p>
           </div>
           <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs">
-            <div class="flex items-center gap-1.5 min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5 min-w-0">
               <span class="font-bold text-teal-700 truncate">${plat ? escapeHtml(plat.name) : '自訂售票'}</span>
               ${waveCountBadge}
+              ${authBadge}
             </div>
             <span class="font-bold text-teal-600 shrink-0">進入搶票 →</span>
           </div>
@@ -391,7 +414,6 @@
     if (ev.status === 'won') el.detailCountdownCard.classList.add('done');
     else if (ev.status === 'ended') el.detailCountdownCard.classList.add('ended');
 
-    // 波次切換膠囊
     if (phases.length > 0) {
       el.detailPhaseTabs.innerHTML = phases.map(p => {
         const isActive = p.id === activePhaseId;
@@ -404,6 +426,26 @@
     }
 
     updateDetailCountdownText(ev);
+
+    // 會員認證狀態 Banner
+    if (ev.needAuth) {
+      const done = Boolean(ev.authDone);
+      el.detailAuthBanner.className = `rounded-2xl border p-3.5 flex flex-wrap items-center justify-between gap-2.5 shadow-xs ${done ? 'bg-emerald-50 border-emerald-200' : 'bg-amber-50 border-amber-200'}`;
+      el.detailAuthBanner.innerHTML = `
+        <div class="min-w-0 flex-1">
+          <div class="text-xs sm:text-sm font-extrabold ${done ? 'text-emerald-800' : 'text-amber-900'}">
+            ${done ? '✅ 已完成會員認證／預購登記' : '🔐 此場次需要會員認證'}
+          </div>
+          ${ev.authDeadline ? `<div class="text-[11px] font-semibold mt-0.5 ${done ? 'text-emerald-700' : 'text-amber-800'}">認證期間：${escapeHtml(ev.authDeadline)}</div>` : ''}
+        </div>
+        <button type="button" id="toggleAuthDoneBtn" class="px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 cursor-pointer transition-colors ${done ? 'bg-white text-emerald-700 border border-emerald-300 hover:bg-emerald-100' : 'bg-amber-500 text-white hover:bg-amber-600'}">
+          ${done ? '改回待認證' : '標記已完成'}
+        </button>
+      `;
+      el.detailAuthBanner.classList.remove('hidden');
+    } else {
+      el.detailAuthBanner.classList.add('hidden');
+    }
 
     // 售票波次時間表
     if (phases.length > 0) {
@@ -607,6 +649,10 @@
     el.evMember.value = 'SHINee';
     el.evRegion.value = '台灣';
     el.evStatus.value = 'upcoming';
+    el.evNeedAuth.value = 'none';
+    el.evAuthDeadline.value = '';
+    el.evAuthDone.checked = false;
+    syncModalAuthUi();
     modalPhases = [
       { id: 'ph-' + Date.now() + '-1', name: '會員優先購', saleTime: '', note: '' },
       { id: 'ph-' + Date.now() + '-2', name: '一般公售', saleTime: '', note: '' }
@@ -624,6 +670,10 @@
     el.evRegion.value = ev.region || '台灣';
     el.evPlatform.value = ev.platformId || (platforms[0] ? platforms[0].id : '');
     el.evStatus.value = ev.status || 'upcoming';
+    el.evNeedAuth.value = ev.needAuth ? 'required' : 'none';
+    el.evAuthDeadline.value = ev.authDeadline || '';
+    el.evAuthDone.checked = Boolean(ev.authDone);
+    syncModalAuthUi();
     el.evUrl.value = ev.url || '';
     el.evPriorities.value = (ev.priorities || []).join(', ');
     el.evQty.value = ev.qty || '';
@@ -644,6 +694,8 @@
     pendingConfirmAction = onConfirm;
     el.confirmModal.classList.remove('hidden');
   }
+
+  el.evNeedAuth.addEventListener('change', syncModalAuthUi);
 
   // Modal phase editor events
   el.evPhasesContainer.addEventListener('input', e => {
@@ -697,12 +749,16 @@
       }))
       .filter(p => p.name || p.saleTime || p.note);
 
+    const needAuth = el.evNeedAuth.value === 'required';
     const payload = {
       title,
       member: el.evMember.value,
       region: el.evRegion.value,
       platformId: el.evPlatform.value,
       status: el.evStatus.value || 'upcoming',
+      needAuth,
+      authDeadline: needAuth ? el.evAuthDeadline.value.trim() : '',
+      authDone: needAuth ? el.evAuthDone.checked : false,
       phases: cleanedPhases,
       saleTime: cleanedPhases.find(p => p.saleTime)?.saleTime || '',
       url: normalizeUrl(el.evUrl.value),
@@ -790,6 +846,15 @@
   });
 
   el.detailView.addEventListener('click', e => {
+    if (e.target.closest('#toggleAuthDoneBtn')) {
+      const ev = getActiveEvent();
+      if (!ev) return;
+      ev.authDone = !ev.authDone;
+      saveEvents();
+      renderDetail();
+      showToast(ev.authDone ? '已標記會員認證完成！' : '已改回待認證', ev.authDone ? 'success' : 'info');
+      return;
+    }
     const phaseBtn = e.target.closest('[data-select-phase]');
     if (phaseBtn) {
       activePhaseId = phaseBtn.dataset.selectPhase;
@@ -888,6 +953,11 @@
   });
 
   el.platformQuickGrid.addEventListener('click', e => {
+    const copyBtn = e.target.closest('[data-copy-plat-url]');
+    if (copyBtn) {
+      copyText(copyBtn.dataset.copyPlatUrl, `${copyBtn.dataset.copyPlatName || '平台'}網址`);
+      return;
+    }
     const delBtn = e.target.closest('[data-delete-plat]');
     if (!delBtn) return;
     const id = delBtn.dataset.deletePlat;
