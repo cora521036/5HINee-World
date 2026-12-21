@@ -6,6 +6,9 @@
   const EX_KEY = 'shinee_exchange_cover_v4';
   const PIL_KEY = 'shinee_pilgrimage_v1';
   const CHECK_TRIPS_KEY = 'shinee_checklist_trips_v2';
+  const PASSPORT_KEY = 'shinee_passport_v1';
+  const TICKETING_KEY = 'shinee_ticketing_events_v1';
+  const DRESSCODE_KEY = 'shinee_dresscode_v1';
 
   const MEMBERS = [
     { name: 'SHINee', emoji: '💎', quotes: ['只要我們在一起，SHINee World 就會一直閃耀。', '五道光芒聚在一起，才是完整的珍珠湖水綠。'] },
@@ -15,6 +18,17 @@
     { name: '珉豪', emoji: '🐿️', quotes: ['充滿熱情的火花！今天也要全力以赴！', '保持微笑與好心情，好運自然會跟著來。'] },
     { name: '泰民', emoji: '🐥', quotes: ['今天的應援與收藏，都是以後最亮晶晶的回憶。', '一步一步往前走，屬於你的舞台正閃閃發亮。'] }
   ];
+
+  const PRESET_TAG_COLORS = {
+    '💎 SHINee': '#0d9488',
+    '🐰 溫流': '#10b981',
+    '🐶 鐘鉉': '#0ea5e9',
+    '🐹 KEY': '#a855f7',
+    '🐿️ 珉豪': '#f97316',
+    '🐥 泰民': '#eab308',
+    '🛍️ 代購進度': '#6366f1'
+  };
+  const CUSTOM_TAG_COLORS = ['#e11d48', '#2563eb', '#059669', '#d97706', '#7c3aed', '#0891b2', '#db2777', '#4f46e5'];
 
   const ANNIVERSARIES = [
     { title: 'SHINee 出道紀念日', emoji: '💎', month: 5, day: 25 },
@@ -27,6 +41,16 @@
 
   function esc(s) {
     return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function getTagColor(name) {
+    if (PRESET_TAG_COLORS[name]) return PRESET_TAG_COLORS[name];
+    let hash = 0;
+    const str = String(name || '');
+    for (let i = 0; i < str.length; i++) {
+      hash = (hash * 31 + str.charCodeAt(i)) >>> 0;
+    }
+    return CUSTOM_TAG_COLORS[hash % CUSTOM_TAG_COLORS.length];
   }
 
   function getTodayInfo() {
@@ -97,7 +121,7 @@
     `).join('');
   }
 
-  // 3. 五合一即時數據摘要
+  // 3. 八合一即時數據摘要
   function renderSummaryCards() {
     try {
       const user = localStorage.getItem(USER_KEY) || '';
@@ -113,12 +137,39 @@
     } catch (e) {}
 
     try {
+      const rawPs = localStorage.getItem(PASSPORT_KEY);
+      const shows = rawPs ? JSON.parse(rawPs) : [];
+      const arr = Array.isArray(shows) ? shows : [];
+      const regions = new Set(arr.map(s => s.region).filter(Boolean)).size;
+      document.getElementById('h-passportTotal').textContent = `共見面 ${arr.length} 次`;
+      document.getElementById('h-passportSub').textContent = `去過 ${regions} 個地區`;
+    } catch (e) {}
+
+    try {
+      const rawTk = localStorage.getItem(TICKETING_KEY);
+      const tkEvents = rawTk ? JSON.parse(rawTk) : [];
+      const arr = Array.isArray(tkEvents) ? tkEvents : [];
+      const upcoming = arr.filter(ev => ev.status === 'upcoming').length;
+      document.getElementById('h-ticketingTotal').textContent = `${upcoming} 場即將開搶`;
+      document.getElementById('h-ticketingSub').textContent = arr.length ? `共 ${arr.length} 場搶票紀錄` : '點擊準備搶票';
+    } catch (e) {}
+
+    try {
       const rawEx = localStorage.getItem(EX_KEY);
       const exData = rawEx ? JSON.parse(rawEx) : null;
       const tabs = (exData && Array.isArray(exData.tabs)) ? exData.tabs : [];
       const pending = tabs.reduce((s, t) => s + (Array.isArray(t.items) ? t.items.filter(i => !i.exchanged).length : 0), 0);
-      document.getElementById('h-exTotal').textContent = `${pending} 筆待換`;
-      document.getElementById('h-exSub').textContent = `${tabs.length} 個交換專案`;
+      document.getElementById('h-exTotal').textContent = `${pending} 筆待換／待領`;
+      document.getElementById('h-exSub').textContent = `${tabs.length} 個應援專案`;
+    } catch (e) {}
+
+    try {
+      const rawDc = localStorage.getItem(DRESSCODE_KEY);
+      const outfits = rawDc ? JSON.parse(rawDc) : [];
+      const arr = Array.isArray(outfits) ? outfits : [];
+      const upcoming = arr.filter(o => o.status !== 'done').length;
+      document.getElementById('h-dcTotal').textContent = `${upcoming} 場即將出發`;
+      document.getElementById('h-dcSub').textContent = `共記錄 ${arr.length} 套穿搭`;
     } catch (e) {}
 
     try {
@@ -148,17 +199,13 @@
   let calEvents = [];
   function renderTodos(todayDate) {
     const todoEl = document.getElementById('h-todoList');
-    const y = todayDate.getFullYear();
-    const m = String(todayDate.getMonth() + 1).padStart(2, '0');
-    const d = String(todayDate.getDate()).padStart(2, '0');
-    const todayStr = `${y}-${m}-${d}`;
 
     const pending = calEvents
       .filter(ev => ev.status !== '✅ 已完成')
       .sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
 
     if (!pending.length) {
-      todoEl.innerHTML = '<div class="text-xs text-slate-400 text-center py-8 bg-slate-50 rounded-xl border border-dashed border-slate-200">目前沒有未完成的追星待辦 ✨<br/>可以到「記帳本 → 行事曆」新增提醒！</div>';
+      todoEl.innerHTML = '<div class="text-xs text-slate-400 text-center py-8 bg-slate-50 rounded-xl border border-dashed border-slate-200">目前沒有未完成的追星待辦 ✨<br/>可以到「日常工具 → 行事曆」新增提醒！</div>';
       return;
     }
 
@@ -170,10 +217,18 @@
         else if (diff > 0) badge = `${ev.date}（${diff} 天後）`;
         else badge = `${ev.date}（已過期）`;
       }
+      const tags = Array.isArray(ev.tags) ? ev.tags.filter(Boolean) : [];
+      const tagHtml = tags.map(t =>
+        `<span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold text-white leading-tight" style="background:${getTagColor(t)}">${esc(t)}</span>`
+      ).join('');
       return `
         <div class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-teal-50/60 border border-teal-100">
           <div class="min-w-0">
-            <div class="text-xs font-bold text-slate-800 truncate">${esc(ev.type || '📌')} · ${esc(ev.title)}</div>
+            <div class="flex flex-wrap items-center gap-1 text-[11px] font-bold text-teal-800 mb-0.5">
+              <span>${esc(ev.type || '📌')}</span>
+              ${tagHtml}
+            </div>
+            <div class="text-xs font-extrabold text-slate-800 truncate">${esc(ev.title)}</div>
             <div class="text-[11px] text-teal-700 mt-0.5">${esc(badge)}</div>
           </div>
           <span class="shrink-0 text-[11px] font-bold px-2 py-1 rounded-lg bg-white border border-teal-200 text-teal-800">${esc(ev.status || '⏳ 未開始')}</span>
