@@ -212,3 +212,18 @@ body {
   color: #e11d48;
   background: #fff1f2;
 }
+
+/* iOS Safari 日期欄位防爆版 */
+.c-date-input {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: 38px;
+  line-height: 20px;
+}
+.c-date-input::-webkit-date-and-time-value {
+  text-align: left;
+}

@@ -1,0 +1,723 @@
+(function () {
+  const EVENTS_KEY = 'shinee_ticketing_events_v1';
+  const PLATFORMS_KEY = 'shinee_ticketing_platforms_v1';
+  const VAULT_KEY = 'shinee_ticketing_vault_v1';
+
+  const MEMBERS = [
+    { key: 'SHINee', emoji: '💎' },
+    { key: '溫流', emoji: '🐰' },
+    { key: '鐘鉉', emoji: '🐶' },
+    { key: 'KEY', emoji: '🐹' },
+    { key: '珉豪', emoji: '🐿️' },
+    { key: '泰民', emoji: '🐥' }
+  ];
+
+  const REGION_EMOJI = { '台灣': '🇹🇼', '韓國': '🇰🇷', '日本': '🇯🇵', '其他': '🌍' };
+
+  const DEFAULT_PLATFORMS = [
+    { id: 'tw-tixcraft', name: '拓元 tixCraft', region: '台灣', url: 'https://tixcraft.com/', builtin: true },
+    { id: 'tw-kktix', name: 'KKTIX', region: '台灣', url: 'https://kktix.com/', builtin: true },
+    { id: 'tw-ticketplus', name: '遠大 Ticket Plus', region: '台灣', url: 'https://ticketplus.com.tw/', builtin: true },
+    { id: 'tw-kham', name: '寬宏 KHAM', region: '台灣', url: 'https://kham.com.tw/', builtin: true },
+    { id: 'tw-ibon', name: 'ibon 售票', region: '台灣', url: 'https://ticket.ibon.com.tw/', builtin: true },
+    { id: 'kr-nol', name: 'NOL World (Interpark)', region: '韓國', url: 'https://world.nol.com/', builtin: true },
+    { id: 'kr-melon', name: 'Melon Ticket', region: '韓國', url: 'https://tkglobal.melon.com/', builtin: true },
+    { id: 'kr-yes24', name: 'YES24 Ticket', region: '韓國', url: 'https://ticket.yes24.com/English', builtin: true },
+    { id: 'kr-ticketlink', name: 'Ticketlink', region: '韓國', url: 'https://www.ticketlink.co.kr/global', builtin: true },
+    { id: 'kr-weverse', name: 'Weverse', region: '韓國', url: 'https://weverse.io/', builtin: true }
+  ];
+
+  const DEFAULT_CHECKS = [
+    { id: 'chk-login', text: '已提前登入售票帳號並確認會員狀態' },
+    { id: 'chk-verify', text: '已確認會員預購驗證 / 護照實名資料' },
+    { id: 'chk-clock', text: '已對準標準時間（117 / time.is）' },
+    { id: 'chk-net', text: '已切換穩定網路並關閉廣告阻擋／多餘分頁' },
+    { id: 'chk-pay', text: '已準備好付款方式與簡訊驗證手機' }
+  ];
+
+  const DEFAULT_VAULT = [
+    { id: 'v-weverse', label: 'Weverse 會員編號', value: '' },
+    { id: 'v-name-en', label: '護照英文姓名', value: '' },
+    { id: 'v-phone', label: '聯絡手機', value: '' },
+    { id: 'v-email', label: '常用搶票信箱', value: '' }
+  ];
+
+  let events = loadJson(EVENTS_KEY, []);
+  let platforms = loadPlatforms();
+  let vault = loadJson(VAULT_KEY, DEFAULT_VAULT);
+  let currentView = 'cover';
+  let activeEventId = '';
+  let statusFilter = 'all';
+  let pendingConfirmAction = null;
+  let countdownTimer = null;
+
+  const el = {
+    coverView: document.getElementById('coverView'),
+    detailView: document.getElementById('detailView'),
+    coverUpcomingCount: document.getElementById('coverUpcomingCount'),
+    coverNearestBadge: document.getElementById('coverNearestBadge'),
+    openVaultBtn: document.getElementById('openVaultBtn'),
+    addEventBtn: document.getElementById('addEventBtn'),
+    addPlatformBtn: document.getElementById('addPlatformBtn'),
+    platformQuickGrid: document.getElementById('platformQuickGrid'),
+    statusFilterBtns: document.querySelectorAll('[data-status-filter]'),
+    eventGrid: document.getElementById('eventGrid'),
+    emptyEventsState: document.getElementById('emptyEventsState'),
+    emptyAddEventBtn: document.getElementById('emptyAddEventBtn'),
+    backToCoverBtn: document.getElementById('backToCoverBtn'),
+    editDetailEventBtn: document.getElementById('editDetailEventBtn'),
+    deleteDetailEventBtn: document.getElementById('deleteDetailEventBtn'),
+    detailCountdownCard: document.getElementById('detailCountdownCard'),
+    detailMemberBadge: document.getElementById('detailMemberBadge'),
+    detailRegionBadge: document.getElementById('detailRegionBadge'),
+    detailPlatformBadge: document.getElementById('detailPlatformBadge'),
+    detailEventTitle: document.getElementById('detailEventTitle'),
+    detailStatusSelect: document.getElementById('detailStatusSelect'),
+    detailCountdownLabel: document.getElementById('detailCountdownLabel'),
+    detailCountdownTimer: document.getElementById('detailCountdownTimer'),
+    detailSaleTimeText: document.getElementById('detailSaleTimeText'),
+    detailLaunchBtn: document.getElementById('detailLaunchBtn'),
+    detailCopyUrlBtn: document.getElementById('detailCopyUrlBtn'),
+    detailPriorityList: document.getElementById('detailPriorityList'),
+    detailMetaRow: document.getElementById('detailMetaRow'),
+    detailNotesBox: document.getElementById('detailNotesBox'),
+    detailManageVaultBtn: document.getElementById('detailManageVaultBtn'),
+    detailVaultGrid: document.getElementById('detailVaultGrid'),
+    resetChecksBtn: document.getElementById('resetChecksBtn'),
+    detailCheckList: document.getElementById('detailCheckList'),
+    eventModal: document.getElementById('eventModal'),
+    eventModalTitle: document.getElementById('eventModalTitle'),
+    closeEventModalBtn: document.getElementById('closeEventModalBtn'),
+    cancelEventModalBtn: document.getElementById('cancelEventModalBtn'),
+    eventForm: document.getElementById('eventForm'),
+    editEventId: document.getElementById('editEventId'),
+    evTitle: document.getElementById('evTitle'),
+    evMember: document.getElementById('evMember'),
+    evRegion: document.getElementById('evRegion'),
+    evPlatform: document.getElementById('evPlatform'),
+    evSaleTime: document.getElementById('evSaleTime'),
+    evStatus: document.getElementById('evStatus'),
+    evUrl: document.getElementById('evUrl'),
+    evPriorities: document.getElementById('evPriorities'),
+    evQty: document.getElementById('evQty'),
+    evBudget: document.getElementById('evBudget'),
+    evCompanions: document.getElementById('evCompanions'),
+    evNotes: document.getElementById('evNotes'),
+    vaultModal: document.getElementById('vaultModal'),
+    closeVaultModalBtn: document.getElementById('closeVaultModalBtn'),
+    vaultManageList: document.getElementById('vaultManageList'),
+    vaultAddForm: document.getElementById('vaultAddForm'),
+    vaultLabelInput: document.getElementById('vaultLabelInput'),
+    vaultValueInput: document.getElementById('vaultValueInput'),
+    platformModal: document.getElementById('platformModal'),
+    closePlatformModalBtn: document.getElementById('closePlatformModalBtn'),
+    cancelPlatformModalBtn: document.getElementById('cancelPlatformModalBtn'),
+    platformForm: document.getElementById('platformForm'),
+    platName: document.getElementById('platName'),
+    platRegion: document.getElementById('platRegion'),
+    platUrl: document.getElementById('platUrl'),
+    confirmModal: document.getElementById('confirmModal'),
+    confirmTitle: document.getElementById('confirmTitle'),
+    confirmMessage: document.getElementById('confirmMessage'),
+    confirmCancelBtn: document.getElementById('confirmCancelBtn'),
+    confirmOkBtn: document.getElementById('confirmOkBtn'),
+    toastContainer: document.getElementById('toastContainer')
+  };
+
+  function loadJson(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    return structuredClone(fallback);
+  }
+
+  function loadPlatforms() {
+    const saved = loadJson(PLATFORMS_KEY, null);
+    if (Array.isArray(saved) && saved.length > 0) return saved;
+    return structuredClone(DEFAULT_PLATFORMS);
+  }
+
+  function saveEvents() { try { localStorage.setItem(EVENTS_KEY, JSON.stringify(events)); } catch (e) {} }
+  function savePlatforms() { try { localStorage.setItem(PLATFORMS_KEY, JSON.stringify(platforms)); } catch (e) {} }
+  function saveVault() { try { localStorage.setItem(VAULT_KEY, JSON.stringify(vault)); } catch (e) {} }
+
+  function escapeHtml(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  function normalizeUrl(u) {
+    const t = (u || '').trim();
+    if (!t) return '';
+    return /^https?:\/\//i.test(t) ? t : 'https://' + t;
+  }
+
+  function getMemberEmoji(k) {
+    const f = MEMBERS.find(m => m.key === k);
+    return f ? f.emoji : '💎';
+  }
+
+  function getPlatformById(id) {
+    return platforms.find(p => p.id === id) || null;
+  }
+
+  function showToast(msg, type = 'success') {
+    const toast = document.createElement('div');
+    const bg = type === 'error' ? 'bg-rose-600 text-white' : type === 'info' ? 'bg-slate-800 text-white' : 'bg-teal-700 text-white';
+    toast.className = `animate-toast px-4 py-2 rounded-xl text-xs sm:text-sm font-bold shadow-lg ${bg}`;
+    toast.textContent = msg;
+    el.toastContainer.appendChild(toast);
+    setTimeout(() => toast.remove(), 2200);
+  }
+
+  function copyText(text, label) {
+    if (!text) { showToast('內容還是空的喔', 'info'); return; }
+    const msg = label ? `已複製：${label}` : '已複製到剪貼簿';
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(() => showToast(msg, 'success')).catch(() => fallbackCopy(text, msg));
+    } else {
+      fallbackCopy(text, msg);
+    }
+  }
+
+  function fallbackCopy(text, msg) {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); showToast(msg, 'success'); } catch (e) { showToast('複製失敗', 'error'); }
+    document.body.removeChild(ta);
+  }
+
+  function formatCountdown(targetIso) {
+    if (!targetIso) return { text: '未設定時間', short: '未設時間', passed: false };
+    const target = new Date(targetIso).getTime();
+    if (Number.isNaN(target)) return { text: '時間格式錯誤', short: '格式錯誤', passed: false };
+    const diff = target - Date.now();
+    if (diff <= 0) return { text: '已開搶！衝啊', short: '已開搶', passed: true };
+    const totalSec = Math.floor(diff / 1000);
+    const d = Math.floor(totalSec / 86400);
+    const h = Math.floor((totalSec % 86400) / 3600);
+    const m = Math.floor((totalSec % 3600) / 60);
+    const s = totalSec % 60;
+    const pad = n => String(n).padStart(2, '0');
+    const text = d > 0 ? `${d}天 ${pad(h)}:${pad(m)}:${pad(s)}` : `${pad(h)}:${pad(m)}:${pad(s)}`;
+    const short = d > 0 ? `倒數 ${d}天 ${h}時` : `倒數 ${pad(h)}:${pad(m)}:${pad(s)}`;
+    return { text, short, passed: false };
+  }
+
+  function formatDisplayTime(iso, region) {
+    if (!iso) return '尚未設定開搶時間';
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return iso;
+    const tw = d.toLocaleString('zh-TW', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Taipei' });
+    if (region === '韓國') {
+      const kr = d.toLocaleString('zh-TW', { month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Seoul' });
+      return `台灣 ${tw} ｜ 韓國 ${kr} (KST)`;
+    }
+    return `台灣時間 ${tw}`;
+  }
+
+  function getActiveEvent() {
+    return events.find(e => e.id === activeEventId) || null;
+  }
+
+  function renderPlatformSelectOptions() {
+    const groups = ['台灣', '韓國', '其他'];
+    el.evPlatform.innerHTML = groups.map(g => {
+      const list = platforms.filter(p => (p.region || '其他') === g);
+      if (!list.length) return '';
+      return `<optgroup label="${REGION_EMOJI[g] || '🌐'} ${g}">${list.map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)}</option>`).join('')}</optgroup>`;
+    }).join('');
+  }
+
+  function renderPlatformQuickGrid() {
+    const groups = [
+      { key: '台灣', label: '🇹🇼 台灣售票平台' },
+      { key: '韓國', label: '🇰🇷 韓國售票平台' },
+      { key: '其他', label: '🌍 自訂／其他平台' }
+    ];
+    el.platformQuickGrid.innerHTML = groups.map(g => {
+      const list = platforms.filter(p => (p.region || '其他') === g.key);
+      if (!list.length) return '';
+      const btns = list.map(p => `
+        <div class="relative group flex items-center">
+          <a href="${escapeHtml(normalizeUrl(p.url))}" target="_blank" rel="noopener noreferrer" class="tk-platform-btn w-full pr-7">
+            <span class="truncate">${escapeHtml(p.name)}</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5 text-teal-600 shrink-0"></i>
+          </a>
+          ${p.builtin ? '' : `<button type="button" data-delete-plat="${escapeHtml(p.id)}" title="移除自訂平台" class="absolute right-1.5 top-1/2 -translate-y-1/2 p-1 rounded-md text-slate-300 hover:text-rose-500 cursor-pointer"><i data-lucide="x" class="w-3.5 h-3.5"></i></button>`}
+        </div>
+      `).join('');
+      return `<div><div class="text-[11px] font-bold text-slate-500 mb-1.5">${g.label}</div><div class="grid grid-cols-2 sm:grid-cols-3 gap-2">${btns}</div></div>`;
+    }).join('');
+  }
+
+  function renderCover() {
+    const upcomingEvents = events
+      .filter(e => e.status === 'upcoming')
+      .sort((a, b) => (a.saleTime || '9999').localeCompare(b.saleTime || '9999'));
+    el.coverUpcomingCount.textContent = upcomingEvents.length;
+
+    const nextTimed = upcomingEvents.find(e => e.saleTime);
+    if (nextTimed) {
+      const cd = formatCountdown(nextTimed.saleTime);
+      el.coverNearestBadge.textContent = `最近：${nextTimed.title.slice(0, 12)}${nextTimed.title.length > 12 ? '…' : ''} · ${cd.short}`;
+    } else {
+      el.coverNearestBadge.textContent = upcomingEvents.length ? '點場次卡片進入面板' : '尚無倒數場次';
+    }
+
+    el.statusFilterBtns.forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.statusFilter === statusFilter);
+    });
+
+    const filtered = events.filter(e => statusFilter === 'all' || e.status === statusFilter)
+      .sort((a, b) => {
+        if (a.status === 'upcoming' && b.status !== 'upcoming') return -1;
+        if (a.status !== 'upcoming' && b.status === 'upcoming') return 1;
+        return (a.saleTime || '9999').localeCompare(b.saleTime || '9999');
+      });
+
+    if (!filtered.length) {
+      el.eventGrid.innerHTML = '';
+      el.emptyEventsState.classList.remove('hidden');
+      return;
+    }
+
+    el.emptyEventsState.classList.add('hidden');
+    el.eventGrid.innerHTML = filtered.map(ev => {
+      const plat = getPlatformById(ev.platformId);
+      const cd = ev.status === 'upcoming' ? formatCountdown(ev.saleTime) : null;
+      let statusBadge = '';
+      if (ev.status === 'won') statusBadge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700">🎉 已搶到</span>`;
+      else if (ev.status === 'ended') statusBadge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 text-slate-600">已結束</span>`;
+      else statusBadge = `<span data-card-cd="${escapeHtml(ev.id)}" class="px-2 py-0.5 rounded-full text-[11px] font-bold ${cd.passed ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800'}">${cd.short}</span>`;
+
+      const targetTimeText = ev.saleTime ? formatDisplayTime(ev.saleTime, ev.region) : '尚未設定開搶時間';
+      return `
+        <div data-open-event="${escapeHtml(ev.id)}" role="button" tabindex="0" class="tk-card p-4 cursor-pointer flex flex-col justify-between gap-2.5">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-1.5">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-teal-100 text-teal-800">${getMemberEmoji(ev.member)} ${escapeHtml(ev.member || 'SHINee')}</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700">${REGION_EMOJI[ev.region] || '🌍'} ${escapeHtml(ev.region || '台灣')}</span>
+              </div>
+              ${statusBadge}
+            </div>
+            <h3 class="text-sm sm:text-base font-extrabold text-slate-900 break-words">${escapeHtml(ev.title)}</h3>
+            <p class="text-xs text-slate-500">${escapeHtml(targetTimeText)}</p>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs">
+            <span class="font-bold text-teal-700 truncate">${plat ? escapeHtml(plat.name) : '自訂售票'}</span>
+            <span class="font-bold text-teal-600 shrink-0">進入搶票 →</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderDetail() {
+    const ev = getActiveEvent();
+    if (!ev) { currentView = 'cover'; render(); return; }
+    const plat = getPlatformById(ev.platformId);
+    const launchUrl = normalizeUrl(ev.url || (plat ? plat.url : ''));
+
+    el.detailMemberBadge.textContent = `${getMemberEmoji(ev.member)} ${ev.member || 'SHINee'}`;
+    el.detailRegionBadge.textContent = `${REGION_EMOJI[ev.region] || '🌍'} ${ev.region || '台灣'}`;
+    el.detailPlatformBadge.textContent = plat ? plat.name : '售票平台';
+    el.detailEventTitle.textContent = ev.title;
+    el.detailStatusSelect.value = ev.status || 'upcoming';
+
+    el.detailCountdownCard.classList.remove('done', 'ended');
+    if (ev.status === 'won') el.detailCountdownCard.classList.add('done');
+    else if (ev.status === 'ended') el.detailCountdownCard.classList.add('ended');
+
+    updateDetailCountdownText(ev);
+
+    el.detailLaunchBtn.href = launchUrl || '#';
+    el.detailLaunchBtn.classList.toggle('opacity-50', !launchUrl);
+    el.detailLaunchBtn.classList.toggle('pointer-events-none', !launchUrl);
+
+    const priorities = (ev.priorities || []).filter(Boolean);
+    if (priorities.length) {
+      el.detailPriorityList.innerHTML = priorities.map((z, idx) =>
+        `<button type="button" data-copy-val="${escapeHtml(z)}" data-copy-label="第${idx + 1}志願" class="tk-priority-chip"><span>${idx + 1}️⃣</span><span>${escapeHtml(z)}</span></button>`
+      ).join('');
+    } else {
+      el.detailPriorityList.innerHTML = `<span class="text-xs text-slate-400">尚未設定區域志願序，點右上角「編輯」即可新增</span>`;
+    }
+
+    const meta = [];
+    if (ev.qty) meta.push(`<span>🎟️ 張數：${escapeHtml(ev.qty)}</span>`);
+    if (ev.budget) meta.push(`<span>💰 預算上限：${escapeHtml(ev.budget)}</span>`);
+    if (ev.companions) meta.push(`<span>👯 同行／幫搶：${escapeHtml(ev.companions)}</span>`);
+    el.detailMetaRow.innerHTML = meta.join('');
+
+    if (ev.notes) {
+      el.detailNotesBox.textContent = ev.notes;
+      el.detailNotesBox.classList.remove('hidden');
+    } else {
+      el.detailNotesBox.classList.add('hidden');
+    }
+
+    renderDetailVault();
+    renderDetailChecks(ev);
+  }
+
+  function updateDetailCountdownText(ev) {
+    if (!ev) return;
+    if (ev.status === 'won') {
+      el.detailCountdownLabel.textContent = '搶票結果';
+      el.detailCountdownTimer.textContent = '🎉 恭喜搶到票！';
+      el.detailSaleTimeText.textContent = ev.saleTime ? formatDisplayTime(ev.saleTime, ev.region) : '';
+      return;
+    }
+    if (ev.status === 'ended') {
+      el.detailCountdownLabel.textContent = '場次狀態';
+      el.detailCountdownTimer.textContent = '已結束';
+      el.detailSaleTimeText.textContent = ev.saleTime ? formatDisplayTime(ev.saleTime, ev.region) : '';
+      return;
+    }
+    const cd = formatCountdown(ev.saleTime);
+    el.detailCountdownLabel.textContent = cd.passed ? '開搶狀態' : '距離開搶倒數';
+    el.detailCountdownTimer.textContent = cd.text;
+    el.detailSaleTimeText.textContent = ev.saleTime ? formatDisplayTime(ev.saleTime, ev.region) : '點右上角「編輯」補上開搶時間';
+  }
+
+  function renderDetailVault() {
+    const filled = vault.filter(v => (v.value || '').trim());
+    if (!filled.length) {
+      el.detailVaultGrid.innerHTML = `<div class="sm:col-span-2 text-xs text-slate-500 bg-slate-50 border border-dashed border-slate-200 rounded-xl p-3 text-center">尚未填入常用資料，點右側「管理資料」把 Weverse 編號、護照英文名、手機加進來，搶票時一點就能複製！</div>`;
+      return;
+    }
+    el.detailVaultGrid.innerHTML = filled.map(v => `
+      <button type="button" data-copy-val="${escapeHtml(v.value)}" data-copy-label="${escapeHtml(v.label)}" class="tk-copy-tile">
+        <div class="min-w-0 flex-1">
+          <div class="text-[11px] font-bold text-teal-700">${escapeHtml(v.label)}</div>
+          <div class="text-sm font-extrabold text-slate-900 truncate">${escapeHtml(v.value)}</div>
+        </div>
+        <span class="px-2 py-1 rounded-lg text-[11px] font-bold bg-teal-100 text-teal-800 shrink-0">複製</span>
+      </button>
+    `).join('');
+  }
+
+  function renderDetailChecks(ev) {
+    const checkedMap = ev.checks || {};
+    el.detailCheckList.innerHTML = DEFAULT_CHECKS.map(c => {
+      const done = Boolean(checkedMap[c.id]);
+      return `
+        <label class="tk-check-row ${done ? 'checked' : ''}">
+          <input type="checkbox" data-check-id="${escapeHtml(c.id)}" ${done ? 'checked' : ''} class="w-4 h-4 rounded text-teal-600 focus:ring-teal-500 border-slate-300" />
+          <span class="text-xs sm:text-sm font-medium ${done ? 'line-through text-teal-700/80' : 'text-slate-700'}">${escapeHtml(c.text)}</span>
+        </label>
+      `;
+    }).join('');
+  }
+
+  function renderVaultManageList() {
+    el.vaultManageList.innerHTML = vault.map((v, idx) => `
+      <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+        <div class="flex-1 min-w-0 space-y-1">
+          <input type="text" data-vault-idx="${idx}" data-vault-field="label" value="${escapeHtml(v.label)}" placeholder="欄位名稱" class="w-full px-2 py-1 bg-white border border-slate-200 rounded-lg text-xs font-bold text-teal-800 focus:outline-none focus:ring-1 focus:ring-teal-500" />
+          <input type="text" data-vault-idx="${idx}" data-vault-field="value" value="${escapeHtml(v.value)}" placeholder="填入要一鍵複製的內容" class="w-full px-2 py-1 bg-white border border-slate-200 rounded-lg text-sm text-slate-900 focus:outline-none focus:ring-1 focus:ring-teal-500" />
+        </div>
+        <button type="button" data-vault-del="${idx}" class="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 shrink-0 cursor-pointer" title="刪除此欄位">
+          <i data-lucide="trash-2" class="w-4 h-4"></i>
+        </button>
+      </div>
+    `).join('');
+    if (window.lucide) lucide.createIcons();
+  }
+
+  function render() {
+    renderPlatformSelectOptions();
+    el.coverView.classList.toggle('hidden', currentView !== 'cover');
+    el.detailView.classList.toggle('hidden', currentView === 'cover');
+    if (currentView === 'cover') {
+      renderPlatformQuickGrid();
+      renderCover();
+    } else {
+      renderDetail();
+    }
+    if (window.lucide) lucide.createIcons();
+  }
+
+  function startCountdownLoop() {
+    if (countdownTimer) clearInterval(countdownTimer);
+    countdownTimer = setInterval(() => {
+      if (currentView === 'detail') {
+        updateDetailCountdownText(getActiveEvent());
+      } else {
+        const upcomingEvents = events
+          .filter(e => e.status === 'upcoming')
+          .sort((a, b) => (a.saleTime || '9999').localeCompare(b.saleTime || '9999'));
+        const nextTimed = upcomingEvents.find(e => e.saleTime);
+        if (nextTimed) {
+          const cd = formatCountdown(nextTimed.saleTime);
+          el.coverNearestBadge.textContent = `最近：${nextTimed.title.slice(0, 12)}${nextTimed.title.length > 12 ? '…' : ''} · ${cd.short}`;
+        }
+        document.querySelectorAll('[data-card-cd]').forEach(node => {
+          const ev = events.find(e => e.id === node.dataset.cardCd);
+          if (ev && ev.status === 'upcoming') {
+            const cd = formatCountdown(ev.saleTime);
+            node.textContent = cd.short;
+            node.className = `px-2 py-0.5 rounded-full text-[11px] font-bold ${cd.passed ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800'}`;
+          }
+        });
+      }
+    }, 1000);
+  }
+
+  function openAddEventModal() {
+    renderPlatformSelectOptions();
+    el.eventModalTitle.textContent = '新增搶票場次';
+    el.editEventId.value = '';
+    el.eventForm.reset();
+    el.evMember.value = 'SHINee';
+    el.evRegion.value = '台灣';
+    el.evStatus.value = 'upcoming';
+    el.eventModal.classList.remove('hidden');
+  }
+
+  function openEditEventModal(ev) {
+    renderPlatformSelectOptions();
+    el.eventModalTitle.textContent = '編輯搶票場次';
+    el.editEventId.value = ev.id;
+    el.evTitle.value = ev.title || '';
+    el.evMember.value = ev.member || 'SHINee';
+    el.evRegion.value = ev.region || '台灣';
+    el.evPlatform.value = ev.platformId || (platforms[0] ? platforms[0].id : '');
+    el.evSaleTime.value = ev.saleTime || '';
+    el.evStatus.value = ev.status || 'upcoming';
+    el.evUrl.value = ev.url || '';
+    el.evPriorities.value = (ev.priorities || []).join(', ');
+    el.evQty.value = ev.qty || '';
+    el.evBudget.value = ev.budget || '';
+    el.evCompanions.value = ev.companions || '';
+    el.evNotes.value = ev.notes || '';
+    el.eventModal.classList.remove('hidden');
+  }
+
+  function openConfirm(title, message, onConfirm) {
+    el.confirmTitle.textContent = title;
+    el.confirmMessage.textContent = message;
+    pendingConfirmAction = onConfirm;
+    el.confirmModal.classList.remove('hidden');
+  }
+
+  // Events binding
+  el.addEventBtn.addEventListener('click', openAddEventModal);
+  el.emptyAddEventBtn.addEventListener('click', openAddEventModal);
+  el.closeEventModalBtn.addEventListener('click', () => el.eventModal.classList.add('hidden'));
+  el.cancelEventModalBtn.addEventListener('click', () => el.eventModal.classList.add('hidden'));
+
+  el.eventForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const title = el.evTitle.value.trim();
+    if (!title) return;
+    const priorities = el.evPriorities.value
+      .split(/[,，\n]/)
+      .map(s => s.trim())
+      .filter(Boolean);
+    const payload = {
+      title,
+      member: el.evMember.value,
+      region: el.evRegion.value,
+      platformId: el.evPlatform.value,
+      saleTime: el.evSaleTime.value || '',
+      status: el.evStatus.value || 'upcoming',
+      url: normalizeUrl(el.evUrl.value),
+      priorities,
+      qty: el.evQty.value.trim(),
+      budget: el.evBudget.value.trim(),
+      companions: el.evCompanions.value.trim(),
+      notes: el.evNotes.value.trim()
+    };
+    const editId = el.editEventId.value;
+    if (editId) {
+      const idx = events.findIndex(x => x.id === editId);
+      if (idx !== -1) {
+        events[idx] = { ...events[idx], ...payload };
+        showToast('已更新搶票場次');
+      }
+    } else {
+      const newId = 'tk-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5);
+      events.unshift({ id: newId, ...payload, checks: {} });
+      activeEventId = newId;
+      currentView = 'detail';
+      showToast('已新增搶票場次');
+    }
+    saveEvents();
+    el.eventModal.classList.add('hidden');
+    render();
+  });
+
+  el.statusFilterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      statusFilter = btn.dataset.statusFilter;
+      renderCover();
+    });
+  });
+
+  el.eventGrid.addEventListener('click', e => {
+    const card = e.target.closest('[data-open-event]');
+    if (!card) return;
+    activeEventId = card.dataset.openEvent;
+    currentView = 'detail';
+    render();
+  });
+
+  el.backToCoverBtn.addEventListener('click', () => {
+    currentView = 'cover';
+    render();
+  });
+
+  el.editDetailEventBtn.addEventListener('click', () => {
+    const ev = getActiveEvent();
+    if (ev) openEditEventModal(ev);
+  });
+
+  el.deleteDetailEventBtn.addEventListener('click', () => {
+    const ev = getActiveEvent();
+    if (!ev) return;
+    openConfirm('確定要刪除這個場次嗎？', `即將刪除「${ev.title}」的搶票面板紀錄。`, () => {
+      events = events.filter(x => x.id !== ev.id);
+      activeEventId = '';
+      currentView = 'cover';
+      saveEvents();
+      render();
+      showToast('已刪除場次', 'info');
+    });
+  });
+
+  el.detailStatusSelect.addEventListener('change', () => {
+    const ev = getActiveEvent();
+    if (!ev) return;
+    ev.status = el.detailStatusSelect.value;
+    saveEvents();
+    renderDetail();
+  });
+
+  el.detailCopyUrlBtn.addEventListener('click', () => {
+    const ev = getActiveEvent();
+    if (!ev) return;
+    const plat = getPlatformById(ev.platformId);
+    const url = normalizeUrl(ev.url || (plat ? plat.url : ''));
+    copyText(url, '搶票網址');
+  });
+
+  el.detailView.addEventListener('click', e => {
+    const copyBtn = e.target.closest('[data-copy-val]');
+    if (copyBtn) {
+      copyText(copyBtn.dataset.copyVal, copyBtn.dataset.copyLabel);
+    }
+  });
+
+  el.detailCheckList.addEventListener('change', e => {
+    const chk = e.target.closest('input[data-check-id]');
+    if (!chk) return;
+    const ev = getActiveEvent();
+    if (!ev) return;
+    if (!ev.checks) ev.checks = {};
+    ev.checks[chk.dataset.checkId] = chk.checked;
+    saveEvents();
+    renderDetailChecks(ev);
+  });
+
+  el.resetChecksBtn.addEventListener('click', () => {
+    const ev = getActiveEvent();
+    if (!ev) return;
+    ev.checks = {};
+    saveEvents();
+    renderDetailChecks(ev);
+    showToast('已重置速查清單', 'info');
+  });
+
+  // Vault Modal
+  function openVaultModal() {
+    renderVaultManageList();
+    el.vaultModal.classList.remove('hidden');
+  }
+  el.openVaultBtn.addEventListener('click', openVaultModal);
+  el.detailManageVaultBtn.addEventListener('click', openVaultModal);
+  el.closeVaultModalBtn.addEventListener('click', () => {
+    el.vaultModal.classList.add('hidden');
+    if (currentView === 'detail') renderDetailVault();
+  });
+
+  el.vaultManageList.addEventListener('input', e => {
+    const inp = e.target.closest('[data-vault-idx]');
+    if (!inp) return;
+    const idx = Number(inp.dataset.vaultIdx);
+    const field = inp.dataset.vaultField;
+    if (vault[idx]) {
+      vault[idx][field] = inp.value;
+      saveVault();
+    }
+  });
+
+  el.vaultManageList.addEventListener('click', e => {
+    const delBtn = e.target.closest('[data-vault-del]');
+    if (!delBtn) return;
+    const idx = Number(delBtn.dataset.vaultDel);
+    vault.splice(idx, 1);
+    saveVault();
+    renderVaultManageList();
+    if (currentView === 'detail') renderDetailVault();
+  });
+
+  el.vaultAddForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const label = el.vaultLabelInput.value.trim();
+    const value = el.vaultValueInput.value.trim();
+    if (!label || !value) return;
+    vault.push({ id: 'v-' + Date.now(), label, value });
+    saveVault();
+    el.vaultAddForm.reset();
+    renderVaultManageList();
+    if (currentView === 'detail') renderDetailVault();
+    showToast('已加入複製庫');
+  });
+
+  // Platform Modal
+  el.addPlatformBtn.addEventListener('click', () => {
+    el.platformForm.reset();
+    el.platformModal.classList.remove('hidden');
+  });
+  el.closePlatformModalBtn.addEventListener('click', () => el.platformModal.classList.add('hidden'));
+  el.cancelPlatformModalBtn.addEventListener('click', () => el.platformModal.classList.add('hidden'));
+  el.platformForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = el.platName.value.trim();
+    const url = normalizeUrl(el.platUrl.value);
+    if (!name || !url) return;
+    platforms.push({ id: 'custom-' + Date.now(), name, region: el.platRegion.value, url, builtin: false });
+    savePlatforms();
+    el.platformModal.classList.add('hidden');
+    render();
+    showToast(`已新增平台：${name}`);
+  });
+
+  el.platformQuickGrid.addEventListener('click', e => {
+    const delBtn = e.target.closest('[data-delete-plat]');
+    if (!delBtn) return;
+    const id = delBtn.dataset.deletePlat;
+    platforms = platforms.filter(p => p.id !== id);
+    savePlatforms();
+    render();
+    showToast('已移除自訂平台', 'info');
+  });
+
+  // Confirm modal
+  el.confirmCancelBtn.addEventListener('click', () => {
+    el.confirmModal.classList.add('hidden');
+    pendingConfirmAction = null;
+  });
+  el.confirmOkBtn.addEventListener('click', () => {
+    if (typeof pendingConfirmAction === 'function') pendingConfirmAction();
+    el.confirmModal.classList.add('hidden');
+    pendingConfirmAction = null;
+  });
+
+  render();
+  startCountdownLoop();
+})();

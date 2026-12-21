@@ -147,6 +147,7 @@
   let tripFilter = 'ALL'; // 'ALL' | 'tw' | 'abroad'
   let itemFilter = 'ALL'; // 'ALL' | 'todo' | 'done'
   let newTripType = 'tw';
+  let editingTripId = null;
   let editingItemId = null;
 
   // DOM Elements
@@ -166,6 +167,7 @@
   const detailProgressBar = document.getElementById('c-detailProgressBar');
   const detailToolbar = document.getElementById('c-detailToolbar');
   const tplHintBar = document.getElementById('c-tplHintBar');
+  const editTripBtn = document.getElementById('c-editTripBtn');
   const deleteTripBtn = document.getElementById('c-deleteTripBtn');
   const categoriesEl = document.getElementById('c-categories');
   const itemEmpty = document.getElementById('c-itemEmpty');
@@ -173,11 +175,15 @@
 
   // Modals
   const tripModal = document.getElementById('c-tripModal');
+  const tripModalTitle = document.getElementById('c-tripModalTitle');
+  const newTypeWrap = document.getElementById('c-newTypeWrap');
   const tripForm = document.getElementById('c-tripForm');
   const tripTitleInput = document.getElementById('c-tripTitleInput');
-  const tripDateInput = document.getElementById('c-tripDateInput');
+  const tripStartDateInput = document.getElementById('c-tripStartDateInput');
+  const tripEndDateInput = document.getElementById('c-tripEndDateInput');
   const tripNoteInput = document.getElementById('c-tripNoteInput');
   const newTripHint = document.getElementById('c-newTripHint');
+  const tripSubmitBtn = document.getElementById('c-tripSubmitBtn');
 
   const itemModal = document.getElementById('c-itemModal');
   const itemForm = document.getElementById('c-itemForm');
@@ -207,6 +213,18 @@
   function formatDisplayDate(d) {
     if (!d) return '';
     return d.replace(/-/g, '/');
+  }
+
+  function formatTripDateRange(trip) {
+    if (!trip) return '';
+    const start = trip.startDate || trip.date || '';
+    const end = trip.endDate || '';
+    if (start && end && end !== start) {
+      return `${formatDisplayDate(start)}~${formatDisplayDate(end)}`;
+    }
+    if (start) return formatDisplayDate(start);
+    if (end) return formatDisplayDate(end);
+    return '';
   }
 
   function getActiveTrip() {
@@ -252,11 +270,12 @@
       const done = trip.items.filter(i => i.checked).length;
       const pct = total > 0 ? Math.round((done / total) * 100) : 0;
       const badge = trip.type === 'tw' ? '🇹🇼 台灣' : '✈️ 出國';
+      const dateText = formatTripDateRange(trip);
       return `
         <button type="button" class="c-trip-card" data-c-open-trip="${escapeHtml(trip.id)}">
           <div class="flex items-center justify-between gap-2 w-full">
-            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200">${badge}</span>
-            <span class="text-[11px] font-semibold text-slate-500">${trip.date ? formatDisplayDate(trip.date) : '點進去查看'}</span>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200 shrink-0">${badge}</span>
+            <span class="text-[11px] font-semibold text-slate-500 truncate">${dateText || '點進去查看'}</span>
           </div>
           <div>
             <div class="text-base font-extrabold text-teal-950 leading-snug break-words">${escapeHtml(trip.title)}</div>
@@ -295,19 +314,21 @@
       detailProgressWrap.classList.add('hidden');
       detailToolbar.classList.add('hidden');
       tplHintBar.classList.remove('hidden');
+      editTripBtn.classList.add('hidden');
       deleteTripBtn.classList.add('hidden');
     } else {
       const total = list.length;
       const done = list.filter(i => i.checked).length;
       const pct = total > 0 ? Math.round((done / total) * 100) : 0;
       detailBadge.textContent = trip.type === 'tw' ? '🇹🇼 台灣行程' : '✈️ 出國行程';
-      detailDate.textContent = trip.date ? formatDisplayDate(trip.date) : '';
+      detailDate.textContent = formatTripDateRange(trip);
       detailTitle.textContent = trip.title;
       detailSub.textContent = `已帶 ${done} / ${total} 項${trip.note ? ` · ${trip.note}` : ''}`;
       detailProgressWrap.classList.remove('hidden');
       detailProgressBar.style.width = `${pct}%`;
       detailToolbar.classList.remove('hidden');
       tplHintBar.classList.add('hidden');
+      editTripBtn.classList.remove('hidden');
       deleteTripBtn.classList.remove('hidden');
     }
 
@@ -408,13 +429,45 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
-  // ===== 事件：建立新行程 Modal =====
+  // ===== 事件：建立／編輯行程 Modal =====
+  tripStartDateInput.addEventListener('change', () => {
+    tripEndDateInput.min = tripStartDateInput.value || '';
+    if (tripEndDateInput.value && tripStartDateInput.value && tripEndDateInput.value < tripStartDateInput.value) {
+      tripEndDateInput.value = tripStartDateInput.value;
+    }
+  });
+
   document.getElementById('c-openNewTripBtn').addEventListener('click', () => {
+    editingTripId = null;
     newTripType = tripFilter === 'abroad' ? 'abroad' : 'tw';
+    tripModalTitle.textContent = '建立新行程清單';
+    newTypeWrap.classList.remove('hidden');
+    newTripHint.classList.remove('hidden');
+    tripSubmitBtn.textContent = '建立並開始勾選';
     tripTitleInput.value = '';
-    tripDateInput.value = '';
+    tripStartDateInput.value = '';
+    tripEndDateInput.value = '';
+    tripEndDateInput.min = '';
     tripNoteInput.value = '';
     updateNewTripHint();
+    tripModal.classList.remove('hidden');
+    tripTitleInput.focus();
+  });
+
+  editTripBtn.addEventListener('click', () => {
+    const trip = getActiveTrip();
+    if (!trip) return;
+    editingTripId = trip.id;
+    tripModalTitle.textContent = '編輯行程資訊';
+    newTypeWrap.classList.add('hidden');
+    newTripHint.classList.add('hidden');
+    tripSubmitBtn.textContent = '儲存變更';
+    tripTitleInput.value = trip.title || '';
+    const startVal = trip.startDate || trip.date || '';
+    tripStartDateInput.value = startVal;
+    tripEndDateInput.min = startVal;
+    tripEndDateInput.value = trip.endDate || '';
+    tripNoteInput.value = trip.note || '';
     tripModal.classList.remove('hidden');
     tripTitleInput.focus();
   });
@@ -422,7 +475,7 @@
   document.querySelectorAll('[data-c-new-type]').forEach(btn => {
     btn.addEventListener('click', () => {
       newTripType = btn.dataset.cNewType;
-      tripTitleInput.placeholder = newTripType === 'tw' ? '例如：2026 台北場' : '例如：2026 首爾巡禮';
+      tripTitleInput.placeholder = newTripType === 'tw' ? '例如：2027 台北場' : '例如：2027 首爾巡禮';
       updateNewTripHint();
     });
   });
@@ -440,6 +493,30 @@
     e.preventDefault();
     const title = tripTitleInput.value.trim();
     if (!title) return;
+    let startDate = tripStartDateInput.value || '';
+    let endDate = tripEndDateInput.value || '';
+    if (startDate && endDate && endDate < startDate) {
+      const tmp = startDate;
+      startDate = endDate;
+      endDate = tmp;
+    }
+
+    if (editingTripId) {
+      const trip = trips.find(t => t.id === editingTripId);
+      if (trip) {
+        trip.title = title;
+        trip.startDate = startDate;
+        trip.endDate = endDate;
+        trip.date = startDate;
+        trip.note = tripNoteInput.value.trim();
+        saveTrips();
+        showToast('已更新行程資訊');
+      }
+      closeTripModal();
+      renderDetail();
+      return;
+    }
+
     const copied = templates[newTripType].map((it, idx) => ({
       id: `item_${Date.now()}_${idx}`,
       cat: it.cat,
@@ -451,7 +528,9 @@
       id: `trip_${Date.now()}`,
       type: newTripType,
       title,
-      date: tripDateInput.value || '',
+      date: startDate,
+      startDate,
+      endDate,
       note: tripNoteInput.value.trim(),
       items: copied
     };
@@ -495,9 +574,10 @@
     const isTpl = viewMode === 'template';
     const trip = isTpl ? null : getActiveTrip();
     const list = getActiveList();
+    const dateRange = trip ? formatTripDateRange(trip) : '';
     const header = isTpl
       ? (activeTplType === 'tw' ? '🇹🇼 台灣預設清單' : '✈️ 出國預設清單')
-      : `${trip.type === 'tw' ? '🇹🇼' : '✈️'} ${trip.title}${trip.date ? `（${formatDisplayDate(trip.date)}）` : ''}`;
+      : `${trip.type === 'tw' ? '🇹🇼' : '✈️'} ${trip.title}${dateRange ? `（${dateRange}）` : ''}`;
     const lines = [header];
     CATEGORIES.forEach(cat => {
       const catItems = list.filter(i => i.cat === cat.id);
