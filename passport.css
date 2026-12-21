@@ -205,3 +205,17 @@ body {
 }
 .ps-icon-btn:hover { color: #0f766e; background: rgba(255, 255, 255, 0.85); }
 .ps-icon-btn.danger:hover { color: #e11d48; background: #fff1f2; }
+
+.ps-date-input {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: 38px;
+  line-height: 20px;
+}
+.ps-date-input::-webkit-date-and-time-value {
+  text-align: left;
+}
