@@ -137,7 +137,9 @@ html, body {
 .c-record-list { display: flex; flex-direction: column; gap: 10px; }
 .c-record-item { border: 1.5px solid #d2f4ea; border-radius: 12px; padding: 12px; background: #fbfffe; }
 .c-record-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 4px; }
-.c-record-title { font-size: 15px; font-weight: 700; color: #0b463d; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; line-height: 1.4; }
+.c-record-title { font-size: 15px; font-weight: 700; color: #0b463d; display: flex; flex-direction: column; gap: 3px; line-height: 1.38; min-width: 0; }
+.c-record-title-head { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 13px; color: #0f766e; }
+.c-record-title-text { font-size: 15px; font-weight: 800; color: #0b463d; word-break: break-word; }
 .c-record-meta { font-size: 12px; color: #3c8679; margin-bottom: 8px; }
 .c-record-badges { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .c-badge {

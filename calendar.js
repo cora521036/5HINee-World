@@ -219,7 +219,7 @@
     return `
       <div class="c-record-item">
         <div class="c-record-top">
-          <div class="c-record-title">${escapeHtml(ev.type)}${tagBadges ? ` ${tagBadges}` : ''} · ${escapeHtml(ev.title)}</div>
+          <div class="c-record-title"><span class="c-record-title-head">${escapeHtml(ev.type)}${tagBadges ? ` ${tagBadges}` : ''}</span><span class="c-record-title-text">${escapeHtml(ev.title)}</span></div>
           <div style="display:flex;gap:5px;flex-shrink:0;">
             <button class="c-small-btn" type="button" data-cal-act="toggle-edit" data-id="${ev.id}" data-scope="${scope}">編輯</button>
             <button class="c-small-btn c-del-btn" type="button" data-cal-act="delete" data-id="${ev.id}" data-scope="${scope}">刪除</button>
