@@ -367,7 +367,7 @@
 
   function renderCover() {
     const upcomingEvents = events
-      .filter(e => e.status === 'upcoming')
+      .filter(e => e.status === 'upcoming' || e.status === 'ongoing')
       .sort((a, b) => (getNextSaleTimeValue(a) || '9999').localeCompare(getNextSaleTimeValue(b) || '9999'));
     el.coverUpcomingCount.textContent = upcomingEvents.length;
 
@@ -386,8 +386,8 @@
 
     const filtered = events.filter(e => statusFilter === 'all' || e.status === statusFilter)
       .sort((a, b) => {
-        if (a.status === 'upcoming' && b.status !== 'upcoming') return -1;
-        if (a.status !== 'upcoming' && b.status === 'upcoming') return 1;
+        const rank = s => s === 'ongoing' ? 0 : s === 'upcoming' ? 1 : 2;
+        if (rank(a.status) !== rank(b.status)) return rank(a.status) - rank(b.status);
         return (getNextSaleTimeValue(a) || '9999').localeCompare(getNextSaleTimeValue(b) || '9999');
       });
 
@@ -402,11 +402,12 @@
       const plat = getPlatformById(ev.platformId);
       const phases = getEventPhases(ev);
       const nextPhase = getNextPhase(ev);
-      const cd = ev.status === 'upcoming' && nextPhase ? formatCountdownRange(nextPhase.saleTime, nextPhase.endTime) : null;
+      const cd = (ev.status === 'upcoming' || ev.status === 'ongoing') && nextPhase ? formatCountdownRange(nextPhase.saleTime, nextPhase.endTime) : null;
       let statusBadge = '';
       if (ev.status === 'won') statusBadge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-700">🎉 已搶到</span>`;
       else if (ev.status === 'ended') statusBadge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 text-slate-600">已結束</span>`;
-      else if (cd) statusBadge = `<span data-card-cd="${escapeHtml(ev.id)}" class="px-2 py-0.5 rounded-full text-[11px] font-bold ${cd.passed ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800'}">${escapeHtml(nextPhase.name)} · ${cd.short}</span>`;
+      else if (ev.status === 'ongoing') statusBadge = `<span data-card-cd="${escapeHtml(ev.id)}" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">🔥 正在進行${cd && !cd.passed ? ` · ${cd.short}` : ''}</span>`;
+      else if (cd) statusBadge = `<span data-card-cd="${escapeHtml(ev.id)}" class="px-2 py-0.5 rounded-full text-[11px] font-bold ${cd.active ? 'bg-emerald-100 text-emerald-800' : cd.passed ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800'}">${escapeHtml(nextPhase.name)} · ${cd.short}</span>`;
       else statusBadge = `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">未設時間</span>`;
 
       const targetTimeText = nextPhase && nextPhase.saleTime
@@ -516,7 +517,7 @@
                 ${isSel ? `<span class="text-[10px] px-1.5 py-0.5 rounded-md bg-teal-600 text-white">倒數中</span>` : ''}
               </div>
               <div class="text-[11px] text-slate-600 mt-0.5">${p.saleTime ? escapeHtml(formatDisplayRange(p.saleTime, p.endTime, ev.region)) : '未設定開搶時間'}</div>
-              ${p.note ? `<div class="text-[11px] text-amber-700 font-semibold mt-0.5">備註：${escapeHtml(p.note)}</div>` : ''}
+              ${p.code ? `<div class="mt-1 flex items-center gap-1.5 flex-wrap"><span class="text-[11px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md">🔑 ${escapeHtml(p.code)}</span><span role="button" tabindex="0" data-copy-val="${escapeHtml(p.code)}" data-copy-label="${escapeHtml(p.name || '會員')}序號" class="text-[10px] font-extrabold text-teal-800 bg-white border border-teal-200 px-1.5 py-0.5 rounded-md hover:bg-teal-50">複製</span></div>` : ''}
             </div>
             <span class="text-[11px] font-bold shrink-0 ${cd && cd.passed ? 'text-rose-600' : 'text-teal-700'}">${cd ? cd.short : '—'}</span>
           </button>
@@ -583,8 +584,9 @@
     el.detailCountdownTimer.textContent = cd.text;
     el.detailSaleTimeText.textContent = pTime ? formatDisplayRange(pTime, pEnd, ev.region) : '點右上角「編輯」補上開搶時間';
 
-    if (curPhase && curPhase.note) {
-      el.detailPhaseNoteText.textContent = `⚠️ ${curPhase.note}`;
+    const curCode = curPhase && (curPhase.code || '').trim();
+    if (curCode) {
+      el.detailPhaseNoteText.innerHTML = `<span class="text-[11px] font-bold text-amber-200">🔑 序號：${escapeHtml(curCode)}</span><button type="button" data-copy-val="${escapeHtml(curCode)}" data-copy-label="會員序號" class="px-2 py-0.5 rounded-lg text-[10px] font-extrabold bg-white/95 text-teal-900 hover:bg-white cursor-pointer">複製</button>`;
       el.detailPhaseNoteText.classList.remove('hidden');
     } else {
       el.detailPhaseNoteText.classList.add('hidden');
@@ -640,7 +642,7 @@
             <input type="datetime-local" data-ph-idx="${idx}" data-ph-field="endTime" value="${escapeHtml(p.endTime || '')}" min="${escapeHtml(p.saleTime || '')}" class="tk-input-date px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-teal-500" />
           </div>
         </div>
-        <input type="text" data-ph-idx="${idx}" data-ph-field="note" value="${escapeHtml(p.note)}" placeholder="備註（例：遠傳幣序號）" class="w-full h-[38px] px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-teal-500" />
+        <input type="text" data-ph-idx="${idx}" data-ph-field="code" value="${escapeHtml(p.code || '')}" placeholder="🔑 會員／優先購序號（選填，搶票時可一鍵複製）" class="w-full h-[38px] px-2.5 py-1.5 bg-amber-50/50 border border-amber-200 rounded-lg text-xs font-semibold text-slate-900 focus:bg-white focus:outline-none focus:ring-1 focus:ring-amber-400" />
       </div>
     `).join('');
     if (window.lucide) lucide.createIcons();
@@ -717,8 +719,8 @@
     el.evAuthDone.checked = false;
     syncModalAuthUi();
     modalPhases = [
-      { id: 'ph-' + Date.now() + '-1', name: '會員優先購', saleTime: '', endTime: '', note: '' },
-      { id: 'ph-' + Date.now() + '-2', name: '一般公售', saleTime: '', endTime: '', note: '' }
+      { id: 'ph-' + Date.now() + '-1', name: '會員優先購', saleTime: '', endTime: '', code: '' },
+      { id: 'ph-' + Date.now() + '-2', name: '一般公售', saleTime: '', endTime: '', code: '' }
     ];
     renderModalPhases();
     el.eventModal.classList.remove('hidden');
@@ -745,7 +747,7 @@
     el.evNotes.value = ev.notes || '';
     modalPhases = structuredClone(getEventPhases(ev));
     if (!modalPhases.length) {
-      modalPhases = [{ id: 'ph-' + Date.now(), name: '一般公售', saleTime: '', endTime: '', note: '' }];
+      modalPhases = [{ id: 'ph-' + Date.now(), name: '一般公售', saleTime: '', endTime: '', code: '' }];
     }
     renderModalPhases();
     el.eventModal.classList.remove('hidden');
@@ -794,7 +796,7 @@
         name: btn.dataset.addPhase || '',
         saleTime: '',
         endTime: '',
-        note: ''
+        code: ''
       });
       renderModalPhases();
     });
@@ -821,9 +823,9 @@
         name: (p.name || '').trim(),
         saleTime: p.saleTime || '',
         endTime: p.endTime || '',
-        note: (p.note || '').trim()
+        code: (p.code || '').trim()
       }))
-      .filter(p => p.name || p.saleTime || p.endTime || p.note);
+      .filter(p => p.name || p.saleTime || p.endTime || p.code);
 
     const needAuth = el.evNeedAuth.value === 'required';
     const payload = {
@@ -931,15 +933,17 @@
       showToast(ev.authDone ? '已標記會員認證完成！' : '已改回待認證', ev.authDone ? 'success' : 'info');
       return;
     }
+    const copyBtn = e.target.closest('[data-copy-val]');
+    if (copyBtn) {
+      e.stopPropagation();
+      copyText(copyBtn.dataset.copyVal, copyBtn.dataset.copyLabel);
+      return;
+    }
     const phaseBtn = e.target.closest('[data-select-phase]');
     if (phaseBtn) {
       activePhaseId = phaseBtn.dataset.selectPhase;
       renderDetail();
       return;
-    }
-    const copyBtn = e.target.closest('[data-copy-val]');
-    if (copyBtn) {
-      copyText(copyBtn.dataset.copyVal, copyBtn.dataset.copyLabel);
     }
   });
 

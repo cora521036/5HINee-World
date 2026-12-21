@@ -77,6 +77,7 @@
         <div class="flex flex-wrap items-center gap-1.5">
           <button type="button" data-status-filter="all" class="tk-chip-btn active">全部</button>
           <button type="button" data-status-filter="upcoming" class="tk-chip-btn">即將開搶</button>
+          <button type="button" data-status-filter="ongoing" class="tk-chip-btn">正在進行</button>
           <button type="button" data-status-filter="won" class="tk-chip-btn">已搶到</button>
           <button type="button" data-status-filter="ended" class="tk-chip-btn">已結束</button>
         </div>
@@ -127,6 +128,7 @@
         </div>
         <select id="detailStatusSelect" aria-label="搶票狀態" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white text-teal-900 border-0 shadow-xs cursor-pointer">
           <option value="upcoming">⏳ 即將開搶</option>
+          <option value="ongoing">🔥 正在進行</option>
           <option value="won">🎉 已搶到</option>
           <option value="ended">📁 已結束</option>
         </select>
@@ -139,7 +141,7 @@
         <div id="detailCountdownLabel" class="text-[11px] font-semibold text-white/85">距離開搶倒數</div>
         <div id="detailCountdownTimer" class="text-3xl sm:text-4xl font-black tracking-wide tabular-nums mt-0.5">--:--:--</div>
         <div id="detailSaleTimeText" class="text-[11px] font-medium text-white/90 mt-1"></div>
-        <div id="detailPhaseNoteText" class="hidden text-[11px] font-semibold text-amber-200 mt-1"></div>
+        <div id="detailPhaseNoteText" class="hidden mt-2 flex items-center justify-center gap-2 flex-wrap"></div>
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
@@ -269,6 +271,7 @@
             <label class="text-xs font-extrabold text-teal-950">🗓️ 售票波次（填台灣時間 TST）</label>
             <select id="evStatus" aria-label="狀態" class="px-2 py-1 bg-white border border-teal-200 rounded-lg text-xs font-bold text-teal-900">
               <option value="upcoming">⏳ 即將開搶</option>
+              <option value="ongoing">🔥 正在進行</option>
               <option value="won">🎉 已搶到</option>
               <option value="ended">📁 已結束</option>
             </select>
