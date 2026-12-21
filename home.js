@@ -36,7 +36,8 @@
     { title: '泰民 生日', emoji: '🐥', month: 7, day: 18 },
     { title: 'KEY 生日', emoji: '🐹', month: 9, day: 23 },
     { title: '珉豪 生日', emoji: '🐿️', month: 12, day: 9 },
-    { title: '溫流 生日', emoji: '🐰', month: 12, day: 14 }
+    { title: '溫流 生日', emoji: '🐰', month: 12, day: 14 },
+    { title: '鐘鉉 忌日', emoji: '🕊️', month: 12, day: 18 }
   ];
 
   function esc(s) {
@@ -106,16 +107,16 @@
     }).sort((a, b) => a.diff - b.diff);
 
     document.getElementById('h-countdownList').innerHTML = list.map(item => `
-      <div class="flex items-center justify-between px-3 py-2 rounded-xl ${item.diff === 0 ? 'bg-teal-100/90 border border-teal-300' : 'bg-slate-50 border border-slate-100'}">
+      <div class="flex items-center justify-between px-3.5 py-2.5 rounded-xl ${item.diff === 0 ? 'bg-teal-100/90 border border-teal-300' : 'bg-slate-50 border border-slate-100'}">
         <div class="flex items-center gap-2.5 min-w-0">
-          <span class="text-lg shrink-0">${item.emoji}</span>
+          <span class="text-xl shrink-0">${item.emoji}</span>
           <div class="min-w-0">
-            <div class="text-xs font-bold text-slate-800 truncate">${esc(item.title)}</div>
-            <div class="text-[11px] text-slate-500">${item.dateStr}</div>
+            <div class="text-sm font-bold text-slate-800 truncate">${esc(item.title)}</div>
+            <div class="text-xs text-slate-500">${item.dateStr}</div>
           </div>
         </div>
-        <span class="shrink-0 text-xs font-extrabold ${item.diff === 0 ? 'text-teal-800' : 'text-teal-700'}">
-          ${item.diff === 0 ? '🎉 就是今天！' : `還有 ${item.diff} 天`}
+        <span class="shrink-0 text-sm font-extrabold ${item.diff === 0 ? 'text-teal-800' : 'text-teal-700'}">
+          ${item.diff === 0 ? (item.title.includes('忌日') ? '🤍 永遠想念' : '🎉 就是今天！') : `還有 ${item.diff} 天`}
         </span>
       </div>
     `).join('');
@@ -222,16 +223,16 @@
         `<span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold text-white leading-tight" style="background:${getTagColor(t)}">${esc(t)}</span>`
       ).join('');
       return `
-        <div class="flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-teal-50/60 border border-teal-100">
+        <div class="flex items-center justify-between gap-2.5 px-3.5 py-3 rounded-xl bg-teal-50/60 border border-teal-100">
           <div class="min-w-0">
-            <div class="flex flex-wrap items-center gap-1 text-[11px] font-bold text-teal-800 mb-0.5">
+            <div class="flex flex-wrap items-center gap-1.5 text-xs font-bold text-teal-800 mb-1">
               <span>${esc(ev.type || '📌')}</span>
               ${tagHtml}
             </div>
-            <div class="text-xs font-extrabold text-slate-800 truncate">${esc(ev.title)}</div>
-            <div class="text-[11px] text-teal-700 mt-0.5">${esc(badge)}</div>
+            <div class="text-sm font-extrabold text-slate-800 truncate">${esc(ev.title)}</div>
+            <div class="text-xs text-teal-700 mt-0.5">${esc(badge)}</div>
           </div>
-          <span class="shrink-0 text-[11px] font-bold px-2 py-1 rounded-lg bg-white border border-teal-200 text-teal-800">${esc(ev.status || '⏳ 未開始')}</span>
+          <span class="shrink-0 text-xs font-bold px-2.5 py-1 rounded-lg bg-white border border-teal-200 text-teal-800">${esc(ev.status || '⏳ 未開始')}</span>
         </div>
       `;
     }).join('');
