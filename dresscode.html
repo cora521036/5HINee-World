@@ -22,7 +22,7 @@
             <h1 class="text-lg sm:text-xl font-extrabold text-teal-950 tracking-tight">Dress Code 應援穿搭</h1>
           </div>
           <p class="text-xs text-teal-900/80 mt-1 leading-relaxed">
-            記錄每場官方指定色、穿搭靈感照與單品準備進度，所有照片與資料<strong>僅存本機</strong>不上雲端。
+            紀錄每一場自己的應援穿搭照、指定色與心得，所有照片<strong>僅存本機</strong>不上雲端。
           </p>
           <div class="flex flex-wrap items-center gap-1.5 mt-2.5">
             <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-teal-700 text-white">
@@ -60,9 +60,9 @@
     <!-- 空狀態 -->
     <section id="emptyState" class="hidden bg-white/80 rounded-3xl border border-dashed border-teal-200 p-8 text-center space-y-2.5">
       <div class="text-3xl">👗</div>
-      <div class="text-sm font-extrabold text-teal-950">還沒有 Dress Code 紀錄</div>
+      <div class="text-sm font-extrabold text-teal-950">還沒有 Dress Code 穿搭紀錄</div>
       <p class="text-xs text-slate-500 max-w-sm mx-auto leading-relaxed">
-        先記下下一場演唱會的主題色、穿搭照片跟必帶單品，出門前只要打勾就能安心出門！
+        拍下每場演唱會的應援穿搭照，搭配主題色票跟簡單小紀錄，留作自己的追星穿搭本！
       </p>
       <div class="pt-1">
         <button id="emptyAddBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white bg-teal-700 hover:bg-teal-800 shadow-xs cursor-pointer">
@@ -86,6 +86,22 @@
 
       <form id="outfitForm" class="p-4 space-y-3.5 overflow-y-auto flex-1">
         <input type="hidden" id="editOutfitId" />
+
+        <!-- 穿搭照片放最上面當主角 -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <label class="text-xs font-bold text-slate-700">📸 我的穿搭照（僅存本機）</label>
+            <button id="removePhotoBtn" type="button" class="hidden text-[11px] font-bold text-rose-600 hover:underline cursor-pointer">移除照片</button>
+          </div>
+          <div id="photoPreviewWrap" class="hidden relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-50">
+            <img id="photoPreviewImg" src="" alt="穿搭預覽" class="w-full max-h-64 object-contain bg-slate-100" />
+          </div>
+          <label class="flex items-center justify-center gap-2 px-3 py-3 rounded-xl border border-dashed border-teal-300 bg-teal-50/40 hover:bg-teal-50 text-xs font-bold text-teal-800 cursor-pointer transition-colors">
+            <i data-lucide="image-plus" class="w-4 h-4"></i>
+            <span id="photoUploadLabel">選擇穿搭照（會自動壓縮省空間）</span>
+            <input id="ofPhotoInput" type="file" accept="image/*" class="hidden" />
+          </label>
+        </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div class="sm:col-span-2">
@@ -132,38 +148,10 @@
           </div>
         </div>
 
-        <!-- 穿搭照片（本機壓縮） -->
-        <div class="space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <label class="text-xs font-bold text-slate-700">穿搭參考照（選填，僅存本機）</label>
-            <button id="removePhotoBtn" type="button" class="hidden text-[11px] font-bold text-rose-600 hover:underline cursor-pointer">移除照片</button>
-          </div>
-          <div id="photoPreviewWrap" class="hidden relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-50">
-            <img id="photoPreviewImg" src="" alt="穿搭預覽" class="w-full max-h-52 object-contain bg-slate-100" />
-          </div>
-          <label class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl border border-dashed border-teal-300 bg-teal-50/40 hover:bg-teal-50 text-xs font-bold text-teal-800 cursor-pointer transition-colors">
-            <i data-lucide="image-plus" class="w-4 h-4"></i>
-            <span id="photoUploadLabel">選擇照片（會自動壓縮省空間）</span>
-            <input id="ofPhotoInput" type="file" accept="image/*" class="hidden" />
-          </label>
-        </div>
-
-        <!-- 單品準備清單 -->
-        <div class="space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <label class="text-xs font-bold text-slate-700">單品準備清單</label>
-            <button id="addItemRowBtn" type="button" class="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-bold text-teal-700 bg-teal-50 hover:bg-teal-100 border border-teal-200 cursor-pointer">
-              <i data-lucide="plus" class="w-3 h-3"></i>
-              <span>加一項</span>
-            </button>
-          </div>
-          <div id="itemRowsContainer" class="space-y-1.5"></div>
-        </div>
-
-        <!-- 備註 -->
+        <!-- 心得 / 紀錄 -->
         <div>
-          <label for="ofNotes" class="block text-xs font-bold text-slate-700 mb-1">備註（場館冷氣、包包尺寸、拍照點等）</label>
-          <textarea id="ofNotes" rows="2" placeholder="例：小巨蛋冷氣強記得帶薄外套、後背包超過 A4 需寄物" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-teal-400 resize-none"></textarea>
+          <label for="ofNotes" class="block text-xs font-bold text-slate-700 mb-1">穿搭心得／小紀錄（選填）</label>
+          <textarea id="ofNotes" rows="2" placeholder="例：那天小巨蛋超冷好險有搭針織外套、鞋子很好走！" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-teal-400 resize-none"></textarea>
         </div>
       </form>
 

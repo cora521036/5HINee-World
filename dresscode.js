@@ -20,16 +20,19 @@
     { name: '耀眼金', hex: '#facc15' },
     { name: '焦糖棕', hex: '#b45309' },
     { name: '皇家紫', hex: '#a78bfa' },
-    { name: '鮮明紅', hex: '#f87171' }
+    { name: '鮮明紅', hex: '#f87171' },
+    { name: '豹紋／動物紋', hex: '#c89b6e', bg: 'radial-gradient(circle at 25% 30%, #3b2615 0 18%, transparent 20%), radial-gradient(circle at 72% 28%, #5c3a1e 0 16%, transparent 18%), radial-gradient(circle at 48% 72%, #3b2615 0 18%, transparent 20%), radial-gradient(circle at 80% 78%, #5c3a1e 0 14%, transparent 16%), #d8b282' },
+    { name: '斑馬紋', hex: '#334155', bg: 'repeating-linear-gradient(125deg, #1e293b 0 3px, #f8fafc 3px 6px)' },
+    { name: '牛仔', hex: '#4a6fa5', bg: 'repeating-linear-gradient(45deg, rgba(255,255,255,0.12) 0 1px, transparent 1px 3px), linear-gradient(135deg, #3b5998, #6c8ec6)' },
+    { name: '格紋', hex: '#94a3b8', bg: 'repeating-linear-gradient(0deg, rgba(15,23,42,0.28) 0 2px, transparent 2px 6px), repeating-linear-gradient(90deg, rgba(15,23,42,0.28) 0 2px, transparent 2px 6px), #e2e8f0' },
+    { name: '條紋', hex: '#64748b', bg: 'repeating-linear-gradient(90deg, #1e293b 0 3px, #ffffff 3px 6px)' },
+    { name: '閃亮／亮片', hex: '#cbd5e1', bg: 'linear-gradient(135deg, #fde68a 0%, #e0f2fe 35%, #f5d0fe 70%, #a7f3d0 100%)' }
   ];
-
-  const DEFAULT_ITEMS = ['上衣', '下身', '鞋子', '包包（確認場館尺寸）', '手燈／應援物'];
 
   let outfits = loadOutfits();
   let statusFilter = 'all';
   let memberFilter = 'all';
   let modalColors = [];
-  let modalItems = [];
   let modalPhotoData = '';
   let pendingConfirmAction = null;
 
@@ -62,8 +65,6 @@
     photoPreviewImg: document.getElementById('photoPreviewImg'),
     removePhotoBtn: document.getElementById('removePhotoBtn'),
     photoUploadLabel: document.getElementById('photoUploadLabel'),
-    addItemRowBtn: document.getElementById('addItemRowBtn'),
-    itemRowsContainer: document.getElementById('itemRowsContainer'),
     ofNotes: document.getElementById('ofNotes'),
     confirmModal: document.getElementById('confirmModal'),
     confirmTitle: document.getElementById('confirmTitle'),
@@ -101,6 +102,14 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
+  }
+
+  function getSwatchBg(c) {
+    if (!c) return '#79e5cb';
+    if (c.bg) return c.bg;
+    const preset = COLOR_PRESETS.find(p => p.name === c.name || (p.hex && c.hex && p.hex.toLowerCase() === c.hex.toLowerCase() && p.bg));
+    if (preset && preset.bg) return preset.bg;
+    return c.hex || '#79e5cb';
   }
 
   function getMemberEmoji(key) {
@@ -151,10 +160,10 @@
 
   function renderColorControls() {
     el.colorPresetGrid.innerHTML = COLOR_PRESETS.map(c => {
-      const selected = modalColors.some(mc => mc.hex.toLowerCase() === c.hex.toLowerCase());
+      const selected = modalColors.some(mc => mc.name === c.name || (!mc.bg && !c.bg && mc.hex.toLowerCase() === c.hex.toLowerCase()));
       return `
-        <button type="button" data-toggle-color="${escapeHtml(c.hex)}" data-color-name="${escapeHtml(c.name)}" class="dc-swatch-btn ${selected ? 'selected' : ''}">
-          <span class="w-3 h-3 rounded-full border border-slate-300/80 shrink-0" style="background:${escapeHtml(c.hex)}"></span>
+        <button type="button" data-toggle-color="${escapeHtml(c.hex)}" data-color-name="${escapeHtml(c.name)}" data-color-bg="${escapeHtml(c.bg || '')}" class="dc-swatch-btn ${selected ? 'selected' : ''}">
+          <span class="w-3.5 h-3.5 rounded-full border border-slate-300/80 shrink-0" style="background:${escapeHtml(getSwatchBg(c))}"></span>
           <span>${escapeHtml(c.name)}</span>
         </button>
       `;
@@ -167,7 +176,7 @@
 
     el.selectedColorsRow.innerHTML = modalColors.map((c, idx) => `
       <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white border border-teal-200 text-[11px] font-bold text-slate-700">
-        <span class="w-3 h-3 rounded-full border border-slate-300" style="background:${escapeHtml(c.hex)}"></span>
+        <span class="w-3.5 h-3.5 rounded-full border border-slate-300" style="background:${escapeHtml(getSwatchBg(c))}"></span>
         <span>${escapeHtml(c.name || c.hex)}</span>
         <button type="button" data-remove-color="${idx}" class="text-slate-400 hover:text-rose-500 cursor-pointer ml-0.5">×</button>
       </span>
@@ -179,30 +188,13 @@
       el.photoPreviewImg.src = modalPhotoData;
       el.photoPreviewWrap.classList.remove('hidden');
       el.removePhotoBtn.classList.remove('hidden');
-      el.photoUploadLabel.textContent = '更換穿搭照片';
+      el.photoUploadLabel.textContent = '更換穿搭照';
     } else {
       el.photoPreviewImg.src = '';
       el.photoPreviewWrap.classList.add('hidden');
       el.removePhotoBtn.classList.add('hidden');
-      el.photoUploadLabel.textContent = '選擇照片（會自動壓縮省空間）';
+      el.photoUploadLabel.textContent = '選擇穿搭照（會自動壓縮省空間）';
     }
-  }
-
-  function renderItemRows() {
-    if (!modalItems.length) {
-      el.itemRowsContainer.innerHTML = '<p class="text-[11px] text-slate-400">點右上角「加一項」加入單品清單</p>';
-      return;
-    }
-    el.itemRowsContainer.innerHTML = modalItems.map((item, idx) => `
-      <div class="flex items-center gap-1.5">
-        <input type="checkbox" data-item-done="${idx}" ${item.done ? 'checked' : ''} class="w-4 h-4 rounded text-teal-600 focus:ring-teal-500 border-slate-300 shrink-0" />
-        <input type="text" data-item-text="${idx}" value="${escapeHtml(item.text)}" placeholder="單品名稱（例：珍珠綠髮夾）" class="flex-1 min-w-0 px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-teal-400" />
-        <button type="button" data-remove-item="${idx}" title="刪除" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-50 cursor-pointer shrink-0">
-          <i data-lucide="x" class="w-3.5 h-3.5"></i>
-        </button>
-      </div>
-    `).join('');
-    if (window.lucide) window.lucide.createIcons();
   }
 
   function openNewModal() {
@@ -215,11 +207,9 @@
     el.ofTheme.value = '';
     el.ofNotes.value = '';
     modalColors = [{ name: '珍珠湖水綠', hex: '#79e5cb' }];
-    modalItems = DEFAULT_ITEMS.map((text, idx) => ({ id: `i-${Date.now()}-${idx}`, text, done: false }));
     modalPhotoData = '';
     renderColorControls();
     renderPhotoPreview();
-    renderItemRows();
     el.outfitModal.classList.remove('hidden');
   }
 
@@ -233,11 +223,9 @@
     el.ofTheme.value = outfit.theme || '';
     el.ofNotes.value = outfit.notes || '';
     modalColors = Array.isArray(outfit.colors) ? outfit.colors.map(c => ({ ...c })) : [];
-    modalItems = Array.isArray(outfit.items) ? outfit.items.map(i => ({ ...i })) : [];
     modalPhotoData = outfit.photo || '';
     renderColorControls();
     renderPhotoPreview();
-    renderItemRows();
     el.outfitModal.classList.remove('hidden');
   }
 
@@ -253,7 +241,7 @@
         const img = new Image();
         img.onerror = () => reject(new Error('無法解析圖片'));
         img.onload = () => {
-          const maxSide = 720;
+          const maxSide = 840;
           let { width, height } = img;
           if (width > maxSide || height > maxSide) {
             const ratio = Math.min(maxSide / width, maxSide / height);
@@ -267,7 +255,7 @@
           ctx.fillStyle = '#ffffff';
           ctx.fillRect(0, 0, width, height);
           ctx.drawImage(img, 0, 0, width, height);
-          resolve(canvas.toDataURL('image/jpeg', 0.72));
+          resolve(canvas.toDataURL('image/jpeg', 0.74));
         };
         img.src = reader.result;
       };
@@ -279,7 +267,7 @@
     if (!colors || !colors.length) {
       return 'linear-gradient(135deg, #c2f5e9, #e6faf5)';
     }
-    if (colors.length === 1) return colors[0].hex;
+    if (colors.length === 1) return getSwatchBg(colors[0]);
     const step = 100 / colors.length;
     const stops = colors.map((c, i) => `${c.hex} ${(i * step).toFixed(1)}% ${((i + 1) * step).toFixed(1)}%`);
     return `linear-gradient(90deg, ${stops.join(', ')})`;
@@ -314,29 +302,26 @@
 
     el.emptyState.classList.add('hidden');
     el.outfitGrid.innerHTML = filtered.map(o => {
-      const items = Array.isArray(o.items) ? o.items : [];
-      const doneCount = items.filter(i => i.done).length;
-      const pct = items.length ? Math.round((doneCount / items.length) * 100) : 0;
       const colors = Array.isArray(o.colors) ? o.colors : [];
       const isDone = o.status === 'done';
 
       const visual = o.photo
-        ? `<div class="relative h-44 bg-slate-100 overflow-hidden">
-             <img src="${o.photo}" alt="${escapeHtml(o.title)}" class="w-full h-full object-cover" />
-             <div class="absolute bottom-2 left-2 flex items-center gap-1 bg-white/90 backdrop-blur px-2 py-1 rounded-full shadow-xs">
-               ${colors.map(c => `<span class="w-3.5 h-3.5 rounded-full border border-slate-300" title="${escapeHtml(c.name || c.hex)}" style="background:${escapeHtml(c.hex)}"></span>`).join('')}
+        ? `<div class="relative bg-slate-100 overflow-hidden">
+             <img src="${o.photo}" alt="${escapeHtml(o.title)}" class="w-full h-64 object-cover" />
+             <div class="absolute bottom-2.5 left-2.5 flex items-center gap-1 bg-white/90 backdrop-blur px-2.5 py-1 rounded-full shadow-xs">
+               ${colors.map(c => `<span class="w-3.5 h-3.5 rounded-full border border-slate-300" title="${escapeHtml(c.name || c.hex)}" style="background:${escapeHtml(getSwatchBg(c))}"></span>`).join('')}
              </div>
            </div>`
-        : `<div class="relative h-24 flex items-end justify-between p-3" style="background:${buildSwatchBanner(colors)}">
+        : `<div class="relative h-28 flex items-end justify-between p-3" style="background:${buildSwatchBanner(colors)}">
              <div class="flex flex-wrap items-center gap-1">
-               ${colors.map(c => `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/90 text-[10px] font-bold text-slate-700 shadow-xs"><span class="w-2.5 h-2.5 rounded-full border border-slate-300" style="background:${escapeHtml(c.hex)}"></span>${escapeHtml(c.name || c.hex)}</span>`).join('')}
+               ${colors.map(c => `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-white/90 text-[10px] font-bold text-slate-700 shadow-xs"><span class="w-3 h-3 rounded-full border border-slate-300" style="background:${escapeHtml(getSwatchBg(c))}"></span>${escapeHtml(c.name || c.hex)}</span>`).join('')}
              </div>
            </div>`;
 
       return `
         <article class="bg-white rounded-3xl border border-teal-100 shadow-xs overflow-hidden flex flex-col">
           ${visual}
-          <div class="p-3.5 space-y-2.5 flex-1 flex flex-col">
+          <div class="p-3.5 space-y-2 flex-1 flex flex-col">
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-1.5 mb-1">
@@ -361,27 +346,7 @@
               </div>
             </div>
 
-            ${items.length ? `
-              <div class="space-y-1.5 pt-1">
-                <div class="flex items-center justify-between text-[11px] font-bold text-slate-500">
-                  <span>單品準備</span>
-                  <span class="${doneCount === items.length ? 'text-emerald-600' : 'text-teal-700'}">${doneCount} / ${items.length}</span>
-                </div>
-                <div class="h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
-                  <div class="h-full rounded-full bg-teal-500 transition-all" style="width:${pct}%"></div>
-                </div>
-                <div class="space-y-1 pt-0.5">
-                  ${items.map(i => `
-                    <label class="flex items-center gap-2 text-xs cursor-pointer select-none ${i.done ? 'text-slate-400 line-through' : 'text-slate-700'}">
-                      <input type="checkbox" data-toggle-outfit-item="${escapeHtml(o.id)}" data-item-id="${escapeHtml(i.id)}" ${i.done ? 'checked' : ''} class="w-4 h-4 rounded text-teal-600 focus:ring-teal-500 border-slate-300 shrink-0" />
-                      <span>${escapeHtml(i.text)}</span>
-                    </label>
-                  `).join('')}
-                </div>
-              </div>
-            ` : ''}
-
-            ${o.notes ? `<div class="mt-auto pt-2"><p class="text-[11px] leading-relaxed text-slate-600 bg-slate-50 border border-slate-100 rounded-xl px-2.5 py-2">${escapeHtml(o.notes)}</p></div>` : ''}
+            ${o.notes ? `<div class="mt-auto pt-1.5"><p class="text-xs leading-relaxed text-slate-600 bg-slate-50 border border-slate-100 rounded-xl px-3 py-2 whitespace-pre-wrap">${escapeHtml(o.notes)}</p></div>` : ''}
           </div>
         </article>
       `;
@@ -429,7 +394,8 @@
     if (!btn) return;
     const hex = btn.dataset.toggleColor;
     const name = btn.dataset.colorName;
-    const idx = modalColors.findIndex(c => c.hex.toLowerCase() === hex.toLowerCase());
+    const bg = btn.dataset.colorBg || '';
+    const idx = modalColors.findIndex(c => c.name === name || (!c.bg && !bg && c.hex.toLowerCase() === hex.toLowerCase()));
     if (idx >= 0) {
       modalColors.splice(idx, 1);
     } else {
@@ -437,7 +403,7 @@
         showToast('最多選擇 5 個配色喔', 'info');
         return;
       }
-      modalColors.push({ name, hex });
+      modalColors.push(bg ? { name, hex, bg } : { name, hex });
     }
     renderColorControls();
   });
@@ -482,30 +448,6 @@
     renderPhotoPreview();
   });
 
-  el.addItemRowBtn.addEventListener('click', () => {
-    modalItems.push({ id: `i-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, text: '', done: false });
-    renderItemRows();
-  });
-
-  el.itemRowsContainer.addEventListener('input', e => {
-    if (e.target.dataset.itemText !== undefined) {
-      modalItems[Number(e.target.dataset.itemText)].text = e.target.value;
-    }
-  });
-
-  el.itemRowsContainer.addEventListener('change', e => {
-    if (e.target.dataset.itemDone !== undefined) {
-      modalItems[Number(e.target.dataset.itemDone)].done = e.target.checked;
-    }
-  });
-
-  el.itemRowsContainer.addEventListener('click', e => {
-    const btn = e.target.closest('[data-remove-item]');
-    if (!btn) return;
-    modalItems.splice(Number(btn.dataset.removeItem), 1);
-    renderItemRows();
-  });
-
   el.outfitForm.addEventListener('submit', e => {
     e.preventDefault();
     const title = el.ofTitle.value.trim();
@@ -513,10 +455,6 @@
       showToast('請輸入場次／活動名稱', 'error');
       return;
     }
-
-    const cleanItems = modalItems
-      .map(i => ({ id: i.id || `i-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, text: (i.text || '').trim(), done: Boolean(i.done) }))
-      .filter(i => i.text);
 
     const record = {
       id: el.editOutfitId.value || `dc-${Date.now()}`,
@@ -527,7 +465,6 @@
       theme: el.ofTheme.value.trim(),
       colors: modalColors.slice(0, 5),
       photo: modalPhotoData || '',
-      items: cleanItems,
       notes: el.ofNotes.value.trim()
     };
 
@@ -546,18 +483,6 @@
     closeOutfitModal();
     render();
     showToast(existingIdx >= 0 ? '已更新穿搭紀錄！' : '已新增穿搭紀錄！');
-  });
-
-  el.outfitGrid.addEventListener('change', e => {
-    const cb = e.target.closest('[data-toggle-outfit-item]');
-    if (!cb) return;
-    const outfit = outfits.find(o => o.id === cb.dataset.toggleOutfitItem);
-    if (!outfit || !Array.isArray(outfit.items)) return;
-    const item = outfit.items.find(i => i.id === cb.dataset.itemId);
-    if (!item) return;
-    item.done = cb.checked;
-    saveOutfits();
-    render();
   });
 
   el.outfitGrid.addEventListener('click', e => {
