@@ -1,16 +1,36 @@
-// ==================== 獨立共用行事曆 (Firebase 版) ====================
+// ==================== 獨立共用行事曆 (Firebase 版 + 各自標籤) ====================
 (function () {
   const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
   const CAL_KEY = 'shinee_calendar';
   const USER_KEY = 'shinee_current_user';
+  const CUSTOM_TAGS_KEY = 'shinee_cal_custom_tags_v1';
+
   const calTypes = ['🎤 演唱會', '🎂 生日', '🎫 搶票', '📝 代購開團', '✈️ 韓國發貨', '🇹🇼 抵台', '💰 二補', '📦 到貨'];
   const calStatuses = ['⏳ 未開始', '🔥 進行中', '✅ 已完成'];
 
+  const PRESET_TAGS = [
+    { name: '💎 SHINee', color: '#0d9488' },
+    { name: '🐰 溫流', color: '#10b981' },
+    { name: '🐶 鐘鉉', color: '#0ea5e9' },
+    { name: '🐹 KEY', color: '#a855f7' },
+    { name: '🐿️ 珉豪', color: '#f97316' },
+    { name: '🐥 泰民', color: '#eab308' },
+    { name: '🎫 搶票／活動', color: '#ec4899' },
+    { name: '🛍️ 代購進度', color: '#6366f1' },
+    { name: '👤 個人行程', color: '#64748b' }
+  ];
+
+  const CUSTOM_COLORS = ['#e11d48', '#2563eb', '#059669', '#d97706', '#7c3aed', '#0891b2', '#db2777', '#4f46e5'];
+
   let currentUser = '';
   let calendarEvents = [];
+  let customTags = loadCustomTags();
   let calYear = new Date().getFullYear();
   let calMonth = new Date().getMonth();
   let selectedCalDate = getTodayStr();
+  let activeTagFilter = 'all';
+  let addSelectedTags = [];
+  let editSelectedTags = [];
   let editingCalId = null;
   let editingCalScope = '';
 
@@ -22,6 +42,42 @@
   function escapeHtml(s) {
     return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
+
+  function loadCustomTags() {
+    try {
+      const raw = localStorage.getItem(CUSTOM_TAGS_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) return parsed.filter(t => t && typeof t === 'string');
+      }
+    } catch (e) {}
+    return [];
+  }
+
+  function saveCustomTags() {
+    try { localStorage.setItem(CUSTOM_TAGS_KEY, JSON.stringify(customTags)); } catch (e) {}
+  }
+
+  function getAllKnownTags() {
+    const names = new Set(PRESET_TAGS.map(t => t.name));
+    customTags.forEach(t => names.add(t));
+    calendarEvents.forEach(ev => {
+      if (Array.isArray(ev.tags)) ev.tags.forEach(t => { if (t) names.add(t); });
+    });
+    return Array.from(names);
+  }
+
+  function getTagColor(name) {
+    const preset = PRESET_TAGS.find(t => t.name === name);
+    if (preset) return preset.color;
+    let hash = 0;
+    const str = String(name || '');
+    for (let i = 0; i < str.length; i++) {
+      hash = (hash * 31 + str.charCodeAt(i)) >>> 0;
+    }
+    return CUSTOM_COLORS[hash % CUSTOM_COLORS.length];
+  }
+
   function normalizeCal(ev) {
     return {
       id: ev.id ? String(ev.id) : generateId(),
@@ -29,9 +85,11 @@
       type: ev.type || '🎫 搶票',
       title: ev.title || '',
       status: ev.status || '⏳ 未開始',
-      author: ev.author || currentUser || '訪客'
+      author: ev.author || currentUser || '訪客',
+      tags: Array.isArray(ev.tags) ? ev.tags.map(t => String(t).trim()).filter(Boolean) : []
     };
   }
+
   function calEndpoint() { return `${FIREBASE_BASE_URL}/wallet/calendar.json`; }
   function setSyncStatus(t) {
     const el = document.getElementById('c-syncStatus');
@@ -65,7 +123,7 @@
       if (Array.isArray(cData) && cData.length) calendarEvents = cData.map(normalizeCal);
       else if (cData && Array.isArray(cData.events) && cData.events.length) calendarEvents = cData.events.map(normalizeCal);
       saveLocalCache();
-      renderCalendar();
+      renderAll();
       const now = new Date();
       setSyncStatus(`☁️ Firebase 已同步 (${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')})`);
       if (showToast) showMsg('已完成 Firebase 雲端同步！');
@@ -89,9 +147,59 @@
     }
   }
 
+  function renderTagFilterBar() {
+    const bar = document.getElementById('c-tagFilterBar');
+    if (!bar) return;
+    const tags = getAllKnownTags();
+    const btns = [
+      `<button type="button" class="c-tag-chip ${activeTagFilter === 'all' ? 'active' : ''}" data-filter-tag="all" style="--tag-bg:#0d5c50;">全部 (${calendarEvents.length})</button>`,
+      ...tags.map(t => {
+        const color = getTagColor(t);
+        const count = calendarEvents.filter(ev => ev.tags.includes(t)).length;
+        return `<button type="button" class="c-tag-chip ${activeTagFilter === t ? 'active' : ''}" data-filter-tag="${escapeHtml(t)}" style="--tag-bg:${color};"><span class="c-tag-dot"></span><span>${escapeHtml(t)}${count ? ` (${count})` : ''}</span></button>`;
+      })
+    ];
+    bar.innerHTML = btns.join('');
+  }
+
+  function renderAddTagPicker() {
+    const wrap = document.getElementById('c-addTagPicker');
+    if (!wrap) return;
+    const tags = getAllKnownTags();
+    wrap.innerHTML = tags.map(t => {
+      const selected = addSelectedTags.includes(t);
+      const isCustom = !PRESET_TAGS.some(p => p.name === t) && customTags.includes(t);
+      return `<button type="button" class="c-tag-chip ${selected ? 'active' : ''}" data-add-tag="${escapeHtml(t)}" style="--tag-bg:${getTagColor(t)};">
+        <span class="c-tag-dot"></span>
+        <span>${escapeHtml(t)}</span>
+        ${isCustom ? `<span class="c-tag-remove-x" data-del-custom-tag="${escapeHtml(t)}" title="移除常用自訂標籤">×</span>` : ''}
+      </button>`;
+    }).join('');
+  }
+
+  function renderEditTagPicker(tagsSelected) {
+    const tags = getAllKnownTags();
+    return `<div class="c-tag-picker" style="margin-bottom:4px;">${tags.map(t => {
+      const selected = tagsSelected.includes(t);
+      return `<button type="button" class="c-tag-chip ${selected ? 'active' : ''}" data-edit-tag="${escapeHtml(t)}" style="--tag-bg:${getTagColor(t)};">
+        <span class="c-tag-dot"></span>
+        <span>${escapeHtml(t)}</span>
+      </button>`;
+    }).join('')}</div>`;
+  }
+
+  function getFilteredEvents() {
+    if (activeTagFilter === 'all') return calendarEvents;
+    return calendarEvents.filter(ev => ev.tags.includes(activeTagFilter));
+  }
+
   function renderCalItem(ev, scope = 'month') {
     const isEdit = editingCalId === ev.id && editingCalScope === scope;
     const typeOpts = calTypes.includes(ev.type) ? calTypes : [ev.type, ...calTypes];
+    const tagBadges = (ev.tags || []).map(t =>
+      `<span class="c-event-tag" style="--tag-bg:${getTagColor(t)};">${escapeHtml(t)}</span>`
+    ).join('');
+
     const editHtml = isEdit ? `
       <div class="c-edit-box">
         <div class="c-form-row">
@@ -100,11 +208,14 @@
         </div>
         <input type="text" class="c-cal-edit-title" value="${escapeHtml(ev.title)}" placeholder="事項內容">
         <select class="c-cal-edit-status">${calStatuses.map(st => `<option value="${escapeHtml(st)}" ${st === ev.status ? 'selected' : ''}>${escapeHtml(st)}</option>`).join('')}</select>
+        <div style="font-size:12px;font-weight:700;color:#0b463d;margin-top:2px;">🏷️ 標籤</div>
+        ${renderEditTagPicker(editSelectedTags)}
         <div class="c-edit-actions">
           <button class="c-small-btn" type="button" data-cal-act="cancel-edit" data-id="${ev.id}" data-scope="${scope}">取消</button>
           <button class="c-small-btn" type="button" style="background:#79e5cb;color:#083d35;" data-cal-act="save-edit" data-id="${ev.id}" data-scope="${scope}">儲存修改</button>
         </div>
       </div>` : '';
+
     return `
       <div class="c-record-item">
         <div class="c-record-top">
@@ -117,6 +228,7 @@
         <div class="c-record-meta">${escapeHtml(ev.date)} · 發布人：${escapeHtml(ev.author)}</div>
         <div class="c-record-badges">
           <button class="c-badge c-badge-btn" type="button" data-cal-act="status" data-id="${ev.id}" data-scope="${scope}">${escapeHtml(ev.status)}</button>
+          ${tagBadges}
         </div>
         ${editHtml}
       </div>`;
@@ -129,23 +241,40 @@
     const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
     const todayStr = getTodayStr();
     const prefix = `${calYear}-${String(calMonth + 1).padStart(2, '0')}`;
+    const sourceEvents = getFilteredEvents();
+
     let html = '';
     for (let i = 0; i < firstDay; i++) html += '<div class="c-cal-cell empty"></div>';
     for (let d = 1; d <= daysInMonth; d++) {
       const ds = `${prefix}-${String(d).padStart(2, '0')}`;
-      const evs = calendarEvents.filter(ev => ev.date === ds);
-      html += `<div class="c-cal-cell ${ds === todayStr ? 'today' : ''} ${ds === selectedCalDate ? 'selected' : ''}" data-cal-date="${ds}"><div class="c-cal-day-num">${d}</div><div class="c-cal-dot-row">${evs.slice(0, 4).map(() => '<span class="c-cal-dot"></span>').join('')}</div></div>`;
+      const evs = sourceEvents.filter(ev => ev.date === ds);
+      const dots = evs.slice(0, 4).map(ev => {
+        const dotColor = ev.tags && ev.tags.length ? getTagColor(ev.tags[0]) : '#0d5c50';
+        const tip = ev.tags && ev.tags.length ? `${ev.tags[0]} · ${ev.title}` : ev.title;
+        return `<span class="c-cal-dot" style="background:${dotColor};" title="${escapeHtml(tip)}"></span>`;
+      }).join('');
+      html += `<div class="c-cal-cell ${ds === todayStr ? 'today' : ''} ${ds === selectedCalDate ? 'selected' : ''}" data-cal-date="${ds}"><div class="c-cal-day-num">${d}</div><div class="c-cal-dot-row">${dots}</div></div>`;
     }
     grid.innerHTML = html;
-    document.getElementById('c-calSelectedDateLabel').textContent = `📌 ${selectedCalDate} 進度`;
-    const dayEvs = calendarEvents.filter(ev => ev.date === selectedCalDate);
+
+    const filterSuffix = activeTagFilter === 'all' ? '' : ` · ${activeTagFilter}`;
+    document.getElementById('c-calSelectedDateLabel').textContent = `📌 ${selectedCalDate} 進度${filterSuffix}`;
+    const dayEvs = sourceEvents.filter(ev => ev.date === selectedCalDate);
     document.getElementById('c-calDayList').innerHTML = dayEvs.length
       ? dayEvs.map(ev => renderCalItem(ev, 'day')).join('')
-      : '<div class="c-empty-state">這天還沒有安排進度</div>';
-    const monthEvs = calendarEvents.filter(ev => (ev.date || '').startsWith(prefix)).sort((a, b) => a.date.localeCompare(b.date));
+      : `<div class="c-empty-state">${activeTagFilter === 'all' ? '這天還沒有安排進度' : `這天沒有「${escapeHtml(activeTagFilter)}」的行程`}</div>`;
+
+    document.getElementById('c-calMonthListTitle').textContent = `🗓️ 本月進度總覽${filterSuffix}`;
+    const monthEvs = sourceEvents.filter(ev => (ev.date || '').startsWith(prefix)).sort((a, b) => a.date.localeCompare(b.date));
     document.getElementById('c-calMonthList').innerHTML = monthEvs.length
       ? monthEvs.map(ev => renderCalItem(ev, 'month')).join('')
-      : '<div class="c-empty-state">本月還沒有共用進度</div>';
+      : `<div class="c-empty-state">${activeTagFilter === 'all' ? '本月還沒有共用進度' : `本月沒有「${escapeHtml(activeTagFilter)}」的行程`}</div>`;
+  }
+
+  function renderAll() {
+    renderTagFilterBar();
+    renderAddTagPicker();
+    renderCalendar();
   }
 
   document.getElementById('c-userBadge').addEventListener('click', () => {
@@ -167,6 +296,56 @@
   document.getElementById('c-calNextBtn').addEventListener('click', () => {
     calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } renderCalendar();
   });
+
+  document.getElementById('c-tagFilterBar').addEventListener('click', e => {
+    const btn = e.target.closest('[data-filter-tag]');
+    if (!btn) return;
+    activeTagFilter = btn.dataset.filterTag;
+    renderAll();
+  });
+
+  document.getElementById('c-addTagPicker').addEventListener('click', e => {
+    const delBtn = e.target.closest('[data-del-custom-tag]');
+    if (delBtn) {
+      e.stopPropagation();
+      const name = delBtn.dataset.delCustomTag;
+      customTags = customTags.filter(t => t !== name);
+      addSelectedTags = addSelectedTags.filter(t => t !== name);
+      if (activeTagFilter === name) activeTagFilter = 'all';
+      saveCustomTags();
+      renderAll();
+      return;
+    }
+    const btn = e.target.closest('[data-add-tag]');
+    if (!btn) return;
+    const tag = btn.dataset.addTag;
+    if (addSelectedTags.includes(tag)) addSelectedTags = addSelectedTags.filter(t => t !== tag);
+    else addSelectedTags.push(tag);
+    renderAddTagPicker();
+  });
+
+  function handleAddCustomTag() {
+    const input = document.getElementById('c-customTagInput');
+    const name = input.value.trim();
+    if (!name) return;
+    if (!PRESET_TAGS.some(p => p.name === name) && !customTags.includes(name)) {
+      customTags.push(name);
+      saveCustomTags();
+    }
+    if (!addSelectedTags.includes(name)) addSelectedTags.push(name);
+    input.value = '';
+    renderAll();
+    showMsg(`已加入標籤「${name}」`);
+  }
+
+  document.getElementById('c-addCustomTagBtn').addEventListener('click', handleAddCustomTag);
+  document.getElementById('c-customTagInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      handleAddCustomTag();
+    }
+  });
+
   document.getElementById('c-calGrid').addEventListener('click', e => {
     const cell = e.target.closest('[data-cal-date]'); if (!cell) return;
     selectedCalDate = cell.dataset.calDate;
@@ -176,6 +355,15 @@
 
   ['c-calDayList', 'c-calMonthList'].forEach(id => {
     document.getElementById(id).addEventListener('click', e => {
+      const editTagBtn = e.target.closest('[data-edit-tag]');
+      if (editTagBtn) {
+        const tag = editTagBtn.dataset.editTag;
+        if (editSelectedTags.includes(tag)) editSelectedTags = editSelectedTags.filter(t => t !== tag);
+        else editSelectedTags.push(tag);
+        renderCalendar();
+        return;
+      }
+
       const btn = e.target.closest('button[data-cal-act]'); if (!btn) return;
       const evId = btn.dataset.id;
       const act = btn.dataset.calAct;
@@ -183,13 +371,18 @@
       if (act === 'status') {
         const ev = calendarEvents.find(c => c.id === evId); if (!ev) return;
         ev.status = calStatuses[(calStatuses.indexOf(ev.status) + 1) % calStatuses.length];
-        saveLocalCache(); renderCalendar(); pushCalendar();
+        saveLocalCache(); renderAll(); pushCalendar();
       } else if (act === 'toggle-edit') {
-        if (editingCalId === evId && editingCalScope === scope) { editingCalId = null; editingCalScope = ''; }
-        else { editingCalId = evId; editingCalScope = scope; }
+        if (editingCalId === evId && editingCalScope === scope) {
+          editingCalId = null; editingCalScope = ''; editSelectedTags = [];
+        } else {
+          const ev = calendarEvents.find(c => c.id === evId);
+          editingCalId = evId; editingCalScope = scope;
+          editSelectedTags = ev && Array.isArray(ev.tags) ? [...ev.tags] : [];
+        }
         renderCalendar();
       } else if (act === 'cancel-edit') {
-        editingCalId = null; editingCalScope = '';
+        editingCalId = null; editingCalScope = ''; editSelectedTags = [];
         renderCalendar();
       } else if (act === 'save-edit') {
         const ev = calendarEvents.find(c => c.id === evId); if (!ev) return;
@@ -200,12 +393,13 @@
         const newStatus = card.querySelector('.c-cal-edit-status').value;
         if (!newDate || !newTitle) return;
         ev.date = newDate; ev.type = newType; ev.title = newTitle; ev.status = newStatus;
-        editingCalId = null; editingCalScope = '';
-        saveLocalCache(); renderCalendar(); pushCalendar();
+        ev.tags = [...editSelectedTags];
+        editingCalId = null; editingCalScope = ''; editSelectedTags = [];
+        saveLocalCache(); renderAll(); pushCalendar();
       } else if (act === 'delete') {
         calendarEvents = calendarEvents.filter(c => c.id !== evId);
-        if (editingCalId === evId) { editingCalId = null; editingCalScope = ''; }
-        saveLocalCache(); renderCalendar(); pushCalendar();
+        if (editingCalId === evId) { editingCalId = null; editingCalScope = ''; editSelectedTags = []; }
+        saveLocalCache(); renderAll(); pushCalendar();
       }
     });
   });
@@ -220,11 +414,13 @@
       type: document.getElementById('c-calType').value,
       title,
       status: document.getElementById('c-calStatus').value,
-      author: currentUser || '訪客'
+      author: currentUser || '訪客',
+      tags: [...addSelectedTags]
     }));
     selectedCalDate = date;
+    addSelectedTags = [];
     saveLocalCache();
-    renderCalendar();
+    renderAll();
     document.getElementById('c-calTitle').value = '';
     showMsg('已發布到共用行事曆！');
     pushCalendar();
@@ -234,6 +430,6 @@
   updateUserBadge();
   document.getElementById('c-calDate').value = selectedCalDate;
   loadLocalCache();
-  renderCalendar();
+  renderAll();
   fetchCloudSync(false);
 })();

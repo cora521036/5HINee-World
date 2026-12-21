@@ -26,6 +26,11 @@
         </div>
       </div>
 
+      <!-- 標籤篩選列 -->
+      <div class="c-tag-filter-wrap">
+        <div id="c-tagFilterBar" class="c-tag-filter-bar" aria-label="標籤篩選"></div>
+      </div>
+
       <div class="c-cal-header">
         <button id="c-calPrevBtn" class="c-sync-btn" type="button">◀ 上個月</button>
         <span id="c-calMonthLabel" class="c-cal-month-label"></span>
@@ -68,12 +73,23 @@
             </select>
           </div>
         </div>
+
+        <!-- 各自標籤選擇 -->
+        <div class="c-form-group">
+          <label>🏷️ 標籤（可複選，點選或新增自訂標籤）</label>
+          <div id="c-addTagPicker" class="c-tag-picker"></div>
+          <div class="c-custom-tag-row">
+            <input type="text" id="c-customTagInput" placeholder="新增自訂標籤（例：我的行程、某團購名）" maxlength="16">
+            <button id="c-addCustomTagBtn" class="c-sync-btn" type="button">＋ 加入標籤</button>
+          </div>
+        </div>
+
         <button id="c-addCalBtn" class="c-primary-btn" type="button">發布到共用行事曆</button>
         <div id="c-calMsg" class="c-msg"></div>
       </div>
 
       <div class="c-cal-panel">
-        <h3>🗓️ 本月進度總覽</h3>
+        <h3 id="c-calMonthListTitle">🗓️ 本月進度總覽</h3>
         <div id="c-calMonthList" class="c-record-list"></div>
       </div>
     </div>
