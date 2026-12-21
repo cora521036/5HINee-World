@@ -219,7 +219,7 @@
     return `
       <div class="c-record-item">
         <div class="c-record-top">
-          <div class="c-record-title">${escapeHtml(ev.type)} · ${escapeHtml(ev.title)}</div>
+          <div class="c-record-title">${escapeHtml(ev.type)}${tagBadges ? ` ${tagBadges}` : ''} · ${escapeHtml(ev.title)}</div>
           <div style="display:flex;gap:5px;flex-shrink:0;">
             <button class="c-small-btn" type="button" data-cal-act="toggle-edit" data-id="${ev.id}" data-scope="${scope}">編輯</button>
             <button class="c-small-btn c-del-btn" type="button" data-cal-act="delete" data-id="${ev.id}" data-scope="${scope}">刪除</button>
@@ -228,7 +228,6 @@
         <div class="c-record-meta">${escapeHtml(ev.date)} · 發布人：${escapeHtml(ev.author)}</div>
         <div class="c-record-badges">
           <button class="c-badge c-badge-btn" type="button" data-cal-act="status" data-id="${ev.id}" data-scope="${scope}">${escapeHtml(ev.status)}</button>
-          ${tagBadges}
         </div>
         ${editHtml}
       </div>`;
