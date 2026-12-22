@@ -1,6 +1,7 @@
-const CACHE_NAME = 'shinee-hub-v2';
+const CACHE_NAME = 'shinee-hub-v3';
 const CORE_ASSETS = [
   './',
+  './apple-touch-icon.png',
   './budget.css',
   './budget.html',
   './budget.js',
@@ -24,6 +25,8 @@ const CORE_ASSETS = [
   './home.js',
   './hub.css',
   './hub.js',
+  './icon-192.png',
+  './icon-512.png',
   './icon.svg',
   './index.html',
   './lottery.css',
