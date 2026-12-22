@@ -356,3 +356,138 @@ body {
   font-size: 0.84rem;
   font-weight: 700;
 }
+
+/* 個別場次「我去過」按鈕 */
+.sl-stops-item {
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 8px;
+  border-radius: 9px;
+  transition: background 0.14s ease;
+}
+.sl-stops-item.is-attended {
+  background: #dff8f1;
+}
+.sl-stops-main {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  flex: 1;
+  min-width: 0;
+}
+.sl-stop-attend-btn {
+  flex-shrink: 0;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  border: 1px solid #99e6d5;
+  background: #ffffff;
+  color: #0f766e;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.14s ease;
+}
+.sl-stop-attend-btn:hover {
+  background: #e6faf5;
+}
+.sl-stop-attend-btn.active {
+  background: #0f5148;
+  border-color: #0f5148;
+  color: #ffffff;
+}
+
+/* 成就徽章卡片 */
+.sl-badge-card {
+  background: #ffffff;
+  border: 1.5px solid #d5f2ea;
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(15, 118, 110, 0.04);
+}
+.sl-badge-header {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+.sl-badge-title {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: #0f5148;
+}
+.sl-badge-chevron {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #0e9584;
+}
+.sl-badge-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 7px;
+  margin-top: 9px;
+}
+.sl-badge-grid.is-collapsed {
+  display: none;
+}
+.sl-badge-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 9px;
+  border-radius: 11px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #94a3b8;
+  transition: all 0.14s ease;
+}
+.sl-badge-item.unlocked {
+  background: #e6faf5;
+  border-color: #6ee7b7;
+  color: #0f5148;
+  box-shadow: 0 2px 6px rgba(14, 149, 132, 0.09);
+}
+.sl-badge-icon {
+  font-size: 1.05rem;
+  line-height: 1;
+  filter: grayscale(1);
+  opacity: 0.55;
+  flex-shrink: 0;
+}
+.sl-badge-item.unlocked .sl-badge-icon {
+  filter: none;
+  opacity: 1;
+}
+.sl-badge-info {
+  min-width: 0;
+  flex: 1;
+}
+.sl-badge-name {
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sl-badge-desc {
+  font-size: 0.62rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #94a3b8;
+  margin-top: 1px;
+}
+.sl-badge-item.unlocked .sl-badge-desc {
+  color: #0f766e;
+}
+@media (min-width: 640px) {
+  .sl-badge-grid { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+}
+
+.sl-input[type="date"] { display: block; min-width: 0; max-width: 100%; -webkit-appearance: none; appearance: none; min-height: 36px; }
