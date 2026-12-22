@@ -2,6 +2,16 @@
   const SL_KEY = 'shinee_setlists_v1';
   const SEED_SETLISTS = [
   {
+    "id": "sl-ow-soar-2027",
+    "member": "溫流",
+    "type": "🎤 演唱會",
+    "title": "2027 ONEW CONCERT [ONEW THE LIVE : SOAR]",
+    "date": "2027-01-14",
+    "venue": "東京 Tokyo Garden Theater",
+    "songs": "尚未開唱（曲目待演後補上）",
+    "stops": "2027-01-14｜東京 Tokyo Garden Theater\n2027-01-15｜東京 Tokyo Garden Theater\n2027-03-05｜首爾（場地待公布）\n2027-03-06｜首爾（場地待公布）\n2027-03-07｜首爾（場地待公布）\n2027-03-20｜台北（場地待公布）"
+  },
+  {
     "id": "seed-sw8-invert-2026",
     "title": "- The Trilogy I - 2026 SHINee WORLD VIII : [THE INVERT]",
     "member": "SHINee",
@@ -105,7 +115,7 @@
     "date": "2016-09-02",
     "venue": "首爾 奧林匹克體操競技場",
     "songs": "Hitchhiking\nMarried to the Music\nWhy So Serious?\nJuliette\nPrism\nReplay\nChocolate\nBlack Hole\nOdd Eye\nHold You\nFeel Good\nAlive\nTrigger\nSherlock (Clue + Note)\nGoodbye (Taemin solo)\nRing Ding Dong\nLucifer\nFarewell My Love (이별의 길)\nAside\nDon't Let Me Go (투명 우산)\nPlease Don't Go (잠꼬대)\nPunch Drunk Love\nDream Girl\nSo Amazing\nColorful\nView\nPicasso (Korean ver.)\nReady or Not\nSavior\nEverybody\nLucky Star (Korean ver.)\nAn Encore (재연)\nRomeo + Juliette",
-    "stops": "2016-09-02 ~ 09-04｜首爾 Olympic Gymnastics Arena\n2016-11-12｜雅加達 Jakarta International Expo\n2016-12-09 ~ 12-11｜橫濱 Yokohama Arena\n2017-03-19｜多倫多 Sony Centre for the Performing Arts\n2017-03-21｜溫哥華 The Orpheum\n2017-03-24｜達拉斯 Verizon Theatre\n2017-03-26｜洛杉磯 Shrine Auditorium\n2017-05-20｜香港 AsiaWorld–Arena\n2017-06-11｜新北 新莊體育館\n2017-06-24｜曼谷 Thunder Dome"
+    "stops": "2016-09-02｜首爾 Olympic Gymnastics Arena\n2016-09-03｜首爾 Olympic Gymnastics Arena\n2016-09-04｜首爾 Olympic Gymnastics Arena\n2016-11-12｜雅加達 Jakarta International Expo\n2016-12-09｜橫濱 Yokohama Arena\n2016-12-10｜橫濱 Yokohama Arena\n2016-12-11｜橫濱 Yokohama Arena\n2017-03-19｜多倫多 Sony Centre for the Performing Arts\n2017-03-21｜溫哥華 The Orpheum\n2017-03-24｜達拉斯 Verizon Theatre\n2017-03-26｜洛杉磯 Shrine Auditorium\n2017-05-20｜香港 AsiaWorld–Arena\n2017-06-11｜新北 新莊體育館\n2017-06-24｜曼谷 Thunder Dome"
   },
   {
     "id": "sl-sh-sw4-2015",
@@ -115,7 +125,7 @@
     "date": "2015-05-15",
     "venue": "首爾 奧林匹克體操競技場",
     "songs": "Sherlock (Clue + Note)\nShine\nStranger\nPicasso (Korean ver.)\nLove Like Oxygen\nYour Name\nYour Number (Korean ver.)\nLove Should Go On\nClose the Door\nAlarm Clock\nExcuse Me Miss\nOne Minute Back\nColorful\nJoJo\nLove Sick\nOne\nBetter Off\nAn Ode to You\nWowowow\nWoof Woof\nDream Girl\nRunaway\nReady or Not\nBeautiful\n3 2 1 (Korean ver.)\nNightmare\nDynamite\nEverybody\nView\n— ENCORE —\nReplay\nLucky Star\nAn Encore",
-    "stops": "2015-05-15 ~ 05-17｜首爾 Olympic Gymnastics Arena\n2015-08-16｜新北 新莊體育館\n2015-09-27｜曼谷 Impact Arena\n2015-10-25｜上海 Shanghai Indoor Stadium"
+    "stops": "2015-05-15｜首爾 Olympic Gymnastics Arena\n2015-05-16｜首爾 Olympic Gymnastics Arena\n2015-05-17｜首爾 Olympic Gymnastics Arena\n2015-08-16｜新北 新莊體育館\n2015-09-27｜曼谷 Impact Arena\n2015-10-25｜上海 Shanghai Indoor Stadium"
   },
   {
     "id": "sl-sh-sw3-2014",
@@ -125,7 +135,7 @@
     "date": "2014-03-08",
     "venue": "首爾 奧林匹克體操競技場",
     "songs": "Spoiler\nEvil\nNightmare\nJuliette\nLucifer\nLike a Fire\nDream Girl\nHitchhiking\nGirls Girls Girls\nQueen of New York\nAside\nSleepless Night\nOrgel\nSymptoms\nKiss Yo\nStart\nDazzling Girl\nReal\n3 2 1\nDestination\nDynamite\nRing Ding Dong\nAmigo\nEverybody\nSelene 6.23\n— ENCORE —\nSherlock (Clue + Note)\nWhy So Serious?\nColorful\nGreen Rain",
-    "stops": "2014-03-08 ~ 03-09｜首爾 Olympic Gymnastics Arena\n2014-04-04｜墨西哥城 Arena Ciudad de México\n2014-04-06｜聖地牙哥 Movistar Arena\n2014-04-08｜布宜諾斯艾利斯 Luna Park\n2014-05-11｜新北 新莊體育館\n2014-06-01｜上海 Shanghai Indoor Stadium\n2014-06-22｜雅加達 Mata Elang International Stadium"
+    "stops": "2014-03-08｜首爾 Olympic Gymnastics Arena\n2014-03-09｜首爾 Olympic Gymnastics Arena\n2014-04-04｜墨西哥城 Arena Ciudad de México\n2014-04-06｜聖地牙哥 Movistar Arena\n2014-04-08｜布宜諾斯艾利斯 Luna Park\n2014-05-11｜新北 新莊體育館\n2014-06-01｜上海 Shanghai Indoor Stadium\n2014-06-22｜雅加達 Mata Elang International Stadium"
   },
   {
     "id": "sl-sh-sw2-2012",
@@ -135,7 +145,7 @@
     "date": "2012-07-21",
     "venue": "首爾 奧林匹克體操競技場",
     "songs": "Lucifer (Remix Ver.)\nAmigo (Rock Ver.)\nJuliette\nThe SHINee World (Rock Ver.)\nAlways Love (Japanese Ver.)\nHello\nReplay\nTurn Up The Music (Minho solo)\nI Won't Give Up + Passionate Goodbye (Onew solo)\nGet Up! (Taemin solo)\nHair / Judas (Key solo)\nInternet War (Jonghyun feat. Taemin)\nSeesaw (Korean Ver.)\nSherlock (Clue + Note)\nLove Like Oxygen\nThe Reason\nAmazing Grace\nHyeya (Y Si Fuera Ella) (Jonghyun)\nTie A Yellow Ribbon\nA-Yo\nJoJo\nStranger\nReady or Not\nRing Ding Dong (Hard Rock Remix)\nTo Your Heart (Japanese Ver.)\nLucifer (High Part Ver.)\nThe Name I Loved\n— ENCORE —\nBodyguard\nStand By Me\nLife",
-    "stops": "2012-07-21 ~ 07-22｜首爾 Olympic Gymnastics Arena\n2012-09-15 ~ 09-16｜台北 台北小巨蛋\n2012-10-27｜香港 AsiaWorld–Arena\n2012-12-08｜新加坡 Singapore Indoor Stadium"
+    "stops": "2012-07-21｜首爾 Olympic Gymnastics Arena\n2012-07-22｜首爾 Olympic Gymnastics Arena\n2012-09-15｜台北 台北小巨蛋\n2012-09-16｜台北 台北小巨蛋\n2012-10-27｜香港 AsiaWorld–Arena\n2012-12-08｜新加坡 Singapore Indoor Stadium"
   },
   {
     "id": "sl-sh-jp2012",
@@ -155,7 +165,7 @@
     "date": "2010-12-26",
     "venue": "東京 國立代代木競技場第一體育館",
     "songs": "The SHINee World (Doo-Bop)\nSenorita\nGet Down\nAmigo\nJuliette\nHello\nYour Name\nStand By Me\nLove Still Goes On\nGirls (Jonghyun solo)\nBoy Meets Girl (Taemin solo)\nOMG (Minho solo)\nMy First Kiss (Key solo)\nA-Yo\nRomantic\nObsession\nGraze\nReplay\nLove Like Oxygen\nQuasimodo\nLife\nNessun Dorma (Onew solo)\nIsland Baby\nRing Ding Dong (Remix)\nUp & Down\nReady Or Not\nLucifer (Remix)",
-    "stops": "2010-12-26｜東京 國立代代木競技場第一體育館\n2011-01-01 ~ 01-02｜首爾 Olympic Gymnastics Arena\n2011-07-16｜台北 台北小巨蛋\n2011-08-20｜南京 南京奧林匹克體育中心\n2011-09-10｜新加坡 Singapore Indoor Stadium\n2011-10-27｜名古屋 Nippon Gaishi Hall\n2011-11-24 ~ 11-25｜大阪 Osaka Castle Hall"
+    "stops": "2010-12-26｜東京 國立代代木競技場第一體育館\n2011-01-01｜首爾 Olympic Gymnastics Arena\n2011-01-02｜首爾 Olympic Gymnastics Arena\n2011-07-16｜台北 台北小巨蛋\n2011-08-20｜南京 南京奧林匹克體育中心\n2011-09-10｜新加坡 Singapore Indoor Stadium\n2011-10-27｜名古屋 Nippon Gaishi Hall\n2011-11-24｜大阪 Osaka Castle Hall\n2011-11-25｜大阪 Osaka Castle Hall"
   },
   {
     "id": "sl-mh-mean-of-feral-2026",
@@ -215,7 +225,7 @@
     "date": "2026-09-22",
     "venue": "東京",
     "songs": "TOUGH LOVE (Rock Ver.)\nFlex on me\nLily\nWalk With You\nOn the way\nWalk in the Rain\nAsu eno Tegami (明日への手紙)\nDICE\nConversation\nTic Tac Toe\nBeat Drum\nFocus\nCaffeine\nLie\nX, Oh Why?\nO (Circle)\nMistaken\n— ENCORE —\nBoy\nWinner\nANIMALS\nTOUGH LOVE",
-    "stops": "2026-09-22 ~ 09-23｜東京\n2026-10-03｜台北 TICC\n2026-10-30 ~ 11-01｜首爾 奧林匹克大廳 (Olympic Hall)"
+    "stops": "2026-09-22｜東京 Tokyo Metropolitan Gymnasium Main Arena\n2026-09-23｜東京 Tokyo Metropolitan Gymnasium Main Arena\n2026-10-03｜台北 Taipei International Convention Center (TICC)\n2026-10-30｜首爾 Olympic Hall\n2026-10-31｜首爾 Olympic Hall\n2026-11-01｜首爾 Olympic Hall"
   },
   {
     "id": "sl-ow-tough-love-2026",
@@ -225,7 +235,7 @@
     "date": "2026-04-03",
     "venue": "台北 台大體育館",
     "songs": "Gradation\nDot dot dot (...)\nConfidence\nX, Oh Why?\nTough Love\n— ENCORE —\nPromise you\nShine On You",
-    "stops": "2026-04-03｜台北 台大體育館\n2026-04-11｜首爾 KBS Arena\n2026-04-18｜香港\n2026-04-24 ~ 04-26｜日本\n2026-05-13 ~ 05-14｜東京 NHK Hall"
+    "stops": "2026-04-03｜台北 台大體育館\n2026-04-11｜首爾 KBS Arena\n2026-04-18｜香港\n2026-04-24｜日本\n2026-04-25｜日本\n2026-04-26｜日本\n2026-05-13｜東京 NHK Hall\n2026-05-14｜東京 NHK Hall"
   },
   {
     "id": "sl-ow-percent-encore-2026",
@@ -245,7 +255,7 @@
     "date": "2025-08-02",
     "venue": "首爾 奧林匹克手球競技場",
     "songs": "Percent (%)\nNo Parachute\nYeowoobi\nFar Away\nConversation\nAll Day\nMaestro\nParadise\nWinner (Acoustic)\nTimepiece\nEpilogue\nSilky\nSunshine\nBeat Drum\nExpectations\nCaffeine\nAnimals\n— ENCORE —\nOreo Cake\nYay\nHappy Birthday",
-    "stops": "2025-08-02 ~ 08-03｜首爾 奧林匹克手球競技場\n2025-08-16｜香港\n2025-09-13｜泰國\n2025-10-03 ~ 10-05｜日本\n2025-10-18｜高雄 高雄流行音樂中心海音館\n2025-10-30 ~ 11-27｜南美／歐洲巡演\n2026-01-09 ~ 01-18｜美國巡演"
+    "stops": "2025-08-02｜首爾 SK Olympic Handball Gymnasium\n2025-08-03｜首爾 SK Olympic Handball Gymnasium\n2025-08-16｜香港 TungPo Kitty Woo Stadium\n2025-09-13｜曼谷 MCC Hall, The Mall Lifestore Ngamwongwan\n2025-10-03｜東京 Nippon Budokan\n2025-10-04｜東京 Nippon Budokan\n2025-10-05｜東京 Nippon Budokan\n2025-10-18｜高雄 高雄流行音樂中心海音館 (Kaohsiung Music Center)\n2025-10-30｜聖保羅 Terra SP\n2025-11-01｜聖地牙哥 Teatro La Cúpula\n2025-11-04｜墨西哥城 Auditorio BB\n2025-11-09｜巴黎 Salle Pleyel\n2025-11-11｜倫敦 Indigo at The O2\n2025-11-13｜馬德里 Sala La Riviera\n2025-11-16｜赫爾辛基 Kulttuuritalo\n2025-11-18｜哥本哈根 Poolen\n2025-11-20｜蒂爾堡 013\n2025-11-25｜華沙 Progresja\n2025-11-27｜柏林 Huxleys Neue Welt\n2026-01-09｜聖荷西 San Jose Civic\n2026-01-11｜洛杉磯 The Orpheum\n2026-01-14｜芝加哥 Copernicus Center\n2026-01-16｜紐約 King's Theatre\n2026-01-18｜亞特蘭大 Atlanta Symphony Hall"
   },
   {
     "id": "sl-ow-connection-2025",
@@ -255,7 +265,7 @@
     "date": "2025-02-15",
     "venue": "橫濱體育館",
     "songs": "Focus\nShape of My Heart\nYoake no Sekai\nO (Circle)\nBlue\nBoy\nDice\nBeat Drum\nGradation\nAll Day\nKirakira\nAlways\nOsoku Okita Asa ni\nStarry Night\nBeauty\nMaestro\nYay\nWinner\n— ENCORE —\nHola!\nLife Goes On\nConversation\nPromise You",
-    "stops": "2025-02-15 ~ 02-16｜橫濱體育館 (Yokohama Arena)\n2025-02-21 ~ 02-23｜首爾\n2025-04-05｜台北 北流\n2025-04-20｜澳門\n2025-04-24 ~ 05-09｜美國巡演"
+    "stops": "2025-02-15｜橫濱 Yokohama Arena\n2025-02-16｜橫濱 Yokohama Arena\n2025-02-21｜首爾 Olympic Hall\n2025-02-22｜首爾 Olympic Hall\n2025-02-23｜首爾 Olympic Hall\n2025-04-05｜台北 Taipei Music Center (北流)\n2025-04-20｜澳門 Broadway Macau\n2025-04-24｜紐約 The Town Hall\n2025-04-26｜底特律 The Fillmore Detroit\n2025-04-28｜華盛頓特區 Warner Theatre\n2025-04-30｜芝加哥 Copernicus Center\n2025-05-02｜達拉斯 Music Hall at Fair Park\n2025-05-04｜休士頓 Bayou Music Center\n2025-05-07｜舊金山 Palace of Fine Arts\n2025-05-09｜洛杉磯 Orpheum Theatre"
   },
   {
     "id": "sl-ow-hola-2024",
@@ -265,7 +275,7 @@
     "date": "2024-10-05",
     "venue": "首爾 奧林匹克手球競技場",
     "songs": "Hola!\nMaestro\nOn the way\nCough\nRain On Me\nUroko (Motohiro Hata cover)\nLove Like Oxygen\nNo Parachute\nBeat Drum\nShape of My Heart\nFocus\n— ENCORE —\nView\nStand by Me\nAll Day",
-    "stops": "2024-10-05 ~ 10-06｜首爾 奧林匹克手球競技場\n2024-11-02｜台北 TICC\n2024-11-21 ~ 11-22｜神奈川"
+    "stops": "2024-10-05｜首爾 奧林匹克手球競技場\n2024-10-06｜首爾 奧林匹克手球競技場\n2024-11-02｜台北 TICC\n2024-11-21｜神奈川\n2024-11-22｜神奈川"
   },
   {
     "id": "sl-ow-guess-2024",
@@ -275,7 +285,7 @@
     "date": "2024-05-17",
     "venue": "首爾 世宗大學大洋廳",
     "songs": "O (Circle)\nSign\nAs It Was (Harry Styles cover)\nLove Like Oxygen\nStarry Night\nIn the whale\nAlways\nAll Day\nDICE",
-    "stops": "2024-05-17 ~ 05-18｜首爾 世宗大學大洋廳\n2024-06-04 ~ 06-08｜日本\n2024-06-23｜澳門\n2024-07-04｜菲律賓\n2024-07-13｜台灣\n2024-07-21｜新加坡"
+    "stops": "2024-05-17｜首爾 世宗大學大洋廳\n2024-05-18｜首爾 世宗大學大洋廳\n2024-06-04｜日本\n2024-06-05｜日本\n2024-06-06｜日本\n2024-06-07｜日本\n2024-06-08｜日本\n2024-06-23｜澳門\n2024-07-04｜菲律賓\n2024-07-13｜台灣\n2024-07-21｜新加坡"
   },
   {
     "id": "sl-ow-o-new-note-2023",
@@ -285,7 +295,7 @@
     "date": "2023-03-03",
     "venue": "首爾 奧林匹克大廳",
     "songs": "Sunshine\nAnywhere\nSign\nOn the Way\nParadise\nDice\nYeowoobi\nLove Phobia\nCough\nAlways\nUnder the Starlight + Timepiece + Mind Warning\nIllusion\nIn the Whale\nExpectations\nBeauty\nNo Parachute\n— ENCORE —\nO (Circle)\nInspiration\nShine on You\nYour Scent",
-    "stops": "2023-03-03 ~ 03-05｜首爾 奧林匹克大廳\n2023-03-14 ~ 03-15｜東京 國立代代木競技場第一體育館"
+    "stops": "2023-03-03｜首爾 奧林匹克大廳\n2023-03-04｜首爾 奧林匹克大廳\n2023-03-05｜首爾 奧林匹克大廳\n2023-03-14｜東京 國立代代木競技場第一體育館\n2023-03-15｜東京 國立代代木競技場第一體育館"
   },
   {
     "id": "sl-ow-life-goes-on-2022",
@@ -305,7 +315,7 @@
     "date": "2025-09-26",
     "venue": "首爾 Ticket Link Live Arena",
     "songs": "Strange\nHelium\nCoolAs\nWant Another\nKiller\nGuilty Pleasure\nHUNTER\nHeartless\nGood & Great\nInfatuation\nPleasure Shop\nPicture Frame\nAnother Life\nBAD LOVE\nGasoline\nNovacaine\nTrap\n— ENCORE —\nImagine\nLavender Love\nGLAM\nThis Life",
-    "stops": "2025-09-26 ~ 12-15｜6 國 14 場（首爾開場：Ticket Link Live Arena）"
+    "stops": "2025-09-26｜首爾 Ticketlink Live Arena\n2025-09-27｜首爾 Ticketlink Live Arena\n2025-09-28｜首爾 Ticketlink Live Arena\n2025-10-04｜台北 Taipei Music Center (北流)\n2025-10-18｜新加坡 Capitol Theatre\n2025-11-16｜澳門 Broadway Theatre\n2025-11-29｜東京 Yoyogi National Stadium First Gymnasium\n2025-11-30｜東京 Yoyogi National Stadium First Gymnasium\n2025-12-03｜洛杉磯 Orpheum Theatre\n2025-12-05｜奧克蘭 Paramount Theatre\n2025-12-08｜沃斯堡 Will Rogers Auditorium\n2025-12-10｜布魯克林 Kings Theatre\n2025-12-13｜芝加哥 Riviera Theatre\n2025-12-15｜西雅圖 Moore Theatre"
   },
   {
     "id": "sl-ky-keyland-on-and-on-sharp-2024",
@@ -325,7 +335,7 @@
     "date": "2024-01-27",
     "venue": "首爾 SK 奧林匹克手球競技場",
     "songs": "Good & Great\nSaturday Night\nI Wanna Be\nEasy to Love\nThe Duty of Love\nHeartless\nHologram\nBad Love\nCan't Say Goodbye\nCoolAs\nLive Without You\nKiller\nIntoxicating\nImagine\nHelium\nBound\nAnother Life\nYellow Tape\nMirror, Mirror\nG.O.A.T. (Greatest Of All Time)\n— ENCORE —\nI Can't Sleep\nGasoline\nForever Yours",
-    "stops": "2024-01-27 ~ 08-17｜亞洲巡迴（首爾開場：SK 奧林匹克手球競技場）"
+    "stops": "2024-01-27｜首爾 Olympic Handball Gymnasium\n2024-01-28｜首爾 Olympic Handball Gymnasium\n2024-07-06｜東京 Yoyogi National Stadium First Gymnasium\n2024-07-07｜東京 Yoyogi National Stadium First Gymnasium\n2024-07-14｜曼谷 MCC Hall\n2024-07-20｜雅加達 The Kasablanca\n2024-07-28｜澳門 Broadway Theatre\n2024-08-10｜神戶 Kobe World Hall\n2024-08-11｜神戶 Kobe World Hall\n2024-08-12｜神戶 Kobe World Hall\n2024-08-17｜高雄 高雄流行音樂中心海音館 (Kaohsiung Music Center)"
   },
   {
     "id": "sl-ky-goat-in-the-keyland-osaka-2023",
@@ -345,7 +355,7 @@
     "date": "2022-10-22",
     "venue": "首爾 獎忠體育館",
     "songs": "Gasoline\nGuilty Pleasure\nAnother Life\nYellow Tape\nVillain\nShow Me\nHologram\nHeartless\nSaturday Night\nProud\nDelight\nForever Yours\nI Wanna Be\nI don't pretend to be strong (One of Those Nights) (Acoustic Ver.)\nI Can't Sleep\nImagine\nBound\nHelium\nAin't Gonna Dance\nEighteen (End Of My World)\nBurn\nChemicals\nThis Life\n— ENCORE —\nBAD LOVE\nG.O.A.T (Greatest Of All Time)",
-    "stops": "2022-10-22 ~ 10-23｜首爾 獎忠體育館\n後續日本場次至 2023-03-12（日韓共 6 場）"
+    "stops": "2022-10-22｜首爾 獎忠體育館\n2022-10-23｜首爾 獎忠體育館"
   },
   {
     "id": "sl-ky-groks-in-the-keyland-2021",
@@ -374,7 +384,7 @@
     "date": "2026-09-18",
     "venue": "首爾 蠶室室內體育館",
     "songs": "IDEA\nAdvice\nPARASITE\nThis Is The End\nPERMISSION\nGuilty\nPinocchio\nWANT\nDeja Vu\nFrankenstein\nMOVE\nPress Your Number\nTonight (Night Away)\nLong Way Home\n2 KIDS\nSAD KIDS\nFLOAT\nIf I could tell you\nSober\nGooey\nG.O.A.T\nThe Rizzness\nThirsty\nSKIN\n— ENCORE —\nLet Me Be The One\nEasy Loving You\n1004",
-    "stops": "2026-09-18 ~ 09-20｜首爾 蠶室室內體育館\n2026–2027｜拉美／歐洲／亞太／北美世界巡演"
+    "stops": "2026-09-18｜首爾 蠶室室內體育館\n2026-09-19｜首爾 蠶室室內體育館\n2026-09-20｜首爾 蠶室室內體育館\n2027-02-09｜台北 台北小巨蛋 (Taipei Arena)"
   },
   {
     "id": "sl-tm-class-mate-2025",
@@ -384,7 +394,7 @@
     "date": "2025-08-16",
     "venue": "首爾 Ticket Link Live Arena",
     "songs": "Say Less\nBlue\nCrush\nDanger\nDeja Vu\nAdvice\nMOVE\nCriminal\nI think it's love",
-    "stops": "2025-08-16 ~ 08-17｜首爾 Ticket Link Live Arena\n2025-08-23｜杭州（純談話場）"
+    "stops": "2025-08-16｜首爾 Ticket Link Live Arena\n2025-08-17｜首爾 Ticket Link Live Arena\n2025-08-23｜杭州（純談話場）"
   },
   {
     "id": "sl-tm-ephemeral-gaze-finale-2025",
@@ -404,7 +414,7 @@
     "date": "2024-08-31",
     "venue": "仁川 Inspire Arena",
     "songs": "Deja Vu\nGuilty\nAdvice\nGoodbye (さよならひとり Korean Ver.)\nIDEA\nHeaven\nI'm Crying\nClockwork\nNot Over You\nThe Unknown Sea\nBlue\nG.O.A.T\nThe Rizzness\nSexy In The Air\nMOVE\nWANT\nCriminal\nHorizon\n— ENCORE —\nDanger\nCrush\nSay Less",
-    "stops": "2024-08-31 ~ 09-01｜仁川 Inspire Arena\n2024-09-14｜台北 林口體育館\n2024-08-31 ~ 2025-04-20｜全球 20 國 28 都市共 35 場"
+    "stops": "2024-08-31｜仁川 Inspire Arena\n2024-09-01｜仁川 Inspire Arena\n2024-09-07｜吉隆坡 Malawati Stadium\n2024-09-14｜台北 NTSU Arena (林口體育館)\n2024-09-21｜東京 Tokyo Metropolitan Gymnasium\n2024-09-22｜東京 Tokyo Metropolitan Gymnasium\n2024-09-23｜東京 Tokyo Metropolitan Gymnasium\n2024-09-28｜曼谷 Idea Live, Bravo BKK\n2024-10-05｜香港 AsiaWorld–Expo\n2024-10-19｜福岡 Fukuoka Convention Center\n2024-10-20｜福岡 Fukuoka Convention Center\n2024-10-26｜雅加達 Gelora Bung Karno Sports Complex\n2024-11-09｜新加坡 Arena @ Expo\n2024-11-24｜馬尼拉 Araneta Coliseum\n2025-01-04｜澳門 Studio City Event Center\n2025-01-28｜墨西哥城 Pepsi Center WTC\n2025-02-01｜聖保羅 Vibra São Paulo\n2025-02-04｜聖地牙哥 Teatro Caupolicán\n2025-02-13｜紐約 King's Theatre\n2025-02-16｜芝加哥 Chicago Theatre\n2025-02-18｜休士頓 Smart Financial Centre\n2025-02-21｜奧克蘭 Paramount Theatre\n2025-02-23｜洛杉磯 Kia Forum\n2025-03-04｜赫爾辛基 Helsinki Ice Hall\n2025-03-07｜奧芬巴赫 Stadthalle Offenbach\n2025-03-09｜倫敦 Troxy\n2025-03-11｜蒂爾堡 013 Poppodium\n2025-03-12｜巴黎 Zénith Paris\n2025-03-15｜布魯塞爾 ING Arena\n2025-03-18｜曼徹斯特 AO Arena\n2025-03-22｜檀香山 Neal S. Blaisdell Center\n2025-04-05｜東京 Ariake Arena\n2025-04-06｜東京 Ariake Arena\n2025-04-19｜神戶 World Memorial Hall\n2025-04-20｜神戶 World Memorial Hall\n2025-04-26｜首爾 KSPO Dome\n2025-04-27｜首爾 KSPO Dome"
   },
   {
     "id": "sl-tm-never-never-2024",
@@ -414,7 +424,7 @@
     "date": "2024-07-12",
     "venue": "首爾 獎忠體育館",
     "songs": "I think it's love\nBlue\nHypnosis\nThe Rizzness\nMOVE\nLight\nWANT\nGuilty\n— ENCORE —\nPansy",
-    "stops": "2024-07-12 ~ 07-14｜首爾 獎忠體育館（共 4 場）"
+    "stops": "2024-07-12｜首爾 獎忠體育館\n2024-07-13｜首爾 獎忠體育館\n2024-07-14｜首爾 獎忠體育館"
   },
   {
     "id": "sl-tm-metamorph-2023",
@@ -424,7 +434,7 @@
     "date": "2023-12-16",
     "venue": "仁川 Inspire Arena",
     "songs": "The Rizzness\nAdvice\nBlack Rose\nCriminal\nImpressionable\nHeaven\nStrings\nNot Over You\nShe Loves Me, She Loves Me Not\nLight\nFamous\nWant\nDanger\nDoor\nGuilty\nMove\nNight Away\nBlue\n— ENCORE —\nIdea\nSekaide Ichiban Aishitahito\nI Think it's Love\nIdentity",
-    "stops": "2023-12-16 ~ 12-17｜仁川 Inspire Arena\n2024-03-08 ~ 03-10｜東京 日本武道館"
+    "stops": "2023-12-16｜仁川 Inspire Arena\n2023-12-17｜仁川 Inspire Arena\n2024-03-08｜東京 日本武道館\n2024-03-09｜東京 日本武道館\n2024-03-10｜東京 日本武道館"
   },
   {
     "id": "sl-tm-xtm-arena-tour-2019",
@@ -444,7 +454,7 @@
     "date": "2019-03-15",
     "venue": "首爾 SK 奧林匹克手球競技場",
     "songs": "Identity\nWANT\nDrip Drop\nArtistic Groove\nSonata (Play Me)\nAce\nOne By One\nHOLY WATER\nHeaven\nShadow\nGuess Who\nSexuality\nInto The Rhythm\nPretty Boy\nNever Forever\nDay and Night\nPress Your Number\nGoodbye (Korean Ver.)\nHypnosis\nMonologue\nSoldier\nMOVE\n— ENCORE —\nSherlock + Danger\nI think it's love\nTruth",
-    "stops": "2019-03-15 ~ 03-17｜首爾 SK 奧林匹克手球競技場\n2019-12-28 ~ 12-31｜日本場次（共 6 場）"
+    "stops": "2019-03-15｜首爾 SK 奧林匹克手球競技場\n2019-03-16｜首爾 SK 奧林匹克手球競技場\n2019-03-17｜首爾 SK 奧林匹克手球競技場\n2019-12-28｜日本場次\n2019-12-29｜日本場次\n2019-12-31｜日本場次"
   },
   {
     "id": "sl-tm-sirius-2018",
@@ -464,7 +474,7 @@
     "date": "2017-08-25",
     "venue": "首爾 奧林匹克廳",
     "songs": "Rise (이카루스)\nDrip Drop\nGuess Who\nSexuality\nThirsty\nExperience\nDo It Baby (Korean Ver.)\nFlame of Love (Korean Ver.)\nPress Your Number\nOne By One\nAce\nPlay Me (소나타)\nI'm Crying (Korean Ver.)\nRomeo+Juliette\nSoldier\nWicked\nPretty Boy\nTIGER (Korean Ver.)\nDanger\nDOOR (Korean Ver.)\nGoodbye (Korean Ver.)\nLove\nHypnosis",
-    "stops": "2017-08-25 ~ 08-27｜首爾 奧林匹克廳 (Olympic Hall)\n2017-10-14 ~ 10-15｜首爾 蠶室體育館 <on track>\n2017-11-25 ~ 11-26｜日本場次（韓日共 8 場）"
+    "stops": "2017-08-25｜首爾 奧林匹克廳 (Olympic Hall)\n2017-08-26｜首爾 奧林匹克廳 (Olympic Hall)\n2017-08-27｜首爾 奧林匹克廳 (Olympic Hall)\n2017-10-14｜首爾 蠶室體育館 <on track>\n2017-10-15｜首爾 蠶室體育館 <on track>\n2017-11-25｜日本場次\n2017-11-26｜日本場次"
   },
   {
     "id": "sl-jh-inspired-2017",
@@ -494,7 +504,7 @@
     "date": "2016-12-03",
     "venue": "首爾 高麗大學化汀體育館",
     "songs": "Moon\nDress Up\nRED\nAURORA\nPLAYBOY (EXO cover)\nOrbit (우주가 있어)\nNEON\nFine (그래도 되지 않아?)\nBreathe\nLove Is So Nice\nLove Belt\nGloomy Clock (우울시계) (IU cover)\nEnd of a day (하루의 끝)\nHallelujah (할렐루야)\nCocktail\nMONO-Drama (일인극)\nBeautiful Tonight (시간이 늦었어)\nWhite T-Shirt\nShe is (좋아)\nLike You\nDeja-Boo (데자-부)\nCrazy (Guilty Pleasure)\n02:34 AM\nU & I\nOur Season (따뜻한 겨울)",
-    "stops": "2016-12-03 ~ 12-04｜首爾 高麗大學化汀體育館\n2016-12-17 ~ 12-18｜釜山 KBS 廳"
+    "stops": "2016-12-03｜首爾 高麗大學化汀體育館\n2016-12-04｜首爾 高麗大學化汀體育館\n2016-12-17｜釜山 KBS 廳\n2016-12-18｜釜山 KBS 廳"
   },
   {
     "id": "sl-jh-the-story-by-jonghyun-2015",
@@ -504,7 +514,7 @@
     "date": "2015-10-02",
     "venue": "首爾 SMTOWN coexartium",
     "songs": "Deja-Boo (데자-부)\nHallelujah (할렐루야)\nMONO-Drama (일인극)\nNEON\nPLAYBOY (EXO cover)\nNo More (Lim Kim cover)\nRed Candle (Son Dam-bi cover)\nU & I\nMaybe tomorrow (내일쯤)\nGloomy Clock (우울시계) (IU cover)\n02:34\nElevator (엘리베이터)\nI'm sorry (미안해)\nEnd of a day (하루의 끝)\nDiphylleia grayi (산하엽)\nFine (그래도 되지 않아?)\nLike You\nCrazy (Guilty Pleasure)\nFortune Cookie (포춘쿠키)\nBeautiful Tonight (시간이 늦었어)\nOur Season (따뜻한 겨울)",
-    "stops": "2015-10-02 ~ 10-11｜首爾 SMTOWN coexartium\n2015-12-12 ~ 12-13｜首爾 <EPILOGUE>（共 9 場）"
+    "stops": "2015-10-02｜首爾 SMTOWN coexartium\n2015-10-11｜首爾 SMTOWN coexartium（期間共 9 場）\n2015-12-12｜首爾 <EPILOGUE>\n2015-12-13｜首爾 <EPILOGUE>"
   }
 ]
 
@@ -525,6 +535,7 @@
   let list = [];
   let activeType = 'ALL';
   let activeMember = 'ALL';
+  let activeAttendedOnly = false;
   let currentDetailId = null;
   let editingId = null;
   let cloudSync = null;
@@ -543,7 +554,7 @@
     const s = seedById.get(it.id);
     if (!s) return it;
     let next = it;
-    if (s.stops && !it.stops) { next = { ...next, stops: s.stops }; hydratedChanged = true; }
+    if (s.stops && (!it.stops || /[～~]/.test(it.stops) || s.stops.split('\n').length > it.stops.split('\n').length)) { next = { ...next, stops: s.stops }; hydratedChanged = true; }
     if (s.venue && s.venue !== it.venue && it.venue && it.venue.includes('（')) { next = { ...next, venue: s.venue }; hydratedChanged = true; }
     if (s.date && !it.date) { next = { ...next, date: s.date }; hydratedChanged = true; }
     return next;
@@ -601,12 +612,15 @@
     const titleLines = splitEventTitle(it.title);
     const shortVenue = (it.venue || '').split('（')[0].split('(')[0].trim();
     return `
-      <button type="button" data-sl-open="${esc(it.id)}" class="sl-event-card ${tm.cls}-theme">
+      <button type="button" data-sl-open="${esc(it.id)}" class="sl-event-card ${tm.cls}-theme${it.attended ? ' is-attended' : ''}">
         <div class="sl-card-stripe ${tm.cls}"></div>
         <div class="sl-card-inner">
           <div class="sl-card-top">
             <span class="sl-card-member">${esc(m ? m.emoji + ' ' + m.label : it.member)}</span>
-            <span class="sl-card-badge ${tm.cls}">${esc(tm.short)}</span>
+            <span class="sl-card-badges">
+              ${it.attended ? '<span class="sl-card-attended">✓ 去過</span>' : ''}
+              <span class="sl-card-badge ${tm.cls}">${esc(tm.short)}</span>
+            </span>
           </div>
           <div class="sl-event-title">
             <span class="sl-title-line1">${esc(titleLines[0])}</span>
@@ -624,7 +638,13 @@
   function renderList() {
     const years = list.map(x => String(x.date || '').slice(0, 4)).filter(y => /^\d{4}$/.test(y)).sort();
     const span = years.length ? `${years[0]}–${years[years.length - 1]}` : '歷年';
-    document.getElementById('sl-heroStats').textContent = `收錄 ${list.length} 場演出 · ${span}`;
+    const attendedCnt = list.filter(x => x.attended).length;
+    document.getElementById('sl-heroStats').textContent = `收錄 ${list.length} 場演出 · ${span}${attendedCnt ? ` · 去過 ${attendedCnt} 場` : ''}`;
+    const attBtn = document.getElementById('sl-attendedFilterBtn');
+    if (attBtn) {
+      attBtn.classList.toggle('active', activeAttendedOnly);
+      attBtn.textContent = attendedCnt ? `✓ 我去過 ${attendedCnt}` : '✓ 我去過';
+    }
 
     document.getElementById('sl-memberGrid').innerHTML = MEMBERS.map(m => {
       const cnt = list.filter(it => it.member === m.id).length;
@@ -642,6 +662,7 @@
     const filtered = list.filter(it => {
       if (activeType !== 'ALL' && it.type !== activeType) return false;
       if (activeMember !== 'ALL' && it.member !== activeMember) return false;
+      if (activeAttendedOnly && !it.attended) return false;
       if (kw && !`${it.title} ${it.venue} ${it.songs} ${it.member}`.toLowerCase().includes(kw)) return false;
       return true;
     }).sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
@@ -650,10 +671,11 @@
     const labelParts = [];
     labelParts.push(mObj ? `${mObj.emoji} ${mObj.label}` : '全部演出');
     if (activeType !== 'ALL') labelParts.push(activeType);
+    if (activeAttendedOnly) labelParts.push('✓ 我去過');
     labelParts.push(`（${filtered.length} 場）`);
     document.getElementById('sl-resultLabel').textContent = labelParts.join(' · ');
 
-    const isFiltered = activeMember !== 'ALL' || activeType !== 'ALL' || !!kw;
+    const isFiltered = activeMember !== 'ALL' || activeType !== 'ALL' || activeAttendedOnly || !!kw;
     document.getElementById('sl-showAllBtn').classList.toggle('hidden', !isFiltered);
 
     const tl = document.getElementById('sl-timeline');
@@ -696,7 +718,13 @@
     const typeTag = document.getElementById('sl-detailTypeTag');
     typeTag.textContent = it.type;
     typeTag.className = 'sl-detail-tag type ' + tm.cls;
-    document.getElementById('sl-detailCountTag').textContent = `共 ${cnt} 首`;
+    const isUpcoming = String(it.songs || '').trim().startsWith('尚未開唱');
+    document.getElementById('sl-detailCountTag').textContent = isUpcoming ? '曲目待補' : `共 ${cnt} 首`;
+    const detailAttendBtn = document.getElementById('sl-attendBtn');
+    if (detailAttendBtn) {
+      detailAttendBtn.classList.toggle('active', !!it.attended);
+      detailAttendBtn.textContent = it.attended ? '✓ 我去過' : '＋ 我去過';
+    }
 
     document.getElementById('sl-detailTitle').textContent = it.title;
     const metaParts = [];
@@ -706,7 +734,9 @@
 
     let idx = 0;
     const lines = String(it.songs || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
-    document.getElementById('sl-songGrid').innerHTML = lines.map(line => {
+    document.getElementById('sl-songGrid').innerHTML = isUpcoming
+      ? `<div class="sl-upcoming-box">✨ ${esc(lines.join(' '))}</div>`
+      : lines.map(line => {
       if (line.startsWith('—') || /^encore$/i.test(line)) {
         const clean = line.replace(/^—+\s*/, '').replace(/\s*—+$/, '');
         return `<div class="sl-song-divider">${esc(clean || 'ENCORE')}</div>`;
@@ -751,9 +781,29 @@
   document.getElementById('sl-showAllBtn').addEventListener('click', () => {
     activeMember = 'ALL';
     activeType = 'ALL';
+    activeAttendedOnly = false;
     document.getElementById('sl-searchInput').value = '';
     renderList();
   });
+  const attFilterBtn = document.getElementById('sl-attendedFilterBtn');
+  if (attFilterBtn) {
+    attFilterBtn.addEventListener('click', () => {
+      activeAttendedOnly = !activeAttendedOnly;
+      renderList();
+    });
+  }
+  const attendBtn = document.getElementById('sl-attendBtn');
+  if (attendBtn) {
+    attendBtn.addEventListener('click', () => {
+      const it = list.find(x => x.id === currentDetailId);
+      if (!it) return;
+      it.attended = !it.attended;
+      save();
+      renderDetail(it);
+      renderList();
+      showToast(it.attended ? '已標記為「我去過」✓' : '已取消標記');
+    });
+  }
   document.getElementById('sl-typeFilter').addEventListener('click', e => {
     const b = e.target.closest('[data-sl-type]');
     if (!b) return;
