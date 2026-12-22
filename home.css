@@ -46,3 +46,62 @@ body {
   transform: translateY(-2px);
   box-shadow: 0 6px 16px rgba(20, 184, 166, 0.12);
 }
+
+/* 首頁成就徽章 */
+.h-badge-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.h-badge-grid.is-collapsed {
+  display: none;
+}
+.h-badge-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #94a3b8;
+  transition: all 0.14s ease;
+}
+.h-badge-item.unlocked {
+  background: #e6faf5;
+  border-color: #6ee7b7;
+  color: #0f5148;
+  box-shadow: 0 2px 6px rgba(14, 149, 132, 0.09);
+}
+.h-badge-icon {
+  font-size: 1.15rem;
+  line-height: 1;
+  filter: grayscale(1);
+  opacity: 0.55;
+  flex-shrink: 0;
+}
+.h-badge-item.unlocked .h-badge-icon {
+  filter: none;
+  opacity: 1;
+}
+.h-badge-info { min-width: 0; flex: 1; }
+.h-badge-name {
+  font-size: 0.76rem;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.h-badge-desc {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #94a3b8;
+  margin-top: 1px;
+}
+.h-badge-item.unlocked .h-badge-desc {
+  color: #0f766e;
+}
+@media (min-width: 640px) {
+  .h-badge-grid { grid-template-columns: repeat(4, 1fr); gap: 9px; }
+}

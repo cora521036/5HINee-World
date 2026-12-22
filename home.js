@@ -10,6 +10,7 @@
   const TICKETING_KEY = 'shinee_ticketing_events_v1';
   const DRESSCODE_KEY = 'shinee_dresscode_v1';
   const SHIPPING_KEY = 'shinee_shipping_v2';
+  const SETLIST_KEY = 'shinee_setlists_v1';
 
   const MEMBERS = [
     { name: 'SHINee', emoji: '💎', quotes: ['只要我們在一起，SHINee World 就會一直閃耀。', '五道光芒聚在一起，才是完整的珍珠湖水綠。'] },
@@ -216,6 +217,123 @@
     } catch (e) {}
   }
 
+  // 3.5 成就徽章（讀取歷年歌單逐場標記）
+  let badgesExpanded = true;
+  function detectCountry(text) {
+    const t = String(text || '');
+    if (/台北|臺北|新北|高雄|台灣|臺灣|林口|北流|TICC/.test(t)) return '台灣';
+    if (/首爾|仁川|釜山|京畿道|高麗|蠶室|KSPO|Olympic|Ticketlink|SMTOWN|KBS/.test(t)) return '韓國';
+    if (/東京|橫濱|大阪|神戶|名古屋|福岡|札幌|廣島|神奈川|石川|靜岡|千葉|愛知|埼玉|長野|群馬|大分|岡山|兵庫|袋井|調布|武道館|Budokan|Yoyogi|Ariake|Nippon/.test(t)) return '日本';
+    if (/香港|Hong Kong|AsiaWorld|TungPo/.test(t)) return '香港';
+    if (/澳門|Macau|Broadway|Studio City/.test(t)) return '澳門';
+    if (/曼谷|泰國|Bangkok|MCC|Impact|Thunder/.test(t)) return '泰國';
+    if (/新加坡|Singapore|Capitol|Expo/.test(t)) return '新加坡';
+    if (/吉隆坡|馬來西亞|Malawati/.test(t)) return '馬來西亞';
+    if (/雅加達|印尼|Jakarta|Kasablanca|Gelora/.test(t)) return '印尼';
+    if (/馬尼拉|菲律賓|Araneta/.test(t)) return '菲律賓';
+    if (/上海|南京|杭州|中國/.test(t)) return '中國';
+    if (/紐約|洛杉磯|芝加哥|聖荷西|亞特蘭大|底特律|華盛頓|達拉斯|休士頓|舊金山|奧克蘭|沃斯堡|布魯克林|西雅圖|檀香山|美國|Forum|Orpheum|Kings Theatre|Copernicus/.test(t)) return '美國';
+    if (/多倫多|溫哥華|加拿大/.test(t)) return '加拿大';
+    if (/墨西哥城|Mexico/.test(t)) return '墨西哥';
+    if (/聖保羅|巴西/.test(t)) return '巴西';
+    if (/聖地牙哥|智利/.test(t)) return '智利';
+    if (/布宜諾斯|阿根廷/.test(t)) return '阿根廷';
+    if (/巴黎|法國|Paris|Pleyel|Zénith/.test(t)) return '法國';
+    if (/倫敦|曼徹斯特|英國|London|O2|Troxy/.test(t)) return '英國';
+    if (/馬德里|西班牙/.test(t)) return '西班牙';
+    if (/赫爾辛基|芬蘭/.test(t)) return '芬蘭';
+    if (/哥本哈根|丹麥/.test(t)) return '丹麥';
+    if (/蒂爾堡|荷蘭|Tilburg/.test(t)) return '荷蘭';
+    if (/華沙|波蘭/.test(t)) return '波蘭';
+    if (/柏林|奧芬巴赫|德國|Berlin/.test(t)) return '德國';
+    if (/布魯塞爾|比利時|ING Arena/.test(t)) return '比利時';
+    if (/線上|Beyond LIVE/.test(t)) return '線上';
+    return '';
+  }
+
+  function renderBadges() {
+    const titleEl = document.getElementById('h-badgeTitle');
+    const gridEl = document.getElementById('h-badgeGrid');
+    const chevEl = document.getElementById('h-badgeChevron');
+    if (!titleEl || !gridEl) return;
+
+    let setlists = [];
+    try {
+      const rawSl = localStorage.getItem(SETLIST_KEY);
+      if (rawSl) setlists = JSON.parse(rawSl) || [];
+    } catch (e) {}
+
+    let totalShows = 0;
+    const countries = new Set();
+    const membersSet = new Set();
+    let hasTW = false;
+    let hasOverseas = false;
+    let hasFM = false;
+
+    for (const it of (Array.isArray(setlists) ? setlists : [])) {
+      const stopLines = String(it.stops || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      if (stopLines.length) {
+        const valid = new Set(stopLines);
+        const picked = Array.isArray(it.attendedStops) ? it.attendedStops.filter(s => valid.has(s)) : [];
+        totalShows += picked.length;
+        if (picked.length) {
+          membersSet.add(it.member);
+          if (it.type === '✨ 見面會 FM') hasFM = true;
+        }
+        for (const st of picked) {
+          const c = detectCountry(st);
+          if (c) {
+            countries.add(c);
+            if (c === '台灣') hasTW = true;
+            else if (c !== '線上') hasOverseas = true;
+          }
+        }
+      } else if (it.attended) {
+        totalShows += 1;
+        membersSet.add(it.member);
+        if (it.type === '✨ 見面會 FM') hasFM = true;
+        const c = detectCountry(it.venue);
+        if (c) {
+          countries.add(c);
+          if (c === '台灣') hasTW = true;
+          else if (c !== '線上') hasOverseas = true;
+        }
+      }
+    }
+
+    const physicalCountries = Array.from(countries).filter(c => c !== '線上').length;
+    const badges = [
+      { icon: '🎟️', name: '初次見面', ok: totalShows >= 1, desc: totalShows >= 1 ? '已解鎖' : `${totalShows} / 1 場` },
+      { icon: '💎', name: '閃窩常客', ok: totalShows >= 5, desc: totalShows >= 5 ? `已去 ${totalShows} 場` : `${totalShows} / 5 場` },
+      { icon: '👑', name: '全勤傳說', ok: totalShows >= 10, desc: totalShows >= 10 ? `已去 ${totalShows} 場` : `${totalShows} / 10 場` },
+      { icon: '🇹🇼', name: '台灣主場', ok: hasTW, desc: hasTW ? '已解鎖' : '去過台灣場' },
+      { icon: '✈️', name: '飛出台灣', ok: hasOverseas, desc: hasOverseas ? '已解鎖' : '去過海外場' },
+      { icon: '🌍', name: '跨國追星', ok: physicalCountries >= 2, desc: physicalCountries >= 2 ? `${physicalCountries} 個國家` : `${physicalCountries} / 2 國` },
+      { icon: '🌈', name: '團員收集', ok: membersSet.size >= 3, desc: membersSet.size >= 3 ? `${membersSet.size} 組` : `${membersSet.size} / 3 組` },
+      { icon: '✨', name: '見面會收藏', ok: hasFM, desc: hasFM ? '已解鎖' : '去過見面會' },
+    ];
+    const unlockedCnt = badges.filter(b => b.ok).length;
+    titleEl.textContent = `🏆 成就徽章（${unlockedCnt} / ${badges.length}）`;
+    if (chevEl) chevEl.textContent = badgesExpanded ? '收合 ▴' : '展開 ▾';
+    gridEl.classList.toggle('is-collapsed', !badgesExpanded);
+    gridEl.innerHTML = badges.map(b => `
+      <div class="h-badge-item${b.ok ? ' unlocked' : ''}">
+        <span class="h-badge-icon">${b.icon}</span>
+        <div class="h-badge-info">
+          <div class="h-badge-name">${esc(b.name)}</div>
+          <div class="h-badge-desc">${esc(b.desc)}</div>
+        </div>
+      </div>
+    `).join('');
+  }
+  const hBadgeToggle = document.getElementById('h-badgeToggle');
+  if (hBadgeToggle) {
+    hBadgeToggle.addEventListener('click', () => {
+      badgesExpanded = !badgesExpanded;
+      renderBadges();
+    });
+  }
+
   // 4. 近期待辦提醒 (讀取本地 + Firebase)
   let calEvents = [];
   function renderTodos(todayDate) {
@@ -312,8 +430,10 @@
         if (Array.isArray(hData.pilgrimage)) { try { localStorage.setItem(PIL_KEY, JSON.stringify(hData.pilgrimage)); } catch (e) {} }
         if (hData.checklist && Array.isArray(hData.checklist.trips)) { try { localStorage.setItem(CHECK_TRIPS_KEY, JSON.stringify(hData.checklist.trips)); } catch (e) {} }
         if (hData.shipping && typeof hData.shipping === 'object') { try { localStorage.setItem(SHIPPING_KEY, JSON.stringify(hData.shipping)); } catch (e) {} }
+        if (Array.isArray(hData.setlist)) { try { localStorage.setItem(SETLIST_KEY, JSON.stringify(hData.setlist)); } catch (e) {} }
       }
       renderSummaryCards();
+      renderBadges();
     } catch (e) {}
   }
 
@@ -321,6 +441,7 @@
   drawFortune();
   renderCountdowns(today);
   renderSummaryCards();
+  renderBadges();
   loadCalendar(today);
   syncPersonalSummary();
 })();

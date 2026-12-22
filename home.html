@@ -132,6 +132,18 @@
       </button>
     </section>
 
+    <!-- 2.5 成就徽章（依歷年歌單逐場標記自動解鎖） -->
+    <section id="h-badgeCard" class="bg-white rounded-2xl border border-teal-100 p-4 shadow-xs">
+      <button type="button" id="h-badgeToggle" class="w-full flex items-center justify-between gap-2 text-left cursor-pointer">
+        <span id="h-badgeTitle" class="text-sm font-extrabold text-teal-950 flex items-center gap-1.5">🏆 成就徽章（0 / 8）</span>
+        <span class="flex items-center gap-2 shrink-0">
+          <span class="text-[11px] font-semibold text-teal-700 hidden sm:inline">由「歷年歌單」標記自動解鎖</span>
+          <span id="h-badgeChevron" class="text-xs font-bold text-teal-700">收合 ▴</span>
+        </span>
+      </button>
+      <div id="h-badgeGrid" class="h-badge-grid mt-3"></div>
+    </section>
+
     <!-- 3. 紀念日 & 追星倒數 + 4. 近期待辦提醒 -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       <!-- 紀念日倒數 -->

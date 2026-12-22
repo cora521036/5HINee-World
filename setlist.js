@@ -155,7 +155,7 @@
     "date": "2012-04-25",
     "venue": "日本 7 都市體育館",
     "songs": "Lucifer (Japanese ver.)\nAmigo (Japanese ver.)\nJuliette (Japanese ver.)\nThe SHINee World (Japanese ver.)\nAlways Love\nHello (Japanese ver.)\nReplay -君は僕のeverything-\nGet Up! (Taemin solo)\nTurn Up The Music (Minho solo)\nFriend (Onew solo)\nFirework / Hair / Judas (Key solo)\nDriver's High (Jonghyun solo)\nSeesaw\nSherlock (Japanese ver.)\nLove Like Oxygen (Japanese ver.)\nBetter\nAmazing Grace\nHyeya (Y Si Fuera Ella) (Jonghyun)\nStart\nJoJo\nStranger (Japanese ver.)\nReady or Not\nRing Ding Dong\nTo Your Heart\nLucifer (Japanese ver. High Part)\nKiss Kiss Kiss\n— ENCORE —\nStand By Me (Japanese ver.)\nBodyguard (Japanese ver.)\nKeeping Love Again",
-    "stops": "2012-04-25 ~ 07-01｜日本 7 都市巡演（共 20 場）"
+    "stops": "2012-04-25｜福岡 Marine Messe Fukuoka\n2012-04-29｜札幌 Makomanai Ice Arena\n2012-05-03｜名古屋 Nippon Gaishi Hall\n2012-05-04｜名古屋 Nippon Gaishi Hall\n2012-05-05｜名古屋 Nippon Gaishi Hall\n2012-05-08｜大阪 Osaka-jō Hall\n2012-05-09｜大阪 Osaka-jō Hall\n2012-05-10｜大阪 Osaka-jō Hall\n2012-05-12｜神戶 World Memorial Hall\n2012-05-13｜神戶 World Memorial Hall\n2012-05-26｜大阪 Osaka-jō Hall\n2012-05-27｜大阪 Osaka-jō Hall\n2012-05-30｜東京 Yoyogi National Gymnasium\n2012-05-31｜東京 Yoyogi National Gymnasium\n2012-06-02｜東京 Yoyogi National Gymnasium\n2012-06-03｜東京 Yoyogi National Gymnasium\n2012-06-23｜東京 Yoyogi National Gymnasium\n2012-06-24｜東京 Yoyogi National Gymnasium\n2012-06-30｜廣島 Hiroshima Green Arena\n2012-07-01｜廣島 Hiroshima Green Arena"
   },
   {
     "id": "sl-sh-sw1-2011",
@@ -305,7 +305,7 @@
     "date": "2022-07-08",
     "venue": "日本 巡演",
     "songs": "Yoake no Sekai\nOn the Way\nLife Is...\nLighthouse\nIn the Whale\nLove Phobia\nBeauty\nSign\nTimepiece\nUroko\nYasashii Kiss o Shite\nEverything\nSunshine\nLife Goes On\n— ENCORE —\nDice\nD×D×D + Get The Treasure + Kimi no Seide\nOsoku Okita Asa ni\nDance Whole Day\nKirakira",
-    "stops": "2022-07-08 ~ 09-11｜日本巡演（共 8 場，代表場次：東京代代木競技場）"
+    "stops": "2022-07-08｜東京 Nippon Budokan\n2022-07-09｜東京 Nippon Budokan\n2022-08-14｜福岡 Fukuoka Sunpalace Hall\n2022-08-18｜愛知 Nagoya Congress Center Century Hall\n2022-08-22｜大阪 Festival Hall\n2022-08-23｜大阪 Festival Hall\n2022-09-10｜東京 Yoyogi National Stadium\n2022-09-11｜東京 Yoyogi National Stadium"
   },
   {
     "id": "sl-ky-uncanny-valley-2025",
@@ -374,7 +374,7 @@
     "date": "2019-02-02",
     "venue": "首爾 SMTOWN@coexartium",
     "songs": "Chemicals\nSHIFT\nHologram\nThe Duty of Love\nEasy To Love\nHonest\nImagine\nI don't pretend to be strong (One of Those Nights)\nGood Good\nI Wanna Be\nI Will Fight\n— ENCORE —\nHitchhiking\nForever Yours\nCold (Feat. Hanhae)\nThis Life\nForever Yours",
-    "stops": "2019-02-02 ~ 02-17｜首爾 SMTOWN@coexartium（共 11 場）"
+    "stops": "2019-02-02｜首爾 SMTOWN Theatre\n2019-02-03｜首爾 SMTOWN Theatre（午場）\n2019-02-03｜首爾 SMTOWN Theatre（晚場）\n2019-02-07｜首爾 SMTOWN Theatre\n2019-02-08｜首爾 SMTOWN Theatre\n2019-02-09｜首爾 SMTOWN Theatre（午場）\n2019-02-09｜首爾 SMTOWN Theatre（晚場）\n2019-02-10｜首爾 SMTOWN Theatre\n2019-02-16｜首爾 SMTOWN Theatre\n2019-02-17｜首爾 SMTOWN Theatre（午場）\n2019-02-17｜首爾 SMTOWN Theatre（晚場）"
   },
   {
     "id": "sl-tm-liminal-2026",
@@ -444,7 +444,7 @@
     "date": "2019-06-08",
     "venue": "札幌 真駒內室內競技場",
     "songs": "Tiger\nPress Your Number\nOne by One\nWant\nEclipse\nTruth\nMars\nStone Heart / Do it Baby\nShadow\nInto the Rhythm\nColours\nAlready\nArtistic Groove\nPretty Boy\nPlay Me\nDrip Drop\nSlave\nI'm Crying\nItsuka Kokode\nSekaide Ichiban Aishitahito\nSayonara Hitori\nHoly Water\n— ENCORE —\nFamous\nMove\nWhat's This Feeling\nDanger",
-    "stops": "2019-06-08 ~ 08-12｜日本 7 都市共 17 場 Arena 巡演"
+    "stops": "2019-06-08｜札幌 Makomanai Ice Arena\n2019-06-09｜札幌 Makomanai Ice Arena\n2019-06-15｜袋井 Ecopa Arena\n2019-06-16｜袋井 Ecopa Arena\n2019-06-19｜大阪 Osaka-jō Hall\n2019-06-20｜大阪 Osaka-jō Hall\n2019-06-25｜東京 Nippon Budokan\n2019-06-26｜東京 Nippon Budokan\n2019-07-05｜廣島 Hiroshima Green Arena\n2019-07-06｜廣島 Hiroshima Green Arena\n2019-07-13｜大阪 Osaka-jō Hall\n2019-07-14｜大阪 Osaka-jō Hall\n2019-08-06｜福岡 Marine Messe Fukuoka\n2019-08-07｜福岡 Marine Messe Fukuoka\n2019-08-10｜調布 Musashino Forest Sport Plaza\n2019-08-11｜調布 Musashino Forest Sport Plaza\n2019-08-12｜調布 Musashino Forest Sport Plaza"
   },
   {
     "id": "sl-tm-t1001101-2019",
@@ -464,7 +464,7 @@
     "date": "2018-09-21",
     "venue": "神奈川 橫須賀藝術劇場",
     "songs": "DOOR\nMOVE (Korean Ver.)\nSexuality (Korean Ver.)\nPress Your Number\nInto The Rhythm\nLove (Korean Ver.)\nBetter Man\nECLIPSE\nDrip Drop\nGuess Who (Korean Ver.)\nFlame of Love\nMARS\nWhat's This Feeling\nDanger\nThirsty (Korean Ver.)\nSoldier\nRise (Korean Ver.)\nTIGER\nさよならひとり\n世界で一番愛した人\nUnder My Skin\nHOLY WATER",
-    "stops": "2018-09-21 ~ 11-26｜日本 18 都市共 32 場（橫須賀起跑）"
+    "stops": "2018-09-21｜神奈川 Yokosuka Arts Theater\n2018-09-22｜神奈川 Yokosuka Arts Theater\n2018-09-24｜石川 Honda's Mori Hall\n2018-09-25｜石川 Honda's Mori Hall\n2018-09-28｜靜岡 Act City Hamamatsu Great Hall\n2018-09-29｜靜岡 Shizuoka Civic Cultural Center\n2018-09-30｜千葉 Ichikawa Civic Hall\n2018-10-04｜愛知 Nagoya Congress Center Century Hall\n2018-10-05｜愛知 Nagoya Congress Center Century Hall\n2018-10-07｜埼玉 Omiya Sonic City Hall\n2018-10-08｜長野 Matsumoto Civic Art Center\n2018-10-10｜神奈川 Pacifico Yokohama National Capital Hall\n2018-10-11｜神奈川 Pacifico Yokohama National Capital Hall\n2018-10-13｜群馬 Bayia Cultural Hall Great Hall\n2018-10-14｜群馬 Bayia Cultural Hall Great Hall\n2018-10-17｜大分 Iichiko Grand Theater\n2018-10-18｜福岡 Fukuoka Sun Palace Hall\n2018-10-19｜福岡 Fukuoka Sun Palace Hall\n2018-10-22｜大阪 Orix Theater\n2018-10-23｜大阪 Orix Theater\n2018-10-24｜大阪 Orix Theater\n2018-10-26｜岡山 Okayama City Hall\n2018-10-28｜廣島 Ueno Gakuen Hall\n2018-10-29｜廣島 Ueno Gakuen Hall\n2018-11-01｜札幌 Wakuwaku Holiday Hall\n2018-11-02｜札幌 Wakuwaku Holiday Hall\n2018-11-09｜兵庫 Kobe World Memorial Hall\n2018-11-10｜兵庫 Kobe World Memorial Hall\n2018-11-11｜兵庫 Kobe World Memorial Hall\n2018-11-24｜東京 Musashino Forest Sport Plaza Main Arena\n2018-11-25｜東京 Musashino Forest Sport Plaza Main Arena\n2018-11-26｜東京 Musashino Forest Sport Plaza Main Arena"
   },
   {
     "id": "sl-tm-off-sick-2017",
@@ -494,7 +494,7 @@
     "date": "2017-05-26",
     "venue": "首爾 SMTOWN COEX ARTIUM",
     "songs": "She is (좋아)\nWhite T-Shirt\nCrazy (Guilty Pleasure)\nLike You\nAURORA\nFine (그래도 되지 않아?)\nSuit Up\nOrbit (우주가 있어)\nBlinking Game (눈싸움)\nLove Is So Nice\n1000\nJust Chill (멍하니 있어)\nWhere are you (바퀴)\nGloomy Clock (우울시계) (IU cover)\n02:34\nMaybe tomorrow (내일쯤)\nOur Season (따뜻한 겨울)\nFireplace (벽난로)\nLet Me Out (놓아줘)\nElevator (엘리베이터)\nEnd of a day (하루의 끝)\nLove Belt\nLonely\nDeja-Boo (데자-부)\nFortune Cookie (포춘쿠키)\nBeautiful Tonight (시간이 늦었어)",
-    "stops": "2017-05-26 ~ 07-02｜首爾 SMTOWN COEX ARTIUM（共 17 場）"
+    "stops": "2017-05-26｜首爾 SMTOWN Theatre\n2017-05-27｜首爾 SMTOWN Theatre\n2017-05-28｜首爾 SMTOWN Theatre（午場）\n2017-05-28｜首爾 SMTOWN Theatre（晚場）\n2017-06-01｜首爾 SMTOWN Theatre\n2017-06-02｜首爾 SMTOWN Theatre\n2017-06-03｜首爾 SMTOWN Theatre\n2017-06-04｜首爾 SMTOWN Theatre\n2017-06-06｜首爾 SMTOWN Theatre\n2017-06-08｜首爾 SMTOWN Theatre\n2017-06-09｜首爾 SMTOWN Theatre\n2017-06-10｜首爾 SMTOWN Theatre\n2017-06-14｜首爾 SMTOWN Theatre\n2017-06-15｜首爾 SMTOWN Theatre\n2017-06-16｜首爾 SMTOWN Theatre\n2017-06-17｜首爾 SMTOWN Theatre（午場）\n2017-06-17｜首爾 SMTOWN Theatre（晚場）\n2017-06-18｜首爾 SMTOWN Theatre\n2017-07-02｜首爾 SMTOWN Theatre（午場）\n2017-07-02｜首爾 SMTOWN Theatre（晚場）"
   },
   {
     "id": "sl-jh-x-inspiration-2016",
@@ -514,7 +514,7 @@
     "date": "2015-10-02",
     "venue": "首爾 SMTOWN coexartium",
     "songs": "Deja-Boo (데자-부)\nHallelujah (할렐루야)\nMONO-Drama (일인극)\nNEON\nPLAYBOY (EXO cover)\nNo More (Lim Kim cover)\nRed Candle (Son Dam-bi cover)\nU & I\nMaybe tomorrow (내일쯤)\nGloomy Clock (우울시계) (IU cover)\n02:34\nElevator (엘리베이터)\nI'm sorry (미안해)\nEnd of a day (하루의 끝)\nDiphylleia grayi (산하엽)\nFine (그래도 되지 않아?)\nLike You\nCrazy (Guilty Pleasure)\nFortune Cookie (포춘쿠키)\nBeautiful Tonight (시간이 늦었어)\nOur Season (따뜻한 겨울)",
-    "stops": "2015-10-02｜首爾 SMTOWN coexartium\n2015-10-11｜首爾 SMTOWN coexartium（期間共 9 場）\n2015-12-12｜首爾 <EPILOGUE>\n2015-12-13｜首爾 <EPILOGUE>"
+    "stops": "2015-10-02｜首爾 SMTOWN Theatre\n2015-10-03｜首爾 SMTOWN Theatre（午場）\n2015-10-03｜首爾 SMTOWN Theatre（晚場）\n2015-10-04｜首爾 SMTOWN Theatre\n2015-10-08｜首爾 SMTOWN Theatre\n2015-10-09｜首爾 SMTOWN Theatre\n2015-10-10｜首爾 SMTOWN Theatre\n2015-10-11｜首爾 SMTOWN Theatre\n2015-10-16｜首爾 SMTOWN Theatre\n2015-10-17｜首爾 SMTOWN Theatre（午場）\n2015-10-17｜首爾 SMTOWN Theatre（晚場）\n2015-10-18｜首爾 SMTOWN Theatre\n2015-12-11｜首爾 SMTOWN Theatre <EPILOGUE>\n2015-12-12｜首爾 SMTOWN Theatre <EPILOGUE>（午場）\n2015-12-12｜首爾 SMTOWN Theatre <EPILOGUE>（晚場）\n2015-12-13｜首爾 SMTOWN Theatre <EPILOGUE>（午場）\n2015-12-13｜首爾 SMTOWN Theatre <EPILOGUE>（晚場）"
   }
 ]
 
@@ -554,7 +554,7 @@
     const s = seedById.get(it.id);
     if (!s) return it;
     let next = it;
-    if (s.stops && (!it.stops || /[～~]/.test(it.stops) || s.stops.split('\n').length > it.stops.split('\n').length)) { next = { ...next, stops: s.stops }; hydratedChanged = true; }
+    if (s.stops && (!it.stops || /[～~]|期間共/.test(it.stops) || s.stops.split('\n').length > it.stops.split('\n').length)) { next = { ...next, stops: s.stops }; hydratedChanged = true; }
     if (s.venue && s.venue !== it.venue && it.venue && it.venue.includes('（')) { next = { ...next, venue: s.venue }; hydratedChanged = true; }
     if (s.date && !it.date) { next = { ...next, date: s.date }; hydratedChanged = true; }
     return next;
@@ -606,19 +606,40 @@
     return String(songsStr || '').split(/\r?\n/).map(s => s.trim()).filter(s => s && !s.startsWith('—')).length;
   }
 
+  function getStopLines(it) {
+    return String(it && it.stops || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  }
+  function getAttendedStops(it) {
+    if (!it || !Array.isArray(it.attendedStops)) return [];
+    const valid = new Set(getStopLines(it));
+    return it.attendedStops.filter(s => valid.has(s));
+  }
+  function getAttendedCount(it) {
+    const stops = getStopLines(it);
+    if (stops.length) return getAttendedStops(it).length;
+    return it && it.attended ? 1 : 0;
+  }
+  function isItemAttended(it) {
+    const stops = getStopLines(it);
+    if (stops.length) return getAttendedStops(it).length > 0;
+    return !!(it && it.attended);
+  }
+
   function renderCard(it) {
     const m = MEMBERS.find(x => x.id === it.member);
     const tm = TYPE_META[it.type] || { cls: 'concert', short: it.type };
     const titleLines = splitEventTitle(it.title);
     const shortVenue = (it.venue || '').split('（')[0].split('(')[0].trim();
+    const attCnt = getAttendedCount(it);
+    const hasAtt = attCnt > 0;
     return `
-      <button type="button" data-sl-open="${esc(it.id)}" class="sl-event-card ${tm.cls}-theme${it.attended ? ' is-attended' : ''}">
+      <button type="button" data-sl-open="${esc(it.id)}" class="sl-event-card ${tm.cls}-theme${hasAtt ? ' is-attended' : ''}">
         <div class="sl-card-stripe ${tm.cls}"></div>
         <div class="sl-card-inner">
           <div class="sl-card-top">
             <span class="sl-card-member">${esc(m ? m.emoji + ' ' + m.label : it.member)}</span>
             <span class="sl-card-badges">
-              ${it.attended ? '<span class="sl-card-attended">✓ 去過</span>' : ''}
+              ${hasAtt ? `<span class="sl-card-attended">✓ 去過${attCnt > 1 ? ' ' + attCnt : ''}</span>` : ''}
               <span class="sl-card-badge ${tm.cls}">${esc(tm.short)}</span>
             </span>
           </div>
@@ -638,7 +659,7 @@
   function renderList() {
     const years = list.map(x => String(x.date || '').slice(0, 4)).filter(y => /^\d{4}$/.test(y)).sort();
     const span = years.length ? `${years[0]}–${years[years.length - 1]}` : '歷年';
-    const attendedCnt = list.filter(x => x.attended).length;
+    const attendedCnt = list.reduce((sum, x) => sum + getAttendedCount(x), 0);
     document.getElementById('sl-heroStats').textContent = `收錄 ${list.length} 場演出 · ${span}${attendedCnt ? ` · 去過 ${attendedCnt} 場` : ''}`;
     const attBtn = document.getElementById('sl-attendedFilterBtn');
     if (attBtn) {
@@ -662,7 +683,7 @@
     const filtered = list.filter(it => {
       if (activeType !== 'ALL' && it.type !== activeType) return false;
       if (activeMember !== 'ALL' && it.member !== activeMember) return false;
-      if (activeAttendedOnly && !it.attended) return false;
+      if (activeAttendedOnly && !isItemAttended(it)) return false;
       if (kw && !`${it.title} ${it.venue} ${it.songs} ${it.member}`.toLowerCase().includes(kw)) return false;
       return true;
     }).sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
@@ -720,8 +741,12 @@
     typeTag.className = 'sl-detail-tag type ' + tm.cls;
     const isUpcoming = String(it.songs || '').trim().startsWith('尚未開唱');
     document.getElementById('sl-detailCountTag').textContent = isUpcoming ? '曲目待補' : `共 ${cnt} 首`;
+    const stopLines = getStopLines(it);
+    const hasStops = stopLines.length > 0;
+    const attStopsSet = new Set(getAttendedStops(it));
     const detailAttendBtn = document.getElementById('sl-attendBtn');
     if (detailAttendBtn) {
+      detailAttendBtn.classList.toggle('hidden', hasStops);
       detailAttendBtn.classList.toggle('active', !!it.attended);
       detailAttendBtn.textContent = it.attended ? '✓ 我去過' : '＋ 我去過';
     }
@@ -747,9 +772,21 @@
 
     const stopsWrap = document.getElementById('sl-stopsWrap');
     const stopsListEl = document.getElementById('sl-stopsList');
-    const stopLines = String(it.stops || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+    const stopsTitleEl = stopsWrap.querySelector('.sl-stops-title');
     if (stopLines.length) {
-      stopsListEl.innerHTML = stopLines.map(st => `<li class="sl-stops-item"><span class="sl-stops-dot"></span><span>${esc(st)}</span></li>`).join('');
+      if (stopsTitleEl) {
+        const done = attStopsSet.size;
+        stopsTitleEl.textContent = done
+          ? `🗓️ 巡演場次與場地（去過 ${done} / ${stopLines.length} 場）`
+          : '🗓️ 巡演場次與場地（點右側標記我去過的場次）';
+      }
+      stopsListEl.innerHTML = stopLines.map((st, sIdx) => {
+        const checked = attStopsSet.has(st);
+        return `<li class="sl-stops-item${checked ? ' is-attended' : ''}">
+          <span class="sl-stops-main"><span class="sl-stops-dot"></span><span>${esc(st)}</span></span>
+          <button type="button" data-sl-stop-idx="${sIdx}" class="sl-stop-attend-btn${checked ? ' active' : ''}">${checked ? '✓ 我去過' : '我去過'}</button>
+        </li>`;
+      }).join('');
       stopsWrap.classList.remove('hidden');
     } else {
       stopsWrap.classList.add('hidden');
@@ -816,6 +853,29 @@
     if (b) openDetail(b.dataset.slOpen);
   });
   document.getElementById('sl-backBtn').addEventListener('click', closeDetail);
+  document.getElementById('sl-stopsList').addEventListener('click', e => {
+    const b = e.target.closest('[data-sl-stop-idx]');
+    if (!b) return;
+    const it = list.find(x => x.id === currentDetailId);
+    if (!it) return;
+    const stopLines = getStopLines(it);
+    const st = stopLines[Number(b.dataset.slStopIdx)];
+    if (!st) return;
+    const cur = new Set(getAttendedStops(it));
+    let added = false;
+    if (cur.has(st)) {
+      cur.delete(st);
+    } else {
+      cur.add(st);
+      added = true;
+    }
+    it.attendedStops = stopLines.filter(x => cur.has(x));
+    it.attended = it.attendedStops.length > 0;
+    save();
+    renderDetail(it);
+    renderList();
+    showToast(added ? '已標記這場「我去過」✓' : '已取消這場標記');
+  });
 
   document.getElementById('sl-copyBtn').addEventListener('click', async () => {
     const it = list.find(x => x.id === currentDetailId);
