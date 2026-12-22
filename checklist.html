@@ -82,10 +82,18 @@
             <i data-lucide="chevron-left" class="w-4 h-4"></i>
             <span>返回清單</span>
           </button>
-          <div class="flex items-center gap-1.5">
+          <div class="flex items-center gap-1.5 flex-wrap justify-end">
+            <button id="c-dupTripBtn" type="button" class="c-action-btn" title="複製成新行程（保留客製項目並清空勾選）">
+              <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+              <span>另存新行程</span>
+            </button>
+            <button id="c-resetTripBtn" type="button" class="c-action-btn" title="把這趟全部取消勾選">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+              <span>重置勾選</span>
+            </button>
             <button id="c-editTripBtn" type="button" class="c-action-btn" title="編輯行程資訊">
               <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
-              <span>編輯行程</span>
+              <span>編輯</span>
             </button>
             <button id="c-copyBtn" type="button" class="c-action-btn" title="複製文字">
               <i data-lucide="copy" class="w-3.5 h-3.5"></i>
@@ -126,7 +134,7 @@
             <button type="button" data-c-item-filter="todo" class="c-filter-btn">未帶</button>
             <button type="button" data-c-item-filter="done" class="c-filter-btn">已帶</button>
           </div>
-          <span class="text-[11px] font-semibold text-teal-700">勾選後會自動存進這趟行程</span>
+          <span id="c-remainingHint" class="text-[11px] font-semibold text-teal-700">勾選後會自動存進這趟行程</span>
         </div>
 
         <!-- 範本說明條 -->

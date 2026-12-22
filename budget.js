@@ -32,7 +32,7 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
           id: r.id ? String(r.id) : generateId(), owner: r.owner || currentUser || '', date: r.date || getTodayStr(),
           member: r.member || '💎 SHINee', category: r.category || '💿 專輯', source: r.source || '',
           payMethod: r.payMethod || '💰 匯款', settled: r.settled || '🔸 未結清', progress: r.progress || '📝 已跟團',
-          item: r.item || '', price: Number(r.price) || 0, extra: Number(r.extra) || 0
+          item: r.item || '', price: Number(r.price) || 0, extra: Number(r.extra) || 0, tracking: r.tracking || ''
         };
       }
       function saveLocalCache() {
@@ -109,10 +109,10 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
           id: generateId(), owner: currentUser, date: document.getElementById('b-date').value || getTodayStr(),
           member: document.getElementById('b-member').value, category: document.getElementById('b-category').value,
           source: document.getElementById('b-source').value.trim(), payMethod: document.getElementById('b-payMethod').value,
-          settled: document.getElementById('b-settled').value, progress: '📝 已跟團', item, price, extra: 0
+          settled: document.getElementById('b-settled').value, progress: '📝 已跟團', item, price, extra: 0, tracking: (document.getElementById('b-tracking')?.value || '').trim()
         }));
         saveLocalCache(); renderList(); renderStats();
-        document.getElementById('b-item').value = ''; document.getElementById('b-price').value = '';
+        document.getElementById('b-item').value = ''; document.getElementById('b-price').value = ''; if (document.getElementById('b-tracking')) document.getElementById('b-tracking').value = '';
         showMsg('b-msg', '已加入我的紀錄！'); pushUserRecords();
       }
 
@@ -122,7 +122,7 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
         const filtered = records.filter(r => {
           if (currentFilter === 'unarrived' && r.progress === '📦 已到貨') return false;
           if (currentFilter === 'unsettled' && r.settled === '✅ 已結清') return false;
-          if (keyword && !`${r.item} ${r.source} ${r.member} ${r.category}`.toLowerCase().includes(keyword)) return false;
+          if (keyword && !`${r.item} ${r.source} ${r.member} ${r.category} ${r.tracking || ''}`.toLowerCase().includes(keyword)) return false;
           return true;
         }).sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || String(b.id || '').localeCompare(String(a.id || '')));
         if (!filtered.length) { listEl.innerHTML = '<div class="b-empty-state">目前沒有符合條件的紀錄 💎</div>'; return; }
@@ -130,7 +130,7 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
           const sum = (Number(r.price) || 0) + (Number(r.extra) || 0);
           const metaText = `${[r.member, r.category, r.source].filter(Boolean).join(' · ')} (${r.date})`;
           const isEdit = editingId === r.id;
-          return `<div class="b-record-item"><div class="b-record-top"><div class="b-record-title">${escapeHtml(r.item)}</div><div class="b-record-price">NT$ ${sum.toLocaleString()}</div></div><div class="b-record-meta">${escapeHtml(metaText)}</div><div class="b-record-badges"><span class="b-badge">${escapeHtml(r.payMethod)}</span><button class="b-badge b-badge-btn" type="button" data-b-act="progress" data-id="${r.id}">${escapeHtml(r.progress)}</button><button class="b-badge b-badge-btn" type="button" data-b-act="settled" data-id="${r.id}">${escapeHtml(r.settled)}</button></div><div class="b-extra-row"><input type="number" id="b-extra-${r.id}" value="${r.extra || 0}" placeholder="二補金額"><button class="b-small-btn" type="button" data-b-act="extra" data-id="${r.id}">更新二補</button><button class="b-small-btn" type="button" data-b-act="toggle-edit" data-id="${r.id}">✏️ 編輯</button><button class="b-small-btn b-del-btn" type="button" data-b-act="delete" data-id="${r.id}">刪除</button></div>${isEdit ? `<div class="b-edit-box"><input type="text" id="b-edit-item-${r.id}" value="${escapeHtml(r.item)}" placeholder="品項名稱"><input type="text" id="b-edit-source-${r.id}" value="${escapeHtml(r.source)}" placeholder="購買來源"><input type="number" id="b-edit-price-${r.id}" value="${r.price}" placeholder="本體金額"><div class="b-edit-actions"><button class="b-small-btn" type="button" data-b-act="cancel-edit" data-id="${r.id}">取消</button><button class="b-small-btn" type="button" data-b-act="save-edit" data-id="${r.id}">儲存修改</button></div></div>` : ''}</div>`;
+          return `<div class="b-record-item"><div class="b-record-top"><div class="b-record-title">${escapeHtml(r.item)}</div><div class="b-record-price">NT$ ${sum.toLocaleString()}</div></div><div class="b-record-meta">${escapeHtml(metaText)}</div>${r.tracking ? `<div class="b-record-meta" style="color:#0d5c50;font-weight:600;margin-top:-4px;">📦 ${escapeHtml(r.tracking)}</div>` : ''}<div class="b-record-badges"><span class="b-badge">${escapeHtml(r.payMethod)}</span><button class="b-badge b-badge-btn" type="button" data-b-act="progress" data-id="${r.id}">${escapeHtml(r.progress)}</button><button class="b-badge b-badge-btn" type="button" data-b-act="settled" data-id="${r.id}">${escapeHtml(r.settled)}</button></div><div class="b-extra-row"><input type="number" id="b-extra-${r.id}" value="${r.extra || 0}" placeholder="二補金額"><button class="b-small-btn" type="button" data-b-act="extra" data-id="${r.id}">更新二補</button><button class="b-small-btn" type="button" data-b-act="toggle-edit" data-id="${r.id}">✏️ 編輯</button><button class="b-small-btn b-del-btn" type="button" data-b-act="delete" data-id="${r.id}">刪除</button></div>${isEdit ? `<div class="b-edit-box"><input type="text" id="b-edit-item-${r.id}" value="${escapeHtml(r.item)}" placeholder="品項名稱"><input type="text" id="b-edit-source-${r.id}" value="${escapeHtml(r.source)}" placeholder="購買來源"><input type="number" id="b-edit-price-${r.id}" value="${r.price}" placeholder="本體金額"><input type="text" id="b-edit-tracking-${r.id}" value="${escapeHtml(r.tracking || '')}" placeholder="物流單號／跟團備註（選填）"><div class="b-edit-actions"><button class="b-small-btn" type="button" data-b-act="cancel-edit" data-id="${r.id}">取消</button><button class="b-small-btn" type="button" data-b-act="save-edit" data-id="${r.id}">儲存修改</button></div></div>` : ''}</div>`;
         }).join('');
       }
 
@@ -145,7 +145,7 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
         else if (act === 'save-edit') {
           const ni = document.getElementById(`b-edit-item-${id}`).value.trim(); const np = Number(document.getElementById(`b-edit-price-${id}`).value);
           if (!ni || !np || np <= 0) return;
-          rec.item = ni; rec.source = document.getElementById(`b-edit-source-${id}`).value.trim(); rec.price = np;
+          rec.item = ni; rec.source = document.getElementById(`b-edit-source-${id}`).value.trim(); rec.price = np; rec.tracking = (document.getElementById(`b-edit-tracking-${id}`)?.value || '').trim();
           editingId = null; saveLocalCache(); renderList(); renderStats(); pushUserRecords();
         } else if (act === 'delete') { records = records.filter(r => r.id !== id); editingId = null; saveLocalCache(); renderList(); renderStats(); pushUserRecords(); }
       });
@@ -194,10 +194,69 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
         document.getElementById('b-fxRate').value = liveRates[code] || defaultRates[code];
         calcFx();
       }
-      function calcFx() {
+      function getFxCalc() {
+        const code = document.getElementById('b-fxCurrency').value;
         const rate = Number(document.getElementById('b-fxRate').value) || 0;
         const amount = Number(document.getElementById('b-fxAmount').value) || 0;
-        document.getElementById('b-fxResult').textContent = `NT$ ${Math.round(rate * amount).toLocaleString()}`;
+        const useFee = Boolean(document.getElementById('b-fxCardFeeToggle') && document.getElementById('b-fxCardFeeToggle').checked);
+        const pctEl = document.getElementById('b-fxCardFeePct');
+        const feePct = Math.max(0, Number(pctEl ? pctEl.value : 1.5) || 0);
+        const base = rate * amount;
+        const fee = useFee ? base * (feePct / 100) : 0;
+        const total = Math.round(base + fee);
+        return { code, rate, amount, useFee, feePct, base: Math.round(base), fee: Math.round(fee), total };
+      }
+      function updateTaxHint(code, amount) {
+        const box = document.getElementById('b-fxTaxHint');
+        if (!box) return;
+        if (code === 'KRW') {
+          const min = 15000;
+          box.classList.remove('hidden');
+          if (!amount || amount <= 0) {
+            box.classList.remove('met');
+            box.textContent = '🏷️ 韓國退稅門檻：同店單張收據含稅滿 ₩15,000（即時退稅上限單筆未滿 100 萬韓元）';
+          } else if (amount >= min) {
+            box.classList.add('met');
+            box.textContent = '✅ 已達韓國退稅門檻（含稅 ₩15,000），實退約 5%～8%；即時退稅單筆未滿 100 萬韓元、整趟累計 500 萬韓元。';
+          } else {
+            box.classList.remove('met');
+            box.textContent = `🏷️ 還差 ₩${Math.ceil(min - amount).toLocaleString()} 可達韓國退稅門檻（同店含稅滿 ₩15,000）`;
+          }
+        } else if (code === 'JPY') {
+          const min = 5000;
+          box.classList.remove('hidden');
+          if (!amount || amount <= 0) {
+            box.classList.remove('met');
+            box.textContent = '🏷️ 日本退稅門檻：同天同店未稅滿 ¥5,000（2026/11/1 起採「先付後退」，機場確認攜出後退稅）';
+          } else if (amount >= min) {
+            box.classList.add('met');
+            box.textContent = '✅ 已達日本未稅退稅門檻（¥5,000），不再區分一般物品／消耗品。提醒：2026/11/1 起先付含稅價，90 天內本人攜出退稅（自寄不適用）。';
+          } else {
+            box.classList.remove('met');
+            box.textContent = `🏷️ 還差 ¥${Math.ceil(min - amount).toLocaleString()} 可達日本退稅門檻（同天同店未稅滿 ¥5,000）`;
+          }
+        } else {
+          box.classList.add('hidden');
+          box.classList.remove('met');
+          box.textContent = '';
+        }
+      }
+      function calcFx() {
+        const { code, amount, useFee, feePct, base, fee, total } = getFxCalc();
+        const labelEl = document.getElementById('b-fxResultLabel');
+        const breakEl = document.getElementById('b-fxResultBreak');
+        if (labelEl) labelEl.textContent = useFee ? `約合台幣（含 ${feePct}% 海外刷卡手續費）` : '約合台幣';
+        document.getElementById('b-fxResult').textContent = `NT$ ${total.toLocaleString()}`;
+        if (breakEl) {
+          if (useFee && amount > 0) {
+            breakEl.classList.remove('hidden');
+            breakEl.textContent = `未含手續費 NT$ ${base.toLocaleString()} ＋ 手續費 NT$ ${fee.toLocaleString()}`;
+          } else {
+            breakEl.classList.add('hidden');
+            breakEl.textContent = '';
+          }
+        }
+        updateTaxHint(code, amount);
       }
 
       document.getElementById('b-dailyQuote').textContent = quotes[quoteIndex];
@@ -214,17 +273,21 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
         btn.classList.add('active'); currentFilter = btn.dataset.bFilter; editingId = null; renderList();
       }));
       document.getElementById('b-exportBtn').addEventListener('click', () => {
-        const header = '日期,成員,分類,購買來源,品項,付款方式,進度,結清狀態,本體金額,二補金額,合計金額\n';
-        const rows = records.map(r => [r.date, r.member, r.category, r.source || '', r.item, r.payMethod, r.progress, r.settled, r.price, r.extra || 0, (Number(r.price) || 0) + (Number(r.extra) || 0)].map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+        const header = '日期,成員,分類,購買來源,品項,付款方式,進度,結清狀態,本體金額,二補金額,合計金額,物流／跟團備註\n';
+        const rows = records.map(r => [r.date, r.member, r.category, r.source || '', r.item, r.payMethod, r.progress, r.settled, r.price, r.extra || 0, (Number(r.price) || 0) + (Number(r.extra) || 0), r.tracking || ''].map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
         const blob = new Blob(['\uFEFF' + header + rows], { type: 'text/csv;charset=utf-8;' });
         const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `5HINeeWorld_${currentUser}_${getTodayStr()}.csv`; a.click(); URL.revokeObjectURL(url);
       });
       document.getElementById('b-fxCurrency').addEventListener('change', updateFxRateInput);
       document.getElementById('b-fxRate').addEventListener('input', calcFx);
       document.getElementById('b-fxAmount').addEventListener('input', calcFx);
+      const fxFeeToggleEl = document.getElementById('b-fxCardFeeToggle');
+      const fxFeePctEl = document.getElementById('b-fxCardFeePct');
+      if (fxFeeToggleEl) fxFeeToggleEl.addEventListener('change', calcFx);
+      if (fxFeePctEl) fxFeePctEl.addEventListener('input', calcFx);
       document.getElementById('b-useFxBtn').addEventListener('click', () => {
-        const twd = Math.round((Number(document.getElementById('b-fxRate').value) || 0) * (Number(document.getElementById('b-fxAmount').value) || 0));
-        if (twd > 0) document.getElementById('b-price').value = twd;
+        const { total } = getFxCalc();
+        if (total > 0) document.getElementById('b-price').value = total;
         switchTab('input');
       });
       fetchRates();

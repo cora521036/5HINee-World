@@ -13,6 +13,7 @@
 
   const REGIONS = ['ALL', '台灣', '韓國', '日本'];
 
+
   function loadShows() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -95,6 +96,16 @@
     return found ? found.emoji : '💎';
   }
 
+  function getCountdownLabel(dateStr) {
+    if (!dateStr) return '即將出發';
+    const now = new Date(); now.setHours(0, 0, 0, 0);
+    const d = new Date(dateStr + 'T00:00:00');
+    const diff = Math.round((d - now) / 86400000);
+    if (diff > 0) return `倒數 ${diff} 天`;
+    if (diff === 0) return '就是今天！';
+    return '即將出發';
+  }
+
   function formatDateParts(dateStr) {
     if (!dateStr) return { year: '未定', md: '--/--', full: '未填日期' };
     const [y, m, d] = dateStr.split('-');
@@ -162,6 +173,8 @@
         if (activeYear !== 'ALL' && !(s.date || '').startsWith(activeYear)) return false;
         if (activeStatus === 'seen' && s.status === 'upcoming') return false;
         if (activeStatus === 'upcoming' && s.status !== 'upcoming') return false;
+        const kw = (document.getElementById('ps-searchInput')?.value || '').trim().toLowerCase();
+        if (kw && !`${s.title} ${s.venue} ${s.seat} ${s.friend} ${s.note} ${s.member} ${s.region}`.toLowerCase().includes(kw)) return false;
         return true;
       })
       .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
@@ -220,7 +233,7 @@
             ${s.note ? `<p class="text-xs text-slate-600 leading-relaxed pt-0.5">${esc(s.note)}</p>` : ''}
           </div>
           <div class="ps-ticket-stub">
-            <span class="ps-stamp ${isUpcoming ? 'upcoming' : ''}">${isUpcoming ? '即將出發' : '已達成'}</span>
+            <span class="ps-stamp ${isUpcoming ? 'upcoming' : ''}">${isUpcoming ? getCountdownLabel(s.date) : '已達成'}</span>
             <div class="text-[11px] font-bold text-slate-500 leading-none mt-1">${esc(dp.year)}</div>
             <div class="text-sm font-extrabold text-teal-950 leading-none">${esc(dp.md)}</div>
             <div class="flex items-center gap-1 mt-1">
@@ -265,7 +278,7 @@
                       <div class="flex flex-wrap items-center gap-1.5">
                         <span class="text-xs font-extrabold text-teal-800">${esc(dp.md)}</span>
                         <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200">${memberEmoji(s.member)} ${esc(s.member)}</span>
-                        <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${isUpcoming ? 'bg-amber-50 text-amber-700 border border-amber-200' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'}">${isUpcoming ? '⏳ 即將出發' : '✅ 已看完'}</span>
+                        <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${isUpcoming ? 'bg-amber-50 text-amber-700 border border-amber-200' : 'bg-emerald-50 text-emerald-700 border border-emerald-200'}">${isUpcoming ? `⏳ ${getCountdownLabel(s.date)}` : '✅ 已看完'}</span>
                         <span class="text-[11px] font-semibold text-slate-500">${esc(s.region || '')}</span>
                       </div>
                       <h4 class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug break-words">${esc(s.title)}</h4>
@@ -297,7 +310,29 @@
     if (!btn) return;
     const m = btn.dataset.psMember;
     activeMember = (activeMember === m) ? 'ALL' : m;
-    render();
+    const psSearchEl = document.getElementById('ps-searchInput');
+  if (psSearchEl) psSearchEl.addEventListener('input', render);
+  const psCopyBtn = document.getElementById('ps-copySummaryBtn');
+  if (psCopyBtn) {
+    psCopyBtn.addEventListener('click', async () => {
+      const seen = shows.filter(s => s.status !== 'upcoming');
+      const up = shows.filter(s => s.status === 'upcoming');
+      const regions = Array.from(new Set(shows.map(s => s.region).filter(Boolean))).join('、');
+      const lines = [
+        `🎫 5HINee 觀演護照戰績`,
+        `已達成 ${seen.length} 場${up.length ? `｜即將出發 ${up.length} 場` : ''}${regions ? `｜足跡：${regions}` : ''}`,
+        ...seen.slice(0, 15).map(s => `• ${s.date || '未定'} ${s.title}${s.venue ? `（${s.venue}）` : ''}`)
+      ];
+      const text = lines.join('\n');
+      try { await navigator.clipboard.writeText(text); } catch {
+        const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+      }
+      showToast('已複製觀演戰績！');
+    });
+  }
+
+
+  render();
   });
 
   regionChipsEl.addEventListener('click', (e) => {
@@ -427,7 +462,7 @@
   if (window.ShineeSync) {
     cloudSync = window.ShineeSync.create({
       moduleName: 'passport',
-      mountSelector: 'main',
+      mountSelector: '#hub-passport',
       getData: () => shows,
       applyData: (cloud) => {
         if (Array.isArray(cloud)) {

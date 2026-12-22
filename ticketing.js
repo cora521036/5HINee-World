@@ -319,6 +319,10 @@
       const kr = formatRangeInTz(sd, ed, 'Asia/Seoul', false);
       return `台灣 ${tw} ｜ 韓國 ${kr} (KST)`;
     }
+    if (region === '日本') {
+      const jp = formatRangeInTz(sd, ed, 'Asia/Tokyo', false);
+      return `台灣 ${tw} ｜ 日本 ${jp} (JST)`;
+    }
     return tw;
   }
 
@@ -675,7 +679,7 @@
         updateDetailCountdownText(getActiveEvent());
       } else {
         const upcomingEvents = events
-          .filter(e => e.status === 'upcoming')
+          .filter(e => e.status === 'upcoming' || e.status === 'ongoing')
           .sort((a, b) => (getNextSaleTimeValue(a) || '9999').localeCompare(getNextSaleTimeValue(b) || '9999'));
         const nextTimed = upcomingEvents.find(e => getNextSaleTimeValue(e));
         if (nextTimed) {
@@ -685,12 +689,17 @@
         }
         document.querySelectorAll('[data-card-cd]').forEach(node => {
           const ev = events.find(e => e.id === node.dataset.cardCd);
-          if (ev && ev.status === 'upcoming') {
+          if (ev && (ev.status === 'upcoming' || ev.status === 'ongoing')) {
             const np = getNextPhase(ev);
             if (np) {
               const cd = formatCountdownRange(np.saleTime, np.endTime);
-              node.textContent = `${np.name} · ${cd.short}`;
-              node.className = `px-2 py-0.5 rounded-full text-[11px] font-bold ${cd.active ? 'bg-emerald-100 text-emerald-700' : cd.passed ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800'}`;
+              if (ev.status === 'ongoing') {
+                node.textContent = `🔥 正在進行${!cd.passed ? ` · ${cd.short}` : ''}`;
+                node.className = 'px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800';
+              } else {
+                node.textContent = `${np.name} · ${cd.short}`;
+                node.className = `px-2 py-0.5 rounded-full text-[11px] font-bold ${cd.active ? 'bg-emerald-100 text-emerald-700' : cd.passed ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-800'}`;
+              }
             }
           }
         });

@@ -1,0 +1,798 @@
+(function () {
+  const SL_KEY = 'shinee_setlists_v1';
+  const SEED_SETLISTS = [
+  {
+    "id": "seed-sw8-invert-2026",
+    "title": "- The Trilogy I - 2026 SHINee WORLD VIII : [THE INVERT]",
+    "member": "SHINee",
+    "type": "🎤 演唱會",
+    "date": "2026-05-29",
+    "venue": "首爾 KSPO Dome（後續 06-05/06 埼玉 Belluna Dome）",
+    "songs": "Spoiler\nAnti Believer\nHARD\nBreaking News\nSherlock (Clue + Note)\nAll Day All Night\nPossibility\nElectric\nView\nDowntown Baby\nJuliette\nDrive\nLike A Fire\nBeautiful (아름다워)\nColorful\nSAVIOR\nHours\nDon't Let Me Go (투명우산)\nWish Upon A Star (별빛 바람)\nDiamond Sky\nGreen Rain (초록빛)\nThousand Miles Away\n— ENCORE —\nAtmos\nChemistry\nEverybody\nPoet | Artist"
+  },
+  {
+    "id": "seed-sw7-seoul",
+    "title": "SHINee WORLD VII [E.S.S.A.Y]",
+    "member": "SHINee",
+    "type": "🎤 演唱會",
+    "date": "2025-05-23",
+    "venue": "首爾 KSPO Dome（Olympic Park）",
+    "songs": "Poet | Artist\nView\nJUMP\nCØDE\nEverybody\nPrism\nGood Evening\nDream Girl\n1 of 1\n10X\nHARD\nWhy So Serious?\nHitchhiking\nSherlock (Clue + Note)\nDon't Call Me\nJUICE\nBlack Hole\nJoJo\nSHIFT\nSAVIOR\nIdentity\nI Really Want You\nMarried To The Music\nCountless\nReplay\n— ENCORE —\nStarlight\nThe Feeling\nLove Should Go On\nLove Like Oxygen\nRomantic\nLife"
+  },
+  {
+    "id": "seed-sw6-encore",
+    "title": "SHINee WORLD VI [PERFECT ILLUMINATION : SHINee's BACK]",
+    "member": "SHINee",
+    "type": "🎤 演唱會",
+    "date": "2024-05-24",
+    "venue": "首爾 Inspire Arena",
+    "songs": "Sherlock (Clue + Note)\nLucifer\nStranger\nSatellite\nIdentity\nDream Girl\nLike It\nGood Evening\nBreaking News\nDon't Call Me\nBody Rhythm\nJuice\nRing Ding Dong\nEverybody\nView\nThe Feeling\nReplay\nLove Like Oxygen\nAside\nDiamond Sky\nColors of the Season\nAn Encore\n— ENCORE —\nHard\nHitchhiking\nRunaway"
+  },
+  {
+    "id": "seed-sw6-tokyo",
+    "title": "SHINee WORLD VI [PERFECT ILLUMINATION] JAPAN FINAL LIVE",
+    "member": "SHINee",
+    "type": "🎤 演唱會",
+    "date": "2024-02-25",
+    "venue": "東京巨蛋 Tokyo Dome",
+    "songs": "Note + Clue + Sherlock (Japanese Ver.)\nPicasso\nStranger\nKiminoseide\nGet the Treasure\nDream Girl (Japanese Ver.)\nLike It\nGood Evening (Japanese Ver.)\nBreaking News\nNothing To Lose\nHARD\nDon't Call Me (Japanese Ver.)\nBody Rhythm\nJUICE\nEverybody\nLucifer (Japanese Ver.)\nView\nDowntown Baby\nDazzling Girl\n1 of 1 (Japanese Ver.)\nReplay -君は僕のeverything-\nLove Like Oxygen (Japanese Ver.)\nYour Number\nKeeping Love Again\nFire\nDiamond Sky\nLove\nSUPERSTAR\n— ENCORE —\nRunaway\nThe Feeling\nColors of the Season\n1000年、ずっとそばにいて..."
+  },
+  {
+    "id": "sl-sh-mbc-gayo-2023",
+    "title": "2023 MBC 歌謠大祭典：Record of Dreams",
+    "member": "SHINee",
+    "type": "🎉 拼盤／音樂節",
+    "date": "2023-12-31",
+    "venue": "京畿道 MBC 夢想中心",
+    "songs": "JUICE\nIdentity\nHARD\n— 特別合作舞台 —\nFlying, Deep In the Night (珉豪 × 黃旼炫)"
+  },
+  {
+    "id": "sl-sh-sbs-gayo-2023",
+    "title": "2023 SBS 歌謠大戰：SWITCH ON",
+    "member": "SHINee",
+    "type": "🎉 拼盤／音樂節",
+    "date": "2023-12-25",
+    "venue": "仁川 Inspire Arena",
+    "songs": "Sherlock (Clue + Note)\nHARD"
+  },
+  {
+    "id": "sl-sh-kbs-mbgf-2023",
+    "title": "2023 KBS Music Bank Global Festival",
+    "member": "SHINee",
+    "type": "🎉 拼盤／音樂節",
+    "date": "2023-12-15",
+    "venue": "首爾 KBS Hall（Part 1 韓國場）",
+    "songs": "INTRO + HARD\nDon't Call Me\nJUICE"
+  },
+  {
+    "id": "sl-sh-fm-2023",
+    "title": "2023 SHINee FANMEETING 'Everyday is SHINee DAY' : [Piece of SHINE]",
+    "member": "SHINee",
+    "type": "✨ 見面會 FM",
+    "date": "2023-05-28",
+    "venue": "首爾 蠶室室內體育館 (Jamsil Indoor Gymnasium)",
+    "songs": "Don't Call Me\nGood Evening (데리러 가)\nHold You\nEvil\nReal\nAside (방백)\nHitchhiking (히치하이킹)\nAMIGO\nEverybody\nReplay (누난 너무 예뻐)\nLove Should Go On (사.계.한)\nStand By Me\nRomeo + Juliette (소년, 소녀를 만나다)\nThe Feeling\nDays and Years"
+  },
+  {
+    "id": "sl-sh-beyond-live-2021",
+    "title": "Beyond LIVE - SHINee : SHINee WORLD",
+    "member": "SHINee",
+    "type": "🎤 演唱會",
+    "date": "2021-04-04",
+    "venue": "線上直播 Beyond LIVE",
+    "songs": "Good Evening\nDream Girl\nI Really Want You\nHeart Attack / Married to the Music (Medley)\nHello (Ballad ver.)\nAttention\nView\nCØDE\nPrism\nSherlock (Clue + Note)\nEverybody\nDon't Call Me\nAtlantis\nLove Like Oxygen (Band ver.)\nKiss Kiss\nJuliette\n— ENCORE —\nSelene 6.23\nAn Encore"
+  },
+  {
+    "id": "sl-sh-from-now-on-2018",
+    "title": "SHINee WORLD THE BEST 2018 ~FROM NOW ON~",
+    "member": "SHINee",
+    "type": "🎤 演唱會",
+    "date": "2018-02-27",
+    "venue": "東京巨蛋 Tokyo Dome",
+    "songs": "Colors of the Season\nStranger\nEverybody\nEvil\nJuliette\nLove\nKimi ga Iru Sekai (君がいる世界)\nDiamond Sky\nSherlock\nLove Like Oxygen\nHello\nTo Your Heart\nDazzling Girl\nLucky Star\nDowntown Baby\nHitchhiking\nWhy So Serious?\nKimi no Seide (君のせいで)\nLucifer\n— ENCORE —\nSing Your Song\nI'm With You\nEvery Time\nReplay -君は僕のeverything-\nFrom Now On"
+  },
+  {
+    "id": "sl-sh-sw5-2016",
+    "title": "SHINee WORLD V",
+    "member": "SHINee",
+    "type": "🎤 演唱會",
+    "date": "2016-09-02",
+    "venue": "首爾 奧林匹克體操競技場 (Olympic Gymnastics Arena)",
+    "songs": "Hitchhiking\nMarried to the Music\nWhy So Serious?\nJuliette\nPrism\nReplay\nChocolate\nBlack Hole\nOdd Eye\nHold You\nFeel Good\nAlive\nTrigger\nSherlock (Clue + Note)\nGoodbye (Taemin solo)\nRing Ding Dong\nLucifer\nFarewell My Love (이별의 길)\nAside\nDon't Let Me Go (투명 우산)\nPlease Don't Go (잠꼬대)\nPunch Drunk Love\nDream Girl\nSo Amazing\nColorful\nView\nPicasso (Korean ver.)\nReady or Not\nSavior\nEverybody\nLucky Star (Korean ver.)\nAn Encore (재연)\nRomeo + Juliette"
+  },
+  {
+    "id": "sl-sh-sw4-2015",
+    "title": "SHINee WORLD IV",
+    "member": "SHINee",
+    "type": "🎤 演唱會",
+    "date": "2015-05-15",
+    "venue": "首爾 奧林匹克體操競技場 (Olympic Gymnastics Arena)",
+    "songs": "Sherlock (Clue + Note)\nShine\nStranger\nPicasso (Korean ver.)\nLove Like Oxygen\nYour Name\nYour Number (Korean ver.)\nLove Should Go On\nClose the Door\nAlarm Clock\nExcuse Me Miss\nOne Minute Back\nColorful\nJoJo\nLove Sick\nOne\nBetter Off\nAn Ode to You\nWowowow\nWoof Woof\nDream Girl\nRunaway\nReady or Not\nBeautiful\n3 2 1 (Korean ver.)\nNightmare\nDynamite\nEverybody\nView\n— ENCORE —\nReplay\nLucky Star\nAn Encore"
+  },
+  {
+    "id": "sl-sh-sw3-2014",
+    "title": "SHINee WORLD III",
+    "member": "SHINee",
+    "type": "🎤 演唱會",
+    "date": "2014-03-08",
+    "venue": "首爾 奧林匹克體操競技場 (Olympic Gymnastics Arena)",
+    "songs": "Spoiler\nEvil\nNightmare\nJuliette\nLucifer\nLike a Fire\nDream Girl\nHitchhiking\nGirls Girls Girls\nQueen of New York\nAside\nSleepless Night\nOrgel\nSymptoms\nKiss Yo\nStart\nDazzling Girl\nReal\n3 2 1\nDestination\nDynamite\nRing Ding Dong\nAmigo\nEverybody\nSelene 6.23\n— ENCORE —\nSherlock (Clue + Note)\nWhy So Serious?\nColorful\nGreen Rain"
+  },
+  {
+    "id": "sl-sh-sw2-2012",
+    "title": "SHINee WORLD II",
+    "member": "SHINee",
+    "type": "🎤 演唱會",
+    "date": "2012-07-21",
+    "venue": "首爾 奧林匹克體操競技場 (Olympic Gymnastics Arena)",
+    "songs": "Lucifer (Remix Ver.)\nAmigo (Rock Ver.)\nJuliette\nThe SHINee World (Rock Ver.)\nAlways Love (Japanese Ver.)\nHello\nReplay\nTurn Up The Music (Minho solo)\nI Won't Give Up + Passionate Goodbye (Onew solo)\nGet Up! (Taemin solo)\nHair / Judas (Key solo)\nInternet War (Jonghyun feat. Taemin)\nSeesaw (Korean Ver.)\nSherlock (Clue + Note)\nLove Like Oxygen\nThe Reason\nAmazing Grace\nHyeya (Y Si Fuera Ella) (Jonghyun)\nTie A Yellow Ribbon\nA-Yo\nJoJo\nStranger\nReady or Not\nRing Ding Dong (Hard Rock Remix)\nTo Your Heart (Japanese Ver.)\nLucifer (High Part Ver.)\nThe Name I Loved\n— ENCORE —\nBodyguard\nStand By Me\nLife"
+  },
+  {
+    "id": "sl-sh-jp2012",
+    "title": "THE FIRST JAPAN ARENA TOUR \"SHINee WORLD 2012\"",
+    "member": "SHINee",
+    "type": "🎤 演唱會",
+    "date": "2012-04-25",
+    "venue": "日本 7 都市體育館巡演（20 場）",
+    "songs": "Lucifer (Japanese ver.)\nAmigo (Japanese ver.)\nJuliette (Japanese ver.)\nThe SHINee World (Japanese ver.)\nAlways Love\nHello (Japanese ver.)\nReplay -君は僕のeverything-\nGet Up! (Taemin solo)\nTurn Up The Music (Minho solo)\nFriend (Onew solo)\nFirework / Hair / Judas (Key solo)\nDriver's High (Jonghyun solo)\nSeesaw\nSherlock (Japanese ver.)\nLove Like Oxygen (Japanese ver.)\nBetter\nAmazing Grace\nHyeya (Y Si Fuera Ella) (Jonghyun)\nStart\nJoJo\nStranger (Japanese ver.)\nReady or Not\nRing Ding Dong\nTo Your Heart\nLucifer (Japanese ver. High Part)\nKiss Kiss Kiss\n— ENCORE —\nStand By Me (Japanese ver.)\nBodyguard (Japanese ver.)\nKeeping Love Again"
+  },
+  {
+    "id": "sl-sh-sw1-2011",
+    "title": "THE 1st CONCERT \"SHINee WORLD\"",
+    "member": "SHINee",
+    "type": "🎤 演唱會",
+    "date": "2011-01-01",
+    "venue": "首爾 奧林匹克體操競技場 (Olympic Gymnastics Arena)",
+    "songs": "The SHINee World (Doo-Bop)\nSenorita\nGet Down\nAmigo\nJuliette\nHello\nYour Name\nStand By Me\nLove Still Goes On\nGirls (Jonghyun solo)\nBoy Meets Girl (Taemin solo)\nOMG (Minho solo)\nMy First Kiss (Key solo)\nA-Yo\nRomantic\nObsession\nGraze\nReplay\nLove Like Oxygen\nQuasimodo\nLife\nNessun Dorma (Onew solo)\nIsland Baby\nRing Ding Dong (Remix)\nUp & Down\nReady Or Not\nLucifer (Remix)"
+  },
+  {
+    "id": "sl-mh-mean-of-feral-2026",
+    "title": "2026 MINHO CONCERT <MEAN : of feral>",
+    "member": "珉豪",
+    "type": "🎤 演唱會",
+    "date": "2026-11-28",
+    "venue": "首爾 KBS Arena",
+    "songs": "Make it hot\nSomething About U\nRound Kick\nTEMPO\nEnding Scene\nCame And Left Me\nAffection\nWould You Mind\nHeartBreak\nChase (Let go)\nRunaway\nOut of My Hands\nLiquid\nTime 1.1\nLove Me Now\nFIREWORKS\n— ENCORE —\nElectric\nProve It\nSunkissed (Korea ver.)\nSlow Down\nCALL BACK"
+  },
+  {
+    "id": "sl-mh-our-movie-2025",
+    "title": "2025 BEST CHOI's MINHO <Our Movie>",
+    "member": "珉豪",
+    "type": "✨ 見面會 FM",
+    "date": "2025-12-13",
+    "venue": "首爾 高麗大學化汀體育館",
+    "songs": "CALL BACK\nAffection\nRomeo and Juliet\nStay for a night\nFlawless\nRound Kick\nConfession (Deli Spice cover)\nTEMPO"
+  },
+  {
+    "id": "sl-mh-mean-of-my-first-2024",
+    "title": "2024-2025 MINHO CONCERT <MEAN : of my first>",
+    "member": "珉豪",
+    "type": "🎤 演唱會",
+    "date": "2024-11-30",
+    "venue": "首爾 高麗大學化汀體育館",
+    "songs": "Would You Mind\nAffection\nCame and Left Me\nFIREWORKS\nRound Kick\nChase\nCALL BACK\nSlow Down\nI Don't Miss You\nRunaway\nProve It\nI'm Home\nStay for a night\nBecause of You\nWaterfall\nHeartbreak\nSomething About U\n— ENCORE —\nView\nBody Rhythm\nYou're Right\nChoice"
+  },
+  {
+    "id": "sl-mh-multi-chase-2024",
+    "title": "2024 BEST CHOI's MINHO FAN-CON <Multi-Chase>",
+    "member": "珉豪",
+    "type": "✨ 見面會 FM",
+    "date": "2024-01-06",
+    "venue": "首爾 獎忠體育館 (Jangchung Arena)",
+    "songs": "Chase\nRunaway\nInsomnia\nHeartbreak\nI'm Home\nFalling Free\nWaterfall\nRetro\nProve It\nStay for a night\nChoice"
+  },
+  {
+    "id": "sl-mh-lucky-chois-2022",
+    "title": "2022-2023 BEST CHOI's MINHO – LUCKY CHOI's",
+    "member": "珉豪",
+    "type": "✨ 見面會 FM",
+    "date": "2022-12-07",
+    "venue": "首爾 慶熙大學和平殿堂",
+    "songs": "Heartbreak\nYozora no Mukou / LA·LA·LA LOVE SONG / Kiseki\nAtlantis / Don't Call Me / Kiss Kiss / CØDE\nRunaway\nChase\nI'm Home"
+  },
+  {
+    "id": "sl-ow-q-2026",
+    "title": "2026 ONEW CONCERT <ONEW THE LIVE : Q>",
+    "member": "溫流",
+    "type": "🎤 演唱會",
+    "date": "2026-10-30",
+    "venue": "首爾 奧林匹克大廳 (Olympic Hall)",
+    "songs": "TOUGH LOVE (Rock Ver.)\nFlex on me\nLily\nWalk With You\nOn the way\nWalk in the Rain\nAsu eno Tegami (明日への手紙)\nDICE\nConversation\nTic Tac Toe\nBeat Drum\nFocus\nCaffeine\nLie\nX, Oh Why?\nO (Circle)\nMistaken\n— ENCORE —\nBoy\nWinner\nANIMALS\nTOUGH LOVE"
+  },
+  {
+    "id": "sl-ow-tough-love-2026",
+    "title": "2026 ONEW FANMEETING <TOUGH LOVE>",
+    "member": "溫流",
+    "type": "✨ 見面會 FM",
+    "date": "2026-04-11",
+    "venue": "首爾 KBS Arena",
+    "songs": "Gradation\nDot dot dot (...)\nConfidence\nX, Oh Why?\nTough Love\n— ENCORE —\nPromise you\nShine On You"
+  },
+  {
+    "id": "sl-ow-percent-encore-2026",
+    "title": "2025-26 ONEW WORLD TOUR <ONEW THE LIVE : PERCENT (%) ENCORE CONCERT>",
+    "member": "溫流",
+    "type": "🎤 演唱會",
+    "date": "2026-01-31",
+    "venue": "首爾 奧林匹克手球競技場 (Ticket Link Live Arena)",
+    "songs": "PERCENT (%)\nNo Parachute\nYeowoobi\nFar Away\nConversation\nMaestro\nParadise\nWinner (Acoustic ver.)\nTimepiece\nEverything\nHana no Yoni (花のように)\nX, Oh Why?\nSunshine\nKIMI=HANA\nBeat Drum\nExpectations\nCaffeine\nANIMALS\n— ENCORE —\nSilky\nMarshmallow\nYay\n'Cause I believe in your love\nUroko (鱗) [01/31] / X, Oh Why? (AR) [02/01]\nHappy Birthday"
+  },
+  {
+    "id": "sl-ow-percent-2025",
+    "title": "2025-26 ONEW WORLD TOUR <ONEW THE LIVE : PERCENT (%)>",
+    "member": "溫流",
+    "type": "🎤 演唱會",
+    "date": "2025-08-02",
+    "venue": "首爾 奧林匹克手球競技場",
+    "songs": "Percent (%)\nNo Parachute\nYeowoobi\nFar Away\nConversation\nAll Day\nMaestro\nParadise\nWinner (Acoustic)\nTimepiece\nEpilogue\nSilky\nSunshine\nBeat Drum\nExpectations\nCaffeine\nAnimals\n— ENCORE —\nOreo Cake\nYay\nHappy Birthday"
+  },
+  {
+    "id": "sl-ow-connection-2025",
+    "title": "2025 ONEW CONCERT <ONEW THE LIVE : CONNECTION>",
+    "member": "溫流",
+    "type": "🎤 演唱會",
+    "date": "2025-02-15",
+    "venue": "橫濱體育館 (Yokohama Arena)",
+    "songs": "Focus\nShape of My Heart\nYoake no Sekai\nO (Circle)\nBlue\nBoy\nDice\nBeat Drum\nGradation\nAll Day\nKirakira\nAlways\nOsoku Okita Asa ni\nStarry Night\nBeauty\nMaestro\nYay\nWinner\n— ENCORE —\nHola!\nLife Goes On\nConversation\nPromise You"
+  },
+  {
+    "id": "sl-ow-hola-2024",
+    "title": "2024 ONEW FAN CONCERT 'Hola!'",
+    "member": "溫流",
+    "type": "✨ 見面會 FM",
+    "date": "2024-10-05",
+    "venue": "首爾 奧林匹克手球競技場",
+    "songs": "Hola!\nMaestro\nOn the way\nCough\nRain On Me\nUroko (Motohiro Hata cover)\nLove Like Oxygen\nNo Parachute\nBeat Drum\nShape of My Heart\nFocus\n— ENCORE —\nView\nStand by Me\nAll Day"
+  },
+  {
+    "id": "sl-ow-guess-2024",
+    "title": "2024 ONEW FANMEETING <GUESS!>",
+    "member": "溫流",
+    "type": "✨ 見面會 FM",
+    "date": "2024-05-17",
+    "venue": "首爾 世宗大學大洋廳",
+    "songs": "O (Circle)\nSign\nAs It Was (Harry Styles cover)\nLove Like Oxygen\nStarry Night\nIn the whale\nAlways\nAll Day\nDICE"
+  },
+  {
+    "id": "sl-ow-o-new-note-2023",
+    "title": "ONEW 1st CONCERT <O-NEW-NOTE>",
+    "member": "溫流",
+    "type": "🎤 演唱會",
+    "date": "2023-03-03",
+    "venue": "東京 國立代代木競技場第一體育館",
+    "songs": "Sunshine\nAnywhere\nSign\nOn the Way\nParadise\nDice\nYeowoobi\nLove Phobia\nCough\nAlways\nUnder the Starlight + Timepiece + Mind Warning\nIllusion\nIn the Whale\nExpectations\nBeauty\nNo Parachute\n— ENCORE —\nO (Circle)\nInspiration\nShine on You\nYour Scent"
+  },
+  {
+    "id": "sl-ow-life-goes-on-2022",
+    "title": "ONEW Japan 1st Concert Tour 2022 ~Life goes on~",
+    "member": "溫流",
+    "type": "🎤 演唱會",
+    "date": "2022-07-08",
+    "venue": "東京 國立代代木競技場第一體育館",
+    "songs": "Yoake no Sekai\nOn the Way\nLife Is...\nLighthouse\nIn the Whale\nLove Phobia\nBeauty\nSign\nTimepiece\nUroko\nYasashii Kiss o Shite\nEverything\nSunshine\nLife Goes On\n— ENCORE —\nDice\nD×D×D + Get The Treasure + Kimi no Seide\nOsoku Okita Asa ni\nDance Whole Day\nKirakira"
+  },
+  {
+    "id": "sl-ky-uncanny-valley-2025",
+    "title": "2025 KEYLAND : Uncanny Valley",
+    "member": "KEY",
+    "type": "🎤 演唱會",
+    "date": "2025-09-26",
+    "venue": "首爾 Ticket Link Live Arena",
+    "songs": "Strange\nHelium\nCoolAs\nWant Another\nKiller\nGuilty Pleasure\nHUNTER\nHeartless\nGood & Great\nInfatuation\nPleasure Shop\nPicture Frame\nAnother Life\nBAD LOVE\nGasoline\nNovacaine\nTrap\n— ENCORE —\nImagine\nLavender Love\nGLAM\nThis Life"
+  },
+  {
+    "id": "sl-ky-keyland-on-and-on-sharp-2024",
+    "title": "2024 KEYLAND ON : AND ON <#>",
+    "member": "KEY",
+    "type": "🎤 演唱會",
+    "date": "2024-09-14",
+    "venue": "首爾 SK 奧林匹克手球競技場",
+    "songs": "Pleasure Shop\nGolden\nGuilty Pleasure\nKiller\nOverthink\nBAD LOVE\nCoolAs\nGoing Up\nTongue Tied\nI Know\nImagine\nHelium\nBound\nHeartless\nHologram\nNovacaine\nI Can't Sleep\nG.O.A.T (Greatest Of All Time)\n— ENCORE —\nGood & Great\nForever Yours\nThe Duty of Love\nGasoline\nThis Life"
+  },
+  {
+    "id": "sl-ky-keyland-on-and-on-2024",
+    "title": "2024 KEYLAND ON : AND ON",
+    "member": "KEY",
+    "type": "🎤 演唱會",
+    "date": "2024-01-27",
+    "venue": "首爾 SK 奧林匹克手球競技場",
+    "songs": "Good & Great\nSaturday Night\nI Wanna Be\nEasy to Love\nThe Duty of Love\nHeartless\nHologram\nBad Love\nCan't Say Goodbye\nCoolAs\nLive Without You\nKiller\nIntoxicating\nImagine\nHelium\nBound\nAnother Life\nYellow Tape\nMirror, Mirror\nG.O.A.T. (Greatest Of All Time)\n— ENCORE —\nI Can't Sleep\nGasoline\nForever Yours"
+  },
+  {
+    "id": "sl-ky-goat-in-the-keyland-osaka-2023",
+    "title": "KEY CONCERT - G.O.A.T. IN THE KEYLAND (Osaka)",
+    "member": "KEY",
+    "type": "🎤 演唱會",
+    "date": "2023-03-11",
+    "venue": "大阪 大阪城展演廳 (Osaka Castle Hall)",
+    "songs": "Gasoline\nGuilty Pleasure\nAnother Life\nYellow Tape\nVillain\nShow Me\nHologram\nHeartless\nSaturday Night\nProud\nDelight\nForever Yours\nI Wanna Be\nI don't pretend to be strong (One of Those Nights) (Acoustic Ver.)\nI Can't Sleep\nImagine\nBound\nHelium\nAin't Gonna Dance\nEighteen (End Of My World)\nBurn\nChemicals\nBAD LOVE\nThis Life\n— ENCORE —\nKiller\nG.O.A.T (Greatest Of All Time)"
+  },
+  {
+    "id": "sl-ky-goat-in-the-keyland-seoul-2022",
+    "title": "KEY CONCERT - G.O.A.T. IN THE KEYLAND (Seoul)",
+    "member": "KEY",
+    "type": "🎤 演唱會",
+    "date": "2022-10-22",
+    "venue": "首爾 獎忠體育館 (Jangchung Gymnasium)",
+    "songs": "Gasoline\nGuilty Pleasure\nAnother Life\nYellow Tape\nVillain\nShow Me\nHologram\nHeartless\nSaturday Night\nProud\nDelight\nForever Yours\nI Wanna Be\nI don't pretend to be strong (One of Those Nights) (Acoustic Ver.)\nI Can't Sleep\nImagine\nBound\nHelium\nAin't Gonna Dance\nEighteen (End Of My World)\nBurn\nChemicals\nThis Life\n— ENCORE —\nBAD LOVE\nG.O.A.T (Greatest Of All Time)"
+  },
+  {
+    "id": "sl-ky-groks-in-the-keyland-2021",
+    "title": "KEY : GROKS IN THE KEYLAND",
+    "member": "KEY",
+    "type": "🎤 演唱會",
+    "date": "2021-09-26",
+    "venue": "線上 Beyond LIVE",
+    "songs": "Helium\nYellow Tape\nImagine\nShow Me\nHologram\nSaturday Night\nForever Yours\nI Wanna Be\nI don't pretend to be strong (One of Those Nights)\nGood Good + Body Rhythm\nChemicals\nI Will Fight\nBAD LOVE\nThis Life"
+  },
+  {
+    "id": "sl-ky-the-agit-key-land-2019",
+    "title": "<THE AGIT> KEY LAND",
+    "member": "KEY",
+    "type": "🎤 演唱會",
+    "date": "2019-02-02",
+    "venue": "首爾 SMTOWN@coexartium",
+    "songs": "Chemicals\nSHIFT\nHologram\nThe Duty of Love\nEasy To Love\nHonest\nImagine\nI don't pretend to be strong (One of Those Nights)\nGood Good\nI Wanna Be\nI Will Fight\n— ENCORE —\nHitchhiking\nForever Yours\nCold (Feat. Hanhae)\nThis Life\nForever Yours"
+  },
+  {
+    "id": "sl-tm-liminal-2026",
+    "title": "2026-27 TAEMIN WORLD TOUR : LiMiNaL",
+    "member": "泰民",
+    "type": "🎤 演唱會",
+    "date": "2026-09-18",
+    "venue": "首爾 蠶室室內體育館",
+    "songs": "IDEA\nAdvice\nPARASITE\nThis Is The End\nPERMISSION\nGuilty\nPinocchio\nWANT\nDeja Vu\nFrankenstein\nMOVE\nPress Your Number\nTonight (Night Away)\nLong Way Home\n2 KIDS\nSAD KIDS\nFLOAT\nIf I could tell you\nSober\nGooey\nG.O.A.T\nThe Rizzness\nThirsty\nSKIN\n— ENCORE —\nLet Me Be The One\nEasy Loving You\n1004"
+  },
+  {
+    "id": "sl-tm-class-mate-2025",
+    "title": "2025 TAEMIN FANMEETING [CLASS-MATE]",
+    "member": "泰民",
+    "type": "✨ 見面會 FM",
+    "date": "2025-08-16",
+    "venue": "首爾 Ticket Link Live Arena",
+    "songs": "Say Less\nBlue\nCrush\nDanger\nDeja Vu\nAdvice\nMOVE\nCriminal\nI think it's love"
+  },
+  {
+    "id": "sl-tm-ephemeral-gaze-finale-2025",
+    "title": "2024-25 TAEMIN WORLD TOUR : Ephemeral Gaze Finale",
+    "member": "泰民",
+    "type": "🎤 演唱會",
+    "date": "2025-04-26",
+    "venue": "首爾 KSPO DOME",
+    "songs": "Guess Who\nSexuality (Rearranged Ver.)\nSexy In The Air\nG.O.A.T\nThe Rizzness\nBones (Prod. Czaer)\nAdvice\nGuilty\nBlack Rose feat. Kid Milli\nIDEA\nIntro + Heaven\nI think it's love\nSoldier\nThe Unknown Sea\nMOVE\nWANT\nCriminal\nHorizon\n— ENCORE —\nPress Your Number\nCrush\nPansy / Blue\nRise (Icarus)"
+  },
+  {
+    "id": "sl-tm-ephemeral-gaze-2024",
+    "title": "2024-25 TAEMIN WORLD TOUR : Ephemeral Gaze",
+    "member": "泰民",
+    "type": "🎤 演唱會",
+    "date": "2024-08-31",
+    "venue": "仁川 Inspire Arena",
+    "songs": "Deja Vu\nGuilty\nAdvice\nGoodbye (さよならひとり Korean Ver.)\nIDEA\nHeaven\nI'm Crying\nClockwork\nNot Over You\nThe Unknown Sea\nBlue\nG.O.A.T\nThe Rizzness\nSexy In The Air\nMOVE\nWANT\nCriminal\nHorizon\n— ENCORE —\nDanger\nCrush\nSay Less"
+  },
+  {
+    "id": "sl-tm-never-never-2024",
+    "title": "2024 TAEMIN FANMEETING [Never-Never]",
+    "member": "泰民",
+    "type": "✨ 見面會 FM",
+    "date": "2024-07-12",
+    "venue": "首爾 獎忠體育館",
+    "songs": "I think it's love\nBlue\nHypnosis\nThe Rizzness\nMOVE\nLight\nWANT\nGuilty\n— ENCORE —\nPansy"
+  },
+  {
+    "id": "sl-tm-metamorph-2023",
+    "title": "TAEMIN SOLO CONCERT : METAMORPH",
+    "member": "泰民",
+    "type": "🎤 演唱會",
+    "date": "2023-12-16",
+    "venue": "仁川 Inspire Arena（代表曲目：東京 日本武道館）",
+    "songs": "The Rizzness\nAdvice\nBlack Rose\nCriminal\nImpressionable\nHeaven\nStrings\nNot Over You\nShe Loves Me, She Loves Me Not\nLight\nFamous\nWant\nDanger\nDoor\nGuilty\nMove\nNight Away\nBlue\n— ENCORE —\nIdea\nSekaide Ichiban Aishitahito\nI Think it's Love\nIdentity"
+  },
+  {
+    "id": "sl-tm-xtm-arena-tour-2019",
+    "title": "TAEMIN ARENA TOUR 2019 ~X™~",
+    "member": "泰民",
+    "type": "🎤 演唱會",
+    "date": "2019-06-08",
+    "venue": "札幌 真駒內室內競技場（日本 7 都市 17 場）",
+    "songs": "Tiger\nPress Your Number\nOne by One\nWant\nEclipse\nTruth\nMars\nStone Heart / Do it Baby\nShadow\nInto the Rhythm\nColours\nAlready\nArtistic Groove\nPretty Boy\nPlay Me\nDrip Drop\nSlave\nI'm Crying\nItsuka Kokode\nSekaide Ichiban Aishitahito\nSayonara Hitori\nHoly Water\n— ENCORE —\nFamous\nMove\nWhat's This Feeling\nDanger"
+  },
+  {
+    "id": "sl-tm-t1001101-2019",
+    "title": "TAEMIN 2nd SOLO CONCERT T1001101",
+    "member": "泰民",
+    "type": "🎤 演唱會",
+    "date": "2019-03-15",
+    "venue": "首爾 SK 奧林匹克手球競技場",
+    "songs": "Identity\nWANT\nDrip Drop\nArtistic Groove\nSonata (Play Me)\nAce\nOne By One\nHOLY WATER\nHeaven\nShadow\nGuess Who\nSexuality\nInto The Rhythm\nPretty Boy\nNever Forever\nDay and Night\nPress Your Number\nGoodbye (Korean Ver.)\nHypnosis\nMonologue\nSoldier\nMOVE\n— ENCORE —\nSherlock + Danger\nI think it's love\nTruth"
+  },
+  {
+    "id": "sl-tm-sirius-2018",
+    "title": "TAEMIN Japan 1st TOUR ~SIRIUS~",
+    "member": "泰民",
+    "type": "🎤 演唱會",
+    "date": "2018-09-21",
+    "venue": "日本 18 都市 32 場巡演",
+    "songs": "DOOR\nMOVE (Korean Ver.)\nSexuality (Korean Ver.)\nPress Your Number\nInto The Rhythm\nLove (Korean Ver.)\nBetter Man\nECLIPSE\nDrip Drop\nGuess Who (Korean Ver.)\nFlame of Love\nMARS\nWhat's This Feeling\nDanger\nThirsty (Korean Ver.)\nSoldier\nRise (Korean Ver.)\nTIGER\nさよならひとり\n世界で一番愛した人\nUnder My Skin\nHOLY WATER"
+  },
+  {
+    "id": "sl-tm-off-sick-2017",
+    "title": "OFF-SICK",
+    "member": "泰民",
+    "type": "🎤 演唱會",
+    "date": "2017-08-25",
+    "venue": "首爾 奧林匹克廳 (Olympic Hall)",
+    "songs": "Rise (이카루스)\nDrip Drop\nGuess Who\nSexuality\nThirsty\nExperience\nDo It Baby (Korean Ver.)\nFlame of Love (Korean Ver.)\nPress Your Number\nOne By One\nAce\nPlay Me (소나타)\nI'm Crying (Korean Ver.)\nRomeo+Juliette\nSoldier\nWicked\nPretty Boy\nTIGER (Korean Ver.)\nDanger\nDOOR (Korean Ver.)\nGoodbye (Korean Ver.)\nLove\nHypnosis"
+  },
+  {
+    "id": "sl-jh-inspired-2017",
+    "title": "INSPIRED",
+    "member": "鐘鉉",
+    "type": "🎤 演唱會",
+    "date": "2017-12-09",
+    "venue": "首爾 SK 奧林匹克手球競技場",
+    "songs": "Crazy (Guilty Pleasure)\nInspiration\nDress Up\nOnly One You Need (환상통)\nNEON\nDeja-Boo (데자-부)\nSightseeing (사람 구경 중)\nOrbit (우주가 있어)\nI'm So Curious (어떤 기분이 들까)\nHappy Birthday\n?\nBeautiful Tonight (시간이 늦었어)\nLonely\nLet Me Out (놓아줘)\nCocktail\nMoon\nShe is (좋아)\nYoung and Rich\nLike You\nWhite T-Shirt\nTake The Dive\nLove Is So Nice\nLove Belt\nOur Season (따뜻한 겨울)\nEnd of a day (하루의 끝)"
+  },
+  {
+    "id": "sl-jh-the-letter-2017",
+    "title": "THE AGIT: (The Letter) - JONGHYUN",
+    "member": "鐘鉉",
+    "type": "🎤 演唱會",
+    "date": "2017-05-26",
+    "venue": "首爾 SMTOWN COEX ARTIUM",
+    "songs": "She is (좋아)\nWhite T-Shirt\nCrazy (Guilty Pleasure)\nLike You\nAURORA\nFine (그래도 되지 않아?)\nSuit Up\nOrbit (우주가 있어)\nBlinking Game (눈싸움)\nLove Is So Nice\n1000\nJust Chill (멍하니 있어)\nWhere are you (바퀴)\nGloomy Clock (우울시계) (IU cover)\n02:34\nMaybe tomorrow (내일쯤)\nOur Season (따뜻한 겨울)\nFireplace (벽난로)\nLet Me Out (놓아줘)\nElevator (엘리베이터)\nEnd of a day (하루의 끝)\nLove Belt\nLonely\nDeja-Boo (데자-부)\nFortune Cookie (포춘쿠키)\nBeautiful Tonight (시간이 늦었어)"
+  },
+  {
+    "id": "sl-jh-x-inspiration-2016",
+    "title": "JONGHYUN - X - INSPIRATION",
+    "member": "鐘鉉",
+    "type": "🎤 演唱會",
+    "date": "2016-12-03",
+    "venue": "首爾 高麗大學化汀體育館",
+    "songs": "Moon\nDress Up\nRED\nAURORA\nPLAYBOY (EXO cover)\nOrbit (우주가 있어)\nNEON\nFine (그래도 되지 않아?)\nBreathe\nLove Is So Nice\nLove Belt\nGloomy Clock (우울시계) (IU cover)\nEnd of a day (하루의 끝)\nHallelujah (할렐루야)\nCocktail\nMONO-Drama (일인극)\nBeautiful Tonight (시간이 늦었어)\nWhite T-Shirt\nShe is (좋아)\nLike You\nDeja-Boo (데자-부)\nCrazy (Guilty Pleasure)\n02:34 AM\nU & I\nOur Season (따뜻한 겨울)"
+  },
+  {
+    "id": "sl-jh-the-story-by-jonghyun-2015",
+    "title": "THE AGIT: THE STORY by JONGHYUN",
+    "member": "鐘鉉",
+    "type": "🎤 演唱會",
+    "date": "2015-10-02",
+    "venue": "首爾 SMTOWN coexartium",
+    "songs": "Deja-Boo (데자-부)\nHallelujah (할렐루야)\nMONO-Drama (일인극)\nNEON\nPLAYBOY (EXO cover)\nNo More (Lim Kim cover)\nRed Candle (Son Dam-bi cover)\nU & I\nMaybe tomorrow (내일쯤)\nGloomy Clock (우울시계) (IU cover)\n02:34\nElevator (엘리베이터)\nI'm sorry (미안해)\nEnd of a day (하루의 끝)\nDiphylleia grayi (산하엽)\nFine (그래도 되지 않아?)\nLike You\nCrazy (Guilty Pleasure)\nFortune Cookie (포춘쿠키)\nBeautiful Tonight (시간이 늦었어)\nOur Season (따뜻한 겨울)"
+  }
+]
+
+  const MEMBERS = [
+    { id: 'SHINee', emoji: '💎', label: 'SHINee' },
+    { id: '溫流', emoji: '🐰', label: '溫流' },
+    { id: '鐘鉉', emoji: '🐶', label: '鐘鉉' },
+    { id: 'KEY', emoji: '🐹', label: 'KEY' },
+    { id: '珉豪', emoji: '🐿️', label: '珉豪' },
+    { id: '泰民', emoji: '🐥', label: '泰民' }
+  ];
+  const TYPE_META = {
+    '🎤 演唱會': { cls: 'concert', short: '演唱會' },
+    '✨ 見面會 FM': { cls: 'fm', short: '見面會' },
+    '🎉 拼盤／音樂節': { cls: 'fest', short: '拼盤' }
+  };
+
+  let list = [];
+  let activeType = 'ALL';
+  let activeMember = 'ALL';
+  let currentDetailId = null;
+  let editingId = null;
+  let cloudSync = null;
+
+  try {
+    const raw = localStorage.getItem(SL_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length) list = parsed;
+    }
+  } catch (e) {}
+
+  const existingIds = new Set(list.map(x => x.id));
+  const missingSeeds = SEED_SETLISTS.filter(s => !existingIds.has(s.id));
+  if (missingSeeds.length) {
+    list = list.concat(JSON.parse(JSON.stringify(missingSeeds)));
+    try { localStorage.setItem(SL_KEY, JSON.stringify(list)); } catch (e) {}
+  }
+
+  function save(skipCloud = false) {
+    try { localStorage.setItem(SL_KEY, JSON.stringify(list)); } catch (e) {}
+    if (!skipCloud && cloudSync) cloudSync.schedulePush();
+  }
+  function esc(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function showToast(msg) {
+    const el = document.getElementById('sl-toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.remove('hidden');
+    clearTimeout(el._t);
+    el._t = setTimeout(() => el.classList.add('hidden'), 1800);
+  }
+  function splitEventTitle(title) {
+    const t = String(title || '').trim();
+    let m = t.match(/^(.*?)\s*(<[^>]+>|\[[^\]]+\]|~[^~]+~|'[^']+')\s*$/);
+    if (m && m[1].trim()) {
+      let sub = m[2].trim();
+      if (sub.startsWith('<') && sub.endsWith('>') && !sub.startsWith('< ')) {
+        sub = '< ' + sub.slice(1, -1).trim() + ' >';
+      } else if (sub.startsWith('[') && sub.endsWith(']') && !sub.startsWith('[ ')) {
+        sub = '[ ' + sub.slice(1, -1).trim() + ' ]';
+      }
+      return [m[1].trim(), sub];
+    }
+    m = t.match(/^(.*?)\s*(?::|–|-)\s+(.+)$/);
+    if (m && m[1].trim() && m[2].trim() && m[1].trim().length >= 8) {
+      return [m[1].trim(), m[2].trim()];
+    }
+    return [t];
+  }
+  function countSongs(songsStr) {
+    return String(songsStr || '').split(/\r?\n/).map(s => s.trim()).filter(s => s && !s.startsWith('—')).length;
+  }
+
+  function renderCard(it) {
+    const m = MEMBERS.find(x => x.id === it.member);
+    const tm = TYPE_META[it.type] || { cls: 'concert', short: it.type };
+    const titleLines = splitEventTitle(it.title);
+    const shortVenue = (it.venue || '').split('（')[0].split('(')[0].trim();
+    return `
+      <button type="button" data-sl-open="${esc(it.id)}" class="sl-event-card ${tm.cls}-theme">
+        <div class="sl-card-stripe ${tm.cls}"></div>
+        <div class="sl-card-inner">
+          <div class="sl-card-top">
+            <span class="sl-card-member">${esc(m ? m.emoji + ' ' + m.label : it.member)}</span>
+            <span class="sl-card-badge ${tm.cls}">${esc(tm.short)}</span>
+          </div>
+          <div class="sl-event-title">
+            <span class="sl-title-line1">${esc(titleLines[0])}</span>
+            ${titleLines[1] ? `<span class="sl-title-line2">${esc(titleLines[1])}</span>` : ''}
+          </div>
+          <div class="sl-card-foot">
+            <div class="sl-event-venue">${shortVenue ? '📍 ' + esc(shortVenue) : '　'}</div>
+            <div class="sl-event-date">${it.date ? esc(it.date) : '日期未填'}</div>
+          </div>
+        </div>
+      </button>
+    `;
+  }
+
+  function renderList() {
+    const years = list.map(x => String(x.date || '').slice(0, 4)).filter(y => /^\d{4}$/.test(y)).sort();
+    const span = years.length ? `${years[0]}–${years[years.length - 1]}` : '歷年';
+    document.getElementById('sl-heroStats').textContent = `收錄 ${list.length} 場演出 · ${span}`;
+
+    document.getElementById('sl-memberGrid').innerHTML = MEMBERS.map(m => {
+      const cnt = list.filter(it => it.member === m.id).length;
+      return `
+        <button type="button" data-sl-member="${m.id}" class="sl-member-card ${activeMember === m.id ? 'active' : ''}">
+          <span class="sl-member-name">${m.emoji} ${m.label}</span>
+          <span class="sl-member-count">${cnt}</span>
+        </button>
+      `;
+    }).join('');
+
+    document.querySelectorAll('[data-sl-type]').forEach(b => b.classList.toggle('active', b.dataset.slType === activeType));
+
+    const kw = (document.getElementById('sl-searchInput').value || '').trim().toLowerCase();
+    const filtered = list.filter(it => {
+      if (activeType !== 'ALL' && it.type !== activeType) return false;
+      if (activeMember !== 'ALL' && it.member !== activeMember) return false;
+      if (kw && !`${it.title} ${it.venue} ${it.songs} ${it.member}`.toLowerCase().includes(kw)) return false;
+      return true;
+    }).sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+
+    const mObj = MEMBERS.find(x => x.id === activeMember);
+    const labelParts = [];
+    labelParts.push(mObj ? `${mObj.emoji} ${mObj.label}` : '全部演出');
+    if (activeType !== 'ALL') labelParts.push(activeType);
+    labelParts.push(`（${filtered.length} 場）`);
+    document.getElementById('sl-resultLabel').textContent = labelParts.join(' · ');
+
+    const isFiltered = activeMember !== 'ALL' || activeType !== 'ALL' || !!kw;
+    document.getElementById('sl-showAllBtn').classList.toggle('hidden', !isFiltered);
+
+    const tl = document.getElementById('sl-timeline');
+    if (!filtered.length) {
+      tl.innerHTML = `<div class="sl-empty-box">目前沒有符合條件的歌單，點右上角「＋ 新增歌單」即可建立。</div>`;
+      return;
+    }
+
+    // Group by year descending
+    const groups = new Map();
+    for (const it of filtered) {
+      const y = /^\d{4}/.test(String(it.date || '')) ? String(it.date).slice(0, 4) : '未填日期';
+      if (!groups.has(y)) groups.set(y, []);
+      groups.get(y).push(it);
+    }
+
+    tl.innerHTML = Array.from(groups.entries()).map(([year, items]) => `
+      <section class="sl-year-group">
+        <div class="sl-year-header">
+          <span class="sl-year-pill">${esc(year)}</span>
+          <div class="sl-year-line"></div>
+          <span class="sl-year-cnt">${items.length} 場</span>
+        </div>
+        <div class="sl-card-grid">
+          ${items.map(renderCard).join('')}
+        </div>
+      </section>
+    `).join('');
+  }
+
+  function renderDetail(it) {
+    const m = MEMBERS.find(x => x.id === it.member);
+    const tm = TYPE_META[it.type] || { cls: 'concert', short: it.type };
+    const cnt = countSongs(it.songs);
+
+    const stripe = document.getElementById('sl-detailStripe');
+    stripe.className = 'sl-detail-top-stripe ' + tm.cls;
+
+    document.getElementById('sl-detailMemberTag').textContent = m ? `${m.emoji} ${m.label}` : it.member;
+    const typeTag = document.getElementById('sl-detailTypeTag');
+    typeTag.textContent = it.type;
+    typeTag.className = 'sl-detail-tag type ' + tm.cls;
+    document.getElementById('sl-detailCountTag').textContent = `共 ${cnt} 首`;
+
+    document.getElementById('sl-detailTitle').textContent = it.title;
+    const metaParts = [];
+    if (it.date) metaParts.push(`📅 ${it.date}`);
+    if (it.venue) metaParts.push(`📍 ${it.venue}`);
+    document.getElementById('sl-detailMeta').textContent = metaParts.join('　·　');
+
+    let idx = 0;
+    const lines = String(it.songs || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+    document.getElementById('sl-songGrid').innerHTML = lines.map(line => {
+      if (line.startsWith('—') || /^encore$/i.test(line)) {
+        const clean = line.replace(/^—+\s*/, '').replace(/\s*—+$/, '');
+        return `<div class="sl-song-divider">${esc(clean || 'ENCORE')}</div>`;
+      }
+      idx++;
+      return `<div class="sl-song-item"><span class="sl-song-num">${String(idx).padStart(2, '0')}</span><span>${esc(line)}</span></div>`;
+    }).join('');
+  }
+
+  function openDetail(id) {
+    const it = list.find(x => x.id === id);
+    if (!it) return;
+    currentDetailId = id;
+    renderDetail(it);
+    document.getElementById('sl-listView').classList.add('hidden');
+    document.getElementById('sl-detailView').classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function closeDetail() {
+    currentDetailId = null;
+    document.getElementById('sl-detailView').classList.add('hidden');
+    document.getElementById('sl-listView').classList.remove('hidden');
+  }
+
+  document.getElementById('sl-memberGrid').addEventListener('click', e => {
+    const b = e.target.closest('[data-sl-member]');
+    if (!b) return;
+    const id = b.dataset.slMember;
+    activeMember = (activeMember === id) ? 'ALL' : id;
+    renderList();
+  });
+  document.getElementById('sl-showAllBtn').addEventListener('click', () => {
+    activeMember = 'ALL';
+    activeType = 'ALL';
+    document.getElementById('sl-searchInput').value = '';
+    renderList();
+  });
+  document.getElementById('sl-typeFilter').addEventListener('click', e => {
+    const b = e.target.closest('[data-sl-type]');
+    if (!b) return;
+    activeType = b.dataset.slType;
+    renderList();
+  });
+  document.getElementById('sl-searchInput').addEventListener('input', renderList);
+  document.getElementById('sl-timeline').addEventListener('click', e => {
+    const b = e.target.closest('[data-sl-open]');
+    if (b) openDetail(b.dataset.slOpen);
+  });
+  document.getElementById('sl-backBtn').addEventListener('click', closeDetail);
+
+  document.getElementById('sl-copyBtn').addEventListener('click', async () => {
+    const it = list.find(x => x.id === currentDetailId);
+    if (!it) return;
+    const text = `🎵 ${it.title}${it.date ? `（${it.date}）` : ''}\n${it.venue ? `📍 ${it.venue}\n` : ''}\n${it.songs}`;
+    try { await navigator.clipboard.writeText(text); } catch {
+      const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+    }
+    showToast('已複製歌單！');
+  });
+  document.getElementById('sl-editBtn').addEventListener('click', () => {
+    const it = list.find(x => x.id === currentDetailId);
+    if (!it) return;
+    editingId = it.id;
+    document.getElementById('sl-modalTitle').textContent = '編輯演出歌單';
+    document.getElementById('sl-titleInput').value = it.title || '';
+    document.getElementById('sl-memberInput').value = it.member || 'SHINee';
+    document.getElementById('sl-typeInput').value = it.type || '🎤 演唱會';
+    document.getElementById('sl-dateInput').value = it.date || '';
+    document.getElementById('sl-venueInput').value = it.venue || '';
+    document.getElementById('sl-songsInput').value = it.songs || '';
+    modal.classList.remove('hidden');
+  });
+  document.getElementById('sl-delBtn').addEventListener('click', () => {
+    const it = list.find(x => x.id === currentDetailId);
+    if (!it || !confirm(`確定刪除「${it.title}」的歌單嗎？`)) return;
+    list = list.filter(x => x.id !== it.id);
+    save();
+    closeDetail();
+    renderList();
+    showToast('已刪除歌單');
+  });
+
+  const modal = document.getElementById('sl-modal');
+  function closeModal() { modal.classList.add('hidden'); }
+  document.getElementById('sl-openAddBtn').addEventListener('click', () => {
+    editingId = null;
+    document.getElementById('sl-modalTitle').textContent = '新增演出歌單';
+    document.getElementById('sl-form').reset();
+    if (activeMember !== 'ALL') document.getElementById('sl-memberInput').value = activeMember;
+    modal.classList.remove('hidden');
+  });
+  document.getElementById('sl-closeModalBtn').addEventListener('click', closeModal);
+  document.getElementById('sl-cancelBtn').addEventListener('click', closeModal);
+  modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+
+  document.getElementById('sl-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const title = document.getElementById('sl-titleInput').value.trim();
+    const songs = document.getElementById('sl-songsInput').value.trim();
+    if (!title || !songs) return;
+    const payload = {
+      title,
+      member: document.getElementById('sl-memberInput').value,
+      type: document.getElementById('sl-typeInput').value,
+      date: document.getElementById('sl-dateInput').value || '',
+      venue: document.getElementById('sl-venueInput').value.trim(),
+      songs
+    };
+    if (editingId) {
+      const idx = list.findIndex(x => x.id === editingId);
+      if (idx >= 0) {
+        list[idx] = { ...list[idx], ...payload };
+        if (currentDetailId === editingId) renderDetail(list[idx]);
+      }
+      showToast('已更新歌單');
+    } else {
+      list.unshift({ id: 'sl-' + Date.now(), ...payload });
+      showToast('已新增歌單');
+    }
+    save();
+    closeModal();
+    renderList();
+  });
+
+  renderList();
+
+  if (typeof window.ShineeSync === 'function') {
+    cloudSync = window.ShineeSync({
+      moduleName: 'setlist',
+      mountSelector: '#hub-setlist',
+      getData: () => list,
+      setData: (d) => {
+        if (Array.isArray(d)) {
+          list = d;
+          const ids = new Set(list.map(x => x.id));
+          const miss = SEED_SETLISTS.filter(s => !ids.has(s.id));
+          if (miss.length) list = list.concat(JSON.parse(JSON.stringify(miss)));
+          save(true);
+          renderList();
+          if (currentDetailId) {
+            const it = list.find(x => x.id === currentDetailId);
+            if (it) renderDetail(it);
+            else closeDetail();
+          }
+        }
+      }
+    });
+  }
+})();

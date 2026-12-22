@@ -95,6 +95,7 @@
           </div>
           <div class="b-form-group"><label for="b-item">品項名稱</label><input type="text" id="b-item" placeholder="例如：手燈、正規專輯、應援棒"></div>
           <div class="b-form-group"><label for="b-price">本體金額 (NT$)</label><input type="number" id="b-price" placeholder="請輸入台幣金額"></div>
+          <div class="b-form-group"><label for="b-tracking">跟團／物流單號備註（選填）</label><input type="text" id="b-tracking" placeholder="例：賣貨便 7-11 #12345 / 後五碼 67890"></div>
           <button id="b-addBtn" class="b-primary-btn" type="button">加入紀錄</button>
           <div id="b-msg" class="b-msg"></div>
         </div>
@@ -138,8 +139,24 @@
             <div id="b-fxStatus" class="b-fx-status">正在取得最新匯率...</div>
           </div>
           <div class="b-form-group"><label for="b-fxAmount">外幣金額</label><input type="number" id="b-fxAmount" placeholder="輸入外幣價格"></div>
-          <div class="b-fx-result-box"><div>約合台幣</div><div id="b-fxResult" class="b-fx-result">NT$ 0</div></div>
+          <div class="b-fx-fee-row">
+            <label class="b-fx-toggle" for="b-fxCardFeeToggle">
+              <input type="checkbox" id="b-fxCardFeeToggle">
+              <span>💳 加計海外刷卡手續費</span>
+            </label>
+            <div class="b-fx-fee-input-wrap">
+              <input type="number" id="b-fxCardFeePct" value="1.5" min="0" max="10" step="0.1" aria-label="海外刷卡手續費百分比">
+              <span>%</span>
+            </div>
+          </div>
+          <div id="b-fxTaxHint" class="b-fx-tax-hint hidden"></div>
+          <div class="b-fx-result-box">
+            <div id="b-fxResultLabel">約合台幣</div>
+            <div id="b-fxResult" class="b-fx-result">NT$ 0</div>
+            <div id="b-fxResultBreak" class="b-fx-break hidden"></div>
+          </div>
           <button id="b-useFxBtn" class="b-primary-btn" type="button">帶入記帳金額</button>
+          <p class="b-fx-note">※ 預設 1.5% 為常見銀行海外交易手續費，可依你的信用卡調整；退稅門檻依 2026 韓／日規定計算。</p>
         </div>
       </div>
     </div>

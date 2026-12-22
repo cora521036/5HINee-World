@@ -331,7 +331,7 @@
               <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-1.5 mb-1">
                   <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isDone ? 'bg-slate-100 text-slate-600' : 'bg-teal-100 text-teal-800'}">
-                    ${isDone ? '已穿過' : '即將出發'}
+                    ${isDone ? '已穿過' : (() => { if (!o.date) return '即將出發'; const n = new Date(); n.setHours(0,0,0,0); const d = Math.round((new Date(o.date + 'T00:00:00') - n) / 86400000); return d > 0 ? `倒數 ${d} 天` : d === 0 ? '就是今天！' : '即將出發'; })()}
                   </span>
                   <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
                     ${getMemberEmoji(o.member)} ${escapeHtml(o.member || 'SHINee')}

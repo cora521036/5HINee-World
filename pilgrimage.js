@@ -107,8 +107,14 @@
 
   function renderList() {
     const q = (document.getElementById('p-searchInput').value || '').trim().toLowerCase();
+    const visitedCnt = spots.filter(s => s.visited).length;
+    const pct = spots.length ? Math.round((visitedCnt / spots.length) * 100) : 0;
     document.getElementById('p-totalCount').textContent = spots.length;
-    document.getElementById('p-visitedCount').textContent = spots.filter(s => s.visited).length;
+    document.getElementById('p-visitedCount').textContent = visitedCnt;
+    const pctEl = document.getElementById('p-progressPct');
+    const fillEl = document.getElementById('p-progressFill');
+    if (pctEl) pctEl.textContent = `${pct}%`;
+    if (fillEl) fillEl.style.width = `${pct}%`;
 
     const filtered = spots.filter(s => {
       if (selectedMember !== 'ALL' && s.member !== selectedMember) return false;
@@ -133,10 +139,14 @@
     } else {
       pEmpty.classList.add('hidden');
       pList.innerHTML = filtered.map(s => {
-        const mapsHtml = [
-          s.googleUrl ? `<a href="${esc(s.googleUrl)}" target="_blank" rel="noopener noreferrer" class="p-map-btn p-map-google">Google</a>` : '',
-          s.naverUrl ? `<a href="${esc(s.naverUrl)}" target="_blank" rel="noopener noreferrer" class="p-map-btn p-map-naver">Naver</a>` : ''
-        ].filter(Boolean).join('');
+        const searchKw = encodeURIComponent([s.name, s.area].filter(Boolean).join(' '));
+        const gBtn = s.googleUrl
+          ? `<a href="${esc(s.googleUrl)}" target="_blank" rel="noopener noreferrer" class="p-map-btn p-map-google">Google</a>`
+          : `<a href="https://www.google.com/maps/search/?api=1&query=${searchKw}" target="_blank" rel="noopener noreferrer" class="p-map-btn p-map-search">搜 Google</a>`;
+        const nBtn = s.naverUrl
+          ? `<a href="${esc(s.naverUrl)}" target="_blank" rel="noopener noreferrer" class="p-map-btn p-map-naver">Naver</a>`
+          : (s.region === '韓國' ? `<a href="https://map.naver.com/p/search/${searchKw}" target="_blank" rel="noopener noreferrer" class="p-map-btn p-map-search-naver">搜 Naver</a>` : '');
+        const mapsHtml = [gBtn, nBtn].filter(Boolean).join('');
 
         return `
         <article class="rounded-2xl border p-4 transition-all flex flex-col justify-between ${s.visited ? 'bg-slate-50 border-slate-200 opacity-85' : 'bg-white border-teal-100 shadow-sm'}">
@@ -214,7 +224,38 @@
     if (!btn) return;
     const m = btn.dataset.pMember;
     selectedMember = selectedMember === m ? 'ALL' : m;
-    renderAll();
+    const copyListBtn = document.getElementById('p-copyListBtn');
+  if (copyListBtn) {
+    copyListBtn.addEventListener('click', async () => {
+      const q = (document.getElementById('p-searchInput').value || '').trim().toLowerCase();
+      const filtered = spots.filter(s => {
+        if (selectedMember !== 'ALL' && s.member !== selectedMember) return false;
+        if (selectedRegion !== 'ALL' && s.region !== selectedRegion) return false;
+        if (selectedType !== 'ALL' && s.type !== selectedType) return false;
+        if (selectedStatus === 'todo' && s.visited) return false;
+        if (selectedStatus === 'visited' && !s.visited) return false;
+        if (q && !`${s.name} ${s.member} ${s.region} ${s.type} ${s.area} ${s.station} ${s.note}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      if (!filtered.length) return;
+      const text = ['📍 SHINee 聖地巡遊清單', ...filtered.map((s, i) => {
+        const parts = [`${i + 1}. ${s.visited ? '✅' : '🚩'} ${s.name}（${memberEmoji(s.member)}・${s.region}）`];
+        if (s.area || s.station) parts.push(`   ${[s.area, s.station].filter(Boolean).join(' / ')}`);
+        if (s.note) parts.push(`   備註：${s.note}`);
+        if (s.googleUrl) parts.push(`   Google：${s.googleUrl}`);
+        if (s.naverUrl) parts.push(`   Naver：${s.naverUrl}`);
+        return parts.join('\n');
+      })].join('\n');
+      try { await navigator.clipboard.writeText(text); } catch {
+        const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+      }
+      const old = copyListBtn.textContent;
+      copyListBtn.textContent = '✅ 已複製';
+      setTimeout(() => { copyListBtn.textContent = old; }, 1600);
+    });
+  }
+
+  renderAll();
   });
   pRegionChips.addEventListener('click', e => {
     const btn = e.target.closest('[data-p-region]');

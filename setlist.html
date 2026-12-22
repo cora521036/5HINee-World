@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>setlist</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>document.write('<link rel="stylesheet" href="setlist.css?t=' + Date.now() + '" />');</script>
+</head>
+<body>
+  <section id="hub-setlist" class="hub-section">
+    <div class="sl-wrapper">
+      <!-- 列表檢視 -->
+      <div id="sl-listView">
+        <header class="sl-hero-card">
+          <div class="sl-hero-top">
+            <div>
+              <div class="sl-hero-title">🎵 SHINee 歷年歌單檔案庫</div>
+              <div id="sl-heroStats" class="sl-hero-sub">載入中...</div>
+            </div>
+            <button id="sl-openAddBtn" type="button" class="sl-add-btn">＋ 新增歌單</button>
+          </div>
+          <div class="sl-search-row">
+            <input id="sl-searchInput" type="text" placeholder="🔍 搜尋演唱會、場地、歌曲名稱..." class="sl-search-input" />
+          </div>
+          <div class="sl-type-pills" id="sl-typeFilter">
+            <button type="button" data-sl-type="ALL" class="sl-pill active">全部類型</button>
+            <button type="button" data-sl-type="🎤 演唱會" class="sl-pill"><span class="sl-dot concert"></span>演唱會</button>
+            <button type="button" data-sl-type="✨ 見面會 FM" class="sl-pill"><span class="sl-dot fm"></span>見面會 FM</button>
+            <button type="button" data-sl-type="🎉 拼盤／音樂節" class="sl-pill"><span class="sl-dot fest"></span>拼盤／音樂節</button>
+          </div>
+        </header>
+
+        <div id="sl-memberGrid" class="sl-member-grid"></div>
+
+        <div class="sl-result-bar">
+          <span id="sl-resultLabel" class="sl-result-label">全部演出</span>
+          <button id="sl-showAllBtn" type="button" class="sl-reset-btn hidden">✕ 顯示全部</button>
+        </div>
+
+        <div id="sl-timeline" class="sl-timeline"></div>
+      </div>
+
+      <!-- 單場詳情檢視 -->
+      <div id="sl-detailView" class="hidden">
+        <div class="sl-detail-bar">
+          <button id="sl-backBtn" class="sl-back-btn" type="button">← 返回列表</button>
+          <div class="sl-action-bar">
+            <button id="sl-copyBtn" type="button" class="sl-act-btn copy">複製歌單</button>
+            <button id="sl-editBtn" type="button" class="sl-act-btn edit">編輯</button>
+            <button id="sl-delBtn" type="button" class="sl-act-btn del">刪除</button>
+          </div>
+        </div>
+
+        <article class="sl-detail-card" id="sl-detailCard">
+          <div class="sl-detail-top-stripe" id="sl-detailStripe"></div>
+          <div class="sl-detail-body">
+            <div class="sl-detail-badges">
+              <span id="sl-detailMemberTag" class="sl-detail-tag member"></span>
+              <span id="sl-detailTypeTag" class="sl-detail-tag type"></span>
+              <span id="sl-detailCountTag" class="sl-detail-tag count"></span>
+            </div>
+            <h1 id="sl-detailTitle" class="sl-detail-title"></h1>
+            <div id="sl-detailMeta" class="sl-detail-meta"></div>
+
+            <div class="sl-divider-line"></div>
+            <div id="sl-songGrid" class="sl-song-grid"></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 新增／編輯歌單 Modal -->
+  <div id="sl-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl shadow-xl border border-teal-100">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white z-10">
+        <h3 id="sl-modalTitle" class="text-base font-extrabold text-teal-950">新增演出歌單</h3>
+        <button id="sl-closeModalBtn" type="button" class="px-2 py-1 rounded-lg text-slate-400 hover:bg-slate-100 cursor-pointer">✕</button>
+      </div>
+      <form id="sl-form" class="p-5 space-y-3">
+        <div>
+          <label class="sl-label" for="sl-titleInput">活動名稱 *</label>
+          <input id="sl-titleInput" type="text" required placeholder="例如：2026 MINHO CONCERT <MEAN : of feral>" class="sl-input" />
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="sl-label" for="sl-memberInput">成員</label>
+            <select id="sl-memberInput" class="sl-input">
+              <option value="SHINee">💎 SHINee</option>
+              <option value="溫流">🐰 溫流</option>
+              <option value="鐘鉉">🐶 鐘鉉</option>
+              <option value="KEY">🐹 KEY</option>
+              <option value="珉豪">🐿️ 珉豪</option>
+              <option value="泰民">🐥 泰民</option>
+            </select>
+          </div>
+          <div>
+            <label class="sl-label" for="sl-typeInput">類型</label>
+            <select id="sl-typeInput" class="sl-input">
+              <option value="🎤 演唱會">🎤 演唱會</option>
+              <option value="✨ 見面會 FM">✨ 見面會 FM</option>
+              <option value="🎉 拼盤／音樂節">🎉 拼盤／音樂節</option>
+            </select>
+          </div>
+          <div>
+            <label class="sl-label" for="sl-dateInput">日期</label>
+            <input id="sl-dateInput" type="date" class="sl-input" />
+          </div>
+        </div>
+        <div>
+          <label class="sl-label" for="sl-venueInput">城市／場館（選填）</label>
+          <input id="sl-venueInput" type="text" placeholder="例如：首爾 KBS Arena" class="sl-input" />
+        </div>
+        <div>
+          <label class="sl-label" for="sl-songsInput">曲目列表（一行一首）*</label>
+          <textarea id="sl-songsInput" rows="9" required placeholder="Replay&#10;Lucifer&#10;View&#10;— ENCORE —&#10;An Encore" class="sl-input resize-y"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button id="sl-cancelBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 cursor-pointer">取消</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-sm font-bold text-white bg-teal-600 hover:bg-teal-700 cursor-pointer">儲存歌單</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="sl-toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-teal-950/90 text-white text-xs font-bold shadow-lg pointer-events-none"></div>
+  <script>document.write('<script src="sync.js?t=' + Date.now() + '"><\/script>');</script>
+  <script>document.write('<script src="setlist.js?t=' + Date.now() + '"><\/script>');</script>
+</body>
+</html>

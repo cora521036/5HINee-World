@@ -7,6 +7,8 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <title>💎 5HINee World 專屬整合空間</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0f766e" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script>document.write('<link rel="stylesheet" href="hub.css?t=' + Date.now() + '" />');</script>
@@ -61,6 +63,10 @@
             <span class="text-base">💰</span>
             <span class="flex-1 text-left">記帳本</span>
           </button>
+          <button data-hub-tab="shipping" type="button" class="hub-drawer-item">
+            <span class="text-base">📦</span>
+            <span class="flex-1 text-left">集運＆代購</span>
+          </button>
         </div>
       </div>
 
@@ -75,6 +81,10 @@
           <button data-hub-tab="passport" type="button" class="hub-drawer-item">
             <span class="text-base">🎫</span>
             <span class="flex-1 text-left">觀演護照</span>
+          </button>
+          <button data-hub-tab="setlist" type="button" class="hub-drawer-item">
+            <span class="text-base">🎵</span>
+            <span class="flex-1 text-left">歷年歌單</span>
           </button>
         </div>
       </div>
@@ -106,6 +116,10 @@
             <span class="text-base">⚡</span>
             <span class="flex-1 text-left">搶票面板</span>
           </button>
+          <button data-hub-tab="lottery" type="button" class="hub-drawer-item">
+            <span class="text-base">📝</span>
+            <span class="flex-1 text-left">簽售／抽選</span>
+          </button>
           <button data-hub-tab="exchange" type="button" class="hub-drawer-item">
             <span class="text-base">🎁</span>
             <span class="flex-1 text-left">應援交換</span>
@@ -116,6 +130,18 @@
           </button>
         </div>
       </div>
+    </div>
+
+    <div class="px-4 py-3 border-t border-teal-100 bg-teal-50/40 shrink-0 space-y-1.5">
+      <button id="hubFullBackupBtn" type="button" class="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-extrabold text-teal-800 bg-white hover:bg-teal-50 border border-teal-200 shadow-xs cursor-pointer transition-colors">
+        <span>💾</span>
+        <span>匯出全站備份（JSON）</span>
+      </button>
+      <label class="w-full inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-extrabold text-teal-700 bg-teal-50 hover:bg-teal-100 border border-teal-200 cursor-pointer transition-colors">
+        <span>📥</span>
+        <span>匯入還原備份（JSON）</span>
+        <input id="hubImportBackupInput" type="file" accept=".json,application/json" class="hidden" />
+      </label>
     </div>
   </aside>
 

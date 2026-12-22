@@ -1,0 +1,32 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Inter", "PingFang TC", "Noto Sans TC", "Noto Sans KR", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+  background: #eef4f2;
+  color: #0f172a;
+}
+.hidden { display: none !important; }
+.lt-hero {
+  background: linear-gradient(135deg, #aef0df 0%, #d8f8ef 100%);
+  border: 1px solid #9be7d4;
+}
+.lt-stat-card {
+  background: #ffffff; border: 1.5px solid #d5f2ea; border-radius: 14px;
+  padding: 10px 8px; text-align: center;
+}
+.lt-card {
+  background: #ffffff; border: 1.5px solid #d5f2ea; border-radius: 16px;
+  padding: 14px; box-shadow: 0 2px 8px rgba(15, 118, 110, 0.05);
+}
+.lt-chip {
+  padding: 5px 11px; border-radius: 999px; border: 1px solid #cdeee5;
+  background: #ffffff; color: #0f766e; font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.lt-chip.active { background: #0d9488; border-color: #0d9488; color: #ffffff; }
+.lt-label { display: block; font-size: 11px; font-weight: 700; color: #0f766e; margin-bottom: 3px; }
+.lt-input {
+  width: 100%; padding: 8px 10px; border-radius: 10px; border: 1.5px solid #cdeee5;
+  background: #f8fffe; font-size: 13px; color: #0f172a; outline: none;
+}
+.lt-input:focus { border-color: #0d9488; background: #ffffff; }

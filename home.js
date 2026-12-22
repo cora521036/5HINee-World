@@ -9,6 +9,7 @@
   const PASSPORT_KEY = 'shinee_passport_v1';
   const TICKETING_KEY = 'shinee_ticketing_events_v1';
   const DRESSCODE_KEY = 'shinee_dresscode_v1';
+  const SHIPPING_KEY = 'shinee_shipping_v2';
 
   const MEMBERS = [
     { name: 'SHINee', emoji: '💎', quotes: ['只要我們在一起，SHINee World 就會一直閃耀。', '五道光芒聚在一起，才是完整的珍珠湖水綠。'] },
@@ -200,6 +201,19 @@
         subEl.textContent = '點擊建立與勾選';
       }
     } catch (e) {}
+    try {
+      const rawSh = localStorage.getItem(SHIPPING_KEY);
+      const shData = rawSh ? JSON.parse(rawSh) : null;
+      const parcels = (shData && Array.isArray(shData.parcels)) ? shData.parcels : [];
+      const activeP = parcels.filter(p => p.status !== 'done').length;
+      const badgeEl = document.getElementById('h-shippingBadge');
+      const subShEl = document.getElementById('h-shippingSub');
+      if (badgeEl) badgeEl.textContent = `${activeP} 件進行中`;
+      if (subShEl) {
+        const siteCount = (shData && Array.isArray(shData.sites)) ? shData.sites.length : 20;
+        subShEl.textContent = `已收藏 ${siteCount} 個網站 · 共 ${parcels.length} 筆包裹紀錄`;
+      }
+    } catch (e) {}
   }
 
   // 4. 近期待辦提醒 (讀取本地 + Firebase)
@@ -297,6 +311,7 @@
         if (Array.isArray(hData.dresscode)) { try { localStorage.setItem(DRESSCODE_KEY, JSON.stringify(hData.dresscode)); } catch (e) {} }
         if (Array.isArray(hData.pilgrimage)) { try { localStorage.setItem(PIL_KEY, JSON.stringify(hData.pilgrimage)); } catch (e) {} }
         if (hData.checklist && Array.isArray(hData.checklist.trips)) { try { localStorage.setItem(CHECK_TRIPS_KEY, JSON.stringify(hData.checklist.trips)); } catch (e) {} }
+        if (hData.shipping && typeof hData.shipping === 'object') { try { localStorage.setItem(SHIPPING_KEY, JSON.stringify(hData.shipping)); } catch (e) {} }
       }
       renderSummaryCards();
     } catch (e) {}

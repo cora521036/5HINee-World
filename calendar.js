@@ -394,6 +394,8 @@
         editingCalId = null; editingCalScope = ''; editSelectedTags = [];
         saveLocalCache(); renderAll(); pushCalendar();
       } else if (act === 'delete') {
+        const targetEv = calendarEvents.find(c => c.id === evId);
+        if (!confirm(`確定要刪除共用行事曆的「${targetEv ? targetEv.title : '此項目'}」嗎？`)) return;
         calendarEvents = calendarEvents.filter(c => c.id !== evId);
         if (editingCalId === evId) { editingCalId = null; editingCalScope = ''; editSelectedTags = []; }
         saveLocalCache(); renderAll(); pushCalendar();

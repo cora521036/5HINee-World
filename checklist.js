@@ -172,6 +172,9 @@
   const tplHintBar = document.getElementById('c-tplHintBar');
   const editTripBtn = document.getElementById('c-editTripBtn');
   const deleteTripBtn = document.getElementById('c-deleteTripBtn');
+  const dupTripBtn = document.getElementById('c-dupTripBtn');
+  const resetTripBtn = document.getElementById('c-resetTripBtn');
+  const remainingHint = document.getElementById('c-remainingHint');
   const categoriesEl = document.getElementById('c-categories');
   const itemEmpty = document.getElementById('c-itemEmpty');
   const toastEl = document.getElementById('c-toast');
@@ -274,10 +277,22 @@
       const pct = total > 0 ? Math.round((done / total) * 100) : 0;
       const badge = trip.type === 'tw' ? '🇹🇼 台灣' : '✈️ 出國';
       const dateText = formatTripDateRange(trip);
+      let countdownHtml = '';
+      const startStr = trip.startDate || trip.date || '';
+      if (startStr) {
+        const now = new Date(); now.setHours(0, 0, 0, 0);
+        const s = new Date(startStr + 'T00:00:00');
+        const diff = Math.round((s - now) / 86400000);
+        if (diff > 0) countdownHtml = `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 shrink-0">倒數 ${diff} 天</span>`;
+        else if (diff === 0) countdownHtml = `<span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 shrink-0">今天出發！</span>`;
+      }
       return `
         <button type="button" class="c-trip-card" data-c-open-trip="${escapeHtml(trip.id)}">
           <div class="flex items-center justify-between gap-2 w-full">
-            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200 shrink-0">${badge}</span>
+            <div class="flex items-center gap-1.5 min-w-0">
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-800 border border-teal-200 shrink-0">${badge}</span>
+              ${countdownHtml}
+            </div>
             <span class="text-[11px] font-semibold text-slate-500 truncate">${dateText || '點進去查看'}</span>
           </div>
           <div>
@@ -319,6 +334,8 @@
       tplHintBar.classList.remove('hidden');
       editTripBtn.classList.add('hidden');
       deleteTripBtn.classList.add('hidden');
+      if (dupTripBtn) dupTripBtn.classList.add('hidden');
+      if (resetTripBtn) resetTripBtn.classList.add('hidden');
     } else {
       const total = list.length;
       const done = list.filter(i => i.checked).length;
@@ -333,6 +350,12 @@
       tplHintBar.classList.add('hidden');
       editTripBtn.classList.remove('hidden');
       deleteTripBtn.classList.remove('hidden');
+      if (dupTripBtn) dupTripBtn.classList.remove('hidden');
+      if (resetTripBtn) resetTripBtn.classList.remove('hidden');
+      if (remainingHint) {
+        const left = total - done;
+        remainingHint.textContent = left > 0 ? `還差 ${left} 項未帶（勾選自動儲存）` : '🎉 全部都準備好囉！';
+      }
     }
 
     const filtered = isTpl
@@ -561,6 +584,43 @@
       renderDetail();
     });
   });
+
+  if (resetTripBtn) {
+    resetTripBtn.addEventListener('click', () => {
+      const trip = getActiveTrip();
+      if (!trip) return;
+      if (!confirm(`確定要把「${trip.title}」的勾選全部清空嗎？`)) return;
+      trip.items.forEach(it => { it.checked = false; });
+      saveTrips();
+      renderDetail();
+      showToast('已重置這趟勾選');
+    });
+  }
+
+  if (dupTripBtn) {
+    dupTripBtn.addEventListener('click', () => {
+      const trip = getActiveTrip();
+      if (!trip) return;
+      const newTitle = prompt('輸入新行程名稱（會保留目前的客製項目並清空勾選）：', `${trip.title}（複製）`);
+      if (!newTitle || !newTitle.trim()) return;
+      const cloned = {
+        id: `trip_${Date.now()}`,
+        type: trip.type,
+        title: newTitle.trim(),
+        date: '',
+        startDate: '',
+        endDate: '',
+        note: trip.note || '',
+        items: trip.items.map((it, idx) => ({ id: `item_${Date.now()}_${idx}`, cat: it.cat, name: it.name, note: it.note || '', checked: false }))
+      };
+      trips.unshift(cloned);
+      saveTrips();
+      activeTripId = cloned.id;
+      itemFilter = 'ALL';
+      renderDetail();
+      showToast(`已另存新行程「${cloned.title}」`);
+    });
+  }
 
   deleteTripBtn.addEventListener('click', () => {
     const trip = getActiveTrip();

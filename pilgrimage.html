@@ -19,8 +19,9 @@
         <div>
           <h2 class="text-lg sm:text-xl font-extrabold text-teal-950">📍 SHINee 聖地巡遊收錄</h2>
           <p class="text-xs sm:text-sm text-teal-900/90 mt-1 font-medium">
-            目前已收錄 <span id="p-totalCount" class="font-extrabold">0</span> 個地點（已踩點 <span id="p-visitedCount" class="font-extrabold">0</span> 個）
+            目前已收錄 <span id="p-totalCount" class="font-extrabold">0</span> 個地點（已踩點 <span id="p-visitedCount" class="font-extrabold">0</span> 個 · <span id="p-progressPct" class="font-extrabold">0%</span>）
           </p>
+          <div class="p-progress-track mt-2"><div id="p-progressFill" class="p-progress-fill" style="width:0%"></div></div>
         </div>
         <button id="p-openAddBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-teal-600 hover:bg-teal-700 shadow-sm transition-colors">
           <i data-lucide="plus" class="w-4 h-4"></i>
@@ -57,9 +58,12 @@
       </div>
 
       <!-- 清單標題 -->
-      <div class="flex items-center justify-between">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
         <h3 id="p-listTitle" class="text-sm font-extrabold text-teal-950">📌 全部聖地地點</h3>
-        <span id="p-filteredCount" class="text-xs font-semibold text-teal-700"></span>
+        <div class="flex items-center gap-2">
+          <span id="p-filteredCount" class="text-xs font-semibold text-teal-700"></span>
+          <button id="p-copyListBtn" type="button" class="p-copy-btn">📋 複製清單</button>
+        </div>
       </div>
 
       <!-- 地點卡片列表 -->
