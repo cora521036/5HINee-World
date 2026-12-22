@@ -451,6 +451,42 @@
     }).join('');
   }
 
+  function downloadTicketingIcs(ev, phase) {
+    const rawTime = (phase && phase.saleTime) || (ev && ev.saleTime) || '';
+    if (!rawTime) { showToast('請先設定開搶時間'); return; }
+    const dt = new Date(rawTime);
+    if (isNaN(dt.getTime())) { showToast('時間格式無法匯出'); return; }
+    const fmt = (d) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+    const end = new Date(dt.getTime() + 60 * 60 * 1000);
+    const title = `⚡ 搶票：${ev.title || ''}${phase && phase.name ? '（' + phase.name + '）' : ''}`.replace(/[\r\n]+/g, ' ');
+    const ics = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//5HINee World//ZH-HANT',
+      'BEGIN:VEVENT',
+      `UID:${ev.id || Date.now()}@5hineeworld-tk`,
+      `DTSTART:${fmt(dt)}`,
+      `DTEND:${fmt(end)}`,
+      `SUMMARY:${title}`,
+      'BEGIN:VALARM',
+      'TRIGGER:-PT15M',
+      'ACTION:DISPLAY',
+      `DESCRIPTION:${title}`,
+      'END:VALARM',
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ].join('\r\n');
+    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `ticketing-${(ev.title || 'event').replace(/[\\/:*?"<>|]/g, '_')}.ics`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    showToast('已匯出行事曆（含開搶前 15 分鐘提醒）');
+  }
+
   function renderDetail() {
     const ev = getActiveEvent();
     if (!ev) { currentView = 'cover'; render(); return; }
@@ -468,6 +504,21 @@
     el.detailPlatformBadge.textContent = plat ? plat.name : '售票平台';
     el.detailEventTitle.textContent = ev.title;
     el.detailStatusSelect.value = ev.status || 'upcoming';
+    let icsBtn = document.getElementById('tk-ics-btn');
+    if (!icsBtn && el.detailCountdownCard) {
+      icsBtn = document.createElement('button');
+      icsBtn.id = 'tk-ics-btn';
+      icsBtn.type = 'button';
+      icsBtn.className = 'mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-white/25 hover:bg-white/35 text-white border border-white/40 cursor-pointer transition-all';
+      icsBtn.textContent = '📅 加入手機行事曆 (.ics)';
+      el.detailCountdownCard.appendChild(icsBtn);
+    }
+    if (icsBtn) {
+      icsBtn.onclick = () => {
+        const curPhase = phases.find(p => p.id === activePhaseId) || phases[0] || null;
+        downloadTicketingIcs(ev, curPhase);
+      };
+    }
 
     el.detailCountdownCard.classList.remove('done', 'ended');
     if (ev.status === 'won') el.detailCountdownCard.classList.add('done');

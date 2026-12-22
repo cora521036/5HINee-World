@@ -191,6 +191,37 @@
     return calendarEvents.filter(ev => ev.tags.includes(activeTagFilter));
   }
 
+  function downloadIcs(ev) {
+    if (!ev || !ev.date) return;
+    const d = String(ev.date).replace(/-/g, '');
+    const nextD = (() => {
+      const dt = new Date(ev.date + 'T00:00:00');
+      dt.setDate(dt.getDate() + 1);
+      return `${dt.getFullYear()}${String(dt.getMonth()+1).padStart(2,'0')}${String(dt.getDate()).padStart(2,'0')}`;
+    })();
+    const title = `${ev.type ? ev.type + ' ' : ''}${ev.title || 'SHINee 行程'}`.replace(/[\r\n]+/g, ' ');
+    const ics = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//5HINee World//ZH-HANT',
+      'BEGIN:VEVENT',
+      `UID:${ev.id || Date.now()}@5hineeworld`,
+      `DTSTART;VALUE=DATE:${d}`,
+      `DTEND;VALUE=DATE:${nextD}`,
+      `SUMMARY:${title}`,
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ].join('\r\n');
+    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `${(ev.title || 'shinee-event').replace(/[\\/:*?"<>|]/g, '_')}.ics`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  }
+
   function renderCalItem(ev, scope = 'month') {
     const isEdit = editingCalId === ev.id && editingCalScope === scope;
     const typeOpts = calTypes.includes(ev.type) ? calTypes : [ev.type, ...calTypes];
@@ -219,7 +250,7 @@
         <div class="c-record-top">
           <div class="c-record-title"><span class="c-record-title-head">${escapeHtml(ev.type)}${tagBadges ? ` ${tagBadges}` : ''}</span><span class="c-record-title-text">${escapeHtml(ev.title)}</span></div>
           <div style="display:flex;gap:5px;flex-shrink:0;">
-            <button class="c-small-btn" type="button" data-cal-act="toggle-edit" data-id="${ev.id}" data-scope="${scope}">編輯</button>
+            <button class="c-small-btn" type="button" data-cal-act="ics" data-id="${ev.id}" data-scope="${scope}" title="加入手機行事曆">📅</button><button class="c-small-btn" type="button" data-cal-act="toggle-edit" data-id="${ev.id}" data-scope="${scope}">編輯</button>
             <button class="c-small-btn c-del-btn" type="button" data-cal-act="delete" data-id="${ev.id}" data-scope="${scope}">刪除</button>
           </div>
         </div>
@@ -393,7 +424,8 @@
         ev.tags = [...editSelectedTags];
         editingCalId = null; editingCalScope = ''; editSelectedTags = [];
         saveLocalCache(); renderAll(); pushCalendar();
-      } else if (act === 'delete') {
+      } else if (act === 'ics') { const ev = calendarEvents.find(x => x.id === id); if (ev) downloadIcs(ev); return; }
+    if (act === 'delete') {
         const targetEv = calendarEvents.find(c => c.id === evId);
         if (!confirm(`確定要刪除共用行事曆的「${targetEv ? targetEv.title : '此項目'}」嗎？`)) return;
         calendarEvents = calendarEvents.filter(c => c.id !== evId);

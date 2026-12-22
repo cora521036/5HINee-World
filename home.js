@@ -251,57 +251,112 @@
     return '';
   }
 
-  function renderBadges() {
-    const titleEl = document.getElementById('h-badgeTitle');
-    const gridEl = document.getElementById('h-badgeGrid');
-    const chevEl = document.getElementById('h-badgeChevron');
-    if (!titleEl || !gridEl) return;
+  const LOTTERY_KEY = 'shinee_lottery_v1';
+  const UPCOMING_FALLBACK = [
+    { date: '2027-01-14', title: '2027 ONEW CONCERT [ONEW THE LIVE : SOAR]', venue: '東京 Tokyo Garden Theater' },
+    { date: '2027-02-09', title: '2026-27 TAEMIN WORLD TOUR : LiMiNaL', venue: '台北 台北小巨蛋 (Taipei Arena)' },
+    { date: '2027-03-05', title: '2027 ONEW CONCERT [ONEW THE LIVE : SOAR]', venue: '首爾（場地待公布）' },
+    { date: '2027-03-20', title: '2027 ONEW CONCERT [ONEW THE LIVE : SOAR]', venue: '台北（場地待公布）' }
+  ];
 
-    let setlists = [];
+  function getFanRank(unlocked) {
+    if (unlocked >= 11) return 'Lv.5 5HINee 傳奇';
+    if (unlocked >= 8) return 'Lv.4 資深全勤王';
+    if (unlocked >= 5) return 'Lv.3 閃亮亮常客';
+    if (unlocked >= 2) return 'Lv.2 湖水綠萌芽';
+    return 'Lv.1 新手閃窩';
+  }
+
+  function renderNextShow(todayDate) {
+    const card = document.getElementById('h-nextShowCard');
+    if (!card) return;
+    const candidates = [...UPCOMING_FALLBACK];
     try {
-      const rawSl = localStorage.getItem(SETLIST_KEY);
-      if (rawSl) setlists = JSON.parse(rawSl) || [];
+      const sl = JSON.parse(localStorage.getItem(SETLIST_KEY) || '[]');
+      if (Array.isArray(sl)) {
+        for (const it of sl) {
+          const stopLines = String(it.stops || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+          for (const st of stopLines) {
+            const m = st.match(/^(\d{4}-\d{2}-\d{2})｜(.*)$/);
+            if (m) candidates.push({ date: m[1], title: it.title || '', venue: m[2].trim() });
+          }
+          if (!stopLines.length && /^\d{4}-\d{2}-\d{2}$/.test(String(it.date || ''))) {
+            candidates.push({ date: it.date, title: it.title || '', venue: it.venue || '' });
+          }
+        }
+      }
     } catch (e) {}
+    const future = candidates
+      .map(c => ({ ...c, diff: Math.round((new Date(c.date + 'T00:00:00') - todayDate) / 86400000) }))
+      .filter(c => c.diff >= 0)
+      .sort((a, b) => a.diff - b.diff);
+    if (!future.length) { card.classList.add('hidden'); return; }
+    const pick = future[0];
+    document.getElementById('h-nextTitle').textContent = pick.title;
+    document.getElementById('h-nextMeta').textContent = `📅 ${pick.date} · 📍 ${pick.venue}`;
+    document.getElementById('h-nextDays').textContent = pick.diff === 0 ? '今天' : String(pick.diff);
+    card.classList.remove('hidden');
+  }
 
-    let totalShows = 0;
+  function computeAchievements() {
+    let setlists = [];
+    try { setlists = JSON.parse(localStorage.getItem(SETLIST_KEY) || '[]') || []; } catch (e) {}
+    let passport = [];
+    try { passport = JSON.parse(localStorage.getItem(PASSPORT_KEY) || '[]') || []; } catch (e) {}
+    let pil = [];
+    try { pil = JSON.parse(localStorage.getItem(PIL_KEY) || '[]') || []; } catch (e) {}
+    let exData = null;
+    try { exData = JSON.parse(localStorage.getItem(EX_KEY) || 'null'); } catch (e) {}
+    let lotteries = [];
+    try { lotteries = JSON.parse(localStorage.getItem(LOTTERY_KEY) || '[]') || []; } catch (e) {}
+    let trips = [];
+    try { trips = JSON.parse(localStorage.getItem(CHECK_TRIPS_KEY) || '[]') || []; } catch (e) {}
+    let outfits = [];
+    try { outfits = JSON.parse(localStorage.getItem(DRESSCODE_KEY) || '[]') || []; } catch (e) {}
+
+    let slShows = 0;
     const countries = new Set();
     const membersSet = new Set();
-    let hasTW = false;
-    let hasOverseas = false;
-    let hasFM = false;
+    let hasTW = false, hasOverseas = false, hasFM = false;
 
     for (const it of (Array.isArray(setlists) ? setlists : [])) {
       const stopLines = String(it.stops || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
       if (stopLines.length) {
         const valid = new Set(stopLines);
         const picked = Array.isArray(it.attendedStops) ? it.attendedStops.filter(s => valid.has(s)) : [];
-        totalShows += picked.length;
+        slShows += picked.length;
         if (picked.length) {
           membersSet.add(it.member);
           if (it.type === '✨ 見面會 FM') hasFM = true;
         }
         for (const st of picked) {
           const c = detectCountry(st);
-          if (c) {
-            countries.add(c);
-            if (c === '台灣') hasTW = true;
-            else if (c !== '線上') hasOverseas = true;
-          }
+          if (c) { countries.add(c); if (c === '台灣') hasTW = true; else if (c !== '線上') hasOverseas = true; }
         }
       } else if (it.attended) {
-        totalShows += 1;
+        slShows += 1;
         membersSet.add(it.member);
         if (it.type === '✨ 見面會 FM') hasFM = true;
         const c = detectCountry(it.venue);
-        if (c) {
-          countries.add(c);
-          if (c === '台灣') hasTW = true;
-          else if (c !== '線上') hasOverseas = true;
-        }
+        if (c) { countries.add(c); if (c === '台灣') hasTW = true; else if (c !== '線上') hasOverseas = true; }
       }
     }
 
+    const psArr = Array.isArray(passport) ? passport : [];
+    for (const p of psArr) {
+      if (p.member) membersSet.add(p.member);
+      const c = detectCountry((p.region || '') + ' ' + (p.venue || ''));
+      if (c) { countries.add(c); if (c === '台灣') hasTW = true; else if (c !== '線上') hasOverseas = true; }
+    }
+
+    const totalShows = Math.max(slShows, psArr.length);
     const physicalCountries = Array.from(countries).filter(c => c !== '線上').length;
+    const pilVisited = (Array.isArray(pil) ? pil : []).filter(s => s.visited).length;
+    const exTabs = (exData && Array.isArray(exData.tabs)) ? exData.tabs : [];
+    const exDone = exTabs.reduce((sum, t) => sum + (Array.isArray(t.items) ? t.items.filter(i => i.exchanged).length : 0), 0);
+    const ltWon = (Array.isArray(lotteries) ? lotteries : []).filter(l => l.status === 'won').length;
+    const plannerCnt = (Array.isArray(trips) ? trips.length : 0) + (Array.isArray(outfits) ? outfits.length : 0);
+
     const badges = [
       { icon: '🎟️', name: '初次見面', ok: totalShows >= 1, desc: totalShows >= 1 ? '已解鎖' : `${totalShows} / 1 場` },
       { icon: '💎', name: '閃窩常客', ok: totalShows >= 5, desc: totalShows >= 5 ? `已去 ${totalShows} 場` : `${totalShows} / 5 場` },
@@ -311,9 +366,27 @@
       { icon: '🌍', name: '跨國追星', ok: physicalCountries >= 2, desc: physicalCountries >= 2 ? `${physicalCountries} 個國家` : `${physicalCountries} / 2 國` },
       { icon: '🌈', name: '團員收集', ok: membersSet.size >= 3, desc: membersSet.size >= 3 ? `${membersSet.size} 組` : `${membersSet.size} / 3 組` },
       { icon: '✨', name: '見面會收藏', ok: hasFM, desc: hasFM ? '已解鎖' : '去過見面會' },
+      { icon: '📍', name: '聖地踩點', ok: pilVisited >= 1, desc: pilVisited >= 1 ? `已踩 ${pilVisited} 點` : '聖地巡遊 ≥ 1' },
+      { icon: '🎁', name: '應援小天使', ok: exDone >= 1, desc: exDone >= 1 ? `完成 ${exDone} 筆` : '應援交換 ≥ 1' },
+      { icon: '🍀', name: '幸運中選人', ok: ltWon >= 1, desc: ltWon >= 1 ? `中選 ${ltWon} 次` : '簽售抽選中選' },
+      { icon: '🧳', name: '追星規劃師', ok: plannerCnt >= 1, desc: plannerCnt >= 1 ? `規劃 ${plannerCnt} 筆` : '清單或穿搭 ≥ 1' }
     ];
     const unlockedCnt = badges.filter(b => b.ok).length;
+    return { badges, unlockedCnt, totalShows, pilVisited, exDone, rank: getFanRank(unlockedCnt) };
+  }
+
+  function renderBadges() {
+    const titleEl = document.getElementById('h-badgeTitle');
+    const gridEl = document.getElementById('h-badgeGrid');
+    const chevEl = document.getElementById('h-badgeChevron');
+    const rankEl = document.getElementById('h-rankPill');
+    const barEl = document.getElementById('h-rankBar');
+    if (!titleEl || !gridEl) return;
+
+    const { badges, unlockedCnt, rank } = computeAchievements();
     titleEl.textContent = `🏆 成就徽章（${unlockedCnt} / ${badges.length}）`;
+    if (rankEl) rankEl.textContent = rank;
+    if (barEl) barEl.style.width = `${Math.round((unlockedCnt / badges.length) * 100)}%`;
     if (chevEl) chevEl.textContent = badgesExpanded ? '收合 ▴' : '展開 ▾';
     gridEl.classList.toggle('is-collapsed', !badgesExpanded);
     gridEl.innerHTML = badges.map(b => `
@@ -333,6 +406,112 @@
       renderBadges();
     });
   }
+
+  // 全螢幕手機應援燈板
+  const bannerOverlay = document.getElementById('h-bannerOverlay');
+  const bannerText = document.getElementById('h-bannerText');
+  const bannerInput = document.getElementById('h-bannerInput');
+  const bannerControls = document.getElementById('h-bannerControls');
+  const bannerThemes = [
+    { cls: 'theme-aqua', label: '主題：湖水綠' },
+    { cls: 'theme-pulse', label: '主題：呼吸閃爍' },
+    { cls: 'theme-dark', label: '主題：高對比' }
+  ];
+  let bannerThemeIdx = 0;
+  let bannerBig = true;
+  document.getElementById('h-bannerBtn')?.addEventListener('click', () => {
+    bannerOverlay?.classList.remove('hidden');
+    bannerControls?.classList.remove('is-hidden');
+  });
+  document.getElementById('h-bannerCloseBtn')?.addEventListener('click', () => {
+    bannerOverlay?.classList.add('hidden');
+  });
+  document.getElementById('h-bannerStage')?.addEventListener('click', () => {
+    bannerControls?.classList.toggle('is-hidden');
+  });
+  bannerInput?.addEventListener('input', () => {
+    bannerText.textContent = bannerInput.value || 'SHINee 💎';
+  });
+  document.querySelectorAll('[data-banner-preset]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      bannerInput.value = btn.dataset.bannerPreset;
+      bannerText.textContent = btn.dataset.bannerPreset;
+    });
+  });
+  document.getElementById('h-bannerScrollBtn')?.addEventListener('click', (e) => {
+    const on = bannerText.classList.toggle('scrolling');
+    e.currentTarget.classList.toggle('active', on);
+    e.currentTarget.textContent = on ? '滾動' : '靜止';
+  });
+  document.getElementById('h-bannerSizeBtn')?.addEventListener('click', (e) => {
+    bannerBig = !bannerBig;
+    bannerText.classList.toggle('size-md', !bannerBig);
+    e.currentTarget.textContent = bannerBig ? '字體：特大' : '字體：大';
+  });
+  document.getElementById('h-bannerThemeBtn')?.addEventListener('click', (e) => {
+    bannerOverlay.classList.remove(bannerThemes[bannerThemeIdx].cls);
+    bannerThemeIdx = (bannerThemeIdx + 1) % bannerThemes.length;
+    bannerOverlay.classList.add(bannerThemes[bannerThemeIdx].cls);
+    e.currentTarget.textContent = bannerThemes[bannerThemeIdx].label;
+  });
+
+  // 年度追星回顧卡 Wrapped
+  const wrappedModal = document.getElementById('h-wrappedModal');
+  let wrapYear = '2026';
+  function renderWrapped() {
+    const { badges, unlockedCnt, pilVisited, exDone, rank } = computeAchievements();
+    let setlists = [];
+    try { setlists = JSON.parse(localStorage.getItem(SETLIST_KEY) || '[]') || []; } catch (e) {}
+    let showsInYear = 0;
+    const memCount = {};
+    for (const it of (Array.isArray(setlists) ? setlists : [])) {
+      const stopLines = String(it.stops || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      const valid = new Set(stopLines);
+      const picked = stopLines.length
+        ? (Array.isArray(it.attendedStops) ? it.attendedStops.filter(s => valid.has(s)) : [])
+        : (it.attended ? [String(it.date || '')] : []);
+      const filtered = wrapYear === 'ALL' ? picked : picked.filter(s => s.startsWith(wrapYear));
+      if (filtered.length) {
+        showsInYear += filtered.length;
+        memCount[it.member] = (memCount[it.member] || 0) + filtered.length;
+      }
+    }
+    const topMem = Object.entries(memCount).sort((a, b) => b[1] - a[1])[0];
+    let spend = 0;
+    try {
+      const user = localStorage.getItem(USER_KEY) || '';
+      if (user) {
+        const recs = JSON.parse(localStorage.getItem(`${RECORDS_KEY}_${user}`) || '[]') || [];
+        spend = recs.reduce((s, r) => s + (Number(r.price) || 0) + (Number(r.extra) || 0), 0);
+      }
+    } catch (e) {}
+
+    document.getElementById('h-wrapTitle').textContent = wrapYear === 'ALL' ? '歷年追星總回顧' : `${wrapYear} 追星回顧`;
+    document.getElementById('h-wrapRank').textContent = rank;
+    document.getElementById('h-wrapShows').textContent = String(showsInYear);
+    document.getElementById('h-wrapTopMem').textContent = topMem ? `${topMem[0]} (${topMem[1]})` : '待解鎖';
+    document.getElementById('h-wrapBadges').textContent = `${unlockedCnt} / ${badges.length}`;
+    document.getElementById('h-wrapPil').textContent = String(pilVisited);
+    document.getElementById('h-wrapEx').textContent = String(exDone);
+    document.getElementById('h-wrapSpend').textContent = `💰 累積追星花費：NT$ ${spend.toLocaleString()}`;
+    document.querySelectorAll('[data-wrap-year]').forEach(b => b.classList.toggle('active', b.dataset.wrapYear === wrapYear));
+  }
+  document.getElementById('h-wrappedBtn')?.addEventListener('click', () => {
+    renderWrapped();
+    wrappedModal?.classList.remove('hidden');
+  });
+  document.getElementById('h-wrappedCloseBtn')?.addEventListener('click', () => {
+    wrappedModal?.classList.add('hidden');
+  });
+  wrappedModal?.addEventListener('click', (e) => {
+    if (e.target === wrappedModal) wrappedModal.classList.add('hidden');
+  });
+  document.getElementById('h-wrapYearBtns')?.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-wrap-year]');
+    if (!b) return;
+    wrapYear = b.dataset.wrapYear;
+    renderWrapped();
+  });
 
   // 4. 近期待辦提醒 (讀取本地 + Firebase)
   let calEvents = [];
@@ -433,6 +612,7 @@
         if (Array.isArray(hData.setlist)) { try { localStorage.setItem(SETLIST_KEY, JSON.stringify(hData.setlist)); } catch (e) {} }
       }
       renderSummaryCards();
+      renderNextShow(today);
       renderBadges();
     } catch (e) {}
   }
@@ -441,6 +621,7 @@
   drawFortune();
   renderCountdowns(today);
   renderSummaryCards();
+  renderNextShow(today);
   renderBadges();
   loadCalendar(today);
   syncPersonalSummary();

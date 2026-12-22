@@ -399,3 +399,25 @@ body {
 
 
 .sl-input[type="date"] { display: block; min-width: 0; max-width: 100%; -webkit-appearance: none; appearance: none; min-height: 36px; }
+
+/* 歌單連動應援法小按鈕 */
+.sl-song-item { justify-content: space-between; }
+.sl-song-main { display: flex; align-items: baseline; gap: 7px; min-width: 0; flex: 1; }
+.sl-fc-chip {
+  flex-shrink: 0;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid #99e6d5;
+  background: #e6faf5;
+  color: #0f766e;
+  font-size: 0.65rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.12s ease;
+}
+.sl-fc-chip:hover {
+  background: #0e9584;
+  border-color: #0e9584;
+  color: #ffffff;
+}
