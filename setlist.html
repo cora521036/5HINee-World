@@ -68,6 +68,12 @@
 
             <div class="sl-divider-line"></div>
             <div id="sl-songGrid" class="sl-song-grid"></div>
+
+          <div id="sl-stopsWrap" class="sl-stops-wrap hidden">
+            <div class="sl-divider-line"></div>
+            <div class="sl-stops-title">🗓️ 巡演場次與場地</div>
+            <ul id="sl-stopsList" class="sl-stops-list"></ul>
+          </div>
           </div>
         </article>
       </div>
@@ -118,6 +124,10 @@
         <div>
           <label class="sl-label" for="sl-songsInput">曲目列表（一行一首）*</label>
           <textarea id="sl-songsInput" rows="9" required placeholder="Replay&#10;Lucifer&#10;View&#10;— ENCORE —&#10;An Encore" class="sl-input resize-y"></textarea>
+        </div>
+        <div>
+          <label class="sl-label" for="sl-stopsInput">巡演全部場次與場地（選填，一行一場）</label>
+          <textarea id="sl-stopsInput" rows="4" placeholder="2026-11-28｜首爾 KBS Arena&#10;2027-01-02｜台北 台大體育館" class="sl-input resize-y"></textarea>
         </div>
         <div class="flex justify-end gap-2 pt-1">
           <button id="sl-cancelBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 cursor-pointer">取消</button>

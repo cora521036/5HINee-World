@@ -281,3 +281,22 @@ body {
   .sl-detail-title { font-size: 1.32rem; }
   .sl-member-grid { grid-template-columns: repeat(6, 1fr); }
 }
+
+/* 巡演全部場次與場地（歌單下方） */
+.sl-stops-wrap { margin-top: 4px; }
+.sl-stops-title {
+  font-size: 0.8rem; font-weight: 800; color: #0f5148; margin-bottom: 8px;
+}
+.sl-stops-list {
+  list-style: none; margin: 0; padding: 10px 12px;
+  background: #f4fbf9; border: 1px solid #d5ebe5; border-radius: 12px;
+  display: flex; flex-direction: column; gap: 5px;
+}
+.sl-stops-item {
+  font-size: 0.78rem; color: #334155; font-weight: 600;
+  display: flex; align-items: baseline; gap: 7px; line-height: 1.4;
+}
+.sl-stops-dot {
+  width: 6px; height: 6px; border-radius: 999px;
+  background: #0e9584; flex-shrink: 0; margin-top: 6px;
+}

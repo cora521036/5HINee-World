@@ -7,8 +7,9 @@
     "member": "SHINee",
     "type": "🎤 演唱會",
     "date": "2026-05-29",
-    "venue": "首爾 KSPO Dome（後續 06-05/06 埼玉 Belluna Dome）",
-    "songs": "Spoiler\nAnti Believer\nHARD\nBreaking News\nSherlock (Clue + Note)\nAll Day All Night\nPossibility\nElectric\nView\nDowntown Baby\nJuliette\nDrive\nLike A Fire\nBeautiful (아름다워)\nColorful\nSAVIOR\nHours\nDon't Let Me Go (투명우산)\nWish Upon A Star (별빛 바람)\nDiamond Sky\nGreen Rain (초록빛)\nThousand Miles Away\n— ENCORE —\nAtmos\nChemistry\nEverybody\nPoet | Artist"
+    "venue": "首爾 KSPO Dome",
+    "songs": "Spoiler\nAnti Believer\nHARD\nBreaking News\nSherlock (Clue + Note)\nAll Day All Night\nPossibility\nElectric\nView\nDowntown Baby\nJuliette\nDrive\nLike A Fire\nBeautiful (아름다워)\nColorful\nSAVIOR\nHours\nDon't Let Me Go (투명우산)\nWish Upon A Star (별빛 바람)\nDiamond Sky\nGreen Rain (초록빛)\nThousand Miles Away\n— ENCORE —\nAtmos\nChemistry\nEverybody\nPoet | Artist",
+    "stops": "2026-05-29｜首爾 KSPO Dome\n2026-05-30｜首爾 KSPO Dome\n2026-05-31｜首爾 KSPO Dome\n2026-06-05｜埼玉 Belluna Dome\n2026-06-06｜埼玉 Belluna Dome"
   },
   {
     "id": "seed-sw7-seoul",
@@ -16,8 +17,9 @@
     "member": "SHINee",
     "type": "🎤 演唱會",
     "date": "2025-05-23",
-    "venue": "首爾 KSPO Dome（Olympic Park）",
-    "songs": "Poet | Artist\nView\nJUMP\nCØDE\nEverybody\nPrism\nGood Evening\nDream Girl\n1 of 1\n10X\nHARD\nWhy So Serious?\nHitchhiking\nSherlock (Clue + Note)\nDon't Call Me\nJUICE\nBlack Hole\nJoJo\nSHIFT\nSAVIOR\nIdentity\nI Really Want You\nMarried To The Music\nCountless\nReplay\n— ENCORE —\nStarlight\nThe Feeling\nLove Should Go On\nLove Like Oxygen\nRomantic\nLife"
+    "venue": "首爾 KSPO Dome",
+    "songs": "Poet | Artist\nView\nJUMP\nCØDE\nEverybody\nPrism\nGood Evening\nDream Girl\n1 of 1\n10X\nHARD\nWhy So Serious?\nHitchhiking\nSherlock (Clue + Note)\nDon't Call Me\nJUICE\nBlack Hole\nJoJo\nSHIFT\nSAVIOR\nIdentity\nI Really Want You\nMarried To The Music\nCountless\nReplay\n— ENCORE —\nStarlight\nThe Feeling\nLove Should Go On\nLove Like Oxygen\nRomantic\nLife",
+    "stops": "2025-05-23｜首爾 KSPO Dome\n2025-05-24｜首爾 KSPO Dome\n2025-05-25｜首爾 KSPO Dome"
   },
   {
     "id": "seed-sw6-encore",
@@ -25,8 +27,9 @@
     "member": "SHINee",
     "type": "🎤 演唱會",
     "date": "2024-05-24",
-    "venue": "首爾 Inspire Arena",
-    "songs": "Sherlock (Clue + Note)\nLucifer\nStranger\nSatellite\nIdentity\nDream Girl\nLike It\nGood Evening\nBreaking News\nDon't Call Me\nBody Rhythm\nJuice\nRing Ding Dong\nEverybody\nView\nThe Feeling\nReplay\nLove Like Oxygen\nAside\nDiamond Sky\nColors of the Season\nAn Encore\n— ENCORE —\nHard\nHitchhiking\nRunaway"
+    "venue": "仁川 Inspire Arena",
+    "songs": "Sherlock (Clue + Note)\nLucifer\nStranger\nSatellite\nIdentity\nDream Girl\nLike It\nGood Evening\nBreaking News\nDon't Call Me\nBody Rhythm\nJuice\nRing Ding Dong\nEverybody\nView\nThe Feeling\nReplay\nLove Like Oxygen\nAside\nDiamond Sky\nColors of the Season\nAn Encore\n— ENCORE —\nHard\nHitchhiking\nRunaway",
+    "stops": "2024-05-24｜仁川 Inspire Arena\n2024-05-25｜仁川 Inspire Arena\n2024-05-26｜仁川 Inspire Arena"
   },
   {
     "id": "seed-sw6-tokyo",
@@ -35,7 +38,8 @@
     "type": "🎤 演唱會",
     "date": "2024-02-25",
     "venue": "東京巨蛋 Tokyo Dome",
-    "songs": "Note + Clue + Sherlock (Japanese Ver.)\nPicasso\nStranger\nKiminoseide\nGet the Treasure\nDream Girl (Japanese Ver.)\nLike It\nGood Evening (Japanese Ver.)\nBreaking News\nNothing To Lose\nHARD\nDon't Call Me (Japanese Ver.)\nBody Rhythm\nJUICE\nEverybody\nLucifer (Japanese Ver.)\nView\nDowntown Baby\nDazzling Girl\n1 of 1 (Japanese Ver.)\nReplay -君は僕のeverything-\nLove Like Oxygen (Japanese Ver.)\nYour Number\nKeeping Love Again\nFire\nDiamond Sky\nLove\nSUPERSTAR\n— ENCORE —\nRunaway\nThe Feeling\nColors of the Season\n1000年、ずっとそばにいて..."
+    "songs": "Note + Clue + Sherlock (Japanese Ver.)\nPicasso\nStranger\nKiminoseide\nGet the Treasure\nDream Girl (Japanese Ver.)\nLike It\nGood Evening (Japanese Ver.)\nBreaking News\nNothing To Lose\nHARD\nDon't Call Me (Japanese Ver.)\nBody Rhythm\nJUICE\nEverybody\nLucifer (Japanese Ver.)\nView\nDowntown Baby\nDazzling Girl\n1 of 1 (Japanese Ver.)\nReplay -君は僕のeverything-\nLove Like Oxygen (Japanese Ver.)\nYour Number\nKeeping Love Again\nFire\nDiamond Sky\nLove\nSUPERSTAR\n— ENCORE —\nRunaway\nThe Feeling\nColors of the Season\n1000年、ずっとそばにいて...",
+    "stops": "2024-02-24｜東京巨蛋 Tokyo Dome\n2024-02-25｜東京巨蛋 Tokyo Dome"
   },
   {
     "id": "sl-sh-mbc-gayo-2023",
@@ -70,8 +74,9 @@
     "member": "SHINee",
     "type": "✨ 見面會 FM",
     "date": "2023-05-28",
-    "venue": "首爾 蠶室室內體育館 (Jamsil Indoor Gymnasium)",
-    "songs": "Don't Call Me\nGood Evening (데리러 가)\nHold You\nEvil\nReal\nAside (방백)\nHitchhiking (히치하이킹)\nAMIGO\nEverybody\nReplay (누난 너무 예뻐)\nLove Should Go On (사.계.한)\nStand By Me\nRomeo + Juliette (소년, 소녀를 만나다)\nThe Feeling\nDays and Years"
+    "venue": "首爾 蠶室室內體育館",
+    "songs": "Don't Call Me\nGood Evening (데리러 가)\nHold You\nEvil\nReal\nAside (방백)\nHitchhiking (히치하이킹)\nAMIGO\nEverybody\nReplay (누난 너무 예뻐)\nLove Should Go On (사.계.한)\nStand By Me\nRomeo + Juliette (소년, 소녀를 만나다)\nThe Feeling\nDays and Years",
+    "stops": "2023-05-27｜首爾 蠶室室內體育館\n2023-05-28｜首爾 蠶室室內體育館"
   },
   {
     "id": "sl-sh-beyond-live-2021",
@@ -87,9 +92,10 @@
     "title": "SHINee WORLD THE BEST 2018 ~FROM NOW ON~",
     "member": "SHINee",
     "type": "🎤 演唱會",
-    "date": "2018-02-27",
-    "venue": "東京巨蛋 Tokyo Dome",
-    "songs": "Colors of the Season\nStranger\nEverybody\nEvil\nJuliette\nLove\nKimi ga Iru Sekai (君がいる世界)\nDiamond Sky\nSherlock\nLove Like Oxygen\nHello\nTo Your Heart\nDazzling Girl\nLucky Star\nDowntown Baby\nHitchhiking\nWhy So Serious?\nKimi no Seide (君のせいで)\nLucifer\n— ENCORE —\nSing Your Song\nI'm With You\nEvery Time\nReplay -君は僕のeverything-\nFrom Now On"
+    "date": "2018-02-17",
+    "venue": "大阪 京瓷巨蛋",
+    "songs": "Colors of the Season\nStranger\nEverybody\nEvil\nJuliette\nLove\nKimi ga Iru Sekai (君がいる世界)\nDiamond Sky\nSherlock\nLove Like Oxygen\nHello\nTo Your Heart\nDazzling Girl\nLucky Star\nDowntown Baby\nHitchhiking\nWhy So Serious?\nKimi no Seide (君のせいで)\nLucifer\n— ENCORE —\nSing Your Song\nI'm With You\nEvery Time\nReplay -君は僕のeverything-\nFrom Now On",
+    "stops": "2018-02-17｜大阪 京瓷巨蛋\n2018-02-18｜大阪 京瓷巨蛋\n2018-02-26｜東京巨蛋 Tokyo Dome\n2018-02-27｜東京巨蛋 Tokyo Dome"
   },
   {
     "id": "sl-sh-sw5-2016",
@@ -97,8 +103,9 @@
     "member": "SHINee",
     "type": "🎤 演唱會",
     "date": "2016-09-02",
-    "venue": "首爾 奧林匹克體操競技場 (Olympic Gymnastics Arena)",
-    "songs": "Hitchhiking\nMarried to the Music\nWhy So Serious?\nJuliette\nPrism\nReplay\nChocolate\nBlack Hole\nOdd Eye\nHold You\nFeel Good\nAlive\nTrigger\nSherlock (Clue + Note)\nGoodbye (Taemin solo)\nRing Ding Dong\nLucifer\nFarewell My Love (이별의 길)\nAside\nDon't Let Me Go (투명 우산)\nPlease Don't Go (잠꼬대)\nPunch Drunk Love\nDream Girl\nSo Amazing\nColorful\nView\nPicasso (Korean ver.)\nReady or Not\nSavior\nEverybody\nLucky Star (Korean ver.)\nAn Encore (재연)\nRomeo + Juliette"
+    "venue": "首爾 奧林匹克體操競技場",
+    "songs": "Hitchhiking\nMarried to the Music\nWhy So Serious?\nJuliette\nPrism\nReplay\nChocolate\nBlack Hole\nOdd Eye\nHold You\nFeel Good\nAlive\nTrigger\nSherlock (Clue + Note)\nGoodbye (Taemin solo)\nRing Ding Dong\nLucifer\nFarewell My Love (이별의 길)\nAside\nDon't Let Me Go (투명 우산)\nPlease Don't Go (잠꼬대)\nPunch Drunk Love\nDream Girl\nSo Amazing\nColorful\nView\nPicasso (Korean ver.)\nReady or Not\nSavior\nEverybody\nLucky Star (Korean ver.)\nAn Encore (재연)\nRomeo + Juliette",
+    "stops": "2016-09-02 ~ 09-04｜首爾 Olympic Gymnastics Arena\n2016-11-12｜雅加達 Jakarta International Expo\n2016-12-09 ~ 12-11｜橫濱 Yokohama Arena\n2017-03-19｜多倫多 Sony Centre for the Performing Arts\n2017-03-21｜溫哥華 The Orpheum\n2017-03-24｜達拉斯 Verizon Theatre\n2017-03-26｜洛杉磯 Shrine Auditorium\n2017-05-20｜香港 AsiaWorld–Arena\n2017-06-11｜新北 新莊體育館\n2017-06-24｜曼谷 Thunder Dome"
   },
   {
     "id": "sl-sh-sw4-2015",
@@ -106,8 +113,9 @@
     "member": "SHINee",
     "type": "🎤 演唱會",
     "date": "2015-05-15",
-    "venue": "首爾 奧林匹克體操競技場 (Olympic Gymnastics Arena)",
-    "songs": "Sherlock (Clue + Note)\nShine\nStranger\nPicasso (Korean ver.)\nLove Like Oxygen\nYour Name\nYour Number (Korean ver.)\nLove Should Go On\nClose the Door\nAlarm Clock\nExcuse Me Miss\nOne Minute Back\nColorful\nJoJo\nLove Sick\nOne\nBetter Off\nAn Ode to You\nWowowow\nWoof Woof\nDream Girl\nRunaway\nReady or Not\nBeautiful\n3 2 1 (Korean ver.)\nNightmare\nDynamite\nEverybody\nView\n— ENCORE —\nReplay\nLucky Star\nAn Encore"
+    "venue": "首爾 奧林匹克體操競技場",
+    "songs": "Sherlock (Clue + Note)\nShine\nStranger\nPicasso (Korean ver.)\nLove Like Oxygen\nYour Name\nYour Number (Korean ver.)\nLove Should Go On\nClose the Door\nAlarm Clock\nExcuse Me Miss\nOne Minute Back\nColorful\nJoJo\nLove Sick\nOne\nBetter Off\nAn Ode to You\nWowowow\nWoof Woof\nDream Girl\nRunaway\nReady or Not\nBeautiful\n3 2 1 (Korean ver.)\nNightmare\nDynamite\nEverybody\nView\n— ENCORE —\nReplay\nLucky Star\nAn Encore",
+    "stops": "2015-05-15 ~ 05-17｜首爾 Olympic Gymnastics Arena\n2015-08-16｜新北 新莊體育館\n2015-09-27｜曼谷 Impact Arena\n2015-10-25｜上海 Shanghai Indoor Stadium"
   },
   {
     "id": "sl-sh-sw3-2014",
@@ -115,8 +123,9 @@
     "member": "SHINee",
     "type": "🎤 演唱會",
     "date": "2014-03-08",
-    "venue": "首爾 奧林匹克體操競技場 (Olympic Gymnastics Arena)",
-    "songs": "Spoiler\nEvil\nNightmare\nJuliette\nLucifer\nLike a Fire\nDream Girl\nHitchhiking\nGirls Girls Girls\nQueen of New York\nAside\nSleepless Night\nOrgel\nSymptoms\nKiss Yo\nStart\nDazzling Girl\nReal\n3 2 1\nDestination\nDynamite\nRing Ding Dong\nAmigo\nEverybody\nSelene 6.23\n— ENCORE —\nSherlock (Clue + Note)\nWhy So Serious?\nColorful\nGreen Rain"
+    "venue": "首爾 奧林匹克體操競技場",
+    "songs": "Spoiler\nEvil\nNightmare\nJuliette\nLucifer\nLike a Fire\nDream Girl\nHitchhiking\nGirls Girls Girls\nQueen of New York\nAside\nSleepless Night\nOrgel\nSymptoms\nKiss Yo\nStart\nDazzling Girl\nReal\n3 2 1\nDestination\nDynamite\nRing Ding Dong\nAmigo\nEverybody\nSelene 6.23\n— ENCORE —\nSherlock (Clue + Note)\nWhy So Serious?\nColorful\nGreen Rain",
+    "stops": "2014-03-08 ~ 03-09｜首爾 Olympic Gymnastics Arena\n2014-04-04｜墨西哥城 Arena Ciudad de México\n2014-04-06｜聖地牙哥 Movistar Arena\n2014-04-08｜布宜諾斯艾利斯 Luna Park\n2014-05-11｜新北 新莊體育館\n2014-06-01｜上海 Shanghai Indoor Stadium\n2014-06-22｜雅加達 Mata Elang International Stadium"
   },
   {
     "id": "sl-sh-sw2-2012",
@@ -124,8 +133,9 @@
     "member": "SHINee",
     "type": "🎤 演唱會",
     "date": "2012-07-21",
-    "venue": "首爾 奧林匹克體操競技場 (Olympic Gymnastics Arena)",
-    "songs": "Lucifer (Remix Ver.)\nAmigo (Rock Ver.)\nJuliette\nThe SHINee World (Rock Ver.)\nAlways Love (Japanese Ver.)\nHello\nReplay\nTurn Up The Music (Minho solo)\nI Won't Give Up + Passionate Goodbye (Onew solo)\nGet Up! (Taemin solo)\nHair / Judas (Key solo)\nInternet War (Jonghyun feat. Taemin)\nSeesaw (Korean Ver.)\nSherlock (Clue + Note)\nLove Like Oxygen\nThe Reason\nAmazing Grace\nHyeya (Y Si Fuera Ella) (Jonghyun)\nTie A Yellow Ribbon\nA-Yo\nJoJo\nStranger\nReady or Not\nRing Ding Dong (Hard Rock Remix)\nTo Your Heart (Japanese Ver.)\nLucifer (High Part Ver.)\nThe Name I Loved\n— ENCORE —\nBodyguard\nStand By Me\nLife"
+    "venue": "首爾 奧林匹克體操競技場",
+    "songs": "Lucifer (Remix Ver.)\nAmigo (Rock Ver.)\nJuliette\nThe SHINee World (Rock Ver.)\nAlways Love (Japanese Ver.)\nHello\nReplay\nTurn Up The Music (Minho solo)\nI Won't Give Up + Passionate Goodbye (Onew solo)\nGet Up! (Taemin solo)\nHair / Judas (Key solo)\nInternet War (Jonghyun feat. Taemin)\nSeesaw (Korean Ver.)\nSherlock (Clue + Note)\nLove Like Oxygen\nThe Reason\nAmazing Grace\nHyeya (Y Si Fuera Ella) (Jonghyun)\nTie A Yellow Ribbon\nA-Yo\nJoJo\nStranger\nReady or Not\nRing Ding Dong (Hard Rock Remix)\nTo Your Heart (Japanese Ver.)\nLucifer (High Part Ver.)\nThe Name I Loved\n— ENCORE —\nBodyguard\nStand By Me\nLife",
+    "stops": "2012-07-21 ~ 07-22｜首爾 Olympic Gymnastics Arena\n2012-09-15 ~ 09-16｜台北 台北小巨蛋\n2012-10-27｜香港 AsiaWorld–Arena\n2012-12-08｜新加坡 Singapore Indoor Stadium"
   },
   {
     "id": "sl-sh-jp2012",
@@ -133,17 +143,19 @@
     "member": "SHINee",
     "type": "🎤 演唱會",
     "date": "2012-04-25",
-    "venue": "日本 7 都市體育館巡演（20 場）",
-    "songs": "Lucifer (Japanese ver.)\nAmigo (Japanese ver.)\nJuliette (Japanese ver.)\nThe SHINee World (Japanese ver.)\nAlways Love\nHello (Japanese ver.)\nReplay -君は僕のeverything-\nGet Up! (Taemin solo)\nTurn Up The Music (Minho solo)\nFriend (Onew solo)\nFirework / Hair / Judas (Key solo)\nDriver's High (Jonghyun solo)\nSeesaw\nSherlock (Japanese ver.)\nLove Like Oxygen (Japanese ver.)\nBetter\nAmazing Grace\nHyeya (Y Si Fuera Ella) (Jonghyun)\nStart\nJoJo\nStranger (Japanese ver.)\nReady or Not\nRing Ding Dong\nTo Your Heart\nLucifer (Japanese ver. High Part)\nKiss Kiss Kiss\n— ENCORE —\nStand By Me (Japanese ver.)\nBodyguard (Japanese ver.)\nKeeping Love Again"
+    "venue": "日本 7 都市體育館",
+    "songs": "Lucifer (Japanese ver.)\nAmigo (Japanese ver.)\nJuliette (Japanese ver.)\nThe SHINee World (Japanese ver.)\nAlways Love\nHello (Japanese ver.)\nReplay -君は僕のeverything-\nGet Up! (Taemin solo)\nTurn Up The Music (Minho solo)\nFriend (Onew solo)\nFirework / Hair / Judas (Key solo)\nDriver's High (Jonghyun solo)\nSeesaw\nSherlock (Japanese ver.)\nLove Like Oxygen (Japanese ver.)\nBetter\nAmazing Grace\nHyeya (Y Si Fuera Ella) (Jonghyun)\nStart\nJoJo\nStranger (Japanese ver.)\nReady or Not\nRing Ding Dong\nTo Your Heart\nLucifer (Japanese ver. High Part)\nKiss Kiss Kiss\n— ENCORE —\nStand By Me (Japanese ver.)\nBodyguard (Japanese ver.)\nKeeping Love Again",
+    "stops": "2012-04-25 ~ 07-01｜日本 7 都市巡演（共 20 場）"
   },
   {
     "id": "sl-sh-sw1-2011",
     "title": "THE 1st CONCERT \"SHINee WORLD\"",
     "member": "SHINee",
     "type": "🎤 演唱會",
-    "date": "2011-01-01",
-    "venue": "首爾 奧林匹克體操競技場 (Olympic Gymnastics Arena)",
-    "songs": "The SHINee World (Doo-Bop)\nSenorita\nGet Down\nAmigo\nJuliette\nHello\nYour Name\nStand By Me\nLove Still Goes On\nGirls (Jonghyun solo)\nBoy Meets Girl (Taemin solo)\nOMG (Minho solo)\nMy First Kiss (Key solo)\nA-Yo\nRomantic\nObsession\nGraze\nReplay\nLove Like Oxygen\nQuasimodo\nLife\nNessun Dorma (Onew solo)\nIsland Baby\nRing Ding Dong (Remix)\nUp & Down\nReady Or Not\nLucifer (Remix)"
+    "date": "2010-12-26",
+    "venue": "東京 國立代代木競技場第一體育館",
+    "songs": "The SHINee World (Doo-Bop)\nSenorita\nGet Down\nAmigo\nJuliette\nHello\nYour Name\nStand By Me\nLove Still Goes On\nGirls (Jonghyun solo)\nBoy Meets Girl (Taemin solo)\nOMG (Minho solo)\nMy First Kiss (Key solo)\nA-Yo\nRomantic\nObsession\nGraze\nReplay\nLove Like Oxygen\nQuasimodo\nLife\nNessun Dorma (Onew solo)\nIsland Baby\nRing Ding Dong (Remix)\nUp & Down\nReady Or Not\nLucifer (Remix)",
+    "stops": "2010-12-26｜東京 國立代代木競技場第一體育館\n2011-01-01 ~ 01-02｜首爾 Olympic Gymnastics Arena\n2011-07-16｜台北 台北小巨蛋\n2011-08-20｜南京 南京奧林匹克體育中心\n2011-09-10｜新加坡 Singapore Indoor Stadium\n2011-10-27｜名古屋 Nippon Gaishi Hall\n2011-11-24 ~ 11-25｜大阪 Osaka Castle Hall"
   },
   {
     "id": "sl-mh-mean-of-feral-2026",
@@ -152,7 +164,8 @@
     "type": "🎤 演唱會",
     "date": "2026-11-28",
     "venue": "首爾 KBS Arena",
-    "songs": "Make it hot\nSomething About U\nRound Kick\nTEMPO\nEnding Scene\nCame And Left Me\nAffection\nWould You Mind\nHeartBreak\nChase (Let go)\nRunaway\nOut of My Hands\nLiquid\nTime 1.1\nLove Me Now\nFIREWORKS\n— ENCORE —\nElectric\nProve It\nSunkissed (Korea ver.)\nSlow Down\nCALL BACK"
+    "songs": "Make it hot\nSomething About U\nRound Kick\nTEMPO\nEnding Scene\nCame And Left Me\nAffection\nWould You Mind\nHeartBreak\nChase (Let go)\nRunaway\nOut of My Hands\nLiquid\nTime 1.1\nLove Me Now\nFIREWORKS\n— ENCORE —\nElectric\nProve It\nSunkissed (Korea ver.)\nSlow Down\nCALL BACK",
+    "stops": "2026-11-28｜首爾 KBS Arena\n2026-11-29｜首爾 KBS Arena\n2027-01-02｜台北 台大體育館 (NTU Sports Center)\n2027-01-23｜香港 麥花臣場館 (Macpherson Stadium)\n2027-02-20｜東京 兩國國技館 (Ryogoku Kokugikan)\n2027-02-21｜東京 兩國國技館 (Ryogoku Kokugikan)"
   },
   {
     "id": "sl-mh-our-movie-2025",
@@ -161,7 +174,8 @@
     "type": "✨ 見面會 FM",
     "date": "2025-12-13",
     "venue": "首爾 高麗大學化汀體育館",
-    "songs": "CALL BACK\nAffection\nRomeo and Juliet\nStay for a night\nFlawless\nRound Kick\nConfession (Deli Spice cover)\nTEMPO"
+    "songs": "CALL BACK\nAffection\nRomeo and Juliet\nStay for a night\nFlawless\nRound Kick\nConfession (Deli Spice cover)\nTEMPO",
+    "stops": "2025-12-13｜首爾 高麗大學化汀體育館\n2025-12-14｜首爾 高麗大學化汀體育館\n2026-01-10｜橫濱 Yokohama Buntai\n2026-01-11｜橫濱 Yokohama Buntai"
   },
   {
     "id": "sl-mh-mean-of-my-first-2024",
@@ -170,7 +184,8 @@
     "type": "🎤 演唱會",
     "date": "2024-11-30",
     "venue": "首爾 高麗大學化汀體育館",
-    "songs": "Would You Mind\nAffection\nCame and Left Me\nFIREWORKS\nRound Kick\nChase\nCALL BACK\nSlow Down\nI Don't Miss You\nRunaway\nProve It\nI'm Home\nStay for a night\nBecause of You\nWaterfall\nHeartbreak\nSomething About U\n— ENCORE —\nView\nBody Rhythm\nYou're Right\nChoice"
+    "songs": "Would You Mind\nAffection\nCame and Left Me\nFIREWORKS\nRound Kick\nChase\nCALL BACK\nSlow Down\nI Don't Miss You\nRunaway\nProve It\nI'm Home\nStay for a night\nBecause of You\nWaterfall\nHeartbreak\nSomething About U\n— ENCORE —\nView\nBody Rhythm\nYou're Right\nChoice",
+    "stops": "2024-11-30｜首爾 高麗大學化汀體育館\n2024-12-01｜首爾 高麗大學化汀體育館\n2025-01-25｜高雄 高雄流行音樂中心海音館\n2025-02-08｜千葉 幕張展覽館 Event Hall\n2025-02-09｜千葉 幕張展覽館 Event Hall\n2025-03-08｜澳門 百老匯舞台 (Broadway Theatre)\n2025-03-16｜馬尼拉 New Frontier Theater"
   },
   {
     "id": "sl-mh-multi-chase-2024",
@@ -178,8 +193,9 @@
     "member": "珉豪",
     "type": "✨ 見面會 FM",
     "date": "2024-01-06",
-    "venue": "首爾 獎忠體育館 (Jangchung Arena)",
-    "songs": "Chase\nRunaway\nInsomnia\nHeartbreak\nI'm Home\nFalling Free\nWaterfall\nRetro\nProve It\nStay for a night\nChoice"
+    "venue": "首爾 獎忠體育館",
+    "songs": "Chase\nRunaway\nInsomnia\nHeartbreak\nI'm Home\nFalling Free\nWaterfall\nRetro\nProve It\nStay for a night\nChoice",
+    "stops": "2024-01-06｜首爾 獎忠體育館 (Jangchung Arena)\n2024-01-07｜首爾 獎忠體育館 (Jangchung Arena)\n2024-05-18｜橫濱 Pacifico Yokohama\n2024-05-19｜橫濱 Pacifico Yokohama"
   },
   {
     "id": "sl-mh-lucky-chois-2022",
@@ -188,25 +204,28 @@
     "type": "✨ 見面會 FM",
     "date": "2022-12-07",
     "venue": "首爾 慶熙大學和平殿堂",
-    "songs": "Heartbreak\nYozora no Mukou / LA·LA·LA LOVE SONG / Kiseki\nAtlantis / Don't Call Me / Kiss Kiss / CØDE\nRunaway\nChase\nI'm Home"
+    "songs": "Heartbreak\nYozora no Mukou / LA·LA·LA LOVE SONG / Kiseki\nAtlantis / Don't Call Me / Kiss Kiss / CØDE\nRunaway\nChase\nI'm Home",
+    "stops": "2022-12-07｜首爾 慶熙大學和平殿堂\n2022-12-08｜首爾 慶熙大學和平殿堂\n後續亞洲巡迴至 2023-03-18"
   },
   {
     "id": "sl-ow-q-2026",
     "title": "2026 ONEW CONCERT <ONEW THE LIVE : Q>",
     "member": "溫流",
     "type": "🎤 演唱會",
-    "date": "2026-10-30",
-    "venue": "首爾 奧林匹克大廳 (Olympic Hall)",
-    "songs": "TOUGH LOVE (Rock Ver.)\nFlex on me\nLily\nWalk With You\nOn the way\nWalk in the Rain\nAsu eno Tegami (明日への手紙)\nDICE\nConversation\nTic Tac Toe\nBeat Drum\nFocus\nCaffeine\nLie\nX, Oh Why?\nO (Circle)\nMistaken\n— ENCORE —\nBoy\nWinner\nANIMALS\nTOUGH LOVE"
+    "date": "2026-09-22",
+    "venue": "東京",
+    "songs": "TOUGH LOVE (Rock Ver.)\nFlex on me\nLily\nWalk With You\nOn the way\nWalk in the Rain\nAsu eno Tegami (明日への手紙)\nDICE\nConversation\nTic Tac Toe\nBeat Drum\nFocus\nCaffeine\nLie\nX, Oh Why?\nO (Circle)\nMistaken\n— ENCORE —\nBoy\nWinner\nANIMALS\nTOUGH LOVE",
+    "stops": "2026-09-22 ~ 09-23｜東京\n2026-10-03｜台北 TICC\n2026-10-30 ~ 11-01｜首爾 奧林匹克大廳 (Olympic Hall)"
   },
   {
     "id": "sl-ow-tough-love-2026",
     "title": "2026 ONEW FANMEETING <TOUGH LOVE>",
     "member": "溫流",
     "type": "✨ 見面會 FM",
-    "date": "2026-04-11",
-    "venue": "首爾 KBS Arena",
-    "songs": "Gradation\nDot dot dot (...)\nConfidence\nX, Oh Why?\nTough Love\n— ENCORE —\nPromise you\nShine On You"
+    "date": "2026-04-03",
+    "venue": "台北 台大體育館",
+    "songs": "Gradation\nDot dot dot (...)\nConfidence\nX, Oh Why?\nTough Love\n— ENCORE —\nPromise you\nShine On You",
+    "stops": "2026-04-03｜台北 台大體育館\n2026-04-11｜首爾 KBS Arena\n2026-04-18｜香港\n2026-04-24 ~ 04-26｜日本\n2026-05-13 ~ 05-14｜東京 NHK Hall"
   },
   {
     "id": "sl-ow-percent-encore-2026",
@@ -214,8 +233,9 @@
     "member": "溫流",
     "type": "🎤 演唱會",
     "date": "2026-01-31",
-    "venue": "首爾 奧林匹克手球競技場 (Ticket Link Live Arena)",
-    "songs": "PERCENT (%)\nNo Parachute\nYeowoobi\nFar Away\nConversation\nMaestro\nParadise\nWinner (Acoustic ver.)\nTimepiece\nEverything\nHana no Yoni (花のように)\nX, Oh Why?\nSunshine\nKIMI=HANA\nBeat Drum\nExpectations\nCaffeine\nANIMALS\n— ENCORE —\nSilky\nMarshmallow\nYay\n'Cause I believe in your love\nUroko (鱗) [01/31] / X, Oh Why? (AR) [02/01]\nHappy Birthday"
+    "venue": "首爾 奧林匹克手球競技場",
+    "songs": "PERCENT (%)\nNo Parachute\nYeowoobi\nFar Away\nConversation\nMaestro\nParadise\nWinner (Acoustic ver.)\nTimepiece\nEverything\nHana no Yoni (花のように)\nX, Oh Why?\nSunshine\nKIMI=HANA\nBeat Drum\nExpectations\nCaffeine\nANIMALS\n— ENCORE —\nSilky\nMarshmallow\nYay\n'Cause I believe in your love\nUroko (鱗) [01/31] / X, Oh Why? (AR) [02/01]\nHappy Birthday",
+    "stops": "2026-01-31｜首爾 Ticket Link Live Arena\n2026-02-01｜首爾 Ticket Link Live Arena"
   },
   {
     "id": "sl-ow-percent-2025",
@@ -224,7 +244,8 @@
     "type": "🎤 演唱會",
     "date": "2025-08-02",
     "venue": "首爾 奧林匹克手球競技場",
-    "songs": "Percent (%)\nNo Parachute\nYeowoobi\nFar Away\nConversation\nAll Day\nMaestro\nParadise\nWinner (Acoustic)\nTimepiece\nEpilogue\nSilky\nSunshine\nBeat Drum\nExpectations\nCaffeine\nAnimals\n— ENCORE —\nOreo Cake\nYay\nHappy Birthday"
+    "songs": "Percent (%)\nNo Parachute\nYeowoobi\nFar Away\nConversation\nAll Day\nMaestro\nParadise\nWinner (Acoustic)\nTimepiece\nEpilogue\nSilky\nSunshine\nBeat Drum\nExpectations\nCaffeine\nAnimals\n— ENCORE —\nOreo Cake\nYay\nHappy Birthday",
+    "stops": "2025-08-02 ~ 08-03｜首爾 奧林匹克手球競技場\n2025-08-16｜香港\n2025-09-13｜泰國\n2025-10-03 ~ 10-05｜日本\n2025-10-18｜高雄 高雄流行音樂中心海音館\n2025-10-30 ~ 11-27｜南美／歐洲巡演\n2026-01-09 ~ 01-18｜美國巡演"
   },
   {
     "id": "sl-ow-connection-2025",
@@ -232,8 +253,9 @@
     "member": "溫流",
     "type": "🎤 演唱會",
     "date": "2025-02-15",
-    "venue": "橫濱體育館 (Yokohama Arena)",
-    "songs": "Focus\nShape of My Heart\nYoake no Sekai\nO (Circle)\nBlue\nBoy\nDice\nBeat Drum\nGradation\nAll Day\nKirakira\nAlways\nOsoku Okita Asa ni\nStarry Night\nBeauty\nMaestro\nYay\nWinner\n— ENCORE —\nHola!\nLife Goes On\nConversation\nPromise You"
+    "venue": "橫濱體育館",
+    "songs": "Focus\nShape of My Heart\nYoake no Sekai\nO (Circle)\nBlue\nBoy\nDice\nBeat Drum\nGradation\nAll Day\nKirakira\nAlways\nOsoku Okita Asa ni\nStarry Night\nBeauty\nMaestro\nYay\nWinner\n— ENCORE —\nHola!\nLife Goes On\nConversation\nPromise You",
+    "stops": "2025-02-15 ~ 02-16｜橫濱體育館 (Yokohama Arena)\n2025-02-21 ~ 02-23｜首爾\n2025-04-05｜台北 北流\n2025-04-20｜澳門\n2025-04-24 ~ 05-09｜美國巡演"
   },
   {
     "id": "sl-ow-hola-2024",
@@ -242,7 +264,8 @@
     "type": "✨ 見面會 FM",
     "date": "2024-10-05",
     "venue": "首爾 奧林匹克手球競技場",
-    "songs": "Hola!\nMaestro\nOn the way\nCough\nRain On Me\nUroko (Motohiro Hata cover)\nLove Like Oxygen\nNo Parachute\nBeat Drum\nShape of My Heart\nFocus\n— ENCORE —\nView\nStand by Me\nAll Day"
+    "songs": "Hola!\nMaestro\nOn the way\nCough\nRain On Me\nUroko (Motohiro Hata cover)\nLove Like Oxygen\nNo Parachute\nBeat Drum\nShape of My Heart\nFocus\n— ENCORE —\nView\nStand by Me\nAll Day",
+    "stops": "2024-10-05 ~ 10-06｜首爾 奧林匹克手球競技場\n2024-11-02｜台北 TICC\n2024-11-21 ~ 11-22｜神奈川"
   },
   {
     "id": "sl-ow-guess-2024",
@@ -251,7 +274,8 @@
     "type": "✨ 見面會 FM",
     "date": "2024-05-17",
     "venue": "首爾 世宗大學大洋廳",
-    "songs": "O (Circle)\nSign\nAs It Was (Harry Styles cover)\nLove Like Oxygen\nStarry Night\nIn the whale\nAlways\nAll Day\nDICE"
+    "songs": "O (Circle)\nSign\nAs It Was (Harry Styles cover)\nLove Like Oxygen\nStarry Night\nIn the whale\nAlways\nAll Day\nDICE",
+    "stops": "2024-05-17 ~ 05-18｜首爾 世宗大學大洋廳\n2024-06-04 ~ 06-08｜日本\n2024-06-23｜澳門\n2024-07-04｜菲律賓\n2024-07-13｜台灣\n2024-07-21｜新加坡"
   },
   {
     "id": "sl-ow-o-new-note-2023",
@@ -259,8 +283,9 @@
     "member": "溫流",
     "type": "🎤 演唱會",
     "date": "2023-03-03",
-    "venue": "東京 國立代代木競技場第一體育館",
-    "songs": "Sunshine\nAnywhere\nSign\nOn the Way\nParadise\nDice\nYeowoobi\nLove Phobia\nCough\nAlways\nUnder the Starlight + Timepiece + Mind Warning\nIllusion\nIn the Whale\nExpectations\nBeauty\nNo Parachute\n— ENCORE —\nO (Circle)\nInspiration\nShine on You\nYour Scent"
+    "venue": "首爾 奧林匹克大廳",
+    "songs": "Sunshine\nAnywhere\nSign\nOn the Way\nParadise\nDice\nYeowoobi\nLove Phobia\nCough\nAlways\nUnder the Starlight + Timepiece + Mind Warning\nIllusion\nIn the Whale\nExpectations\nBeauty\nNo Parachute\n— ENCORE —\nO (Circle)\nInspiration\nShine on You\nYour Scent",
+    "stops": "2023-03-03 ~ 03-05｜首爾 奧林匹克大廳\n2023-03-14 ~ 03-15｜東京 國立代代木競技場第一體育館"
   },
   {
     "id": "sl-ow-life-goes-on-2022",
@@ -268,8 +293,9 @@
     "member": "溫流",
     "type": "🎤 演唱會",
     "date": "2022-07-08",
-    "venue": "東京 國立代代木競技場第一體育館",
-    "songs": "Yoake no Sekai\nOn the Way\nLife Is...\nLighthouse\nIn the Whale\nLove Phobia\nBeauty\nSign\nTimepiece\nUroko\nYasashii Kiss o Shite\nEverything\nSunshine\nLife Goes On\n— ENCORE —\nDice\nD×D×D + Get The Treasure + Kimi no Seide\nOsoku Okita Asa ni\nDance Whole Day\nKirakira"
+    "venue": "日本 巡演",
+    "songs": "Yoake no Sekai\nOn the Way\nLife Is...\nLighthouse\nIn the Whale\nLove Phobia\nBeauty\nSign\nTimepiece\nUroko\nYasashii Kiss o Shite\nEverything\nSunshine\nLife Goes On\n— ENCORE —\nDice\nD×D×D + Get The Treasure + Kimi no Seide\nOsoku Okita Asa ni\nDance Whole Day\nKirakira",
+    "stops": "2022-07-08 ~ 09-11｜日本巡演（共 8 場，代表場次：東京代代木競技場）"
   },
   {
     "id": "sl-ky-uncanny-valley-2025",
@@ -278,7 +304,8 @@
     "type": "🎤 演唱會",
     "date": "2025-09-26",
     "venue": "首爾 Ticket Link Live Arena",
-    "songs": "Strange\nHelium\nCoolAs\nWant Another\nKiller\nGuilty Pleasure\nHUNTER\nHeartless\nGood & Great\nInfatuation\nPleasure Shop\nPicture Frame\nAnother Life\nBAD LOVE\nGasoline\nNovacaine\nTrap\n— ENCORE —\nImagine\nLavender Love\nGLAM\nThis Life"
+    "songs": "Strange\nHelium\nCoolAs\nWant Another\nKiller\nGuilty Pleasure\nHUNTER\nHeartless\nGood & Great\nInfatuation\nPleasure Shop\nPicture Frame\nAnother Life\nBAD LOVE\nGasoline\nNovacaine\nTrap\n— ENCORE —\nImagine\nLavender Love\nGLAM\nThis Life",
+    "stops": "2025-09-26 ~ 12-15｜6 國 14 場（首爾開場：Ticket Link Live Arena）"
   },
   {
     "id": "sl-ky-keyland-on-and-on-sharp-2024",
@@ -287,7 +314,8 @@
     "type": "🎤 演唱會",
     "date": "2024-09-14",
     "venue": "首爾 SK 奧林匹克手球競技場",
-    "songs": "Pleasure Shop\nGolden\nGuilty Pleasure\nKiller\nOverthink\nBAD LOVE\nCoolAs\nGoing Up\nTongue Tied\nI Know\nImagine\nHelium\nBound\nHeartless\nHologram\nNovacaine\nI Can't Sleep\nG.O.A.T (Greatest Of All Time)\n— ENCORE —\nGood & Great\nForever Yours\nThe Duty of Love\nGasoline\nThis Life"
+    "songs": "Pleasure Shop\nGolden\nGuilty Pleasure\nKiller\nOverthink\nBAD LOVE\nCoolAs\nGoing Up\nTongue Tied\nI Know\nImagine\nHelium\nBound\nHeartless\nHologram\nNovacaine\nI Can't Sleep\nG.O.A.T (Greatest Of All Time)\n— ENCORE —\nGood & Great\nForever Yours\nThe Duty of Love\nGasoline\nThis Life",
+    "stops": "2024-09-14｜首爾 SK 奧林匹克手球競技場\n2024-09-15｜首爾 SK 奧林匹克手球競技場"
   },
   {
     "id": "sl-ky-keyland-on-and-on-2024",
@@ -296,7 +324,8 @@
     "type": "🎤 演唱會",
     "date": "2024-01-27",
     "venue": "首爾 SK 奧林匹克手球競技場",
-    "songs": "Good & Great\nSaturday Night\nI Wanna Be\nEasy to Love\nThe Duty of Love\nHeartless\nHologram\nBad Love\nCan't Say Goodbye\nCoolAs\nLive Without You\nKiller\nIntoxicating\nImagine\nHelium\nBound\nAnother Life\nYellow Tape\nMirror, Mirror\nG.O.A.T. (Greatest Of All Time)\n— ENCORE —\nI Can't Sleep\nGasoline\nForever Yours"
+    "songs": "Good & Great\nSaturday Night\nI Wanna Be\nEasy to Love\nThe Duty of Love\nHeartless\nHologram\nBad Love\nCan't Say Goodbye\nCoolAs\nLive Without You\nKiller\nIntoxicating\nImagine\nHelium\nBound\nAnother Life\nYellow Tape\nMirror, Mirror\nG.O.A.T. (Greatest Of All Time)\n— ENCORE —\nI Can't Sleep\nGasoline\nForever Yours",
+    "stops": "2024-01-27 ~ 08-17｜亞洲巡迴（首爾開場：SK 奧林匹克手球競技場）"
   },
   {
     "id": "sl-ky-goat-in-the-keyland-osaka-2023",
@@ -304,8 +333,9 @@
     "member": "KEY",
     "type": "🎤 演唱會",
     "date": "2023-03-11",
-    "venue": "大阪 大阪城展演廳 (Osaka Castle Hall)",
-    "songs": "Gasoline\nGuilty Pleasure\nAnother Life\nYellow Tape\nVillain\nShow Me\nHologram\nHeartless\nSaturday Night\nProud\nDelight\nForever Yours\nI Wanna Be\nI don't pretend to be strong (One of Those Nights) (Acoustic Ver.)\nI Can't Sleep\nImagine\nBound\nHelium\nAin't Gonna Dance\nEighteen (End Of My World)\nBurn\nChemicals\nBAD LOVE\nThis Life\n— ENCORE —\nKiller\nG.O.A.T (Greatest Of All Time)"
+    "venue": "大阪 大阪城展演廳",
+    "songs": "Gasoline\nGuilty Pleasure\nAnother Life\nYellow Tape\nVillain\nShow Me\nHologram\nHeartless\nSaturday Night\nProud\nDelight\nForever Yours\nI Wanna Be\nI don't pretend to be strong (One of Those Nights) (Acoustic Ver.)\nI Can't Sleep\nImagine\nBound\nHelium\nAin't Gonna Dance\nEighteen (End Of My World)\nBurn\nChemicals\nBAD LOVE\nThis Life\n— ENCORE —\nKiller\nG.O.A.T (Greatest Of All Time)",
+    "stops": "2023-03-11｜大阪 大阪城展演廳\n2023-03-12｜大阪 大阪城展演廳"
   },
   {
     "id": "sl-ky-goat-in-the-keyland-seoul-2022",
@@ -313,8 +343,9 @@
     "member": "KEY",
     "type": "🎤 演唱會",
     "date": "2022-10-22",
-    "venue": "首爾 獎忠體育館 (Jangchung Gymnasium)",
-    "songs": "Gasoline\nGuilty Pleasure\nAnother Life\nYellow Tape\nVillain\nShow Me\nHologram\nHeartless\nSaturday Night\nProud\nDelight\nForever Yours\nI Wanna Be\nI don't pretend to be strong (One of Those Nights) (Acoustic Ver.)\nI Can't Sleep\nImagine\nBound\nHelium\nAin't Gonna Dance\nEighteen (End Of My World)\nBurn\nChemicals\nThis Life\n— ENCORE —\nBAD LOVE\nG.O.A.T (Greatest Of All Time)"
+    "venue": "首爾 獎忠體育館",
+    "songs": "Gasoline\nGuilty Pleasure\nAnother Life\nYellow Tape\nVillain\nShow Me\nHologram\nHeartless\nSaturday Night\nProud\nDelight\nForever Yours\nI Wanna Be\nI don't pretend to be strong (One of Those Nights) (Acoustic Ver.)\nI Can't Sleep\nImagine\nBound\nHelium\nAin't Gonna Dance\nEighteen (End Of My World)\nBurn\nChemicals\nThis Life\n— ENCORE —\nBAD LOVE\nG.O.A.T (Greatest Of All Time)",
+    "stops": "2022-10-22 ~ 10-23｜首爾 獎忠體育館\n後續日本場次至 2023-03-12（日韓共 6 場）"
   },
   {
     "id": "sl-ky-groks-in-the-keyland-2021",
@@ -332,7 +363,8 @@
     "type": "🎤 演唱會",
     "date": "2019-02-02",
     "venue": "首爾 SMTOWN@coexartium",
-    "songs": "Chemicals\nSHIFT\nHologram\nThe Duty of Love\nEasy To Love\nHonest\nImagine\nI don't pretend to be strong (One of Those Nights)\nGood Good\nI Wanna Be\nI Will Fight\n— ENCORE —\nHitchhiking\nForever Yours\nCold (Feat. Hanhae)\nThis Life\nForever Yours"
+    "songs": "Chemicals\nSHIFT\nHologram\nThe Duty of Love\nEasy To Love\nHonest\nImagine\nI don't pretend to be strong (One of Those Nights)\nGood Good\nI Wanna Be\nI Will Fight\n— ENCORE —\nHitchhiking\nForever Yours\nCold (Feat. Hanhae)\nThis Life\nForever Yours",
+    "stops": "2019-02-02 ~ 02-17｜首爾 SMTOWN@coexartium（共 11 場）"
   },
   {
     "id": "sl-tm-liminal-2026",
@@ -341,7 +373,8 @@
     "type": "🎤 演唱會",
     "date": "2026-09-18",
     "venue": "首爾 蠶室室內體育館",
-    "songs": "IDEA\nAdvice\nPARASITE\nThis Is The End\nPERMISSION\nGuilty\nPinocchio\nWANT\nDeja Vu\nFrankenstein\nMOVE\nPress Your Number\nTonight (Night Away)\nLong Way Home\n2 KIDS\nSAD KIDS\nFLOAT\nIf I could tell you\nSober\nGooey\nG.O.A.T\nThe Rizzness\nThirsty\nSKIN\n— ENCORE —\nLet Me Be The One\nEasy Loving You\n1004"
+    "songs": "IDEA\nAdvice\nPARASITE\nThis Is The End\nPERMISSION\nGuilty\nPinocchio\nWANT\nDeja Vu\nFrankenstein\nMOVE\nPress Your Number\nTonight (Night Away)\nLong Way Home\n2 KIDS\nSAD KIDS\nFLOAT\nIf I could tell you\nSober\nGooey\nG.O.A.T\nThe Rizzness\nThirsty\nSKIN\n— ENCORE —\nLet Me Be The One\nEasy Loving You\n1004",
+    "stops": "2026-09-18 ~ 09-20｜首爾 蠶室室內體育館\n2026–2027｜拉美／歐洲／亞太／北美世界巡演"
   },
   {
     "id": "sl-tm-class-mate-2025",
@@ -350,7 +383,8 @@
     "type": "✨ 見面會 FM",
     "date": "2025-08-16",
     "venue": "首爾 Ticket Link Live Arena",
-    "songs": "Say Less\nBlue\nCrush\nDanger\nDeja Vu\nAdvice\nMOVE\nCriminal\nI think it's love"
+    "songs": "Say Less\nBlue\nCrush\nDanger\nDeja Vu\nAdvice\nMOVE\nCriminal\nI think it's love",
+    "stops": "2025-08-16 ~ 08-17｜首爾 Ticket Link Live Arena\n2025-08-23｜杭州（純談話場）"
   },
   {
     "id": "sl-tm-ephemeral-gaze-finale-2025",
@@ -359,7 +393,8 @@
     "type": "🎤 演唱會",
     "date": "2025-04-26",
     "venue": "首爾 KSPO DOME",
-    "songs": "Guess Who\nSexuality (Rearranged Ver.)\nSexy In The Air\nG.O.A.T\nThe Rizzness\nBones (Prod. Czaer)\nAdvice\nGuilty\nBlack Rose feat. Kid Milli\nIDEA\nIntro + Heaven\nI think it's love\nSoldier\nThe Unknown Sea\nMOVE\nWANT\nCriminal\nHorizon\n— ENCORE —\nPress Your Number\nCrush\nPansy / Blue\nRise (Icarus)"
+    "songs": "Guess Who\nSexuality (Rearranged Ver.)\nSexy In The Air\nG.O.A.T\nThe Rizzness\nBones (Prod. Czaer)\nAdvice\nGuilty\nBlack Rose feat. Kid Milli\nIDEA\nIntro + Heaven\nI think it's love\nSoldier\nThe Unknown Sea\nMOVE\nWANT\nCriminal\nHorizon\n— ENCORE —\nPress Your Number\nCrush\nPansy / Blue\nRise (Icarus)",
+    "stops": "2025-04-26｜首爾 KSPO DOME\n2025-04-27｜首爾 KSPO DOME"
   },
   {
     "id": "sl-tm-ephemeral-gaze-2024",
@@ -368,7 +403,8 @@
     "type": "🎤 演唱會",
     "date": "2024-08-31",
     "venue": "仁川 Inspire Arena",
-    "songs": "Deja Vu\nGuilty\nAdvice\nGoodbye (さよならひとり Korean Ver.)\nIDEA\nHeaven\nI'm Crying\nClockwork\nNot Over You\nThe Unknown Sea\nBlue\nG.O.A.T\nThe Rizzness\nSexy In The Air\nMOVE\nWANT\nCriminal\nHorizon\n— ENCORE —\nDanger\nCrush\nSay Less"
+    "songs": "Deja Vu\nGuilty\nAdvice\nGoodbye (さよならひとり Korean Ver.)\nIDEA\nHeaven\nI'm Crying\nClockwork\nNot Over You\nThe Unknown Sea\nBlue\nG.O.A.T\nThe Rizzness\nSexy In The Air\nMOVE\nWANT\nCriminal\nHorizon\n— ENCORE —\nDanger\nCrush\nSay Less",
+    "stops": "2024-08-31 ~ 09-01｜仁川 Inspire Arena\n2024-09-14｜台北 林口體育館\n2024-08-31 ~ 2025-04-20｜全球 20 國 28 都市共 35 場"
   },
   {
     "id": "sl-tm-never-never-2024",
@@ -377,7 +413,8 @@
     "type": "✨ 見面會 FM",
     "date": "2024-07-12",
     "venue": "首爾 獎忠體育館",
-    "songs": "I think it's love\nBlue\nHypnosis\nThe Rizzness\nMOVE\nLight\nWANT\nGuilty\n— ENCORE —\nPansy"
+    "songs": "I think it's love\nBlue\nHypnosis\nThe Rizzness\nMOVE\nLight\nWANT\nGuilty\n— ENCORE —\nPansy",
+    "stops": "2024-07-12 ~ 07-14｜首爾 獎忠體育館（共 4 場）"
   },
   {
     "id": "sl-tm-metamorph-2023",
@@ -385,8 +422,9 @@
     "member": "泰民",
     "type": "🎤 演唱會",
     "date": "2023-12-16",
-    "venue": "仁川 Inspire Arena（代表曲目：東京 日本武道館）",
-    "songs": "The Rizzness\nAdvice\nBlack Rose\nCriminal\nImpressionable\nHeaven\nStrings\nNot Over You\nShe Loves Me, She Loves Me Not\nLight\nFamous\nWant\nDanger\nDoor\nGuilty\nMove\nNight Away\nBlue\n— ENCORE —\nIdea\nSekaide Ichiban Aishitahito\nI Think it's Love\nIdentity"
+    "venue": "仁川 Inspire Arena",
+    "songs": "The Rizzness\nAdvice\nBlack Rose\nCriminal\nImpressionable\nHeaven\nStrings\nNot Over You\nShe Loves Me, She Loves Me Not\nLight\nFamous\nWant\nDanger\nDoor\nGuilty\nMove\nNight Away\nBlue\n— ENCORE —\nIdea\nSekaide Ichiban Aishitahito\nI Think it's Love\nIdentity",
+    "stops": "2023-12-16 ~ 12-17｜仁川 Inspire Arena\n2024-03-08 ~ 03-10｜東京 日本武道館"
   },
   {
     "id": "sl-tm-xtm-arena-tour-2019",
@@ -394,8 +432,9 @@
     "member": "泰民",
     "type": "🎤 演唱會",
     "date": "2019-06-08",
-    "venue": "札幌 真駒內室內競技場（日本 7 都市 17 場）",
-    "songs": "Tiger\nPress Your Number\nOne by One\nWant\nEclipse\nTruth\nMars\nStone Heart / Do it Baby\nShadow\nInto the Rhythm\nColours\nAlready\nArtistic Groove\nPretty Boy\nPlay Me\nDrip Drop\nSlave\nI'm Crying\nItsuka Kokode\nSekaide Ichiban Aishitahito\nSayonara Hitori\nHoly Water\n— ENCORE —\nFamous\nMove\nWhat's This Feeling\nDanger"
+    "venue": "札幌 真駒內室內競技場",
+    "songs": "Tiger\nPress Your Number\nOne by One\nWant\nEclipse\nTruth\nMars\nStone Heart / Do it Baby\nShadow\nInto the Rhythm\nColours\nAlready\nArtistic Groove\nPretty Boy\nPlay Me\nDrip Drop\nSlave\nI'm Crying\nItsuka Kokode\nSekaide Ichiban Aishitahito\nSayonara Hitori\nHoly Water\n— ENCORE —\nFamous\nMove\nWhat's This Feeling\nDanger",
+    "stops": "2019-06-08 ~ 08-12｜日本 7 都市共 17 場 Arena 巡演"
   },
   {
     "id": "sl-tm-t1001101-2019",
@@ -404,7 +443,8 @@
     "type": "🎤 演唱會",
     "date": "2019-03-15",
     "venue": "首爾 SK 奧林匹克手球競技場",
-    "songs": "Identity\nWANT\nDrip Drop\nArtistic Groove\nSonata (Play Me)\nAce\nOne By One\nHOLY WATER\nHeaven\nShadow\nGuess Who\nSexuality\nInto The Rhythm\nPretty Boy\nNever Forever\nDay and Night\nPress Your Number\nGoodbye (Korean Ver.)\nHypnosis\nMonologue\nSoldier\nMOVE\n— ENCORE —\nSherlock + Danger\nI think it's love\nTruth"
+    "songs": "Identity\nWANT\nDrip Drop\nArtistic Groove\nSonata (Play Me)\nAce\nOne By One\nHOLY WATER\nHeaven\nShadow\nGuess Who\nSexuality\nInto The Rhythm\nPretty Boy\nNever Forever\nDay and Night\nPress Your Number\nGoodbye (Korean Ver.)\nHypnosis\nMonologue\nSoldier\nMOVE\n— ENCORE —\nSherlock + Danger\nI think it's love\nTruth",
+    "stops": "2019-03-15 ~ 03-17｜首爾 SK 奧林匹克手球競技場\n2019-12-28 ~ 12-31｜日本場次（共 6 場）"
   },
   {
     "id": "sl-tm-sirius-2018",
@@ -412,8 +452,9 @@
     "member": "泰民",
     "type": "🎤 演唱會",
     "date": "2018-09-21",
-    "venue": "日本 18 都市 32 場巡演",
-    "songs": "DOOR\nMOVE (Korean Ver.)\nSexuality (Korean Ver.)\nPress Your Number\nInto The Rhythm\nLove (Korean Ver.)\nBetter Man\nECLIPSE\nDrip Drop\nGuess Who (Korean Ver.)\nFlame of Love\nMARS\nWhat's This Feeling\nDanger\nThirsty (Korean Ver.)\nSoldier\nRise (Korean Ver.)\nTIGER\nさよならひとり\n世界で一番愛した人\nUnder My Skin\nHOLY WATER"
+    "venue": "神奈川 橫須賀藝術劇場",
+    "songs": "DOOR\nMOVE (Korean Ver.)\nSexuality (Korean Ver.)\nPress Your Number\nInto The Rhythm\nLove (Korean Ver.)\nBetter Man\nECLIPSE\nDrip Drop\nGuess Who (Korean Ver.)\nFlame of Love\nMARS\nWhat's This Feeling\nDanger\nThirsty (Korean Ver.)\nSoldier\nRise (Korean Ver.)\nTIGER\nさよならひとり\n世界で一番愛した人\nUnder My Skin\nHOLY WATER",
+    "stops": "2018-09-21 ~ 11-26｜日本 18 都市共 32 場（橫須賀起跑）"
   },
   {
     "id": "sl-tm-off-sick-2017",
@@ -421,8 +462,9 @@
     "member": "泰民",
     "type": "🎤 演唱會",
     "date": "2017-08-25",
-    "venue": "首爾 奧林匹克廳 (Olympic Hall)",
-    "songs": "Rise (이카루스)\nDrip Drop\nGuess Who\nSexuality\nThirsty\nExperience\nDo It Baby (Korean Ver.)\nFlame of Love (Korean Ver.)\nPress Your Number\nOne By One\nAce\nPlay Me (소나타)\nI'm Crying (Korean Ver.)\nRomeo+Juliette\nSoldier\nWicked\nPretty Boy\nTIGER (Korean Ver.)\nDanger\nDOOR (Korean Ver.)\nGoodbye (Korean Ver.)\nLove\nHypnosis"
+    "venue": "首爾 奧林匹克廳",
+    "songs": "Rise (이카루스)\nDrip Drop\nGuess Who\nSexuality\nThirsty\nExperience\nDo It Baby (Korean Ver.)\nFlame of Love (Korean Ver.)\nPress Your Number\nOne By One\nAce\nPlay Me (소나타)\nI'm Crying (Korean Ver.)\nRomeo+Juliette\nSoldier\nWicked\nPretty Boy\nTIGER (Korean Ver.)\nDanger\nDOOR (Korean Ver.)\nGoodbye (Korean Ver.)\nLove\nHypnosis",
+    "stops": "2017-08-25 ~ 08-27｜首爾 奧林匹克廳 (Olympic Hall)\n2017-10-14 ~ 10-15｜首爾 蠶室體育館 <on track>\n2017-11-25 ~ 11-26｜日本場次（韓日共 8 場）"
   },
   {
     "id": "sl-jh-inspired-2017",
@@ -431,7 +473,8 @@
     "type": "🎤 演唱會",
     "date": "2017-12-09",
     "venue": "首爾 SK 奧林匹克手球競技場",
-    "songs": "Crazy (Guilty Pleasure)\nInspiration\nDress Up\nOnly One You Need (환상통)\nNEON\nDeja-Boo (데자-부)\nSightseeing (사람 구경 중)\nOrbit (우주가 있어)\nI'm So Curious (어떤 기분이 들까)\nHappy Birthday\n?\nBeautiful Tonight (시간이 늦었어)\nLonely\nLet Me Out (놓아줘)\nCocktail\nMoon\nShe is (좋아)\nYoung and Rich\nLike You\nWhite T-Shirt\nTake The Dive\nLove Is So Nice\nLove Belt\nOur Season (따뜻한 겨울)\nEnd of a day (하루의 끝)"
+    "songs": "Crazy (Guilty Pleasure)\nInspiration\nDress Up\nOnly One You Need (환상통)\nNEON\nDeja-Boo (데자-부)\nSightseeing (사람 구경 중)\nOrbit (우주가 있어)\nI'm So Curious (어떤 기분이 들까)\nHappy Birthday\n?\nBeautiful Tonight (시간이 늦었어)\nLonely\nLet Me Out (놓아줘)\nCocktail\nMoon\nShe is (좋아)\nYoung and Rich\nLike You\nWhite T-Shirt\nTake The Dive\nLove Is So Nice\nLove Belt\nOur Season (따뜻한 겨울)\nEnd of a day (하루의 끝)",
+    "stops": "2017-12-09｜首爾 SK 奧林匹克手球競技場\n2017-12-10｜首爾 SK 奧林匹克手球競技場"
   },
   {
     "id": "sl-jh-the-letter-2017",
@@ -440,7 +483,8 @@
     "type": "🎤 演唱會",
     "date": "2017-05-26",
     "venue": "首爾 SMTOWN COEX ARTIUM",
-    "songs": "She is (좋아)\nWhite T-Shirt\nCrazy (Guilty Pleasure)\nLike You\nAURORA\nFine (그래도 되지 않아?)\nSuit Up\nOrbit (우주가 있어)\nBlinking Game (눈싸움)\nLove Is So Nice\n1000\nJust Chill (멍하니 있어)\nWhere are you (바퀴)\nGloomy Clock (우울시계) (IU cover)\n02:34\nMaybe tomorrow (내일쯤)\nOur Season (따뜻한 겨울)\nFireplace (벽난로)\nLet Me Out (놓아줘)\nElevator (엘리베이터)\nEnd of a day (하루의 끝)\nLove Belt\nLonely\nDeja-Boo (데자-부)\nFortune Cookie (포춘쿠키)\nBeautiful Tonight (시간이 늦었어)"
+    "songs": "She is (좋아)\nWhite T-Shirt\nCrazy (Guilty Pleasure)\nLike You\nAURORA\nFine (그래도 되지 않아?)\nSuit Up\nOrbit (우주가 있어)\nBlinking Game (눈싸움)\nLove Is So Nice\n1000\nJust Chill (멍하니 있어)\nWhere are you (바퀴)\nGloomy Clock (우울시계) (IU cover)\n02:34\nMaybe tomorrow (내일쯤)\nOur Season (따뜻한 겨울)\nFireplace (벽난로)\nLet Me Out (놓아줘)\nElevator (엘리베이터)\nEnd of a day (하루의 끝)\nLove Belt\nLonely\nDeja-Boo (데자-부)\nFortune Cookie (포춘쿠키)\nBeautiful Tonight (시간이 늦었어)",
+    "stops": "2017-05-26 ~ 07-02｜首爾 SMTOWN COEX ARTIUM（共 17 場）"
   },
   {
     "id": "sl-jh-x-inspiration-2016",
@@ -449,7 +493,8 @@
     "type": "🎤 演唱會",
     "date": "2016-12-03",
     "venue": "首爾 高麗大學化汀體育館",
-    "songs": "Moon\nDress Up\nRED\nAURORA\nPLAYBOY (EXO cover)\nOrbit (우주가 있어)\nNEON\nFine (그래도 되지 않아?)\nBreathe\nLove Is So Nice\nLove Belt\nGloomy Clock (우울시계) (IU cover)\nEnd of a day (하루의 끝)\nHallelujah (할렐루야)\nCocktail\nMONO-Drama (일인극)\nBeautiful Tonight (시간이 늦었어)\nWhite T-Shirt\nShe is (좋아)\nLike You\nDeja-Boo (데자-부)\nCrazy (Guilty Pleasure)\n02:34 AM\nU & I\nOur Season (따뜻한 겨울)"
+    "songs": "Moon\nDress Up\nRED\nAURORA\nPLAYBOY (EXO cover)\nOrbit (우주가 있어)\nNEON\nFine (그래도 되지 않아?)\nBreathe\nLove Is So Nice\nLove Belt\nGloomy Clock (우울시계) (IU cover)\nEnd of a day (하루의 끝)\nHallelujah (할렐루야)\nCocktail\nMONO-Drama (일인극)\nBeautiful Tonight (시간이 늦었어)\nWhite T-Shirt\nShe is (좋아)\nLike You\nDeja-Boo (데자-부)\nCrazy (Guilty Pleasure)\n02:34 AM\nU & I\nOur Season (따뜻한 겨울)",
+    "stops": "2016-12-03 ~ 12-04｜首爾 高麗大學化汀體育館\n2016-12-17 ~ 12-18｜釜山 KBS 廳"
   },
   {
     "id": "sl-jh-the-story-by-jonghyun-2015",
@@ -458,7 +503,8 @@
     "type": "🎤 演唱會",
     "date": "2015-10-02",
     "venue": "首爾 SMTOWN coexartium",
-    "songs": "Deja-Boo (데자-부)\nHallelujah (할렐루야)\nMONO-Drama (일인극)\nNEON\nPLAYBOY (EXO cover)\nNo More (Lim Kim cover)\nRed Candle (Son Dam-bi cover)\nU & I\nMaybe tomorrow (내일쯤)\nGloomy Clock (우울시계) (IU cover)\n02:34\nElevator (엘리베이터)\nI'm sorry (미안해)\nEnd of a day (하루의 끝)\nDiphylleia grayi (산하엽)\nFine (그래도 되지 않아?)\nLike You\nCrazy (Guilty Pleasure)\nFortune Cookie (포춘쿠키)\nBeautiful Tonight (시간이 늦었어)\nOur Season (따뜻한 겨울)"
+    "songs": "Deja-Boo (데자-부)\nHallelujah (할렐루야)\nMONO-Drama (일인극)\nNEON\nPLAYBOY (EXO cover)\nNo More (Lim Kim cover)\nRed Candle (Son Dam-bi cover)\nU & I\nMaybe tomorrow (내일쯤)\nGloomy Clock (우울시계) (IU cover)\n02:34\nElevator (엘리베이터)\nI'm sorry (미안해)\nEnd of a day (하루의 끝)\nDiphylleia grayi (산하엽)\nFine (그래도 되지 않아?)\nLike You\nCrazy (Guilty Pleasure)\nFortune Cookie (포춘쿠키)\nBeautiful Tonight (시간이 늦었어)\nOur Season (따뜻한 겨울)",
+    "stops": "2015-10-02 ~ 10-11｜首爾 SMTOWN coexartium\n2015-12-12 ~ 12-13｜首爾 <EPILOGUE>（共 9 場）"
   }
 ]
 
@@ -491,10 +537,24 @@
     }
   } catch (e) {}
 
+  const seedById = new Map(SEED_SETLISTS.map(s => [s.id, s]));
+  let hydratedChanged = false;
+  list = list.map(it => {
+    const s = seedById.get(it.id);
+    if (!s) return it;
+    let next = it;
+    if (s.stops && !it.stops) { next = { ...next, stops: s.stops }; hydratedChanged = true; }
+    if (s.venue && s.venue !== it.venue && it.venue && it.venue.includes('（')) { next = { ...next, venue: s.venue }; hydratedChanged = true; }
+    if (s.date && !it.date) { next = { ...next, date: s.date }; hydratedChanged = true; }
+    return next;
+  });
   const existingIds = new Set(list.map(x => x.id));
   const missingSeeds = SEED_SETLISTS.filter(s => !existingIds.has(s.id));
   if (missingSeeds.length) {
     list = list.concat(JSON.parse(JSON.stringify(missingSeeds)));
+    hydratedChanged = true;
+  }
+  if (hydratedChanged) {
     try { localStorage.setItem(SL_KEY, JSON.stringify(list)); } catch (e) {}
   }
 
@@ -654,6 +714,16 @@
       idx++;
       return `<div class="sl-song-item"><span class="sl-song-num">${String(idx).padStart(2, '0')}</span><span>${esc(line)}</span></div>`;
     }).join('');
+
+    const stopsWrap = document.getElementById('sl-stopsWrap');
+    const stopsListEl = document.getElementById('sl-stopsList');
+    const stopLines = String(it.stops || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+    if (stopLines.length) {
+      stopsListEl.innerHTML = stopLines.map(st => `<li class="sl-stops-item"><span class="sl-stops-dot"></span><span>${esc(st)}</span></li>`).join('');
+      stopsWrap.classList.remove('hidden');
+    } else {
+      stopsWrap.classList.add('hidden');
+    }
   }
 
   function openDetail(id) {
@@ -717,6 +787,7 @@
     document.getElementById('sl-dateInput').value = it.date || '';
     document.getElementById('sl-venueInput').value = it.venue || '';
     document.getElementById('sl-songsInput').value = it.songs || '';
+    document.getElementById('sl-stopsInput').value = it.stops || '';
     modal.classList.remove('hidden');
   });
   document.getElementById('sl-delBtn').addEventListener('click', () => {
@@ -753,7 +824,8 @@
       type: document.getElementById('sl-typeInput').value,
       date: document.getElementById('sl-dateInput').value || '',
       venue: document.getElementById('sl-venueInput').value.trim(),
-      songs
+      songs,
+      stops: (document.getElementById('sl-stopsInput').value || '').trim()
     };
     if (editingId) {
       const idx = list.findIndex(x => x.id === editingId);
