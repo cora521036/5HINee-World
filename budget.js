@@ -145,7 +145,7 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
           const sum = (Number(r.price) || 0) + (Number(r.extra) || 0);
           const metaText = `${[r.member, r.category, r.source].filter(Boolean).join(' · ')} (${r.date})`;
           const isEdit = editingId === r.id;
-          return `<div class="b-record-item"><div class="b-record-top"><div class="b-record-title">${escapeHtml(r.item)}</div><div class="b-record-price">NT$ ${sum.toLocaleString()}</div></div><div class="b-record-meta">${escapeHtml(metaText)}</div>${r.tracking ? `<div class="b-record-meta" style="color:#0d5c50;font-weight:600;margin-top:-4px;">📦 ${escapeHtml(r.tracking)}</div>` : ''}<div class="b-record-badges"><span class="b-badge">${escapeHtml(r.payMethod)}</span><button class="b-badge b-badge-btn" type="button" data-b-act="progress" data-id="${r.id}">${escapeHtml(r.progress)}</button><button class="b-badge b-badge-btn" type="button" data-b-act="settled" data-id="${r.id}">${escapeHtml(r.settled)}</button></div><div class="b-extra-row"><input type="number" id="b-extra-${r.id}" value="${r.extra || 0}" placeholder="二補金額"><button class="b-small-btn" type="button" data-b-act="extra" data-id="${r.id}">更新二補</button><button class="b-small-btn" type="button" data-b-act="toggle-edit" data-id="${r.id}">✏️ 編輯</button><button class="b-small-btn b-del-btn" type="button" data-b-act="delete" data-id="${r.id}">刪除</button></div>${isEdit ? `<div class="b-edit-box"><input type="text" id="b-edit-item-${r.id}" value="${escapeHtml(r.item)}" placeholder="品項名稱"><input type="text" id="b-edit-source-${r.id}" value="${escapeHtml(r.source)}" placeholder="購買來源"><input type="number" id="b-edit-price-${r.id}" value="${r.price}" placeholder="本體金額"><input type="text" id="b-edit-tracking-${r.id}" value="${escapeHtml(r.tracking || '')}" placeholder="物流單號／跟團備註（選填）"><div class="b-edit-actions"><button class="b-small-btn" type="button" data-b-act="cancel-edit" data-id="${r.id}">取消</button><button class="b-small-btn" type="button" data-b-act="save-edit" data-id="${r.id}">儲存修改</button></div></div>` : ''}</div>`;
+          return `<div class="b-record-item"><div class="b-record-top"><div class="b-record-title">${escapeHtml(r.item)}</div><div class="b-record-price">NT$ ${sum.toLocaleString()}</div></div><div class="b-record-meta">${escapeHtml(metaText)}</div>${r.tracking ? `<div class="b-record-meta" style="color:#0d5c50;font-weight:600;margin-top:-4px;">📦 ${escapeHtml(r.tracking)}</div>` : ''}<div class="b-record-badges"><span class="b-badge">${escapeHtml(r.payMethod)}</span><button class="b-badge b-badge-btn" type="button" data-b-act="progress" data-id="${r.id}">${escapeHtml(r.progress)}</button><button class="b-badge b-badge-btn" type="button" data-b-act="settled" data-id="${r.id}">${escapeHtml(r.settled)}</button></div><div class="b-extra-row"><input type="number" id="b-extra-${r.id}" value="${r.extra || 0}" placeholder="二補金額"><button class="b-small-btn" type="button" data-b-act="extra" data-id="${r.id}">更新二補</button><button class="b-small-btn" type="button" data-b-act="toggle-edit" data-id="${r.id}">✏️ 編輯</button><button class="b-small-btn b-del-btn" type="button" data-b-act="delete" data-id="${r.id}">刪除</button></div>${isEdit ? `<div class="b-edit-box"><input type="date" id="b-edit-date-${r.id}" value="${escapeHtml((r.date || '').replace(/\//g, '-'))}"><select id="b-edit-member-${r.id}">${['💎 SHINee','🐰 溫流','🐶 鐘鉉','🐹 KEY','🐿️ 珉豪','🐥 泰民'].map(m => `<option value="${m}" ${r.member===m?'selected':''}>${m}</option>`).join('')}</select><select id="b-edit-cat-${r.id}">${['💿 專輯','🎁 周邊','🎬 電影','📣 應援','📖 年曆','🎫 會員','💬 泡泡','🏨 飯店','🚆 交通','🎶 演唱會','⭐ 代言商品'].map(c => `<option value="${c}" ${r.category===c?'selected':''}>${c}</option>`).join('')}</select><input type="text" id="b-edit-item-${r.id}" value="${escapeHtml(r.item)}" placeholder="品項名稱"><input type="text" id="b-edit-source-${r.id}" value="${escapeHtml(r.source)}" placeholder="購買來源"><input type="number" id="b-edit-price-${r.id}" value="${r.price}" placeholder="本體金額"><input type="text" id="b-edit-tracking-${r.id}" value="${escapeHtml(r.tracking || '')}" placeholder="物流單號／跟團備註（選填）"><div class="b-edit-actions"><button class="b-small-btn" type="button" data-b-act="cancel-edit" data-id="${r.id}">取消</button><button class="b-small-btn" type="button" data-b-act="save-edit" data-id="${r.id}">儲存修改</button></div></div>` : ''}</div>`;
         };
 
         // 搜尋或篩選未到貨/未結清時，直接列出所有符合項目
@@ -158,7 +158,6 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
         // 第三層：點進去的歷史月份明細
         if (activeHistMonth) {
           const mRecs = filtered.filter(r => _monthKey(r.date) === activeHistMonth);
-          const mSum = mRecs.reduce((s, r) => s + (Number(r.price) || 0) + (Number(r.extra) || 0), 0);
           const mLabel = activeHistMonth === 'other' ? '未標示月份' : `${activeHistMonth.slice(0, 4)} 年 ${Number(activeHistMonth.slice(5, 7))} 月`;
           listEl.innerHTML = `
             <div class="b-nav-bar">
@@ -183,7 +182,6 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
             mMap.get(mk).push(r);
           });
           const months = Array.from(mMap.keys()).sort((a, b) => b.localeCompare(a));
-          const ySum = yRecs.reduce((s, r) => s + (Number(r.price) || 0) + (Number(r.extra) || 0), 0);
           listEl.innerHTML = `
             <div class="b-nav-bar">
               <button type="button" class="b-nav-back" data-b-nav="back-home">← 返回當月紀錄</button>
@@ -192,7 +190,6 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
             <div class="b-hist-list">
               ${months.map(mk => {
                 const recs = mMap.get(mk);
-                const s = recs.reduce((acc, r) => acc + (Number(r.price) || 0) + (Number(r.extra) || 0), 0);
                 const isCur = mk === currentMonthKey;
                 const ml = mk === 'other' ? '未標示月份' : `${Number(mk.slice(5, 7))} 月${isCur ? '（當月）' : ''}`;
                 return `<button type="button" class="b-hist-card" data-b-open-month="${mk}"><div class="b-hist-name">${ml}</div><div class="b-hist-right">${recs.length} 筆</div></button>`;
@@ -217,14 +214,12 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
           return b.localeCompare(a);
         });
         const curRecs = filtered.filter(r => _monthKey(r.date) === currentMonthKey);
-        const curSum = curRecs.reduce((s, r) => s + (Number(r.price) || 0) + (Number(r.extra) || 0), 0);
 
         const histHtml = sortedYears.length ? `
           <div class="b-sec-label">🗂️ 歷史紀錄</div>
           <div class="b-hist-grid">
             ${sortedYears.map(yk => {
               const recs = histYears.get(yk);
-              const s = recs.reduce((acc, r) => acc + (Number(r.price) || 0) + (Number(r.extra) || 0), 0);
               const yl = yk === 'other' ? '未標示' : `${yk} 年`;
               return `<button type="button" class="b-hist-year-card" data-b-open-year="${yk}"><div class="b-hist-year-title">${yl}</div><div class="b-hist-year-meta">${recs.length} 筆</div></button>`;
             }).join('')}
@@ -260,27 +255,34 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
         else if (act === 'save-edit') {
           const ni = document.getElementById(`b-edit-item-${id}`).value.trim(); const np = Number(document.getElementById(`b-edit-price-${id}`).value);
           if (!ni || !np || np <= 0) return;
-          rec.item = ni; rec.source = document.getElementById(`b-edit-source-${id}`).value.trim(); rec.price = np; rec.tracking = (document.getElementById(`b-edit-tracking-${id}`)?.value || '').trim();
+          const nd = document.getElementById(`b-edit-date-${id}`)?.value; if (nd) rec.date = nd; const nm = document.getElementById(`b-edit-member-${id}`)?.value; if (nm) rec.member = nm; const nc = document.getElementById(`b-edit-cat-${id}`)?.value; if (nc) rec.category = nc; rec.item = ni; rec.source = document.getElementById(`b-edit-source-${id}`).value.trim(); rec.price = np; rec.tracking = (document.getElementById(`b-edit-tracking-${id}`)?.value || '').trim();
           editingId = null; saveLocalCache(); renderList(); renderStats(); pushUserRecords();
         } else if (act === 'delete') { records = records.filter(r => r.id !== id); editingId = null; saveLocalCache(); renderList(); renderStats(); pushUserRecords(); }
       });
 
       function renderStats() {
-        let grandTotal = 0; let count2026 = 0; let total2026 = 0;
-        const yearTotals = { '2023年': 0, '2024年': 0, '2025年': 0, '2026年': 0 };
+        const curYear = String(new Date().getFullYear());
+        let grandTotal = 0; let countCur = 0; let totalCur = 0;
+        const yearMap = new Map();
         const memberTotals = { '💎 SHINee': 0, '🐰 溫流': 0, '🐶 鐘鉉': 0, '🐹 KEY': 0, '🐿️ 珉豪': 0, '🐥 泰民': 0 };
         const categoryTotals = { '💿 專輯': 0, '🎁 周邊': 0, '🎬 電影': 0, '📣 應援': 0, '📖 年曆': 0, '🎫 會員': 0, '💬 泡泡': 0, '🏨 飯店': 0, '🚆 交通': 0, '🎶 演唱會': 0, '⭐ 代言商品': 0 };
         records.forEach(r => {
           const sum = (Number(r.price) || 0) + (Number(r.extra) || 0);
           grandTotal += sum;
-          const yr = (r.date || '').slice(0, 4) + '年';
-          if (yearTotals[yr] !== undefined) yearTotals[yr] += sum;
+          const yRaw = String(r.date || '').slice(0, 4);
+          if (/^\d{4}$/.test(yRaw)) {
+            yearMap.set(yRaw, (yearMap.get(yRaw) || 0) + sum);
+          }
           if (memberTotals[r.member] !== undefined) memberTotals[r.member] += sum;
           if (categoryTotals[r.category] !== undefined) categoryTotals[r.category] += sum;
-          if ((r.date || '').startsWith('2026')) { count2026++; total2026 += sum; }
+          if (yRaw === curYear) { countCur++; totalCur += sum; }
+        });
+        const yearTotals = {};
+        Array.from(yearMap.keys()).sort((a, b) => b.localeCompare(a)).forEach(y => {
+          yearTotals[`${y}年`] = yearMap.get(y);
         });
         document.getElementById('b-total').textContent = `NT$ ${grandTotal.toLocaleString()}`;
-        document.getElementById('b-yearWrapped').innerHTML = `<div class="b-wrapped-title">✨ 2026 SHINee 年度追星回顧</div><div class="b-wrapped-line">今年共留下 ${count2026} 筆應援紀錄，累積投入 NT$ ${total2026.toLocaleString()}</div>`;
+        document.getElementById('b-yearWrapped').innerHTML = `<div class="b-wrapped-title">✨ ${curYear} SHINee 年度追星回顧</div><div class="b-wrapped-line">今年共留下 ${countCur} 筆應援紀錄，累積投入 NT$ ${totalCur.toLocaleString()}</div>`;
         const mkCards = obj => Object.entries(obj).map(([k, v]) => `<div class="b-stat-card"><div class="b-stat-label">${k}</div><div class="b-stat-value">NT$ ${v.toLocaleString()}</div></div>`).join('');
         document.getElementById('b-yearStats').innerHTML = mkCards(yearTotals);
         document.getElementById('b-memberStats').innerHTML = mkCards(memberTotals);
@@ -288,6 +290,7 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
       }
 
       function switchTab(tabName) {
+        if (tabName === 'list') { activeHistYear = null; activeHistMonth = null; renderList(); }
         document.querySelectorAll('.b-tab-btn').forEach(b => b.classList.toggle('active', b.dataset.bTab === tabName));
         document.querySelectorAll('.b-tab-content').forEach(c => c.classList.toggle('active', c.id === `b-tab-${tabName}`));
       }

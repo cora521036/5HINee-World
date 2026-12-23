@@ -452,7 +452,7 @@
 
   // 年度追星回顧卡 Wrapped
   const wrappedModal = document.getElementById('h-wrappedModal');
-  let wrapYear = '2026';
+  let wrapYear = String(new Date().getFullYear());
   function renderWrapped() {
     const { badges, unlockedCnt, pilVisited, exDone, rank } = computeAchievements();
     let setlists = [];
