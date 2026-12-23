@@ -218,3 +218,18 @@ body {
   background: rgba(0, 0, 0, 0.16); font-size: 12px; font-weight: 800;
 }
 .h-wrap-foot { margin-top: 12px; font-size: 10px; opacity: 0.85; font-weight: 600; }
+
+.h-banner-overlay.is-rotated .h-banner-stage {
+  transform: rotate(90deg);
+  width: 100vh;
+  height: 100vw;
+  position: fixed;
+  top: 50%; left: 50%;
+  margin-left: -50vh; margin-top: -50vw;
+}
+.h-banner-overlay.is-rotated .h-banner-controls {
+  position: relative; z-index: 2; margin-top: auto;
+}
+.h-banner-overlay.is-rotated .h-banner-text {
+  font-size: clamp(3.5rem, 22vh, 9rem);
+}

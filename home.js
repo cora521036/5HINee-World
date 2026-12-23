@@ -252,13 +252,6 @@
   }
 
   const LOTTERY_KEY = 'shinee_lottery_v1';
-  const UPCOMING_FALLBACK = [
-    { date: '2027-01-14', title: '2027 ONEW CONCERT [ONEW THE LIVE : SOAR]', venue: '東京 Tokyo Garden Theater' },
-    { date: '2027-02-09', title: '2026-27 TAEMIN WORLD TOUR : LiMiNaL', venue: '台北 台北小巨蛋 (Taipei Arena)' },
-    { date: '2027-03-05', title: '2027 ONEW CONCERT [ONEW THE LIVE : SOAR]', venue: '首爾（場地待公布）' },
-    { date: '2027-03-20', title: '2027 ONEW CONCERT [ONEW THE LIVE : SOAR]', venue: '台北（場地待公布）' }
-  ];
-
   function getFanRank(unlocked) {
     if (unlocked >= 11) return 'Lv.5 5HINee 傳奇';
     if (unlocked >= 8) return 'Lv.4 資深全勤王';
@@ -270,30 +263,26 @@
   function renderNextShow(todayDate) {
     const card = document.getElementById('h-nextShowCard');
     if (!card) return;
-    const candidates = [...UPCOMING_FALLBACK];
-    try {
-      const sl = JSON.parse(localStorage.getItem(SETLIST_KEY) || '[]');
-      if (Array.isArray(sl)) {
-        for (const it of sl) {
-          const stopLines = String(it.stops || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
-          for (const st of stopLines) {
-            const m = st.match(/^(\d{4}-\d{2}-\d{2})｜(.*)$/);
-            if (m) candidates.push({ date: m[1], title: it.title || '', venue: m[2].trim() });
-          }
-          if (!stopLines.length && /^\d{4}-\d{2}-\d{2}$/.test(String(it.date || ''))) {
-            candidates.push({ date: it.date, title: it.title || '', venue: it.venue || '' });
-          }
-        }
-      }
-    } catch (e) {}
-    const future = candidates
-      .map(c => ({ ...c, diff: Math.round((new Date(c.date + 'T00:00:00') - todayDate) / 86400000) }))
+    const list = Array.isArray(calEvents) && calEvents.length ? calEvents : (() => {
+      try { return JSON.parse(localStorage.getItem(CAL_KEY) || '[]') || []; } catch (e) { return []; }
+    })();
+    const future = list
+      .filter(ev => ev && ev.status !== '✅ 已完成' && /^\d{4}-\d{2}-\d{2}$/.test(String(ev.date || '')))
+      .filter(ev => /演唱會|見面會|簽售/.test(String(ev.type || '')))
+      .map(ev => ({
+        date: ev.date,
+        title: ev.title || '',
+        type: ev.type || '🎤 演唱會',
+        tags: Array.isArray(ev.tags) ? ev.tags.filter(Boolean) : [],
+        diff: Math.round((new Date(ev.date + 'T00:00:00') - todayDate) / 86400000)
+      }))
       .filter(c => c.diff >= 0)
       .sort((a, b) => a.diff - b.diff);
     if (!future.length) { card.classList.add('hidden'); return; }
     const pick = future[0];
     document.getElementById('h-nextTitle').textContent = pick.title;
-    document.getElementById('h-nextMeta').textContent = `📅 ${pick.date} · 📍 ${pick.venue}`;
+    const tagText = pick.tags.length ? ` · ${pick.tags.join(' ')}` : '';
+    document.getElementById('h-nextMeta').textContent = `📅 ${pick.date}${tagText}`;
     document.getElementById('h-nextDays').textContent = pick.diff === 0 ? '今天' : String(pick.diff);
     card.classList.remove('hidden');
   }
@@ -455,6 +444,12 @@
     e.currentTarget.textContent = bannerThemes[bannerThemeIdx].label;
   });
 
+  document.getElementById('h-bannerRotateBtn')?.addEventListener('click', (e) => {
+    const on = bannerOverlay.classList.toggle('is-rotated');
+    e.currentTarget.classList.toggle('active', on);
+    e.currentTarget.textContent = on ? '↻ 直向' : '↻ 橫向滿版';
+  });
+
   // 年度追星回顧卡 Wrapped
   const wrappedModal = document.getElementById('h-wrappedModal');
   let wrapYear = '2026';
@@ -561,6 +556,7 @@
       if (raw) calEvents = JSON.parse(raw) || [];
     } catch (e) {}
     renderTodos(todayDate);
+    renderNextShow(todayDate);
 
     try {
       const res = await fetch(`${FIREBASE_BASE_URL}/wallet/calendar.json`);
@@ -569,6 +565,8 @@
         calEvents = data;
         try { localStorage.setItem(CAL_KEY, JSON.stringify(calEvents)); } catch (e) {}
         renderTodos(todayDate);
+        renderNextShow(todayDate);
+    renderNextShow(todayDate);
       }
     } catch (e) {}
   }

@@ -526,6 +526,12 @@
     }).join('');
   }
 
+  function _dateNum(s) {
+    const m = String(s || '').trim().match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/);
+    if (!m) return 0;
+    return Number(m[1]) * 10000 + Number(m[2]) * 100 + Number(m[3]);
+  }
+
   function renderParcels() {
     if (el.parcelSummaryBox) {
       const now = new Date();
@@ -569,7 +575,7 @@
       `<button type="button" data-parcel-filter="${f.key}" class="sh-filter-btn ${parcelFilter === f.key ? 'active' : ''}">${f.label}</button>`
     ).join('');
 
-    const list = state.parcels.filter(p => parcelFilter === 'all' || p.status === parcelFilter);
+    const list = state.parcels.filter(p => parcelFilter === 'all' || p.status === parcelFilter).sort((a, b) => (_dateNum(b.eta) - _dateNum(a.eta)) || String(b.id || '').localeCompare(String(a.id || '')));
     if (!list.length) {
       el.parcelList.innerHTML = `<div class="bg-white/80 rounded-2xl border border-dashed border-teal-200 p-6 text-center text-xs text-slate-500">目前沒有符合條件的包裹紀錄，下單後可以點「＋ 新增包裹」追蹤！</div>`;
       return;

@@ -116,6 +116,21 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
         showMsg('b-msg', '已加入我的紀錄！'); pushUserRecords();
       }
 
+      const _now = new Date();
+      const currentMonthKey = `${_now.getFullYear()}-${String(_now.getMonth() + 1).padStart(2, '0')}`;
+      let activeHistYear = null;
+      let activeHistMonth = null;
+      function _dateNum(s) {
+        const m = String(s || '').trim().match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/);
+        if (!m) return 0;
+        return Number(m[1]) * 10000 + Number(m[2]) * 100 + Number(m[3]);
+      }
+      function _monthKey(s) {
+        const m = String(s || '').trim().match(/^(\d{4})[-\/](\d{1,2})/);
+        if (!m) return 'other';
+        return `${m[1]}-${String(m[2]).padStart(2, '0')}`;
+      }
+
       function renderList() {
         const listEl = document.getElementById('b-list');
         const keyword = (document.getElementById('b-searchInput').value || '').trim().toLowerCase();
@@ -124,17 +139,117 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
           if (currentFilter === 'unsettled' && r.settled === '✅ 已結清') return false;
           if (keyword && !`${r.item} ${r.source} ${r.member} ${r.category} ${r.tracking || ''}`.toLowerCase().includes(keyword)) return false;
           return true;
-        }).sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || String(b.id || '').localeCompare(String(a.id || '')));
-        if (!filtered.length) { listEl.innerHTML = '<div class="b-empty-state">目前沒有符合條件的紀錄 💎</div>'; return; }
-        listEl.innerHTML = filtered.map(r => {
+        }).sort((a, b) => (_dateNum(b.date) - _dateNum(a.date)) || String(b.id || '').localeCompare(String(a.id || '')));
+
+        const renderRec = r => {
           const sum = (Number(r.price) || 0) + (Number(r.extra) || 0);
           const metaText = `${[r.member, r.category, r.source].filter(Boolean).join(' · ')} (${r.date})`;
           const isEdit = editingId === r.id;
           return `<div class="b-record-item"><div class="b-record-top"><div class="b-record-title">${escapeHtml(r.item)}</div><div class="b-record-price">NT$ ${sum.toLocaleString()}</div></div><div class="b-record-meta">${escapeHtml(metaText)}</div>${r.tracking ? `<div class="b-record-meta" style="color:#0d5c50;font-weight:600;margin-top:-4px;">📦 ${escapeHtml(r.tracking)}</div>` : ''}<div class="b-record-badges"><span class="b-badge">${escapeHtml(r.payMethod)}</span><button class="b-badge b-badge-btn" type="button" data-b-act="progress" data-id="${r.id}">${escapeHtml(r.progress)}</button><button class="b-badge b-badge-btn" type="button" data-b-act="settled" data-id="${r.id}">${escapeHtml(r.settled)}</button></div><div class="b-extra-row"><input type="number" id="b-extra-${r.id}" value="${r.extra || 0}" placeholder="二補金額"><button class="b-small-btn" type="button" data-b-act="extra" data-id="${r.id}">更新二補</button><button class="b-small-btn" type="button" data-b-act="toggle-edit" data-id="${r.id}">✏️ 編輯</button><button class="b-small-btn b-del-btn" type="button" data-b-act="delete" data-id="${r.id}">刪除</button></div>${isEdit ? `<div class="b-edit-box"><input type="text" id="b-edit-item-${r.id}" value="${escapeHtml(r.item)}" placeholder="品項名稱"><input type="text" id="b-edit-source-${r.id}" value="${escapeHtml(r.source)}" placeholder="購買來源"><input type="number" id="b-edit-price-${r.id}" value="${r.price}" placeholder="本體金額"><input type="text" id="b-edit-tracking-${r.id}" value="${escapeHtml(r.tracking || '')}" placeholder="物流單號／跟團備註（選填）"><div class="b-edit-actions"><button class="b-small-btn" type="button" data-b-act="cancel-edit" data-id="${r.id}">取消</button><button class="b-small-btn" type="button" data-b-act="save-edit" data-id="${r.id}">儲存修改</button></div></div>` : ''}</div>`;
-        }).join('');
+        };
+
+        // 搜尋或篩選未到貨/未結清時，直接列出所有符合項目
+        if (keyword || currentFilter !== 'all') {
+          if (!filtered.length) { listEl.innerHTML = '<div class="b-empty-state">目前沒有符合條件的紀錄 💎</div>'; return; }
+          listEl.innerHTML = filtered.map(renderRec).join('');
+          return;
+        }
+
+        // 第三層：點進去的歷史月份明細
+        if (activeHistMonth) {
+          const mRecs = filtered.filter(r => _monthKey(r.date) === activeHistMonth);
+          const mSum = mRecs.reduce((s, r) => s + (Number(r.price) || 0) + (Number(r.extra) || 0), 0);
+          const mLabel = activeHistMonth === 'other' ? '未標示月份' : `${activeHistMonth.slice(0, 4)} 年 ${Number(activeHistMonth.slice(5, 7))} 月`;
+          listEl.innerHTML = `
+            <div class="b-nav-bar">
+              <button type="button" class="b-nav-back" data-b-nav="back-year">← 返回 ${activeHistYear === 'other' ? '歷史紀錄' : activeHistYear + ' 年'}</button>
+              <span class="b-nav-meta">${mLabel} · ${mRecs.length} 筆 · NT$ ${mSum.toLocaleString()}</span>
+            </div>
+            ${mRecs.length ? mRecs.map(renderRec).join('') : '<div class="b-empty-state">這個月份沒有紀錄 💎</div>'}
+          `;
+          return;
+        }
+
+        // 第二層：點進去的年份（列出該年月份）
+        if (activeHistYear) {
+          const yRecs = filtered.filter(r => {
+            const mk = _monthKey(r.date);
+            return (mk === 'other' ? 'other' : mk.slice(0, 4)) === activeHistYear;
+          });
+          const mMap = new Map();
+          yRecs.forEach(r => {
+            const mk = _monthKey(r.date);
+            if (!mMap.has(mk)) mMap.set(mk, []);
+            mMap.get(mk).push(r);
+          });
+          const months = Array.from(mMap.keys()).sort((a, b) => b.localeCompare(a));
+          const ySum = yRecs.reduce((s, r) => s + (Number(r.price) || 0) + (Number(r.extra) || 0), 0);
+          listEl.innerHTML = `
+            <div class="b-nav-bar">
+              <button type="button" class="b-nav-back" data-b-nav="back-home">← 返回當月紀錄</button>
+              <span class="b-nav-meta">${activeHistYear} 年 · ${yRecs.length} 筆 · NT$ ${ySum.toLocaleString()}</span>
+            </div>
+            <div class="b-hist-list">
+              ${months.map(mk => {
+                const recs = mMap.get(mk);
+                const s = recs.reduce((acc, r) => acc + (Number(r.price) || 0) + (Number(r.extra) || 0), 0);
+                const isCur = mk === currentMonthKey;
+                const ml = mk === 'other' ? '未標示月份' : `${Number(mk.slice(5, 7))} 月${isCur ? '（當月）' : ''}`;
+                return `<button type="button" class="b-hist-card" data-b-open-month="${mk}"><div class="b-hist-name">${ml}</div><div class="b-hist-right">${recs.length} 筆</div><div class="b-hist-sum">NT$ ${s.toLocaleString()}</div></button>`;
+              }).join('')}
+            </div>
+          `;
+          return;
+        }
+
+        // 第一層（預設）：上方「歷史紀錄（年份入口）」＋ 下方「當月明細」
+        const histYears = new Map();
+        filtered.forEach(r => {
+          const mk = _monthKey(r.date);
+          if (mk === currentMonthKey) return;
+          const yk = mk === 'other' ? 'other' : mk.slice(0, 4);
+          if (!histYears.has(yk)) histYears.set(yk, []);
+          histYears.get(yk).push(r);
+        });
+        const sortedYears = Array.from(histYears.keys()).sort((a, b) => {
+          if (a === 'other') return 1;
+          if (b === 'other') return -1;
+          return b.localeCompare(a);
+        });
+        const curRecs = filtered.filter(r => _monthKey(r.date) === currentMonthKey);
+        const curSum = curRecs.reduce((s, r) => s + (Number(r.price) || 0) + (Number(r.extra) || 0), 0);
+
+        const histHtml = sortedYears.length ? `
+          <div class="b-sec-label">🗂️ 歷史紀錄</div>
+          <div class="b-hist-grid">
+            ${sortedYears.map(yk => {
+              const recs = histYears.get(yk);
+              const s = recs.reduce((acc, r) => acc + (Number(r.price) || 0) + (Number(r.extra) || 0), 0);
+              const yl = yk === 'other' ? '未標示' : `${yk} 年`;
+              return `<button type="button" class="b-hist-year-card" data-b-open-year="${yk}"><div class="b-hist-year-title">${yl}</div><div class="b-hist-year-meta">${recs.length} 筆 · NT$ ${s.toLocaleString()}</div></button>`;
+            }).join('')}
+          </div>
+        ` : '';
+
+        const curLabel = `${currentMonthKey.slice(0, 4)} 年 ${Number(currentMonthKey.slice(5, 7))} 月`;
+        listEl.innerHTML = `
+          ${histHtml}
+          <div class="b-sec-label">📌 ${curLabel}（${curRecs.length} 筆 · NT$ ${curSum.toLocaleString()}）</div>
+          ${curRecs.length ? curRecs.map(renderRec).join('') : '<div class="b-empty-state">本月還沒有紀錄 💎</div>'}
+        `;
       }
 
       document.getElementById('b-list').addEventListener('click', e => {
+        const openY = e.target.closest('button[data-b-open-year]');
+        if (openY) { activeHistYear = openY.dataset.bOpenYear; activeHistMonth = null; renderList(); return; }
+        const openM = e.target.closest('button[data-b-open-month]');
+        if (openM) { activeHistMonth = openM.dataset.bOpenMonth; renderList(); return; }
+        const navBtn = e.target.closest('button[data-b-nav]');
+        if (navBtn) {
+          if (navBtn.dataset.bNav === 'back-year') { activeHistMonth = null; }
+          else { activeHistYear = null; activeHistMonth = null; }
+          renderList(); return;
+        }
         const btn = e.target.closest('button[data-b-act]'); if (!btn) return;
         const id = btn.dataset.id; const act = btn.dataset.bAct; const rec = records.find(r => r.id === id); if (!rec) return;
         if (act === 'progress') { rec.progress = progressStages[(progressStages.indexOf(rec.progress) + 1) % progressStages.length]; saveLocalCache(); renderList(); pushUserRecords(); }

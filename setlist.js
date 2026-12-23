@@ -698,7 +698,7 @@
       if (activeAttendedOnly && !isItemAttended(it)) return false;
       if (kw && !`${it.title} ${it.venue} ${it.songs} ${it.member}`.toLowerCase().includes(kw)) return false;
       return true;
-    }).sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+    }).sort((a, b) => { const n = s => { const m = String(s||'').match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/); return m ? Number(m[1])*10000+Number(m[2])*100+Number(m[3]) : 0; }; return n(b.date) - n(a.date); });
 
     const mObj = MEMBERS.find(x => x.id === activeMember);
     const labelParts = [];

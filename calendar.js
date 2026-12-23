@@ -5,7 +5,7 @@
   const USER_KEY = 'shinee_current_user';
   const CUSTOM_TAGS_KEY = 'shinee_cal_custom_tags_v1';
 
-  const calTypes = ['🎤 演唱會', '🎪 拼盤', '🎂 生日', '🎫 搶票', '📝 代購開團', '✈️ 韓國發貨', '💰 二補下單', '📦 抵台／到貨'];
+  const calTypes = ['🎤 演唱會', '🎪 拼盤', '🎂 生日', '🎫 搶票', '🎟️ 領票／取票', '📝 代購開團', '✈️ 韓國發貨', '💰 二補下單', '📦 抵台／到貨'];
   const calStatuses = ['⏳ 未開始', '🔥 進行中', '✅ 已完成'];
 
   const PRESET_TAGS = [

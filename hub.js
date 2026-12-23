@@ -13,7 +13,8 @@
     phrases: 'phrases.html',
     shipping: 'shipping.html',
     setlist: 'setlist.html',
-    lottery: 'lottery.html'
+    lottery: 'lottery.html',
+    collection: 'collection.html'
   };
 
   const PAGE_LABELS = {
@@ -30,7 +31,8 @@
     phrases: '追星急救卡',
     shipping: '集運＆代購',
     setlist: '歷年歌單',
-    lottery: '簽售／抽選'
+    lottery: '簽售／抽選',
+    collection: '收藏圖鑑'
   };
 
   const frame = document.getElementById('moduleFrame');

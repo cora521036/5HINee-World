@@ -421,3 +421,12 @@ body {
   border-color: #0e9584;
   color: #ffffff;
 }
+
+.sl-search-row.sl-search-below {
+  margin: 12px 0 6px;
+}
+.sl-search-row.sl-search-below .sl-search-input {
+  background: #ffffff;
+  border: 1.5px solid #d5f2ea;
+  box-shadow: 0 2px 8px rgba(15, 118, 110, 0.04);
+}

@@ -23,9 +23,6 @@
             </div>
             <button id="sl-openAddBtn" type="button" class="sl-add-btn">＋ 新增歌單</button>
           </div>
-          <div class="sl-search-row">
-            <input id="sl-searchInput" type="text" placeholder="🔍 搜尋演唱會、場地、歌曲名稱..." class="sl-search-input" />
-          </div>
           <div class="sl-type-pills" id="sl-typeFilter">
             <button type="button" data-sl-type="ALL" class="sl-pill active">全部類型</button>
             <button type="button" data-sl-type="🎤 演唱會" class="sl-pill"><span class="sl-dot concert"></span>演唱會</button>
@@ -36,6 +33,10 @@
         </header>
 
         <div id="sl-memberGrid" class="sl-member-grid"></div>
+
+        <div class="sl-search-row sl-search-below">
+          <input id="sl-searchInput" type="text" placeholder="🔍 搜尋演唱會、場地、歌曲名稱..." class="sl-search-input" />
+        </div>
 
         <div class="sl-result-bar">
           <span id="sl-resultLabel" class="sl-result-label">全部演出</span>

@@ -189,3 +189,78 @@ html, body {
     .b-fx-note {
       font-size: 11px; color: #4f9488; text-align: center; margin-top: 8px; line-height: 1.5;
     }
+
+.b-sec-label {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #0d5c50;
+  margin: 10px 2px 6px;
+}
+.b-hist-grid, .b-hist-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 10px;
+}
+@media (max-width: 480px) {
+  .b-hist-grid, .b-hist-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.b-hist-year-card, .b-hist-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 1.5px solid #cdeee5;
+  background: #f4fbf9;
+  border-radius: 11px;
+  padding: 9px 6px;
+  min-height: 58px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.b-hist-year-card:hover, .b-hist-card:hover {
+  border-color: #14b8a6;
+  background: #ecfdf5;
+  transform: translateY(-1px);
+}
+.b-hist-year-title, .b-hist-name {
+  font-size: 13px;
+  font-weight: 900;
+  color: #0f766e;
+  line-height: 1.2;
+}
+.b-hist-year-meta, .b-hist-right {
+  font-size: 10px;
+  font-weight: 700;
+  color: #475569;
+  margin-top: 3px;
+  line-height: 1.2;
+}
+.b-hist-sum {
+  font-size: 10px;
+  font-weight: 800;
+  color: #0d5c50;
+  margin-top: 1px;
+}
+
+.b-nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px 0 8px;
+}
+.b-nav-back {
+  border: 1.5px solid #99f6e4;
+  background: #ffffff;
+  color: #0f766e;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  text-align: center;
+}
+.b-nav-meta { font-size: 12px; font-weight: 800; color: #0d5c50; }

@@ -145,6 +145,12 @@
     yearSelectEl.value = activeYear;
   }
 
+  function _dateNum(s) {
+    const m = String(s || '').trim().match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/);
+    if (!m) return 0;
+    return Number(m[1]) * 10000 + Number(m[2]) * 100 + Number(m[3]);
+  }
+
   function render() {
     const seenTotal = shows.filter(s => s.status !== 'upcoming').length;
     const upcomingTotal = shows.filter(s => s.status === 'upcoming').length;
@@ -177,7 +183,7 @@
         if (kw && !`${s.title} ${s.venue} ${s.seat} ${s.friend} ${s.note} ${s.member} ${s.region}`.toLowerCase().includes(kw)) return false;
         return true;
       })
-      .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+      .sort((a, b) => _dateNum(b.date) - _dateNum(a.date));
 
     const titlePrefix = activeMember === 'ALL' ? '全部觀演紀錄' : `${memberEmoji(activeMember)} ${activeMember} 的場次`;
     listTitleEl.textContent = `${viewMode === 'tickets' ? '🎫' : '🗓️'} ${titlePrefix}`;

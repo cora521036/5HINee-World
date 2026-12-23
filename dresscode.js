@@ -295,7 +295,7 @@
         const aDone = a.status === 'done' ? 1 : 0;
         const bDone = b.status === 'done' ? 1 : 0;
         if (aDone !== bDone) return aDone - bDone;
-        return (a.date || '9999-99-99').localeCompare(b.date || '9999-99-99');
+        const n = s => { const m = String(s||'').match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/); return m ? Number(m[1])*10000+Number(m[2])*100+Number(m[3]) : 0; }; return n(b.date) - n(a.date);
       });
 
     if (!filtered.length) {

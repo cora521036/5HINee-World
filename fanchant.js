@@ -7108,6 +7108,7 @@
         }
         colLeft.innerHTML = renderStanzaList(song.stanzas.slice(0, mid));
         colRight.innerHTML = renderStanzaList(song.stanzas.slice(mid));
+        renderPerformedChips(song.title);
         listView.classList.add('hidden');
         detailView.classList.remove('hidden');
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -7157,5 +7158,63 @@
       applyPrefs();
 
       backBtn.addEventListener('click', () => { detailView.classList.add('hidden'); listView.classList.remove('hidden'); });
+      function renderPerformedChips(songTitle) {
+        if (!posterCard) return;
+        let box = document.getElementById('f-performedBox');
+        if (!box) {
+          box = document.createElement('div');
+          box.id = 'f-performedBox';
+          box.style.cssText = 'margin:10px 0 6px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;';
+          if (sheetCols && sheetCols.parentNode) sheetCols.parentNode.insertBefore(box, sheetCols);
+        }
+        const norm = (s) => String(s || '').toLowerCase().replace(/\([^)]*\)|\[[^\]]*\]|<[^>]*>/g, ' ').replace(/[^a-z0-9\uac00-\ud7af\u3040-\u30ff\u4e00-\u9fff]+/g, '').trim();
+        const k1 = norm(songTitle);
+        const k2 = String(songTitle || '').toLowerCase().replace(/[^a-z0-9\uac00-\ud7af\u3040-\u30ff\u4e00-\u9fff]+/g, '').trim();
+        let hits = [];
+        try {
+          const sl = JSON.parse(localStorage.getItem('shinee_setlists_v1') || '[]');
+          if (Array.isArray(sl)) {
+            for (const it of sl) {
+              const lines = String(it.songs || '').split(/\r?\n/);
+              const matched = lines.some(ln => {
+                const lk = norm(ln);
+                const lf = String(ln || '').toLowerCase().replace(/[^a-z0-9\uac00-\ud7af\u3040-\u30ff\u4e00-\u9fff]+/g, '').trim();
+                return (k1 && lk === k1) || (k2 && lf === k2);
+              });
+              if (matched) hits.push((it.date ? String(it.date).slice(0, 4) + ' ' : '') + (it.title || ''));
+            }
+          }
+        } catch (e) {}
+        if (!hits.length) { box.style.display = 'none'; return; }
+        box.style.display = 'flex';
+        const show = hits.slice(0, 4);
+        box.innerHTML = '<span style="font-size:10px;font-weight:800;color:#0f766e;">🎤 曾收錄場次：</span>' +
+          show.map(t => `<span style="font-size:10px;font-weight:700;padding:2px 7px;border-radius:999px;background:#e6faf5;color:#0f5148;border:1px solid #99e6d5;">${String(t).replace(/</g,'&lt;')}</span>`).join('') +
+          (hits.length > 4 ? `<span style="font-size:10px;font-weight:700;color:#64748b;">＋${hits.length - 4} 場</span>` : '');
+      }
+
+      function tryJumpFromSetlist() {
+        let target = '';
+        try {
+          target = (localStorage.getItem('shinee_fanchant_jump') || '').trim();
+          if (target) localStorage.removeItem('shinee_fanchant_jump');
+        } catch (e) {}
+        if (!target && window.location.hash) {
+          target = decodeURIComponent(window.location.hash.slice(1)).trim();
+        }
+        if (!target) return;
+        const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9\uac00-\ud7af\u3040-\u30ff\u4e00-\u9fff]+/g, '');
+        const tk = norm(target);
+        for (const [mId, arr] of Object.entries(SONGS)) {
+          const found = arr.find(s => norm(s.title) === tk || String(s.title || '') === target);
+          if (found) {
+            state.currentMember = mId;
+            openSongDetail(found.id);
+            return;
+          }
+        }
+      }
+
       renderListView();
+      tryJumpFromSetlist();
     })();
