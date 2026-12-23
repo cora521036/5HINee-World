@@ -163,7 +163,7 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
           listEl.innerHTML = `
             <div class="b-nav-bar">
               <button type="button" class="b-nav-back" data-b-nav="back-year">← 返回 ${activeHistYear === 'other' ? '歷史紀錄' : activeHistYear + ' 年'}</button>
-              <span class="b-nav-meta">${mLabel} · ${mRecs.length} 筆 · NT$ ${mSum.toLocaleString()}</span>
+              <span class="b-nav-meta">${mLabel} · ${mRecs.length} 筆</span>
             </div>
             ${mRecs.length ? mRecs.map(renderRec).join('') : '<div class="b-empty-state">這個月份沒有紀錄 💎</div>'}
           `;
@@ -187,7 +187,7 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
           listEl.innerHTML = `
             <div class="b-nav-bar">
               <button type="button" class="b-nav-back" data-b-nav="back-home">← 返回當月紀錄</button>
-              <span class="b-nav-meta">${activeHistYear} 年 · ${yRecs.length} 筆 · NT$ ${ySum.toLocaleString()}</span>
+              <span class="b-nav-meta">${activeHistYear} 年 · ${yRecs.length} 筆</span>
             </div>
             <div class="b-hist-list">
               ${months.map(mk => {
@@ -195,7 +195,7 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
                 const s = recs.reduce((acc, r) => acc + (Number(r.price) || 0) + (Number(r.extra) || 0), 0);
                 const isCur = mk === currentMonthKey;
                 const ml = mk === 'other' ? '未標示月份' : `${Number(mk.slice(5, 7))} 月${isCur ? '（當月）' : ''}`;
-                return `<button type="button" class="b-hist-card" data-b-open-month="${mk}"><div class="b-hist-name">${ml}</div><div class="b-hist-right">${recs.length} 筆</div><div class="b-hist-sum">NT$ ${s.toLocaleString()}</div></button>`;
+                return `<button type="button" class="b-hist-card" data-b-open-month="${mk}"><div class="b-hist-name">${ml}</div><div class="b-hist-right">${recs.length} 筆</div></button>`;
               }).join('')}
             </div>
           `;
@@ -226,7 +226,7 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
               const recs = histYears.get(yk);
               const s = recs.reduce((acc, r) => acc + (Number(r.price) || 0) + (Number(r.extra) || 0), 0);
               const yl = yk === 'other' ? '未標示' : `${yk} 年`;
-              return `<button type="button" class="b-hist-year-card" data-b-open-year="${yk}"><div class="b-hist-year-title">${yl}</div><div class="b-hist-year-meta">${recs.length} 筆 · NT$ ${s.toLocaleString()}</div></button>`;
+              return `<button type="button" class="b-hist-year-card" data-b-open-year="${yk}"><div class="b-hist-year-title">${yl}</div><div class="b-hist-year-meta">${recs.length} 筆</div></button>`;
             }).join('')}
           </div>
         ` : '';
@@ -234,7 +234,7 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
         const curLabel = `${currentMonthKey.slice(0, 4)} 年 ${Number(currentMonthKey.slice(5, 7))} 月`;
         listEl.innerHTML = `
           ${histHtml}
-          <div class="b-sec-label">📌 ${curLabel}（${curRecs.length} 筆 · NT$ ${curSum.toLocaleString()}）</div>
+          <div class="b-sec-label">📌 ${curLabel}（${curRecs.length} 筆）</div>
           ${curRecs.length ? curRecs.map(renderRec).join('') : '<div class="b-empty-state">本月還沒有紀錄 💎</div>'}
         `;
       }
@@ -476,5 +476,3 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
         });
       }
 })();
-
-    
