@@ -11,17 +11,16 @@
 </head>
 <body>
   <div class="col-wrap">
-    <!-- 第一層：系列總覽（像應援法一樣乾淨） -->
+    <!-- 第一層：系列總覽（小方圖網格＋名稱＋日期，新到舊排列） -->
     <div id="col-listView">
       <section class="col-hero">
         <div class="col-hero-top">
           <div class="col-hero-title">🃏 5HINee 收藏圖鑑</div>
-          <button type="button" id="col-openAddSeriesBtn" class="col-primary-btn">＋ 新增系列</button>
         </div>
-        <p class="col-hero-sub">點進任一系列即可管理裡面的小卡與周邊 · <span id="col-syncHint">本機儲存</span></p>
+        <p class="col-hero-sub">點進任一系列即可標記已收／收購中 · <span id="col-syncHint">本機儲存</span></p>
         <div class="col-prog-wrap">
           <div class="col-prog-meta">
-            <span>全部收藏總進度</span>
+            <span>我的收藏總進度</span>
             <span id="col-overallTxt">0% (0 / 0)</span>
           </div>
           <div class="col-prog-track"><div id="col-overallFill" class="col-prog-fill" style="width:0%"></div></div>
@@ -40,14 +39,12 @@
       <div id="col-seriesListContainer"></div>
     </div>
 
-    <!-- 第二層：系列內部（小卡 / 周邊牆） -->
+    <!-- 第二層：系列內部（動態分類頁籤：專輯 / 小卡 / 周邊 / DVD / 藍光） -->
     <div id="col-detailView" class="hidden">
       <div class="col-detail-bar">
         <button type="button" id="col-backBtn" class="col-back-btn">← 返回系列</button>
         <div class="col-detail-actions">
-          <button type="button" id="col-editSeriesBtn" class="col-ghost-btn">編輯</button>
           <button type="button" id="col-selectBtn" class="col-ghost-btn">選取</button>
-          <button type="button" id="col-openAddItemBtn" class="col-primary-btn">＋ 新增收藏</button>
         </div>
       </div>
 
@@ -55,7 +52,7 @@
         <div class="col-hero-top">
           <div class="col-min-0">
             <div id="col-detailTitle" class="col-hero-title">系列名稱</div>
-            <div id="col-detailSub" class="col-hero-sub">年份</div>
+            <div id="col-detailSub" class="col-hero-sub">日期</div>
           </div>
         </div>
         <div class="col-prog-wrap">
@@ -68,21 +65,12 @@
       </section>
 
       <section class="col-panel">
-        <div class="col-type-cards">
-          <div class="col-type-card active" data-col-type="pc">
-            <div><span class="col-type-name">小卡</span><span id="col-cntPc" class="col-type-count">0</span></div>
-            <div class="col-type-thumb">🃏</div>
-          </div>
-          <div class="col-type-card" data-col-type="merch">
-            <div><span class="col-type-name">周邊</span><span id="col-cntMerch" class="col-type-count">0</span></div>
-            <div class="col-type-thumb merch">🧸</div>
-          </div>
-        </div>
+        <div id="col-catTabs" class="col-cat-tabs"></div>
 
         <div class="col-filters">
-          <div class="col-f-row">
-            <span id="col-catLabel" class="col-f-lbl">分類</span>
-            <div id="col-catChips" class="col-f-chips"></div>
+          <div id="col-innerMemRow" class="col-f-row hidden">
+            <span class="col-f-lbl">成員</span>
+            <div id="col-innerMemChips" class="col-f-chips"></div>
           </div>
           <div class="col-f-row">
             <span class="col-f-lbl">狀態</span>
@@ -93,7 +81,7 @@
         <div class="col-search-row inner">
           <div class="col-search-box inner">
             <span class="col-search-ico">🔍</span>
-            <input id="col-itemSearch" type="text" placeholder="搜尋本系列裡的小卡或周邊..." />
+            <input id="col-itemSearch" type="text" placeholder="搜尋本系列裡的品項..." />
           </div>
         </div>
 
@@ -112,121 +100,8 @@
     </div>
   </div>
 
-  <!-- 新增／編輯系列 Modal -->
-  <div id="col-seriesModal" class="col-modal-bg">
-    <div class="col-modal">
-      <div class="col-modal-head">
-        <span id="col-srModalTitle" class="col-modal-title">＋ 新增系列</span>
-        <button type="button" class="col-modal-close" data-col-close="col-seriesModal">✕</button>
-      </div>
-      <div class="col-field">
-        <label>系列名稱</label>
-        <input id="col-srTitle" type="text" placeholder="例：MEAN : of Feral in TAIPEI" />
-      </div>
-      <div class="col-field-row">
-        <div class="col-field">
-          <label>年份（預設排序）</label>
-          <input id="col-srYear" type="number" value="2027" min="2008" max="2035" />
-        </div>
-        <div class="col-field">
-          <label>主要成員</label>
-          <select id="col-srMember">
-            <option value="ALL">💎 SHINee</option>
-            <option value="ONEW">🐰 溫流</option>
-            <option value="JONGHYUN">🐶 鐘鉉</option>
-            <option value="KEY">🐹 KEY</option>
-            <option value="MINHO">🐿️ 珉豪</option>
-            <option value="TAEMIN">🐥 泰民</option>
-          </select>
-        </div>
-      </div>
-      <div class="col-field-row">
-        <div class="col-field">
-          <label>封面圖示（Emoji）</label>
-          <input id="col-srEmoji" type="text" value="💎" />
-        </div>
-        <div class="col-field">
-          <label>底色風格</label>
-          <select id="col-srBg">
-            <option value="linear-gradient(135deg,#ccfbf1,#99f6e4)">珍珠湖水綠</option>
-            <option value="linear-gradient(135deg,#d1fae5,#a7f3d0)">薄荷綠（溫流）</option>
-            <option value="linear-gradient(135deg,#e0f2fe,#bae6fd)">天空藍（鐘鉉）</option>
-            <option value="linear-gradient(135deg,#f3e8ff,#e9d5ff)">丁香紫（KEY）</option>
-            <option value="linear-gradient(135deg,#ffedd5,#fed7aa)">暖橘色（珉豪）</option>
-            <option value="linear-gradient(135deg,#fef9c3,#fef08a)">奶油黃（泰民）</option>
-          </select>
-        </div>
-      </div>
-      <div class="col-field">
-        <label>封面圖片（選填：上傳或貼網址）</label>
-        <input id="col-srFile" type="file" accept="image/*" />
-        <input id="col-srImgUrl" type="url" placeholder="或貼上圖片網址 https://..." style="margin-top:6px;" />
-      </div>
-      <div class="col-modal-actions">
-        <button type="button" id="col-delSeriesBtn" class="col-del-btn hidden">刪除系列</button>
-        <button type="button" id="col-saveSeriesBtn" class="col-submit-btn">儲存系列</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 新增／編輯收藏 Modal -->
-  <div id="col-itemModal" class="col-modal-bg">
-    <div class="col-modal">
-      <div class="col-modal-head">
-        <span id="col-itModalTitle" class="col-modal-title">＋ 新增收藏</span>
-        <button type="button" class="col-modal-close" data-col-close="col-itemModal">✕</button>
-      </div>
-      <div class="col-field-row">
-        <div class="col-field">
-          <label>類型</label>
-          <select id="col-itType">
-            <option value="pc">🃏 小卡</option>
-            <option value="merch">🛍️ 周邊</option>
-          </select>
-        </div>
-        <div class="col-field">
-          <label>分類 / 品項</label>
-          <select id="col-itCat"></select>
-        </div>
-      </div>
-      <div class="col-field">
-        <label>名稱</label>
-        <input id="col-itTitle" type="text" placeholder="例：台北場限定卡 A / 貓爪迷你吊飾" />
-      </div>
-      <div class="col-field-row">
-        <div class="col-field">
-          <label>成員</label>
-          <select id="col-itMember">
-            <option value="ALL">💎 SHINee</option>
-            <option value="ONEW">🐰 溫流</option>
-            <option value="JONGHYUN">🐶 鐘鉉</option>
-            <option value="KEY">🐹 KEY</option>
-            <option value="MINHO">🐿️ 珉豪</option>
-            <option value="TAEMIN">🐥 泰民</option>
-          </select>
-        </div>
-        <div class="col-field">
-          <label>狀態</label>
-          <select id="col-itStatus">
-            <option value="pending">⬜ 待收</option>
-            <option value="buying">🛒 收購中</option>
-            <option value="owned">✅ 已收</option>
-          </select>
-        </div>
-      </div>
-      <div class="col-field">
-        <label>照片（選填：上傳手機照片將自動壓縮，或貼網址）</label>
-        <input id="col-itFile" type="file" accept="image/*" />
-        <input id="col-itImgUrl" type="url" placeholder="或貼上圖片網址 https://..." style="margin-top:6px;" />
-      </div>
-      <div class="col-modal-actions">
-        <button type="button" id="col-delItemBtn" class="col-del-btn hidden">刪除項目</button>
-        <button type="button" id="col-saveItemBtn" class="col-submit-btn">儲存收藏</button>
-      </div>
-    </div>
-  </div>
-
   <div id="col-toast" class="col-toast"></div>
+  <script src="collection_data.js"></script>
   <script src="collection.js"></script>
 </body>
 </html>
