@@ -32,11 +32,20 @@
   let outfits = loadOutfits();
   let statusFilter = 'all';
   let memberFilter = 'all';
+  let activeView = 'cover';
+  let activeOutfitId = '';
   let modalColors = [];
   let modalPhotoData = '';
   let pendingConfirmAction = null;
 
   const el = {
+    coverView: document.getElementById('coverView'),
+    detailView: document.getElementById('detailView'),
+    backToCoverBtn: document.getElementById('backToCoverBtn'),
+    detailToggleStatusBtn: document.getElementById('detailToggleStatusBtn'),
+    detailEditBtn: document.getElementById('detailEditBtn'),
+    detailDeleteBtn: document.getElementById('detailDeleteBtn'),
+    detailContent: document.getElementById('detailContent'),
     dcUpcomingCount: document.getElementById('dcUpcomingCount'),
     dcTotalCount: document.getElementById('dcTotalCount'),
     addOutfitBtn: document.getElementById('addOutfitBtn'),
@@ -278,7 +287,86 @@
     return `linear-gradient(90deg, ${stops.join(', ')})`;
   }
 
+  function getStatusLabel(o) {
+    if (!o) return '即將出發';
+    if (o.status === 'done') return '已穿過';
+    if (!o.date) return '即將出發';
+    const n = new Date(); n.setHours(0, 0, 0, 0);
+    const d = Math.round((new Date(o.date + 'T00:00:00') - n) / 86400000);
+    return d > 0 ? `倒數 ${d} 天` : d === 0 ? '就是今天！' : '即將出發';
+  }
+
+  function renderDetail() {
+    const o = outfits.find(x => x.id === activeOutfitId);
+    if (!o) {
+      activeView = 'cover';
+      activeOutfitId = '';
+      render();
+      return;
+    }
+    const colors = Array.isArray(o.colors) ? o.colors : [];
+    const isDone = o.status === 'done';
+    el.detailToggleStatusBtn.textContent = isDone ? '標為即將出發' : '標為已穿過';
+
+    const visual = o.photo
+      ? `<div class="relative bg-slate-100 overflow-hidden flex items-center justify-center">
+           <img src="${o.photo}" data-zoom-photo="${escapeHtml(o.id)}" alt="${escapeHtml(o.title)}" title="點一下放大檢視" class="w-full max-h-[62vh] object-contain cursor-zoom-in" />
+         </div>`
+      : `<div class="h-36 flex items-end justify-between p-4" style="background:${buildSwatchBanner(colors)}">
+           <span class="px-3 py-1 rounded-full bg-white/90 text-xs font-bold text-slate-700 shadow-xs">尚未上傳穿搭照</span>
+         </div>`;
+
+    el.detailContent.innerHTML = `
+      ${visual}
+      <div class="p-4 sm:p-5 space-y-4">
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${isDone ? 'bg-slate-100 text-slate-600' : 'bg-teal-100 text-teal-800'}">
+              ${getStatusLabel(o)}
+            </span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
+              ${getMemberEmoji(o.member)} ${escapeHtml(o.member || 'SHINee')}
+            </span>
+            ${o.date ? `<span class="text-xs font-semibold text-slate-500">${escapeHtml(formatDateDisplay(o.date))}</span>` : ''}
+          </div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-snug">${escapeHtml(o.title)}</h2>
+          ${o.theme ? `<p class="text-sm font-semibold text-teal-700">主題：${escapeHtml(o.theme)}</p>` : ''}
+        </div>
+
+        ${colors.length ? `
+          <div class="space-y-1.5">
+            <div class="text-xs font-bold text-teal-900">配色色票</div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              ${colors.map(c => `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-teal-50/70 border border-teal-200 text-xs font-bold text-slate-700"><span class="w-4 h-4 rounded-full border border-slate-300" style="background:${escapeHtml(getSwatchBg(c))}"></span>${escapeHtml(c.name || c.hex)}</span>`).join('')}
+            </div>
+          </div>` : ''}
+
+        ${o.notes ? `
+          <div class="space-y-1.5">
+            <div class="text-xs font-bold text-teal-900">穿搭心得／小紀錄</div>
+            <p class="text-sm leading-relaxed text-slate-700 bg-slate-50 border border-slate-100 rounded-2xl px-3.5 py-3 whitespace-pre-wrap">${escapeHtml(o.notes)}</p>
+          </div>` : ''}
+
+        <div class="pt-1">
+          <button type="button" id="detailInlineEditBtn" class="w-full py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-teal-700 hover:bg-teal-800 shadow-xs cursor-pointer">
+            ${o.photo ? '編輯穿搭內容／更換照片' : '補上穿搭照／編輯內容'}
+          </button>
+        </div>
+      </div>`;
+
+    const inlineEdit = document.getElementById('detailInlineEditBtn');
+    if (inlineEdit) inlineEdit.addEventListener('click', () => openEditModal(o));
+    if (window.lucide) window.lucide.createIcons();
+  }
+
   function render() {
+    el.coverView.classList.toggle('hidden', activeView !== 'cover');
+    el.detailView.classList.toggle('hidden', activeView !== 'detail');
+    if (activeView === 'detail') {
+      renderDetail();
+      return;
+    }
+
     const upcomingCount = outfits.filter(o => o.status !== 'done').length;
     el.dcUpcomingCount.textContent = upcomingCount;
     el.dcTotalCount.textContent = outfits.length;
@@ -312,7 +400,7 @@
 
       const visual = o.photo
         ? `<div class="relative bg-slate-100 overflow-hidden">
-             <img src="${o.photo}" data-zoom-photo="${escapeHtml(o.id)}" alt="${escapeHtml(o.title)}" title="點一下放大檢視" class="w-full h-64 object-cover cursor-zoom-in" />
+             <img src="${o.photo}" data-zoom-photo="${escapeHtml(o.id)}" alt="${escapeHtml(o.title)}" title="點一下放大檢視" class="w-full h-56 object-cover" />
              <div class="absolute bottom-2.5 left-2.5 flex items-center gap-1 bg-white/90 backdrop-blur px-2.5 py-1 rounded-full shadow-xs">
                ${colors.map(c => `<span class="w-3.5 h-3.5 rounded-full border border-slate-300" title="${escapeHtml(c.name || c.hex)}" style="background:${escapeHtml(getSwatchBg(c))}"></span>`).join('')}
              </div>
@@ -324,14 +412,14 @@
            </div>`;
 
       return `
-        <article class="bg-white rounded-3xl border border-teal-100 shadow-xs overflow-hidden flex flex-col">
+        <article data-open-outfit="${escapeHtml(o.id)}" class="bg-white rounded-3xl border border-teal-100 shadow-xs overflow-hidden flex flex-col cursor-pointer hover:border-teal-300 hover:shadow-md transition-all active:scale-[0.99]">
           ${visual}
-          <div class="p-3.5 space-y-2 flex-1 flex flex-col">
+          <div class="p-3.5 space-y-1.5 flex-1 flex flex-col">
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-1.5 mb-1">
                   <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${isDone ? 'bg-slate-100 text-slate-600' : 'bg-teal-100 text-teal-800'}">
-                    ${isDone ? '已穿過' : (() => { if (!o.date) return '即將出發'; const n = new Date(); n.setHours(0,0,0,0); const d = Math.round((new Date(o.date + 'T00:00:00') - n) / 86400000); return d > 0 ? `倒數 ${d} 天` : d === 0 ? '就是今天！' : '即將出發'; })()}
+                    ${getStatusLabel(o)}
                   </span>
                   <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
                     ${getMemberEmoji(o.member)} ${escapeHtml(o.member || 'SHINee')}
@@ -339,19 +427,10 @@
                   ${o.date ? `<span class="text-[11px] font-semibold text-slate-500">${escapeHtml(formatDateDisplay(o.date))}</span>` : ''}
                 </div>
                 <h2 class="text-sm font-extrabold text-slate-900 leading-snug">${escapeHtml(o.title)}</h2>
-                ${o.theme ? `<p class="text-xs font-semibold text-teal-700 mt-0.5">主題：${escapeHtml(o.theme)}</p>` : ''}
+                ${o.theme ? `<p class="text-xs font-semibold text-teal-700 mt-0.5 truncate">主題：${escapeHtml(o.theme)}</p>` : ''}
               </div>
-              <div class="flex items-center gap-1 shrink-0">
-                <button type="button" data-edit-outfit="${escapeHtml(o.id)}" title="編輯" class="p-1.5 rounded-lg text-slate-400 hover:text-teal-700 hover:bg-teal-50 cursor-pointer">
-                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
-                </button>
-                <button type="button" data-delete-outfit="${escapeHtml(o.id)}" title="刪除" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 cursor-pointer">
-                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                </button>
-              </div>
+              <span class="text-teal-500 shrink-0 mt-1" aria-hidden="true"><i data-lucide="chevron-right" class="w-4 h-4"></i></span>
             </div>
-
-            ${o.notes ? `<div class="mt-auto pt-1.5"><p class="text-xs leading-relaxed text-slate-600 bg-slate-50 border border-slate-100 rounded-xl px-3 py-2 whitespace-pre-wrap">${escapeHtml(o.notes)}</p></div>` : ''}
           </div>
         </article>
       `;
@@ -499,7 +578,41 @@
     el.closeLightboxBtn.addEventListener('click', () => el.photoLightbox.classList.add('hidden'));
   }
 
-  el.outfitGrid.addEventListener('click', e => {
+  el.backToCoverBtn.addEventListener('click', () => {
+    activeView = 'cover';
+    activeOutfitId = '';
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  el.detailToggleStatusBtn.addEventListener('click', () => {
+    const outfit = outfits.find(o => o.id === activeOutfitId);
+    if (!outfit) return;
+    outfit.status = outfit.status === 'done' ? 'upcoming' : 'done';
+    saveOutfits();
+    render();
+    showToast(outfit.status === 'done' ? '已標記為穿過' : '已標記為即將出發');
+  });
+
+  el.detailEditBtn.addEventListener('click', () => {
+    const outfit = outfits.find(o => o.id === activeOutfitId);
+    if (outfit) openEditModal(outfit);
+  });
+
+  el.detailDeleteBtn.addEventListener('click', () => {
+    const outfit = outfits.find(o => o.id === activeOutfitId);
+    if (!outfit) return;
+    openConfirm('刪除穿搭紀錄', `確定要刪除「${outfit.title}」的 Dress Code 紀錄嗎？`, () => {
+      outfits = outfits.filter(o => o.id !== outfit.id);
+      activeView = 'cover';
+      activeOutfitId = '';
+      saveOutfits();
+      render();
+      showToast('已刪除穿搭紀錄', 'info');
+    });
+  });
+
+  el.detailContent.addEventListener('click', e => {
     const zoomImg = e.target.closest('[data-zoom-photo]');
     if (zoomImg && el.photoLightbox && el.lightboxImg) {
       const outfit = outfits.find(o => o.id === zoomImg.dataset.zoomPhoto);
@@ -507,25 +620,16 @@
         el.lightboxImg.src = outfit.photo;
         el.photoLightbox.classList.remove('hidden');
       }
-      return;
     }
-    const editBtn = e.target.closest('[data-edit-outfit]');
-    if (editBtn) {
-      const outfit = outfits.find(o => o.id === editBtn.dataset.editOutfit);
-      if (outfit) openEditModal(outfit);
-      return;
-    }
-    const delBtn = e.target.closest('[data-delete-outfit]');
-    if (delBtn) {
-      const outfit = outfits.find(o => o.id === delBtn.dataset.deleteOutfit);
-      if (!outfit) return;
-      openConfirm('刪除穿搭紀錄', `確定要刪除「${outfit.title}」的 Dress Code 紀錄嗎？`, () => {
-        outfits = outfits.filter(o => o.id !== outfit.id);
-        saveOutfits();
-        render();
-        showToast('已刪除穿搭紀錄', 'info');
-      });
-    }
+  });
+
+  el.outfitGrid.addEventListener('click', e => {
+    const card = e.target.closest('[data-open-outfit]');
+    if (!card) return;
+    activeOutfitId = card.dataset.openOutfit;
+    activeView = 'detail';
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
   renderMemberSelect();
