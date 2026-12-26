@@ -170,24 +170,11 @@ html, body {
   min-width: 0;
   max-width: 100%;
 }
-.c-time-24h {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  min-width: 0;
-}
-.c-time-24h select {
-  padding: 10px 4px !important;
+.c-time-input {
   text-align: center;
-  text-align-last: center;
   font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
   min-height: 42px;
-}
-.c-time-sep {
-  font-weight: 800;
-  color: #0b463d;
-  font-size: 14px;
-  flex-shrink: 0;
 }
 @media (max-width: 480px) {
   .c-dt-row { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 6px; }

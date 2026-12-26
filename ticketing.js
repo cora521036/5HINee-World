@@ -678,28 +678,45 @@
     return { d: '', h: '', min: '' };
   }
 
-  function tkHourOptions(sel) {
-    let out = `<option value="" ${!sel ? 'selected' : ''}>--</option>`;
-    for (let h = 0; h < 24; h++) {
-      const v = String(h).padStart(2, '0');
-      out += `<option value="${v}" ${sel === v ? 'selected' : ''}>${v}</option>`;
-    }
-    return out;
+  function tkAutoFormatHHMM(raw) {
+    const digits = String(raw || '').replace(/\D/g, '').slice(0, 4);
+    if (digits.length <= 2) return digits;
+    return `${digits.slice(0, 2)}:${digits.slice(2)}`;
   }
 
-  function tkMinOptions(sel) {
-    let out = `<option value="" ${!sel ? 'selected' : ''}>--</option>`;
-    for (let m = 0; m < 60; m++) {
-      const v = String(m).padStart(2, '0');
-      out += `<option value="${v}" ${sel === v ? 'selected' : ''}>${v}</option>`;
+  function tkNormalizeHHMM(raw) {
+    const s = String(raw || '').trim();
+    if (!s) return { valid: true, value: '' };
+    const digits = s.replace(/\D/g, '');
+    let h, m;
+    if (digits.length === 4) {
+      h = Number(digits.slice(0, 2));
+      m = Number(digits.slice(2, 4));
+    } else if (digits.length === 3) {
+      h = Number(digits.slice(0, 1));
+      m = Number(digits.slice(1, 3));
+    } else if (s.includes(':')) {
+      const parts = s.split(':');
+      h = Number(parts[0]);
+      m = parts[1] === '' ? 0 : Number(parts[1]);
+    } else if (digits.length === 1 || digits.length === 2) {
+      h = Number(digits);
+      m = 0;
+    } else {
+      return { valid: false, value: '' };
     }
-    return out;
+    if (Number.isNaN(h) || Number.isNaN(m) || h < 0 || h > 23 || m < 0 || m > 59) {
+      return { valid: false, value: '' };
+    }
+    return { valid: true, value: `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}` };
   }
 
   function renderModalPhases() {
     el.evPhasesContainer.innerHTML = modalPhases.map((p, idx) => {
       const s = splitIsoDateTime(p.saleTime);
       const e = splitIsoDateTime(p.endTime);
+      const sTimeVal = s.h ? `${s.h}:${s.min || '00'}` : '';
+      const eTimeVal = e.h ? `${e.h}:${e.min || '00'}` : '';
       return `
       <div class="bg-white border border-teal-200/80 rounded-xl p-2.5 space-y-2">
         <div class="flex items-center gap-2">
@@ -713,22 +730,14 @@
             <label class="block text-[10px] font-bold text-slate-500 mb-0.5">開始日期與時間（24小時制）</label>
             <div class="flex items-center gap-1.5">
               <input type="date" data-ph-idx="${idx}" data-ph-dt="saleTime" data-ph-part="d" value="${escapeHtml(s.d)}" class="flex-1 min-w-0 px-2 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-teal-500" />
-              <div class="flex items-center gap-0.5 shrink-0">
-                <select data-ph-idx="${idx}" data-ph-dt="saleTime" data-ph-part="h" aria-label="開始時" class="w-[46px] px-1 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs text-center tabular-nums focus:bg-white focus:outline-none focus:ring-1 focus:ring-teal-500">${tkHourOptions(s.h)}</select>
-                <span class="text-xs font-bold text-slate-500">:</span>
-                <select data-ph-idx="${idx}" data-ph-dt="saleTime" data-ph-part="min" aria-label="開始分" class="w-[46px] px-1 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs text-center tabular-nums focus:bg-white focus:outline-none focus:ring-1 focus:ring-teal-500">${tkMinOptions(s.min)}</select>
-              </div>
+              <input type="text" inputmode="numeric" maxlength="5" data-ph-idx="${idx}" data-ph-dt="saleTime" data-ph-part="t" value="${escapeHtml(sTimeVal)}" placeholder="HH:MM" aria-label="開始時間（24小時制）" class="w-[82px] shrink-0 px-2 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs text-center tabular-nums focus:bg-white focus:outline-none focus:ring-1 focus:ring-teal-500" />
             </div>
           </div>
           <div class="min-w-0">
             <label class="block text-[10px] font-bold text-slate-500 mb-0.5">結束日期與時間（選填，可跨日，24小時制）</label>
             <div class="flex items-center gap-1.5">
               <input type="date" data-ph-idx="${idx}" data-ph-dt="endTime" data-ph-part="d" value="${escapeHtml(e.d)}" min="${escapeHtml(s.d || '')}" class="flex-1 min-w-0 px-2 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-teal-500" />
-              <div class="flex items-center gap-0.5 shrink-0">
-                <select data-ph-idx="${idx}" data-ph-dt="endTime" data-ph-part="h" aria-label="結束時" class="w-[46px] px-1 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs text-center tabular-nums focus:bg-white focus:outline-none focus:ring-1 focus:ring-teal-500">${tkHourOptions(e.h)}</select>
-                <span class="text-xs font-bold text-slate-500">:</span>
-                <select data-ph-idx="${idx}" data-ph-dt="endTime" data-ph-part="min" aria-label="結束分" class="w-[46px] px-1 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs text-center tabular-nums focus:bg-white focus:outline-none focus:ring-1 focus:ring-teal-500">${tkMinOptions(e.min)}</select>
-              </div>
+              <input type="text" inputmode="numeric" maxlength="5" data-ph-idx="${idx}" data-ph-dt="endTime" data-ph-part="t" value="${escapeHtml(eTimeVal)}" placeholder="HH:MM" aria-label="結束時間（24小時制）" class="w-[82px] shrink-0 px-2 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs text-center tabular-nums focus:bg-white focus:outline-none focus:ring-1 focus:ring-teal-500" />
             </div>
           </div>
         </div>
@@ -863,17 +872,19 @@
       const idx = Number(dtInp.dataset.phIdx);
       const field = dtInp.dataset.phDt;
       if (!modalPhases[idx]) return;
+      if (dtInp.dataset.phPart === 't' && e.type === 'input') {
+        const formatted = tkAutoFormatHHMM(dtInp.value);
+        if (dtInp.value !== formatted) dtInp.value = formatted;
+      }
       const dEl = el.evPhasesContainer.querySelector(`[data-ph-idx="${idx}"][data-ph-dt="${field}"][data-ph-part="d"]`);
-      const hEl = el.evPhasesContainer.querySelector(`[data-ph-idx="${idx}"][data-ph-dt="${field}"][data-ph-part="h"]`);
-      const mEl = el.evPhasesContainer.querySelector(`[data-ph-idx="${idx}"][data-ph-dt="${field}"][data-ph-part="min"]`);
+      const tEl = el.evPhasesContainer.querySelector(`[data-ph-idx="${idx}"][data-ph-dt="${field}"][data-ph-part="t"]`);
       const dVal = dEl ? dEl.value.trim() : '';
-      const hVal = hEl ? hEl.value.trim() : '';
-      const mVal = mEl ? mEl.value.trim() : '';
-      if (dVal && hVal) {
-        modalPhases[idx][field] = `${dVal}T${hVal}:${mVal || '00'}`;
-      } else if (dVal) {
+      const tRes = tkNormalizeHHMM(tEl ? tEl.value : '');
+      if (dVal && tRes.valid && tRes.value) {
+        modalPhases[idx][field] = `${dVal}T${tRes.value}`;
+      } else if (dVal && (!tEl || !tEl.value.trim())) {
         modalPhases[idx][field] = `${dVal}T00:00`;
-      } else {
+      } else if (!dVal) {
         modalPhases[idx][field] = '';
       }
       if (field === 'saleTime') {
@@ -882,10 +893,8 @@
         if (modalPhases[idx].endTime && modalPhases[idx].saleTime && modalPhases[idx].endTime < modalPhases[idx].saleTime) {
           modalPhases[idx].endTime = '';
           if (endDEl) endDEl.value = '';
-          const endHEl = el.evPhasesContainer.querySelector(`[data-ph-idx="${idx}"][data-ph-dt="endTime"][data-ph-part="h"]`);
-          const endMEl = el.evPhasesContainer.querySelector(`[data-ph-idx="${idx}"][data-ph-dt="endTime"][data-ph-part="min"]`);
-          if (endHEl) endHEl.value = '';
-          if (endMEl) endMEl.value = '';
+          const endTEl = el.evPhasesContainer.querySelector(`[data-ph-idx="${idx}"][data-ph-dt="endTime"][data-ph-part="t"]`);
+          if (endTEl) endTEl.value = '';
         }
       }
       return;

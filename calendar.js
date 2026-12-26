@@ -93,35 +93,37 @@
   }
 
 
-  function buildHourOpts(sel) {
-    let out = `<option value="" ${!sel ? 'selected' : ''}>--</option>`;
-    for (let h = 0; h < 24; h++) {
-      const v = String(h).padStart(2, '0');
-      out += `<option value="${v}" ${sel === v ? 'selected' : ''}>${v}</option>`;
+  function autoFormatHHMM(raw) {
+    const digits = String(raw || '').replace(/\D/g, '').slice(0, 4);
+    if (digits.length <= 2) return digits;
+    return `${digits.slice(0, 2)}:${digits.slice(2)}`;
+  }
+
+  function normalizeTime24(raw) {
+    const s = String(raw || '').trim();
+    if (!s) return { valid: true, value: '' };
+    const digits = s.replace(/\D/g, '');
+    let h, m;
+    if (digits.length === 4) {
+      h = Number(digits.slice(0, 2));
+      m = Number(digits.slice(2, 4));
+    } else if (digits.length === 3) {
+      h = Number(digits.slice(0, 1));
+      m = Number(digits.slice(1, 3));
+    } else if (s.includes(':')) {
+      const parts = s.split(':');
+      h = Number(parts[0]);
+      m = parts[1] === '' ? 0 : Number(parts[1]);
+    } else if (digits.length === 1 || digits.length === 2) {
+      h = Number(digits);
+      m = 0;
+    } else {
+      return { valid: false, value: '' };
     }
-    return out;
-  }
-
-  function buildMinOpts(sel) {
-    let out = `<option value="" ${!sel ? 'selected' : ''}>--</option>`;
-    for (let m = 0; m < 60; m++) {
-      const v = String(m).padStart(2, '0');
-      out += `<option value="${v}" ${sel === v ? 'selected' : ''}>${v}</option>`;
+    if (Number.isNaN(h) || Number.isNaN(m) || h < 0 || h > 23 || m < 0 || m > 59) {
+      return { valid: false, value: '' };
     }
-    return out;
-  }
-
-  function splitHHMM(val) {
-    const m = String(val || '').trim().match(/^(\d{1,2}):(\d{2})$/);
-    if (!m) return { h: '', m: '' };
-    return { h: m[1].padStart(2, '0'), m: m[2] };
-  }
-
-  function readTime24(hVal, mVal) {
-    const h = String(hVal || '').trim();
-    const m = String(mVal || '').trim();
-    if (!h) return '';
-    return `${h.padStart(2, '0')}:${m ? m.padStart(2, '0') : '00'}`;
+    return { valid: true, value: `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}` };
   }
 
   function formatDateTimeRange(ev) {
@@ -297,27 +299,17 @@
       `<span class="c-event-tag" style="--tag-bg:${getTagColor(t)};">${escapeHtml(t)}</span>`
     ).join('');
 
-    const stParts = splitHHMM(ev.startTime);
-    const etParts = splitHHMM(ev.endTime);
     const editHtml = isEdit ? `
       <div class="c-edit-box">
         <div style="font-size:11px;font-weight:700;color:#0b463d;">開始日期／時間（24h）</div>
         <div class="c-dt-row">
           <input type="date" class="c-cal-edit-date" value="${escapeHtml(ev.date)}">
-          <div class="c-time-24h">
-            <select class="c-cal-edit-sh" aria-label="開始時">${buildHourOpts(stParts.h)}</select>
-            <span class="c-time-sep">:</span>
-            <select class="c-cal-edit-sm" aria-label="開始分">${buildMinOpts(stParts.m)}</select>
-          </div>
+          <input type="text" class="c-cal-edit-start c-time-input" inputmode="numeric" maxlength="5" placeholder="HH:MM" value="${escapeHtml(ev.startTime || '')}" aria-label="開始時間">
         </div>
         <div style="font-size:11px;font-weight:700;color:#0b463d;">結束日期／時間（選填，可跨日）</div>
         <div class="c-dt-row">
           <input type="date" class="c-cal-edit-enddate" value="${escapeHtml(ev.endDate || '')}">
-          <div class="c-time-24h">
-            <select class="c-cal-edit-eh" aria-label="結束時">${buildHourOpts(etParts.h)}</select>
-            <span class="c-time-sep">:</span>
-            <select class="c-cal-edit-em" aria-label="結束分">${buildMinOpts(etParts.m)}</select>
-          </div>
+          <input type="text" class="c-cal-edit-end c-time-input" inputmode="numeric" maxlength="5" placeholder="HH:MM" value="${escapeHtml(ev.endTime || '')}" aria-label="結束時間">
         </div>
         <div class="c-form-row">
           <select class="c-cal-edit-type">${typeOpts.map(t => `<option value="${escapeHtml(t)}" ${t === ev.type ? 'selected' : ''}>${escapeHtml(t)}</option>`).join('')}</select>
@@ -465,10 +457,13 @@
     const cell = e.target.closest('[data-cal-date]'); if (!cell) return;
     selectedCalDate = cell.dataset.calDate;
     document.getElementById('c-calDate').value = selectedCalDate;
-  document.getElementById('c-calStartHour').innerHTML = buildHourOpts('');
-  document.getElementById('c-calStartMin').innerHTML = buildMinOpts('');
-  document.getElementById('c-calEndHour').innerHTML = buildHourOpts('');
-  document.getElementById('c-calEndMin').innerHTML = buildMinOpts('');
+  document.addEventListener('input', e => {
+    const inp = e.target;
+    if (inp && inp.classList && inp.classList.contains('c-time-input')) {
+      const formatted = autoFormatHHMM(inp.value);
+      if (inp.value !== formatted) inp.value = formatted;
+    }
+  });
     renderCalendar();
   });
 
@@ -510,8 +505,11 @@
         const card = btn.closest('.c-record-item');
         const newDate = card.querySelector('.c-cal-edit-date').value.trim();
         const newEndDate = card.querySelector('.c-cal-edit-enddate').value.trim();
-        const newStart = readTime24(card.querySelector('.c-cal-edit-sh').value, card.querySelector('.c-cal-edit-sm').value);
-        const newEnd = readTime24(card.querySelector('.c-cal-edit-eh').value, card.querySelector('.c-cal-edit-em').value);
+        const stRes = normalizeTime24(card.querySelector('.c-cal-edit-start').value);
+        const etRes = normalizeTime24(card.querySelector('.c-cal-edit-end').value);
+        if (!stRes.valid || !etRes.valid) { showMsg('時間格式請輸入 00:00～23:59！'); return; }
+        const newStart = stRes.value;
+        const newEnd = etRes.value;
         const newType = card.querySelector('.c-cal-edit-type').value;
         const newTitle = card.querySelector('.c-cal-edit-title').value.trim();
         const newStatus = card.querySelector('.c-cal-edit-status').value;
@@ -543,8 +541,11 @@
     if (!title) { showMsg('請輸入事項內容！'); return; }
     const date = document.getElementById('c-calDate').value || selectedCalDate;
     const endDate = document.getElementById('c-calEndDate').value.trim();
-    const startTime = readTime24(document.getElementById('c-calStartHour').value, document.getElementById('c-calStartMin').value);
-    const endTime = readTime24(document.getElementById('c-calEndHour').value, document.getElementById('c-calEndMin').value);
+    const stRes = normalizeTime24(document.getElementById('c-calStartTime').value);
+    const etRes = normalizeTime24(document.getElementById('c-calEndTime').value);
+    if (!stRes.valid || !etRes.valid) { showMsg('時間格式請輸入 00:00～23:59！'); return; }
+    const startTime = stRes.value;
+    const endTime = etRes.value;
     if (endDate && endDate < date) { showMsg('結束日期不能早於開始日期！'); return; }
     const isSameDay = !endDate || endDate === date;
     if (isSameDay && startTime && endTime && endTime < startTime) { showMsg('結束時間不能早於開始時間！'); return; }
@@ -566,10 +567,8 @@
     renderAll();
     document.getElementById('c-calTitle').value = '';
     document.getElementById('c-calEndDate').value = '';
-    document.getElementById('c-calStartHour').value = '';
-    document.getElementById('c-calStartMin').value = '';
-    document.getElementById('c-calEndHour').value = '';
-    document.getElementById('c-calEndMin').value = '';
+    document.getElementById('c-calStartTime').value = '';
+    document.getElementById('c-calEndTime').value = '';
     showMsg('已發布到共用行事曆！');
     pushCalendar();
   });

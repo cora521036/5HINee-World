@@ -50,22 +50,14 @@
           <label for="c-calDate">開始日期與時間（24小時制，時間選填）</label>
           <div class="c-dt-row">
             <input type="date" id="c-calDate">
-            <div class="c-time-24h" aria-label="開始時間">
-              <select id="c-calStartHour" aria-label="開始時"></select>
-              <span class="c-time-sep">:</span>
-              <select id="c-calStartMin" aria-label="開始分"></select>
-            </div>
+            <input type="text" id="c-calStartTime" class="c-time-input" inputmode="numeric" maxlength="5" placeholder="HH:MM (例 18:00)" aria-label="開始時間（24小時制）">
           </div>
         </div>
         <div class="c-form-group">
           <label for="c-calEndDate">結束日期與時間（選填，可跨日）</label>
           <div class="c-dt-row">
             <input type="date" id="c-calEndDate">
-            <div class="c-time-24h" aria-label="結束時間">
-              <select id="c-calEndHour" aria-label="結束時"></select>
-              <span class="c-time-sep">:</span>
-              <select id="c-calEndMin" aria-label="結束分"></select>
-            </div>
+            <input type="text" id="c-calEndTime" class="c-time-input" inputmode="numeric" maxlength="5" placeholder="HH:MM (例 21:00)" aria-label="結束時間（24小時制）">
           </div>
         </div>
         <div class="c-form-row">
