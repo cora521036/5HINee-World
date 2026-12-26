@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>collection</title>
+  <link rel="stylesheet" href="../css/collection.css" />
+</head>
+<body>
+  <div class="col-wrap">
+    <!-- 第一層：系列總覽（小方圖網格＋名稱＋日期，新到舊排列） -->
+    <div id="col-listView">
+      <section class="col-hero">
+        <div class="col-hero-top">
+          <div class="col-hero-title">🃏 5HINee 收藏圖鑑</div>
+        </div>
+        <p class="col-hero-sub">點進任一系列即可標記已收／收購中 · <span id="col-syncHint">本機儲存</span></p>
+        <div class="col-prog-wrap">
+          <div class="col-prog-meta">
+            <span>我的收藏總進度</span>
+            <span id="col-overallTxt">0% (0 / 0)</span>
+          </div>
+          <div class="col-prog-track"><div id="col-overallFill" class="col-prog-fill" style="width:0%"></div></div>
+        </div>
+      </section>
+
+      <div id="col-memberGrid" class="col-member-grid"></div>
+
+      <div class="col-search-row">
+        <div class="col-search-box">
+          <span class="col-search-ico">🔍</span>
+          <input id="col-seriesSearch" type="text" placeholder="搜尋系列名稱..." />
+        </div>
+      </div>
+
+      <div id="col-seriesListContainer"></div>
+    </div>
+
+    <!-- 第二層：系列內部（動態分類頁籤：專輯 / 小卡 / 周邊 / DVD / 藍光） -->
+    <div id="col-detailView" class="hidden">
+      <div class="col-detail-bar">
+        <button type="button" id="col-backBtn" class="col-back-btn">← 返回系列</button>
+        <div class="col-detail-actions">
+          <button type="button" id="col-selectBtn" class="col-ghost-btn">選取</button>
+        </div>
+      </div>
+
+      <section class="col-hero">
+        <div class="col-hero-top">
+          <div class="col-min-0">
+            <div id="col-detailTitle" class="col-hero-title">系列名稱</div>
+            <div id="col-detailSub" class="col-hero-sub">日期</div>
+          </div>
+        </div>
+        <div class="col-prog-wrap">
+          <div class="col-prog-meta">
+            <span>本系列收集進度</span>
+            <span id="col-detailTxt">0% (0 / 0)</span>
+          </div>
+          <div class="col-prog-track"><div id="col-detailFill" class="col-prog-fill" style="width:0%"></div></div>
+        </div>
+      </section>
+
+      <section class="col-panel">
+        <div id="col-catTabs" class="col-cat-tabs"></div>
+
+        <div class="col-filters">
+          <div id="col-innerMemRow" class="col-f-row hidden">
+            <span class="col-f-lbl">成員</span>
+            <div id="col-innerMemChips" class="col-f-chips"></div>
+          </div>
+          <div class="col-f-row">
+            <span class="col-f-lbl">狀態</span>
+            <div id="col-statusChips" class="col-f-chips"></div>
+          </div>
+        </div>
+
+        <div class="col-search-row inner">
+          <div class="col-search-box inner">
+            <span class="col-search-ico">🔍</span>
+            <input id="col-itemSearch" type="text" placeholder="搜尋本系列裡的品項..." />
+          </div>
+        </div>
+
+        <div id="col-detailGrid" class="col-grid"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- 批次操作列 -->
+  <div id="col-batchBar" class="col-batch-bar">
+    <span id="col-batchCount" class="col-batch-count">已選 0 項</span>
+    <div class="col-batch-btns">
+      <button type="button" class="col-b-btn owned" data-col-batch="owned">設已收</button>
+      <button type="button" class="col-b-btn buying" data-col-batch="buying">收購中</button>
+      <button type="button" class="col-b-btn pending" data-col-batch="pending">設待收</button>
+    </div>
+  </div>
+
+  <div id="col-toast" class="col-toast"></div>
+  <script src="../js/collection_data.js"></script>
+  <script src="../js/collection.js"></script>
+</body>
+</html>

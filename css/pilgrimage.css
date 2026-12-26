@@ -1,0 +1,101 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Inter", "PingFang TC", "Noto Sans TC", "Noto Sans KR", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
+  background-color: #eef4f2;
+  color: #0f172a;
+  padding-bottom: 48px;
+}
+.hidden { display: none !important; }
+
+/* Hero banner matching home/exchange/fanchant */
+.p-hero-card {
+  background: linear-gradient(135deg, #aef0df 0%, #d8f8ef 100%);
+  border: 1px solid #9be7d4;
+  box-shadow: 0 4px 14px rgba(20, 184, 166, 0.12);
+}
+
+/* 6 Member filter cards */
+.p-member-card {
+  background: #ffffff;
+  border: 1.5px solid #d5f2ea;
+  border-radius: 12px;
+  padding: 9px 4px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 0 2px 6px rgba(15, 118, 110, 0.04);
+}
+.p-member-card:hover { background: #f0fdfa; border-color: #79e5cb; }
+.p-member-card.active {
+  background: #cef5eb;
+  border-color: #2ebfa5;
+  box-shadow: 0 4px 12px rgba(46, 191, 165, 0.22);
+}
+.p-member-name { font-size: 0.78rem; font-weight: 700; color: #0f766e; white-space: nowrap; }
+.p-member-count { font-size: 0.8rem; font-weight: 800; color: #0f172a; margin-top: 2px; }
+
+/* Region / Type chips */
+.p-chip {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  border: 1px solid #cdeee5;
+  background: #f5fcf9;
+  color: #0f766e;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+.p-chip:hover { background: #e6faf5; border-color: #79e5cb; }
+.p-chip.active {
+  background: #0d9488;
+  border-color: #0d9488;
+  color: #ffffff;
+}
+
+/* Status buttons */
+.p-status-btn {
+  padding: 5px 9px;
+  border-radius: 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  border: 1px solid #d5f2ea;
+  background: #f5fcf9;
+  color: #0f766e;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+.p-status-btn:hover { background: #e6faf5; }
+.p-status-btn.active {
+  background: #79e5cb;
+  border-color: #2ebfa5;
+  color: #083d35;
+}
+
+/* Map action buttons */
+.p-map-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 5px 9px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: opacity 0.15s ease;
+}
+.p-map-btn:hover { opacity: 0.9; }
+.p-map-google { background: #0d9488; color: #ffffff; }
+.p-map-naver { background: #03c75a; color: #ffffff; }
+
+.p-progress-track { width: 100%; max-width: 260px; height: 7px; border-radius: 999px; background: rgba(255,255,255,0.75); overflow: hidden; border: 1px solid rgba(13,148,136,0.2); }
+.p-progress-fill { height: 100%; border-radius: 999px; background: #0d9488; transition: width 0.25s ease; }
+.p-copy-btn { padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; color: #0f766e; background: #ffffff; border: 1px solid #99e5d4; cursor: pointer; transition: all 0.15s ease; }
+.p-copy-btn:hover { background: #e6faf5; }
+.p-map-search { background: #e6f7f2; color: #0f766e; border: 1px solid #a7e4d5; }
+.p-map-search-naver { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }

@@ -1,0 +1,221 @@
+:root {
+  --pearl-aqua: #79e5cb;
+  --pearl-deep: #0f766e;
+  --pearl-soft: #eef4f2;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  background: var(--pearl-soft);
+  color: #134e4a;
+}
+
+.ps-hero-card {
+  background: linear-gradient(135deg, #c6f7eb 0%, #99ecd8 52%, #b9f3e4 100%);
+  border: 1px solid #88e2cc;
+}
+
+/* 6 成員分類卡 */
+.ps-member-card {
+  background: #ffffff;
+  border: 1.5px solid #d5f2ea;
+  border-radius: 0.85rem;
+  padding: 0.6rem 0.35rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 0 1px 3px rgba(15, 118, 110, 0.04);
+}
+.ps-member-card:hover { background: #f0fdfa; border-color: #5eead4; }
+.ps-member-card.active {
+  background: #cef5eb;
+  border-color: #14b8a6;
+  box-shadow: 0 4px 10px rgba(20, 184, 166, 0.2);
+}
+
+/* 篩選與檢視按鈕 */
+.ps-chip-btn,
+.ps-pill-btn {
+  padding: 0.28rem 0.72rem;
+  border-radius: 9999px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  color: #0f766e;
+  background: #f0fdfa;
+  border: 1px solid #ccfbf1;
+  transition: all 0.14s ease;
+  cursor: pointer;
+}
+.ps-chip-btn:hover,
+.ps-pill-btn:hover { background: #ccfbf1; }
+.ps-chip-btn.active,
+.ps-pill-btn.active {
+  background: #0d9488;
+  border-color: #0d9488;
+  color: #ffffff;
+}
+
+.ps-view-btn {
+  padding: 0.26rem 0.7rem;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #0f766e;
+  background: transparent;
+  border: 0;
+  transition: all 0.14s ease;
+  cursor: pointer;
+}
+.ps-view-btn.active {
+  background: #0d9488;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(13, 148, 136, 0.2);
+}
+
+/* ===== 方案 A：實體票根造型卡片 ===== */
+.ps-ticket {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  background: #ffffff;
+  border: 1.5px solid #99e6d5;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(15, 118, 110, 0.08);
+}
+.ps-ticket-main {
+  flex: 1;
+  min-width: 0;
+  padding: 0.9rem 1rem;
+  background: linear-gradient(135deg, #ffffff 0%, #f5fffc 100%);
+  border-left: 5px solid #0d9488;
+}
+.ps-ticket.upcoming .ps-ticket-main {
+  border-left-color: #f59e0b;
+}
+.ps-ticket-stub {
+  position: relative;
+  width: 96px;
+  flex-shrink: 0;
+  border-left: 2px dashed #99e6d5;
+  background: #e9fbf6;
+  padding: 0.75rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  text-align: center;
+}
+.ps-ticket.upcoming .ps-ticket-stub {
+  background: #fffbeb;
+  border-left-color: #fde68a;
+}
+/* 撕票口半圓缺口 */
+.ps-ticket-stub::before,
+.ps-ticket-stub::after {
+  content: "";
+  position: absolute;
+  left: -8px;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--pearl-soft);
+  border: 1.5px solid #99e6d5;
+}
+.ps-ticket-stub::before { top: -8px; }
+.ps-ticket-stub::after { bottom: -8px; }
+.ps-ticket.upcoming .ps-ticket-stub::before,
+.ps-ticket.upcoming .ps-ticket-stub::after {
+  border-color: #fde68a;
+}
+
+.ps-stamp {
+  font-size: 0.66rem;
+  font-weight: 800;
+  padding: 0.18rem 0.48rem;
+  border-radius: 0.45rem;
+  border: 1.5px solid #0d9488;
+  color: #0f766e;
+  transform: rotate(-4deg);
+  letter-spacing: 0.02em;
+  background: rgba(255, 255, 255, 0.7);
+}
+.ps-stamp.upcoming {
+  border-color: #d97706;
+  color: #b45309;
+}
+
+@media (max-width: 480px) {
+  .ps-ticket-stub { width: 82px; padding: 0.6rem 0.35rem; }
+}
+
+/* ===== 方案 B：年份時間軸 ===== */
+.ps-year-rail {
+  position: relative;
+  padding-left: 1.35rem;
+  border-left: 2.5px solid #99e6d5;
+  margin-left: 0.5rem;
+}
+.ps-tl-item {
+  position: relative;
+  background: #ffffff;
+  border: 1.5px solid #d5f2ea;
+  border-radius: 0.95rem;
+  padding: 0.8rem 0.95rem;
+  box-shadow: 0 2px 8px rgba(15, 118, 110, 0.05);
+}
+.ps-tl-dot {
+  position: absolute;
+  left: -1.78rem;
+  top: 1rem;
+  width: 0.78rem;
+  height: 0.78rem;
+  border-radius: 9999px;
+  background: #0d9488;
+  border: 2.5px solid #eef4f2;
+  box-shadow: 0 0 0 2px #99e6d5;
+}
+.ps-tl-item.upcoming .ps-tl-dot {
+  background: #f59e0b;
+  box-shadow: 0 0 0 2px #fde68a;
+}
+
+.ps-meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #0f766e;
+  background: #f0fdfa;
+  border: 1px solid #ccfbf1;
+  padding: 0.14rem 0.48rem;
+  border-radius: 9999px;
+}
+
+.ps-icon-btn {
+  padding: 0.28rem;
+  border-radius: 0.45rem;
+  color: #64748b;
+  transition: all 0.12s ease;
+  cursor: pointer;
+}
+.ps-icon-btn:hover { color: #0f766e; background: rgba(255, 255, 255, 0.85); }
+.ps-icon-btn.danger:hover { color: #e11d48; background: #fff1f2; }
+
+.ps-date-input {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: 38px;
+  line-height: 20px;
+}
+.ps-date-input::-webkit-date-and-time-value {
+  text-align: left;
+}

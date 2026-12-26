@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>lottery</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>document.write('<link rel="stylesheet" href="../css/lottery.css?t=' + Date.now() + '" />');</script>
+</head>
+<body>
+  <section id="hub-lottery" class="max-w-4xl mx-auto px-4 pt-5 pb-14 space-y-4">
+    <div class="lt-hero rounded-2xl p-5 shadow-sm">
+      <h2 class="text-lg sm:text-xl font-extrabold text-teal-950">📝 簽售／抽選／應募追蹤</h2>
+      <p class="text-xs sm:text-sm text-teal-900/90 mt-1 font-medium">記錄每一場日本抽選、簽售會與應募截止／公布日，依暱稱自動雲端同步</p>
+    </div>
+
+    <div class="grid grid-cols-3 gap-2">
+      <div class="lt-stat-card">
+        <div class="text-[11px] font-bold text-teal-700">總紀錄</div>
+        <div id="lt-statTotal" class="text-lg font-extrabold text-teal-950">0</div>
+      </div>
+      <div class="lt-stat-card">
+        <div class="text-[11px] font-bold text-amber-700">待開獎</div>
+        <div id="lt-statWait" class="text-lg font-extrabold text-amber-800">0</div>
+      </div>
+      <div class="lt-stat-card">
+        <div class="text-[11px] font-bold text-emerald-700">已中選</div>
+        <div id="lt-statWon" class="text-lg font-extrabold text-emerald-700">0</div>
+      </div>
+    </div>
+
+    <form id="lt-form" class="bg-white rounded-2xl border border-teal-100 p-4 shadow-xs space-y-3">
+      <div class="text-sm font-extrabold text-teal-950">＋ 新增簽售／抽選／應募</div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <input id="lt-title" type="text" required placeholder="活動名稱（例：日本東蛋 FC 先行抽選）" class="lt-input" />
+        <select id="lt-type" class="lt-input">
+          <option value="🎟️ 演唱會福利抽選">🎟️ 演唱會福利抽選</option>
+          <option value="🇯🇵 日本抽選">🇯🇵 日本抽選</option>
+          <option value="✍️ 簽售會">✍️ 簽售會</option>
+          <option value="🎁 應募活動">🎁 應募活動</option>
+          <option value="✨ 見面會／活動">✨ 見面會／活動</option>
+        </select>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
+        <div class="min-w-0">
+          <label class="lt-label" for="lt-deadline">截止日期</label>
+          <input id="lt-deadline" type="date" class="lt-input" />
+        </div>
+        <div class="min-w-0">
+          <label class="lt-label" for="lt-announce">公布日期</label>
+          <input id="lt-announce" type="date" class="lt-input" />
+        </div>
+        <div class="min-w-0">
+          <label class="lt-label" for="lt-qty">張數／份數</label>
+          <input id="lt-qty" type="text" placeholder="例：2 張 / 5 專" class="lt-input" />
+        </div>
+        <div class="min-w-0">
+          <label class="lt-label" for="lt-status">狀態</label>
+          <select id="lt-status" class="lt-input">
+            <option value="prep">📝 準備中</option>
+            <option value="applied">⏳ 已申請</option>
+            <option value="won">🎉 已中選</option>
+            <option value="lost">😢 落選</option>
+          </select>
+        </div>
+      </div>
+      <input id="lt-note" type="text" placeholder="備註（選填，例：場次、平台、寄送方式）" class="lt-input" />
+      <button type="submit" class="w-full py-2.5 rounded-xl text-sm font-bold text-white bg-teal-600 hover:bg-teal-700 cursor-pointer transition-colors">加入紀錄</button>
+    </form>
+
+    <div class="flex flex-wrap gap-1.5" id="lt-filterBar">
+      <button type="button" data-lt-filter="all" class="lt-chip active">全部</button>
+      <button type="button" data-lt-filter="prep" class="lt-chip">📝 準備中</button>
+      <button type="button" data-lt-filter="applied" class="lt-chip">⏳ 待開獎</button>
+      <button type="button" data-lt-filter="won" class="lt-chip">🎉 已中選</button>
+      <button type="button" data-lt-filter="lost" class="lt-chip">😢 落選</button>
+    </div>
+
+    <div id="lt-list" class="space-y-2.5"></div>
+    <div id="lt-empty" class="hidden bg-white/80 rounded-2xl border border-dashed border-teal-300 p-7 text-center text-xs text-slate-500">
+      還沒有符合條件的簽售或抽選紀錄，有要登記的活動隨時加進來追蹤截止與開獎日吧！
+    </div>
+  </section>
+
+  <div id="lt-toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-teal-950/90 text-white text-xs font-bold shadow-lg pointer-events-none"></div>
+  <script>document.write('<script src="../js/sync.js?t=' + Date.now() + '"><\/script>');</script>
+  <script>document.write('<script src="../js/lottery.js?t=' + Date.now() + '"><\/script>');</script>
+</body>
+</html>

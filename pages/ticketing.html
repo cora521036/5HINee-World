@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>ticketing</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>document.write('<link rel="stylesheet" href="../css/ticketing.css?t=' + Date.now() + '" />');</script>
+</head>
+<body class="pb-16">
+  <!-- ===== 第一層：場次總覽封面 ===== -->
+  <div id="coverView" class="max-w-4xl mx-auto px-4 pt-4 space-y-4">
+    <!-- 頂部 Hero Banner（手機上下堆疊不擠壓） -->
+    <section class="tk-hero-card rounded-2xl p-4 sm:p-5 shadow-sm space-y-3.5">
+      <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+        <div class="min-w-0 flex-1 space-y-2">
+          <div>
+            <h1 class="text-lg sm:text-xl font-extrabold text-teal-950 flex items-center gap-1.5">
+              <span>⚡</span>
+              <span>搶票面板</span>
+            </h1>
+            <p class="text-xs sm:text-sm text-teal-900/85 mt-1">
+              資料依暱稱<span class="font-bold">雲端同步</span>，請勿存放信用卡號、安全碼或密碼
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-teal-700 text-white shadow-xs">
+              即將開搶 <span id="coverUpcomingCount" class="mx-1">0</span> 場
+            </span>
+            <span id="coverNearestBadge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-white/90 text-teal-900 shadow-xs">
+              尚無倒數場次
+            </span>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:flex sm:items-center gap-2 shrink-0">
+          <button id="openVaultBtn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 sm:py-2 rounded-xl text-xs font-bold text-teal-900 bg-white/95 hover:bg-white border border-teal-200 shadow-xs cursor-pointer">
+            <span>📋</span>
+            <span>常用資料庫</span>
+          </button>
+          <button id="addEventBtn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-teal-700 hover:bg-teal-800 shadow-sm cursor-pointer">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span>新增場次</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 售票平台快捷列 -->
+    <section class="bg-white/85 rounded-2xl border border-teal-100 p-4 shadow-xs space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-sm font-extrabold text-slate-800 flex items-center gap-1.5">
+          <span>🌐</span>
+          <span>售票平台快捷入口</span>
+        </h2>
+        <button id="addPlatformBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-bold text-teal-700 bg-teal-50 hover:bg-teal-100 border border-teal-200 cursor-pointer">
+          <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+          <span>新增平台</span>
+        </button>
+      </div>
+      <div id="platformQuickGrid" class="space-y-2.5"></div>
+      <p class="text-[11px] leading-relaxed text-slate-500 bg-teal-50/60 border border-teal-100 rounded-xl px-3 py-2">
+        💡 手機桌面 App 點開若出現 <strong>403</strong> 或<strong>異常流量</strong>（常見於 Melon／遠大），請點右下角 <strong>🧭 Safari</strong> 切換到瀏覽器，或按右側 <strong>複製圖示</strong> 貼到 Safari 開啟。
+      </p>
+    </section>
+
+    <!-- 搶票場次列表 -->
+    <section class="space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-sm font-extrabold text-slate-800 flex items-center gap-1.5">
+          <span>🎫</span>
+          <span>搶票場次總覽</span>
+        </h2>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" data-status-filter="all" class="tk-chip-btn active">全部</button>
+          <button type="button" data-status-filter="upcoming" class="tk-chip-btn">即將開搶</button>
+          <button type="button" data-status-filter="ongoing" class="tk-chip-btn">正在進行</button>
+          <button type="button" data-status-filter="won" class="tk-chip-btn">已搶到</button>
+          <button type="button" data-status-filter="ended" class="tk-chip-btn">已結束</button>
+        </div>
+      </div>
+
+      <div id="eventGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+      <div id="emptyEventsState" class="hidden bg-white/80 rounded-2xl border border-dashed border-teal-300 p-8 text-center">
+        <p class="text-sm font-bold text-slate-700">目前還沒有搶票場次</p>
+        <p class="text-xs text-slate-500 mt-1 mb-4">點擊「新增場次」填入會員優先購、合作優先購與公售時間，開搶當天點進去就能一鍵開搶與複製！</p>
+        <button id="emptyAddEventBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white bg-teal-600 hover:bg-teal-700 cursor-pointer">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          <span>新增第一個場次</span>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== 第二層：單場搶票面板 ===== -->
+  <div id="detailView" class="hidden max-w-4xl mx-auto px-4 pt-4 space-y-4">
+    <!-- 頂部返回與操作 -->
+    <div class="flex items-center justify-between gap-2">
+      <button id="backToCoverBtn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold text-teal-800 bg-white hover:bg-teal-50 border border-teal-200 cursor-pointer">
+        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        <span>返回總覽</span>
+      </button>
+      <div class="flex items-center gap-1.5">
+        <button id="editDetailEventBtn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-bold text-teal-800 bg-white hover:bg-teal-50 border border-teal-200 cursor-pointer">
+          <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+          <span>編輯</span>
+        </button>
+        <button id="deleteDetailEventBtn" type="button" class="p-1.5 rounded-xl text-slate-400 hover:text-rose-600 bg-white border border-slate-200 hover:border-rose-200 cursor-pointer" title="刪除此場次">
+          <i data-lucide="trash-2" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- 倒數計時主卡片 -->
+    <section id="detailCountdownCard" class="tk-countdown-hero rounded-2xl p-5 shadow-md space-y-3">
+      <div class="flex flex-wrap items-start justify-between gap-2">
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-center gap-1.5 mb-1">
+            <span id="detailMemberBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-white/20 text-white">💎 SHINee</span>
+            <span id="detailRegionBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-white/20 text-white">🇹🇼 台灣</span>
+            <span id="detailPlatformBadge" class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-white/20 text-white">拓元 tixCraft</span>
+          </div>
+          <h2 id="detailEventTitle" class="text-lg sm:text-xl font-extrabold leading-snug break-words">場次名稱</h2>
+        </div>
+        <select id="detailStatusSelect" aria-label="搶票狀態" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-white text-teal-900 border-0 shadow-xs cursor-pointer">
+          <option value="upcoming">⏳ 即將開搶</option>
+          <option value="ongoing">🔥 正在進行</option>
+          <option value="won">🎉 已搶到</option>
+          <option value="ended">📁 已結束</option>
+        </select>
+      </div>
+
+      <!-- 多波次切換膠囊 -->
+      <div id="detailPhaseTabs" class="flex flex-wrap items-center gap-1.5"></div>
+
+      <div class="bg-white/15 rounded-xl px-4 py-3 text-center backdrop-blur-xs">
+        <div id="detailCountdownLabel" class="text-[11px] font-semibold text-white/85">距離開搶倒數</div>
+        <div id="detailCountdownTimer" class="text-3xl sm:text-4xl font-black tracking-wide tabular-nums mt-0.5">--:--:--</div>
+        <div id="detailSaleTimeText" class="text-[11px] font-medium text-white/90 mt-1"></div>
+        <div id="detailPhaseNoteText" class="hidden mt-2 flex items-center justify-center gap-2 flex-wrap"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <a id="detailLaunchBtn" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 min-w-[160px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-extrabold bg-white text-teal-800 hover:bg-teal-50 shadow-sm transition-colors">
+          <span>🚀 一鍵開搶</span>
+          <i data-lucide="external-link" class="w-4 h-4"></i>
+        </a>
+        <button id="detailCopyUrlBtn" type="button" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-white/20 hover:bg-white/30 text-white cursor-pointer">
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          <span>複製網址</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 會員認證狀態提示條 -->
+    <section id="detailAuthBanner" class="hidden rounded-2xl border p-3.5 flex flex-wrap items-center justify-between gap-2.5 shadow-xs"></section>
+
+    <!-- 售票波次時間表 -->
+    <section id="detailPhasesCard" class="tk-card p-4 space-y-2.5">
+      <h3 class="text-sm font-extrabold text-slate-800 flex items-center gap-1.5">
+        <span>🗓️</span>
+        <span>售票波次一覽</span>
+      </h3>
+      <div id="detailPhaseList" class="space-y-1.5"></div>
+    </section>
+
+    <!-- 志願序與場次備忘 -->
+    <section class="tk-card p-4 space-y-3">
+      <h3 class="text-sm font-extrabold text-slate-800 flex items-center gap-1.5">
+        <span>🎯</span>
+        <span>志願序與場次備忘</span>
+      </h3>
+      <div id="detailPriorityList" class="flex flex-wrap gap-2"></div>
+      <div id="detailMetaRow" class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-semibold text-slate-600"></div>
+    </section>
+
+    <!-- 常用資料一鍵複製 -->
+    <section class="tk-card p-4 space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h3 class="text-sm font-extrabold text-slate-800 flex items-center gap-1.5">
+            <span>📋</span>
+            <span>常用資料一鍵複製</span>
+          </h3>
+          <p class="text-[11px] text-slate-500 mt-0.5">點一下直接複製；依暱稱雲端同步，請勿存放信用卡卡號、安全碼或密碼</p>
+        </div>
+        <button id="detailManageVaultBtn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-bold text-teal-700 bg-teal-50 hover:bg-teal-100 border border-teal-200 shrink-0 cursor-pointer">管理資料</button>
+      </div>
+      <div id="detailVaultGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+    </section>
+
+    <!-- 開搶前速查 Checklist -->
+    <section class="tk-card p-4 space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <h3 class="text-sm font-extrabold text-slate-800 flex items-center gap-1.5">
+          <span>✅</span>
+          <span>開搶前速查清單</span>
+        </h3>
+        <button id="resetChecksBtn" type="button" class="text-xs font-semibold text-slate-500 hover:text-teal-700 cursor-pointer">一鍵重置</button>
+      </div>
+      <div id="detailCheckList" class="space-y-1.5"></div>
+    </section>
+  </div>
+
+  <!-- ===== 新增／編輯場次 Modal ===== -->
+  <div id="eventModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl shadow-xl border border-teal-100 overflow-hidden max-h-[92vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h2 id="eventModalTitle" class="text-base font-extrabold text-slate-900">新增搶票場次</h2>
+        <button id="closeEventModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="eventForm" class="p-5 space-y-3.5 overflow-y-auto">
+        <input type="hidden" id="editEventId" value="" />
+        <div>
+          <label for="evTitle" class="block text-xs font-bold text-slate-700 mb-1">場次名稱 <span class="text-rose-500">*</span></label>
+          <input id="evTitle" type="text" required placeholder="例如：SHINee WORLD VII in Taipei" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+          <div>
+            <label for="evMember" class="block text-xs font-bold text-slate-700 mb-1">成員</label>
+            <select id="evMember" class="w-full px-2.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <option value="SHINee">💎 SHINee</option>
+              <option value="溫流">🐰 溫流</option>
+              <option value="鐘鉉">🐶 鐘鉉</option>
+              <option value="KEY">🐹 KEY</option>
+              <option value="珉豪">🐿️ 珉豪</option>
+              <option value="泰民">🐥 泰民</option>
+            </select>
+          </div>
+          <div>
+            <label for="evRegion" class="block text-xs font-bold text-slate-700 mb-1">地區</label>
+            <select id="evRegion" class="w-full px-2.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <option value="台灣">🇹🇼 台灣</option>
+              <option value="韓國">🇰🇷 韓國</option>
+              <option value="日本">🇯🇵 日本</option>
+              <option value="其他">🌍 其他</option>
+            </select>
+          </div>
+          <div class="col-span-2 sm:col-span-1">
+            <label for="evPlatform" class="block text-xs font-bold text-slate-700 mb-1">售票平台</label>
+            <select id="evPlatform" class="w-full px-2.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500"></select>
+          </div>
+        </div>
+
+        <!-- 會員是否需要認證 -->
+        <div class="bg-amber-50/60 border border-amber-200/80 rounded-xl p-3 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <label for="evNeedAuth" class="text-xs font-extrabold text-amber-950">🔐 會員預購是否需要認證</label>
+            <select id="evNeedAuth" class="px-2.5 py-1 bg-white border border-amber-200 rounded-lg text-xs font-bold text-amber-900">
+              <option value="none">不需要認證</option>
+              <option value="required">需要會員認證</option>
+            </select>
+          </div>
+          <div id="evAuthDetails" class="hidden space-y-2 pt-0.5">
+            <input id="evAuthDeadline" type="text" placeholder="認證期間／截止時間（例：01/05 12:00 ~ 01/08 23:59）" class="w-full px-3 py-2 bg-white border border-amber-200 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-amber-400" />
+            <label class="flex items-center gap-2 cursor-pointer select-none">
+              <input id="evAuthDone" type="checkbox" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 border-amber-300" />
+              <span class="text-xs font-bold text-amber-950">我已完成會員認證／預購登記</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 售票波次編輯區 -->
+        <div class="bg-teal-50/55 border border-teal-200/80 rounded-xl p-3 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <label class="text-xs font-extrabold text-teal-950">🗓️ 售票波次（填台灣時間 TST）</label>
+            <select id="evStatus" aria-label="狀態" class="px-2 py-1 bg-white border border-teal-200 rounded-lg text-xs font-bold text-teal-900">
+              <option value="upcoming">⏳ 即將開搶</option>
+              <option value="ongoing">🔥 正在進行</option>
+              <option value="won">🎉 已搶到</option>
+              <option value="ended">📁 已結束</option>
+            </select>
+          </div>
+          <div id="evPhasesContainer" class="space-y-2"></div>
+          <div class="flex flex-wrap items-center gap-1.5 pt-0.5">
+            <button type="button" data-add-phase="會員優先購" data-add-phase-note="Weverse 登記驗證" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-teal-800 border border-teal-200 hover:bg-teal-100 cursor-pointer">＋ 會員優先購</button>
+            <button type="button" data-add-phase="合作／聯名優先" data-add-phase-note="例：遠傳／卡友優先購" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-amber-800 border border-amber-200 hover:bg-amber-50 cursor-pointer">＋ 合作優先購</button>
+            <button type="button" data-add-phase="一般公售" data-add-phase-note="" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 cursor-pointer">＋ 一般公售</button>
+            <button type="button" data-add-phase="" data-add-phase-note="" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-slate-700 border border-dashed border-slate-300 hover:bg-slate-100 cursor-pointer">＋ 自訂波次</button>
+          </div>
+        </div>
+
+        <div>
+          <label for="evUrl" class="block text-xs font-bold text-slate-700 mb-1">專屬搶票網址（選填，留空則連到平台首頁）</label>
+          <input id="evUrl" type="text" placeholder="https://..." class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        </div>
+        <div>
+          <label for="evPriorities" class="block text-xs font-bold text-slate-700 mb-1">區域志願序（用逗號或換行分隔）</label>
+          <input id="evPriorities" type="text" placeholder="例如：搖滾A, 紫2B, 黃2C" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div>
+            <label for="evQty" class="block text-xs font-bold text-slate-700 mb-1">預計張數</label>
+            <input id="evQty" type="text" placeholder="例如：2 張" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+          <div>
+            <label for="evBudget" class="block text-xs font-bold text-slate-700 mb-1">單張預算上限</label>
+            <input id="evBudget" type="text" placeholder="例如：NT$ 6,800" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+          <div>
+            <label for="evCompanions" class="block text-xs font-bold text-slate-700 mb-1">同行／幫搶</label>
+            <input id="evCompanions" type="text" placeholder="例如：自己 + 小美" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+        </div>
+        <div class="pt-2 flex justify-end gap-2 border-t border-slate-100">
+          <button id="cancelEventModalBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">取消</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-sm font-bold text-white bg-teal-600 hover:bg-teal-700 cursor-pointer">儲存場次</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== 常用資料複製庫 Modal ===== -->
+  <div id="vaultModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl shadow-xl border border-teal-100 overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-extrabold text-slate-900">📋 常用資料複製庫</h2>
+          <p class="text-[11px] text-amber-700 font-semibold mt-0.5">依暱稱雲端同步；請勿填入信用卡號、安全碼或密碼</p>
+        </div>
+        <button id="closeVaultModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="p-5 space-y-4 overflow-y-auto">
+        <div id="vaultManageList" class="space-y-2"></div>
+        <form id="vaultAddForm" class="bg-teal-50/60 border border-teal-200 rounded-xl p-3 space-y-2.5">
+          <div class="text-xs font-bold text-teal-900">＋ 新增複製欄位</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input id="vaultLabelInput" type="text" required placeholder="名稱（例：Weverse 編號）" class="w-full px-3 py-2 bg-white border border-teal-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            <input id="vaultValueInput" type="text" required placeholder="內容（點一下就能複製）" class="w-full px-3 py-2 bg-white border border-teal-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+          </div>
+          <div class="flex justify-end">
+            <button type="submit" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-white bg-teal-600 hover:bg-teal-700 cursor-pointer">加入複製庫</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 新增自訂售票平台 Modal ===== -->
+  <div id="platformModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-2xl shadow-xl border border-teal-100 overflow-hidden">
+      <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between">
+        <h2 class="text-base font-extrabold text-slate-900">新增售票平台</h2>
+        <button id="closePlatformModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 cursor-pointer"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form id="platformForm" class="p-5 space-y-3">
+        <div>
+          <label for="platName" class="block text-xs font-bold text-slate-700 mb-1">平台名稱 <span class="text-rose-500">*</span></label>
+          <input id="platName" type="text" required placeholder="例如：uutix / 年代售票" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        </div>
+        <div>
+          <label for="platRegion" class="block text-xs font-bold text-slate-700 mb-1">分類</label>
+          <select id="platRegion" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+            <option value="台灣">🇹🇼 台灣</option>
+            <option value="韓國">🇰🇷 韓國</option>
+            <option value="其他">🌍 其他</option>
+          </select>
+        </div>
+        <div>
+          <label for="platUrl" class="block text-xs font-bold text-slate-700 mb-1">網址 <span class="text-rose-500">*</span></label>
+          <input id="platUrl" type="text" required placeholder="https://..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-teal-500" />
+        </div>
+        <div class="pt-1 flex justify-end gap-2">
+          <button id="cancelPlatformModalBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">取消</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-xs font-bold text-white bg-teal-600 hover:bg-teal-700 cursor-pointer">儲存平台</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 刪除確認 Modal -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-2xl shadow-xl border border-slate-200 p-5 space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0"><i data-lucide="alert-triangle" class="w-5 h-5"></i></div>
+        <div>
+          <h3 id="confirmTitle" class="text-base font-bold text-slate-900">確定要刪除嗎？</h3>
+          <p id="confirmMessage" class="text-xs text-slate-500 mt-1">刪除後將無法復原。</p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button id="confirmCancelBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 cursor-pointer">取消</button>
+        <button id="confirmOkBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 cursor-pointer">確定刪除</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex flex-col items-center gap-2 pointer-events-none"></div>
+  <script>document.write('<script src="../js/sync.js?t=' + Date.now() + '"><\/script>');</script>
+  <script>document.write('<script src="../js/ticketing.js?t=' + Date.now() + '"><\/script>');</script>
+</body>
+</html>
