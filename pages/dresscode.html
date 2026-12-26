@@ -45,19 +45,17 @@
       </section>
 
       <!-- 篩選列 -->
-      <section class="bg-white/85 rounded-2xl border border-teal-100 p-3 shadow-xs space-y-2.5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="狀態篩選">
-            <button type="button" data-status-filter="all" class="dc-filter-btn active">全部</button>
-            <button type="button" data-status-filter="upcoming" class="dc-filter-btn">即將出發</button>
-            <button type="button" data-status-filter="done" class="dc-filter-btn">已穿過</button>
-          </div>
+      <section class="space-y-2.5">
+        <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="狀態篩選">
+          <button type="button" data-status-filter="all" class="dc-filter-btn active">全部</button>
+          <button type="button" data-status-filter="upcoming" class="dc-filter-btn">即將出發</button>
+          <button type="button" data-status-filter="done" class="dc-filter-btn">已穿過</button>
         </div>
-        <div id="memberFilterRow" class="flex items-center gap-1.5 overflow-x-auto pb-0.5 dc-scroll-hide"></div>
+        <div id="memberFilterRow" class="dc-member-grid"></div>
       </section>
 
-      <!-- 穿搭封面卡片列表 -->
-      <section id="outfitGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></section>
+      <!-- 圖鑑格子列表 -->
+      <section id="outfitGrid" class="dc-grid"></section>
 
       <!-- 空狀態 -->
       <section id="emptyState" class="hidden bg-white/80 rounded-3xl border border-dashed border-teal-200 p-8 text-center space-y-2.5">
