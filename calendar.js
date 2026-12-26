@@ -84,11 +84,32 @@
       title: ev.title || '',
       status: (ev.status === '✅ 已完成' ? '🏁 已結束' : (ev.status || '⏳ 未開始')),
       author: ev.author || currentUser || '訪客',
+      startTime: String(ev.startTime || '').trim(),
+      endTime: String(ev.endTime || '').trim(),
       tags: Array.isArray(ev.tags) ? ev.tags.map(t => String(t).trim()).filter(Boolean) : [],
       manualStatus: Boolean(ev.manualStatus)
     };
   }
 
+
+  function formatTimeRange(ev) {
+    const s = ev && ev.startTime ? String(ev.startTime).trim() : '';
+    const e = ev && ev.endTime ? String(ev.endTime).trim() : '';
+    if (s && e) return `${s}–${e}`;
+    if (s) return s;
+    if (e) return `至 ${e}`;
+    return '';
+  }
+
+  function sortByDateTime(a, b) {
+    const dCmp = String(a.date || '').localeCompare(String(b.date || ''));
+    if (dCmp !== 0) return dCmp;
+    const at = String(a.startTime || a.endTime || '');
+    const bt = String(b.startTime || b.endTime || '');
+    if (at && !bt) return -1;
+    if (!at && bt) return 1;
+    return at.localeCompare(bt);
+  }
 
   function toDateNum(d) {
     return Number(String(d || '').replace(/[^0-9]/g, '').slice(0, 8)) || 0;
@@ -207,36 +228,6 @@
     return calendarEvents.filter(ev => ev.tags.includes(activeTagFilter));
   }
 
-  function downloadIcs(ev) {
-    if (!ev || !ev.date) return;
-    const d = String(ev.date).replace(/-/g, '');
-    const nextD = (() => {
-      const dt = new Date(ev.date + 'T00:00:00');
-      dt.setDate(dt.getDate() + 1);
-      return `${dt.getFullYear()}${String(dt.getMonth()+1).padStart(2,'0')}${String(dt.getDate()).padStart(2,'0')}`;
-    })();
-    const title = `${ev.type ? ev.type + ' ' : ''}${ev.title || 'SHINee 行程'}`.replace(/[\r\n]+/g, ' ');
-    const ics = [
-      'BEGIN:VCALENDAR',
-      'VERSION:2.0',
-      'PRODID:-//5HINee World//ZH-HANT',
-      'BEGIN:VEVENT',
-      `UID:${ev.id || Date.now()}@5hineeworld`,
-      `DTSTART;VALUE=DATE:${d}`,
-      `DTEND;VALUE=DATE:${nextD}`,
-      `SUMMARY:${title}`,
-      'END:VEVENT',
-      'END:VCALENDAR'
-    ].join('\r\n');
-    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `${(ev.title || 'shinee-event').replace(/[\\/:*?"<>|]/g, '_')}.ics`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-  }
 
   function renderCalItem(ev, scope = 'month') {
     const isEdit = editingCalId === ev.id && editingCalScope === scope;
@@ -250,6 +241,10 @@
         <div class="c-form-row">
           <input type="date" class="c-cal-edit-date" value="${escapeHtml(ev.date)}">
           <select class="c-cal-edit-type">${typeOpts.map(t => `<option value="${escapeHtml(t)}" ${t === ev.type ? 'selected' : ''}>${escapeHtml(t)}</option>`).join('')}</select>
+        </div>
+        <div class="c-form-row">
+          <input type="time" class="c-cal-edit-start" value="${escapeHtml(ev.startTime || '')}" aria-label="開始時間" title="開始時間（選填）">
+          <input type="time" class="c-cal-edit-end" value="${escapeHtml(ev.endTime || '')}" aria-label="結束時間" title="結束時間（選填）">
         </div>
         <input type="text" class="c-cal-edit-title" value="${escapeHtml(ev.title)}" placeholder="事項內容">
         <select class="c-cal-edit-status">${calStatuses.map(st => `<option value="${escapeHtml(st)}" ${st === getEffectiveStatus(ev) ? 'selected' : ''}>${escapeHtml(st)}</option>`).join('')}</select>
@@ -266,11 +261,11 @@
         <div class="c-record-top">
           <div class="c-record-title"><span class="c-record-title-head">${escapeHtml(ev.type)}${tagBadges ? ` ${tagBadges}` : ''}</span><span class="c-record-title-text">${escapeHtml(ev.title)}</span></div>
           <div style="display:flex;gap:5px;flex-shrink:0;">
-            <button class="c-small-btn" type="button" data-cal-act="ics" data-id="${ev.id}" data-scope="${scope}" title="加入手機行事曆">📅</button><button class="c-small-btn" type="button" data-cal-act="toggle-edit" data-id="${ev.id}" data-scope="${scope}">編輯</button>
+            <button class="c-small-btn" type="button" data-cal-act="toggle-edit" data-id="${ev.id}" data-scope="${scope}">編輯</button>
             <button class="c-small-btn c-del-btn" type="button" data-cal-act="delete" data-id="${ev.id}" data-scope="${scope}">刪除</button>
           </div>
         </div>
-        <div class="c-record-meta">${escapeHtml(ev.date)} · 發布人：${escapeHtml(ev.author)}</div>
+        <div class="c-record-meta">${escapeHtml(ev.date)}${formatTimeRange(ev) ? ` ${escapeHtml(formatTimeRange(ev))}` : ''} · 發布人：${escapeHtml(ev.author)}</div>
         <div class="c-record-badges">
           <button class="c-badge c-badge-btn" type="button" data-cal-act="status" data-id="${ev.id}" data-scope="${scope}">${escapeHtml(getEffectiveStatus(ev))}</button>
         </div>
@@ -303,13 +298,13 @@
 
     const filterSuffix = activeTagFilter === 'all' ? '' : ` · ${activeTagFilter}`;
     document.getElementById('c-calSelectedDateLabel').textContent = `📌 ${selectedCalDate} 進度${filterSuffix}`;
-    const dayEvs = sourceEvents.filter(ev => ev.date === selectedCalDate);
+    const dayEvs = sourceEvents.filter(ev => ev.date === selectedCalDate).sort(sortByDateTime);
     document.getElementById('c-calDayList').innerHTML = dayEvs.length
       ? dayEvs.map(ev => renderCalItem(ev, 'day')).join('')
       : `<div class="c-empty-state">${activeTagFilter === 'all' ? '這天還沒有安排進度' : `這天沒有「${escapeHtml(activeTagFilter)}」的行程`}</div>`;
 
     document.getElementById('c-calMonthListTitle').textContent = `🗓️ 本月進度總覽${filterSuffix}`;
-    const monthEvs = sourceEvents.filter(ev => (ev.date || '').startsWith(prefix)).sort((a, b) => a.date.localeCompare(b.date));
+    const monthEvs = sourceEvents.filter(ev => (ev.date || '').startsWith(prefix)).sort(sortByDateTime);
     document.getElementById('c-calMonthList').innerHTML = monthEvs.length
       ? monthEvs.map(ev => renderCalItem(ev, 'month')).join('')
       : `<div class="c-empty-state">${activeTagFilter === 'all' ? '本月還沒有共用進度' : `本月沒有「${escapeHtml(activeTagFilter)}」的行程`}</div>`;
@@ -434,20 +429,23 @@
         const ev = calendarEvents.find(c => c.id === evId); if (!ev) return;
         const card = btn.closest('.c-record-item');
         const newDate = card.querySelector('.c-cal-edit-date').value.trim();
+        const newStart = card.querySelector('.c-cal-edit-start').value.trim();
+        const newEnd = card.querySelector('.c-cal-edit-end').value.trim();
         const newType = card.querySelector('.c-cal-edit-type').value;
         const newTitle = card.querySelector('.c-cal-edit-title').value.trim();
         const newStatus = card.querySelector('.c-cal-edit-status').value;
         if (!newDate || !newTitle) return;
+        if (newStart && newEnd && newEnd < newStart) { showMsg('結束時間不能早於開始時間！'); return; }
         const dateChanged = (ev.date !== newDate);
         const statusChanged = (getEffectiveStatus(ev) !== newStatus);
-        ev.date = newDate; ev.type = newType; ev.title = newTitle; ev.status = newStatus;
+        ev.date = newDate; ev.startTime = newStart; ev.endTime = newEnd; ev.type = newType; ev.title = newTitle; ev.status = newStatus;
         if (statusChanged) ev.manualStatus = true;
         else if (dateChanged) ev.manualStatus = false;
         ev.tags = [...editSelectedTags];
         editingCalId = null; editingCalScope = ''; editSelectedTags = [];
         saveLocalCache(); renderAll(); pushCalendar();
-      } else if (act === 'ics') { const ev = calendarEvents.find(x => x.id === id); if (ev) downloadIcs(ev); return; }
-    if (act === 'delete') {
+      }
+      if (act === 'delete') {
         const targetEv = calendarEvents.find(c => c.id === evId);
         if (!confirm(`確定要刪除共用行事曆的「${targetEv ? targetEv.title : '此項目'}」嗎？`)) return;
         calendarEvents = calendarEvents.filter(c => c.id !== evId);
@@ -461,9 +459,14 @@
     const title = document.getElementById('c-calTitle').value.trim();
     if (!title) { showMsg('請輸入事項內容！'); return; }
     const date = document.getElementById('c-calDate').value || selectedCalDate;
+    const startTime = document.getElementById('c-calStartTime').value.trim();
+    const endTime = document.getElementById('c-calEndTime').value.trim();
+    if (startTime && endTime && endTime < startTime) { showMsg('結束時間不能早於開始時間！'); return; }
     calendarEvents.push(normalizeCal({
       id: generateId(),
       date,
+      startTime,
+      endTime,
       type: document.getElementById('c-calType').value,
       title,
       status: document.getElementById('c-calStatus').value,
@@ -475,6 +478,8 @@
     saveLocalCache();
     renderAll();
     document.getElementById('c-calTitle').value = '';
+    document.getElementById('c-calStartTime').value = '';
+    document.getElementById('c-calEndTime').value = '';
     showMsg('已發布到共用行事曆！');
     pushCalendar();
   });

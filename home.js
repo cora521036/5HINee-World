@@ -550,7 +550,15 @@
 
     const pending = calEvents
       .filter(ev => getCalEffectiveStatus(ev) !== '🏁 已結束')
-      .sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
+      .sort((a, b) => {
+        const dCmp = String(a.date || '').localeCompare(String(b.date || ''));
+        if (dCmp !== 0) return dCmp;
+        const at = String(a.startTime || a.endTime || '');
+        const bt = String(b.startTime || b.endTime || '');
+        if (at && !bt) return -1;
+        if (!at && bt) return 1;
+        return at.localeCompare(bt);
+      });
 
     if (!pending.length) {
       todoEl.innerHTML = '<div class="text-xs text-slate-400 text-center py-8 bg-slate-50 rounded-xl border border-dashed border-slate-200">目前沒有未完成的追星待辦 ✨<br/>可以到「日常工具 → 行事曆」新增提醒！</div>';
@@ -565,6 +573,10 @@
         else if (diff > 0) badge = `${ev.date}（${diff} 天後）`;
         else badge = `${ev.date}（已過期）`;
       }
+      const st = String(ev.startTime || '').trim();
+      const et = String(ev.endTime || '').trim();
+      const timeStr = (st && et) ? `${st}–${et}` : (st || (et ? `至 ${et}` : ''));
+      if (timeStr) badge = badge ? `${badge} ${timeStr}` : timeStr;
       const tags = Array.isArray(ev.tags) ? ev.tags.filter(Boolean) : [];
       const tagHtml = tags.map(t =>
         `<span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold text-white leading-tight" style="background:${getTagColor(t)}">${esc(t)}</span>`
