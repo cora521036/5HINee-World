@@ -479,3 +479,5 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
         });
       }
 })();
+
+    

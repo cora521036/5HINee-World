@@ -51,6 +51,26 @@
   border-color: #0f766e;
 }
 
+.ph-member-btn {
+  flex-shrink: 0;
+  padding: 0.24rem 0.6rem;
+  border-radius: 9999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #0f766e;
+  background: #f0fdfa;
+  border: 1px solid #99f6e4;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.ph-member-btn.active {
+  background: #0f766e;
+  color: #ffffff;
+  border-color: #0f766e;
+}
+
 .ph-scroll-hide {
   scrollbar-width: none;
 }
@@ -71,8 +91,17 @@
   transition: transform 0.12s ease, border-color 0.12s ease;
 }
 
+.ph-card.is-fav {
+  border-color: #fbbf24;
+  background: #fffdf5;
+}
+
 .ph-card:hover {
   border-color: #5eead4;
+}
+
+.ph-star-btn.is-fav {
+  color: #d97706;
 }
 
 .ph-modal {

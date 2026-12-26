@@ -110,7 +110,7 @@
               </div>
               <div class="text-sm font-extrabold text-slate-900 break-words">${esc(item.title)}</div>
             </div>
-            <button type="button" data-lt-del="${esc(item.id)}" class="px-2 py-1 rounded-lg text-[11px] font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 cursor-pointer shrink-0">刪除</button>
+            <div class="flex items-center gap-1 shrink-0"><button type="button" data-lt-to-cal="${esc(item.id)}" class="px-2 py-1 rounded-lg text-[11px] font-bold text-teal-800 bg-teal-50 border border-teal-200 hover:bg-teal-100 cursor-pointer" title="直接加入 Hub 行事曆">＋行事曆</button><button type="button" data-lt-del="${esc(item.id)}" class="px-2 py-1 rounded-lg text-[11px] font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 cursor-pointer">刪除</button></div>
           </div>
           <div class="flex flex-wrap gap-2 text-[11px] font-semibold text-teal-800">
             ${item.deadline ? `<span class="inline-flex items-center gap-1">🗓️ 截止 ${esc(item.deadline)}${dl ? `（${dl}）` : ''}<button type="button" data-lt-ics-dl="${esc(item.id)}" class="px-1.5 py-0.5 rounded-full text-[10px] bg-teal-50 border border-teal-200 cursor-pointer" title="截止日加入行事曆">📅</button></span>` : ''}
@@ -123,6 +123,25 @@
   }
 
   document.getElementById('lt-list').addEventListener('click', e => {
+    const calBtn = e.target.closest('[data-lt-to-cal]');
+    if (calBtn) {
+      const it = items.find(x => x.id === calBtn.dataset.ltToCal);
+      if (!it) return;
+      const d = it.status === 'won' ? (it.announce || it.deadline) : (it.deadline || it.announce);
+      if (!d) { showToast('請先填寫截止或公布日期'); return; }
+      try {
+        const list = JSON.parse(localStorage.getItem('shinee_calendar') || '[]') || [];
+        const title = `${it.status === 'won' ? '🎉 [已中選] ' : ''}${it.title}`;
+        if (!list.some(ev => ev.date === d && ev.title === title)) {
+          list.push({ id: 'cal-' + Date.now(), date: d, type: '🎫 搶票', title, status: '⏳ 未開始', author: localStorage.getItem('shinee_current_user') || '訪客', tags: [] });
+          localStorage.setItem('shinee_calendar', JSON.stringify(list));
+          showToast('已加入 Hub 行事曆！');
+        } else {
+          showToast('行事曆已有相同行程');
+        }
+      } catch (err) { showToast('加入失敗'); }
+      return;
+    }
     const dlBtn = e.target.closest('[data-lt-ics-dl]');
     if (dlBtn) {
       const it = items.find(x => x.id === dlBtn.dataset.ltIcsDl);

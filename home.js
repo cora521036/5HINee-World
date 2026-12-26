@@ -215,6 +215,17 @@
         subShEl.textContent = `已收藏 ${siteCount} 個網站 · 共 ${parcels.length} 筆包裹紀錄`;
       }
     } catch (e) {}
+
+    try {
+      const stRaw = localStorage.getItem('shinee_collection_status_v1');
+      const stMap = stRaw ? JSON.parse(stRaw) : {};
+      const ownedCnt = Object.values(stMap || {}).filter(v => v === 'owned').length;
+      const totalCnt = (window.SHINEE_COLLECTION_DATA && Array.isArray(window.SHINEE_COLLECTION_DATA.items)) ? window.SHINEE_COLLECTION_DATA.items.length : 0;
+      const badgeEl = document.getElementById('h-colBadge');
+      const subEl = document.getElementById('h-colSub');
+      if (badgeEl) badgeEl.textContent = totalCnt ? `已收 ${ownedCnt} / ${totalCnt}` : `已收 ${ownedCnt} 項`;
+      if (subEl) subEl.textContent = totalCnt ? `共 ${totalCnt} 項共用圖鑑 · 點擊繼續打勾` : '小卡與周邊共用圖鑑 · 點擊打勾';
+    } catch (e) {}
   }
 
   // 3.5 成就徽章（讀取歷年歌單逐場標記）
@@ -345,6 +356,8 @@
     const exDone = exTabs.reduce((sum, t) => sum + (Array.isArray(t.items) ? t.items.filter(i => i.exchanged).length : 0), 0);
     const ltWon = (Array.isArray(lotteries) ? lotteries : []).filter(l => l.status === 'won').length;
     const plannerCnt = (Array.isArray(trips) ? trips.length : 0) + (Array.isArray(outfits) ? outfits.length : 0);
+    let colOwned = 0;
+    try { colOwned = Object.values(JSON.parse(localStorage.getItem('shinee_collection_status_v1') || '{}') || {}).filter(v => v === 'owned').length; } catch (e) {}
 
     const badges = [
       { icon: '🎟️', name: '初次見面', ok: totalShows >= 1, desc: totalShows >= 1 ? '已解鎖' : `${totalShows} / 1 場` },
@@ -358,7 +371,9 @@
       { icon: '📍', name: '聖地踩點', ok: pilVisited >= 1, desc: pilVisited >= 1 ? `已踩 ${pilVisited} 點` : '聖地巡遊 ≥ 1' },
       { icon: '🎁', name: '應援小天使', ok: exDone >= 1, desc: exDone >= 1 ? `完成 ${exDone} 筆` : '應援交換 ≥ 1' },
       { icon: '🍀', name: '幸運中選人', ok: ltWon >= 1, desc: ltWon >= 1 ? `中選 ${ltWon} 次` : '簽售抽選中選' },
-      { icon: '🧳', name: '追星規劃師', ok: plannerCnt >= 1, desc: plannerCnt >= 1 ? `規劃 ${plannerCnt} 筆` : '清單或穿搭 ≥ 1' }
+      { icon: '🧳', name: '追星規劃師', ok: plannerCnt >= 1, desc: plannerCnt >= 1 ? `規劃 ${plannerCnt} 筆` : '清單或穿搭 ≥ 1' },
+      { icon: '🃏', name: '圖鑑入門', ok: colOwned >= 1, desc: colOwned >= 1 ? `已收 ${colOwned} 項` : '圖鑑已收 ≥ 1' },
+      { icon: '💎', name: '卡冊收藏家', ok: colOwned >= 10, desc: colOwned >= 10 ? `已收 ${colOwned} 項` : `${colOwned} / 10 項` }
     ];
     const unlockedCnt = badges.filter(b => b.ok).length;
     return { badges, unlockedCnt, totalShows, pilVisited, exDone, rank: getFanRank(unlockedCnt) };
@@ -623,4 +638,63 @@
   renderBadges();
   loadCalendar(today);
   syncPersonalSummary();
+
+  // 紀念日／生日專屬彩蛋橫幅
+  function renderSpecialBanner(todayDate) {
+    const el = document.getElementById('h-specialBanner');
+    if (!el) return;
+    const m = todayDate.getMonth() + 1;
+    const d = todayDate.getDate();
+    const hit = ANNIVERSARIES.find(a => a.month === m && a.day === d);
+    if (!hit) { el.classList.add('hidden'); return; }
+    const isMem = hit.title.includes('忌日');
+    el.classList.toggle('is-memorial', isMem);
+    el.innerHTML = isMem
+      ? `<div class="text-sm font-extrabold">🤍 ${esc(hit.title)}</div><div class="text-xs font-semibold mt-0.5 opacity-90">永遠想念最閃耀的天使，謝謝你留下這麼溫柔的歌聲。</div>`
+      : `<div class="text-sm font-extrabold">${hit.emoji} 今天是 ${esc(hit.title)}！</div><div class="text-xs font-semibold mt-0.5 opacity-90">祝我們最珍貴的 SHINee 永遠閃閃發亮 💎✨</div>`;
+    el.classList.remove('hidden');
+  }
+  renderSpecialBanner(today);
+
+  // 全站 JSON 備份與還原
+  const exBtn = document.getElementById('h-backupExportBtn');
+  if (exBtn) {
+    exBtn.addEventListener('click', () => {
+      const dump = {};
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith('shinee_')) dump[k] = localStorage.getItem(k);
+      }
+      const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), data: dump }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `5HINee_World_Backup_${today.getFullYear()}${String(today.getMonth()+1).padStart(2,'0')}${String(today.getDate()).padStart(2,'0')}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    });
+  }
+  const imInput = document.getElementById('h-backupImportInput');
+  if (imInput) {
+    imInput.addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          const data = parsed.data || parsed;
+          if (!data || typeof data !== 'object') throw new Error('bad');
+          let count = 0;
+          Object.entries(data).forEach(([k, v]) => {
+            if (k.startsWith('shinee_') && typeof v === 'string') { localStorage.setItem(k, v); count++; }
+          });
+          alert(`還原完成！共匯入 ${count} 項資料，頁面將自動重新整理。`);
+          window.location.reload();
+        } catch (err) {
+          alert('檔案格式不正確，請選擇原本匯出的 JSON 備份檔。');
+        }
+      };
+      reader.readAsText(file);
+    });
+  }
 })();

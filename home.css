@@ -233,3 +233,19 @@ body {
 .h-banner-overlay.is-rotated .h-banner-text {
   font-size: clamp(3.5rem, 22vh, 9rem);
 }
+
+.h-special-banner {
+  background: linear-gradient(135deg, #99f6e4 0%, #ccfbf1 50%, #e0f2fe 100%);
+  border: 1.5px solid #2dd4bf;
+  color: #064e3b;
+  box-shadow: 0 6px 18px rgba(20, 184, 166, 0.18);
+}
+.h-special-banner.is-memorial {
+  background: linear-gradient(135deg, #e0f2fe 0%, #f1f5f9 100%);
+  border-color: #93c5fd;
+  color: #1e3a8a;
+}
+.h-backup-bar {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1.5px solid #d5f2ea;
+}

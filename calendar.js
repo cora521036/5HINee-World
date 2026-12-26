@@ -6,7 +6,7 @@
   const CUSTOM_TAGS_KEY = 'shinee_cal_custom_tags_v1';
 
   const calTypes = ['🎤 演唱會', '🎪 拼盤', '🎂 生日', '🎫 搶票', '🎟️ 領票／取票', '📝 代購開團', '✈️ 韓國發貨', '💰 二補下單', '📦 抵台／到貨'];
-  const calStatuses = ['⏳ 未開始', '🔥 進行中', '✅ 已完成'];
+  const calStatuses = ['⏳ 未開始', '🔥 進行中', '✅ 已完成', '🏁 已結束'];
 
   const PRESET_TAGS = [
     { name: '💎 SHINee', color: '#0d9488' },
@@ -84,8 +84,24 @@
       title: ev.title || '',
       status: ev.status || '⏳ 未開始',
       author: ev.author || currentUser || '訪客',
-      tags: Array.isArray(ev.tags) ? ev.tags.map(t => String(t).trim()).filter(Boolean) : []
+      tags: Array.isArray(ev.tags) ? ev.tags.map(t => String(t).trim()).filter(Boolean) : [],
+      manualStatus: Boolean(ev.manualStatus)
     };
+  }
+
+
+  function toDateNum(d) {
+    return Number(String(d || '').replace(/[^0-9]/g, '').slice(0, 8)) || 0;
+  }
+  function getEffectiveStatus(ev) {
+    if (ev && ev.manualStatus) return ev.status || '⏳ 未開始';
+    const dNum = toDateNum(ev && ev.date);
+    const tNum = toDateNum(getTodayStr());
+    if (dNum && tNum) {
+      if (dNum === tNum) return '🔥 進行中';
+      if (dNum < tNum) return (ev.status === '✅ 已完成') ? '✅ 已完成' : '🏁 已結束';
+    }
+    return (ev && ev.status) || '⏳ 未開始';
   }
 
   function calEndpoint() { return `${FIREBASE_BASE_URL}/wallet/calendar.json`; }
@@ -236,7 +252,7 @@
           <select class="c-cal-edit-type">${typeOpts.map(t => `<option value="${escapeHtml(t)}" ${t === ev.type ? 'selected' : ''}>${escapeHtml(t)}</option>`).join('')}</select>
         </div>
         <input type="text" class="c-cal-edit-title" value="${escapeHtml(ev.title)}" placeholder="事項內容">
-        <select class="c-cal-edit-status">${calStatuses.map(st => `<option value="${escapeHtml(st)}" ${st === ev.status ? 'selected' : ''}>${escapeHtml(st)}</option>`).join('')}</select>
+        <select class="c-cal-edit-status">${calStatuses.map(st => `<option value="${escapeHtml(st)}" ${st === getEffectiveStatus(ev) ? 'selected' : ''}>${escapeHtml(st)}</option>`).join('')}</select>
         <div style="font-size:12px;font-weight:700;color:#0b463d;margin-top:2px;">🏷️ 標籤</div>
         ${renderEditTagPicker(editSelectedTags)}
         <div class="c-edit-actions">
@@ -256,7 +272,7 @@
         </div>
         <div class="c-record-meta">${escapeHtml(ev.date)} · 發布人：${escapeHtml(ev.author)}</div>
         <div class="c-record-badges">
-          <button class="c-badge c-badge-btn" type="button" data-cal-act="status" data-id="${ev.id}" data-scope="${scope}">${escapeHtml(ev.status)}</button>
+          <button class="c-badge c-badge-btn" type="button" data-cal-act="status" data-id="${ev.id}" data-scope="${scope}">${escapeHtml(getEffectiveStatus(ev))}</button>
         </div>
         ${editHtml}
       </div>`;
@@ -398,7 +414,9 @@
       const scope = btn.dataset.scope || (id === 'c-calDayList' ? 'day' : 'month');
       if (act === 'status') {
         const ev = calendarEvents.find(c => c.id === evId); if (!ev) return;
-        ev.status = calStatuses[(calStatuses.indexOf(ev.status) + 1) % calStatuses.length];
+        const curSt = getEffectiveStatus(ev);
+        ev.status = calStatuses[(calStatuses.indexOf(curSt) + 1) % calStatuses.length];
+        ev.manualStatus = true;
         saveLocalCache(); renderAll(); pushCalendar();
       } else if (act === 'toggle-edit') {
         if (editingCalId === evId && editingCalScope === scope) {
@@ -420,7 +438,11 @@
         const newTitle = card.querySelector('.c-cal-edit-title').value.trim();
         const newStatus = card.querySelector('.c-cal-edit-status').value;
         if (!newDate || !newTitle) return;
+        const dateChanged = (ev.date !== newDate);
+        const statusChanged = (getEffectiveStatus(ev) !== newStatus);
         ev.date = newDate; ev.type = newType; ev.title = newTitle; ev.status = newStatus;
+        if (statusChanged) ev.manualStatus = true;
+        else if (dateChanged) ev.manualStatus = false;
         ev.tags = [...editSelectedTags];
         editingCalId = null; editingCalScope = ''; editSelectedTags = [];
         saveLocalCache(); renderAll(); pushCalendar();

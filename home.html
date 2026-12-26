@@ -49,6 +49,9 @@
       </div>
     </section>
 
+    <!-- 1.2 紀念日／生日專屬彩蛋橫幅 -->
+    <section id="h-specialBanner" class="h-special-banner rounded-2xl p-3.5 text-center hidden"></section>
+
     <!-- 1.5 下一場見面倒數 -->
     <section id="h-nextShowCard" data-go-tab="calendar" class="h-next-card rounded-2xl p-4 shadow-xs hidden cursor-pointer" title="點擊前往行事曆">
       <div class="flex items-center justify-between gap-3">
@@ -155,6 +158,16 @@
         </div>
         <span id="h-shippingBadge" class="shrink-0 text-xs font-extrabold px-2.5 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200">0 件進行中</span>
       </button>
+      <button type="button" data-go-tab="collection" class="col-span-2 h-stat-card flex items-center justify-between gap-3 py-3 text-left">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="text-xl shrink-0">🃏</span>
+          <div class="min-w-0">
+            <div class="text-sm font-extrabold text-slate-800">收藏圖鑑</div>
+            <div id="h-colSub" class="text-xs text-slate-500 truncate">小卡與周邊共用圖鑑 · 點擊打勾</div>
+          </div>
+        </div>
+        <span id="h-colBadge" class="shrink-0 text-xs font-extrabold px-2.5 py-1 rounded-full bg-teal-50 text-teal-800 border border-teal-200">已收 0 項</span>
+      </button>
     </section>
 
     <!-- 2.5 全站成就徽章 + 閃窩等級（跨分頁自動解鎖） -->
@@ -192,6 +205,17 @@
         <div id="h-todoList" class="space-y-2 flex-1"></div>
       </section>
     </div>
+    <!-- 全站備份／還原 -->
+    <section class="h-backup-bar rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="text-xs font-bold text-teal-900">💾 全站追星資料備份（本機所有紀錄）</div>
+      <div class="flex items-center gap-1.5">
+        <button id="h-backupExportBtn" type="button" class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-teal-600 text-white hover:bg-teal-700 cursor-pointer">匯出 JSON</button>
+        <label class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold bg-white text-teal-800 border border-teal-200 hover:bg-teal-50 cursor-pointer">
+          匯入還原<input id="h-backupImportInput" type="file" accept="application/json" class="hidden" />
+        </label>
+      </div>
+    </section>
+
   </main>
 
   <!-- 全螢幕手機應援燈板 -->
@@ -252,6 +276,7 @@
     </div>
   </div>
 
+  <script src="collection_data.js"></script>
   <script>document.write('<script src="home.js?t=' + Date.now() + '"><\/script>');</script>
 </body>
 </html>
