@@ -186,6 +186,43 @@
     </div>
   </div>
 
+    <!-- 快速上傳照片／寫心得 Modal -->
+  <div id="quickPhotoModal" class="dc-modal hidden" role="dialog" aria-modal="true" aria-labelledby="quickPhotoModalTitle">
+    <div class="dc-modal-backdrop" data-close-modal="quickPhotoModal"></div>
+    <div class="dc-modal-panel dc-modal-sm">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-teal-100 bg-gradient-to-r from-[#d4f7ee] to-[#f2fcf9]">
+        <h2 id="quickPhotoModalTitle" class="text-sm font-extrabold text-teal-950">上傳照片／寫心得</h2>
+        <button id="closeQuickModalBtn" type="button" class="w-8 h-8 rounded-full flex items-center justify-center text-teal-900 hover:bg-white/70 cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <form id="quickPhotoForm" class="p-4 space-y-3.5 overflow-y-auto flex-1">
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <label class="text-xs font-bold text-slate-700">📸 我的穿搭照</label>
+            <button id="quickRemovePhotoBtn" type="button" class="hidden text-[11px] font-bold text-rose-600 hover:underline cursor-pointer">移除照片</button>
+          </div>
+          <div id="quickPreviewWrap" class="hidden relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-50">
+            <img id="quickPreviewImg" src="" alt="穿搭預覽" class="w-full max-h-60 object-contain bg-slate-100" />
+          </div>
+          <label class="flex items-center justify-center gap-2 px-3 py-3 rounded-xl border border-dashed border-teal-300 bg-teal-50/40 hover:bg-teal-50 text-xs font-bold text-teal-800 cursor-pointer transition-colors">
+            <i data-lucide="image-plus" class="w-4 h-4"></i>
+            <span id="quickUploadLabel">選擇穿搭照（自動壓縮）</span>
+            <input id="quickPhotoInput" type="file" accept="image/*" class="hidden" />
+          </label>
+        </div>
+        <div>
+          <label for="quickNotes" class="block text-xs font-bold text-slate-700 mb-1">穿搭心得／小紀錄（選填）</label>
+          <textarea id="quickNotes" rows="3" placeholder="例：那天場館偏冷好險有帶外套！" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-teal-400 resize-none"></textarea>
+        </div>
+      </form>
+      <div class="px-4 py-3 border-t border-slate-100 bg-slate-50/80 flex items-center justify-end gap-2">
+        <button id="cancelQuickModalBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 bg-white border border-slate-200 hover:bg-slate-100 cursor-pointer">取消</button>
+        <button type="submit" form="quickPhotoForm" class="px-5 py-2 rounded-xl text-xs font-bold text-white bg-teal-700 hover:bg-teal-800 shadow-xs cursor-pointer">儲存</button>
+      </div>
+    </div>
+  </div>
+
   <!-- 刪除確認 Modal -->
   <div id="confirmModal" class="dc-modal hidden" role="dialog" aria-modal="true">
     <div class="dc-modal-backdrop" data-close-modal="confirmModal"></div>
