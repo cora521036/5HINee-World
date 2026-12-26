@@ -13,64 +13,90 @@
 </head>
 <body class="bg-[#eef4f2] text-slate-800 antialiased pb-20">
   <main class="max-w-4xl mx-auto px-3 sm:px-5 pt-4 sm:pt-5 space-y-4">
-    <!-- 頂部 Hero -->
-    <section class="dc-hero rounded-3xl p-4 sm:p-5 border border-teal-200/80 shadow-sm">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div class="min-w-0">
-          <div class="flex items-center gap-2">
-            <span class="text-xl">👗</span>
-            <h1 class="text-lg sm:text-xl font-extrabold text-teal-950 tracking-tight">Dress Code 應援穿搭</h1>
+    <!-- 第一層：封面列表 -->
+    <div id="coverView" class="space-y-4">
+      <!-- 頂部 Hero -->
+      <section class="dc-hero rounded-3xl p-4 sm:p-5 border border-teal-200/80 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">👗</span>
+              <h1 class="text-lg sm:text-xl font-extrabold text-teal-950 tracking-tight">Dress Code 應援穿搭</h1>
+            </div>
+            <p class="text-xs text-teal-900/80 mt-1 leading-relaxed">
+              點選場次卡片即可進入查看大圖、配色與穿搭紀錄，設定暱稱後自動<strong>雲端同步</strong>。
+            </p>
+            <div class="flex flex-wrap items-center gap-1.5 mt-2.5">
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-teal-700 text-white">
+                即將出發 <span id="dcUpcomingCount">0</span> 場
+              </span>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/90 text-teal-800 border border-teal-200">
+                共記錄 <span id="dcTotalCount">0</span> 套
+              </span>
+            </div>
           </div>
-          <p class="text-xs text-teal-900/80 mt-1 leading-relaxed">
-            紀錄每一場自己的應援穿搭照、指定色與心得，設定暱稱後自動<strong>雲端同步</strong>，點照片可放大檢視。
-          </p>
-          <div class="flex flex-wrap items-center gap-1.5 mt-2.5">
-            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-teal-700 text-white">
-              即將出發 <span id="dcUpcomingCount">0</span> 場
-            </span>
-            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/90 text-teal-800 border border-teal-200">
-              共記錄 <span id="dcTotalCount">0</span> 套
-            </span>
+          <div class="shrink-0">
+            <button id="addOutfitBtn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-teal-700 hover:bg-teal-800 shadow-sm cursor-pointer">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>新增穿搭</span>
+            </button>
           </div>
         </div>
-        <div class="shrink-0">
-          <button id="addOutfitBtn" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-teal-700 hover:bg-teal-800 shadow-sm cursor-pointer">
-            <i data-lucide="plus" class="w-4 h-4"></i>
-            <span>新增穿搭</span>
+      </section>
+
+      <!-- 篩選列 -->
+      <section class="bg-white/85 rounded-2xl border border-teal-100 p-3 shadow-xs space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="狀態篩選">
+            <button type="button" data-status-filter="all" class="dc-filter-btn active">全部</button>
+            <button type="button" data-status-filter="upcoming" class="dc-filter-btn">即將出發</button>
+            <button type="button" data-status-filter="done" class="dc-filter-btn">已穿過</button>
+          </div>
+        </div>
+        <div id="memberFilterRow" class="flex items-center gap-1.5 overflow-x-auto pb-0.5 dc-scroll-hide"></div>
+      </section>
+
+      <!-- 穿搭封面卡片列表 -->
+      <section id="outfitGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></section>
+
+      <!-- 空狀態 -->
+      <section id="emptyState" class="hidden bg-white/80 rounded-3xl border border-dashed border-teal-200 p-8 text-center space-y-2.5">
+        <div class="text-3xl">👗</div>
+        <div class="text-sm font-extrabold text-teal-950">還沒有 Dress Code 穿搭紀錄</div>
+        <p class="text-xs text-slate-500 max-w-sm mx-auto leading-relaxed">
+          拍下每場演唱會的應援穿搭照，搭配主題色票跟簡單小紀錄，留作自己的追星穿搭本！
+        </p>
+        <div class="pt-1">
+          <button id="emptyAddBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white bg-teal-700 hover:bg-teal-800 shadow-xs cursor-pointer">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+            <span>新增第一套穿搭</span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- 第二層：單場穿搭詳情 -->
+    <div id="detailView" class="hidden space-y-4">
+      <div class="flex items-center justify-between gap-2">
+        <button id="backToCoverBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-teal-900 bg-white border border-teal-200 hover:bg-teal-50 shadow-xs cursor-pointer">
+          <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          <span>返回列表</span>
+        </button>
+        <div class="flex items-center gap-1.5">
+          <button id="detailToggleStatusBtn" type="button" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-bold bg-teal-50 text-teal-800 border border-teal-200 hover:bg-teal-100 cursor-pointer"></button>
+          <button id="detailEditBtn" type="button" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-bold bg-white text-teal-800 border border-teal-200 hover:bg-teal-50 cursor-pointer">
+            <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+            <span>編輯</span>
+          </button>
+          <button id="detailDeleteBtn" type="button" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl text-xs font-bold bg-white text-rose-600 border border-rose-200 hover:bg-rose-50 cursor-pointer">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            <span>刪除</span>
           </button>
         </div>
       </div>
-    </section>
 
-    <!-- 篩選列 -->
-    <section class="bg-white/85 rounded-2xl border border-teal-100 p-3 shadow-xs space-y-2.5">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="狀態篩選">
-          <button type="button" data-status-filter="all" class="dc-filter-btn active">全部</button>
-          <button type="button" data-status-filter="upcoming" class="dc-filter-btn">即將出發</button>
-          <button type="button" data-status-filter="done" class="dc-filter-btn">已穿過</button>
-        </div>
-      </div>
-      <div id="memberFilterRow" class="flex items-center gap-1.5 overflow-x-auto pb-0.5 dc-scroll-hide"></div>
-    </section>
-
-    <!-- 穿搭卡片列表 -->
-    <section id="outfitGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></section>
-
-    <!-- 空狀態 -->
-    <section id="emptyState" class="hidden bg-white/80 rounded-3xl border border-dashed border-teal-200 p-8 text-center space-y-2.5">
-      <div class="text-3xl">👗</div>
-      <div class="text-sm font-extrabold text-teal-950">還沒有 Dress Code 穿搭紀錄</div>
-      <p class="text-xs text-slate-500 max-w-sm mx-auto leading-relaxed">
-        拍下每場演唱會的應援穿搭照，搭配主題色票跟簡單小紀錄，留作自己的追星穿搭本！
-      </p>
-      <div class="pt-1">
-        <button id="emptyAddBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white bg-teal-700 hover:bg-teal-800 shadow-xs cursor-pointer">
-          <i data-lucide="plus" class="w-3.5 h-3.5"></i>
-          <span>新增第一套穿搭</span>
-        </button>
-      </div>
-    </section>
+      <article id="detailContent" class="bg-white rounded-3xl border border-teal-100 shadow-sm overflow-hidden"></article>
+    </div>
   </main>
 
   <!-- 新增 / 編輯穿搭 Modal -->
