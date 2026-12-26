@@ -161,3 +161,34 @@ html, body {
 }
 .c-edit-actions { display: flex; gap: 6px; justify-content: flex-end; }
 .c-empty-state { text-align: center; color: #4f9488; padding: 16px 0; font-size: 13px; }
+
+.c-dt-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 8px;
+  align-items: end;
+  min-width: 0;
+  max-width: 100%;
+}
+.c-time-24h {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.c-time-24h select {
+  padding: 10px 4px !important;
+  text-align: center;
+  text-align-last: center;
+  font-variant-numeric: tabular-nums;
+  min-height: 42px;
+}
+.c-time-sep {
+  font-weight: 800;
+  color: #0b463d;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+@media (max-width: 480px) {
+  .c-dt-row { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 6px; }
+}

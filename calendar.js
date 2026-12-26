@@ -80,6 +80,7 @@
     return {
       id: ev.id ? String(ev.id) : generateId(),
       date: ev.date || getTodayStr(),
+      endDate: String(ev.endDate || '').trim(),
       type: ev.type || '🎫 搶票',
       title: ev.title || '',
       status: (ev.status === '✅ 已完成' ? '🏁 已結束' : (ev.status || '⏳ 未開始')),
@@ -92,13 +93,71 @@
   }
 
 
-  function formatTimeRange(ev) {
-    const s = ev && ev.startTime ? String(ev.startTime).trim() : '';
-    const e = ev && ev.endTime ? String(ev.endTime).trim() : '';
-    if (s && e) return `${s}–${e}`;
-    if (s) return s;
-    if (e) return `至 ${e}`;
-    return '';
+  function buildHourOpts(sel) {
+    let out = `<option value="" ${!sel ? 'selected' : ''}>--</option>`;
+    for (let h = 0; h < 24; h++) {
+      const v = String(h).padStart(2, '0');
+      out += `<option value="${v}" ${sel === v ? 'selected' : ''}>${v}</option>`;
+    }
+    return out;
+  }
+
+  function buildMinOpts(sel) {
+    let out = `<option value="" ${!sel ? 'selected' : ''}>--</option>`;
+    for (let m = 0; m < 60; m++) {
+      const v = String(m).padStart(2, '0');
+      out += `<option value="${v}" ${sel === v ? 'selected' : ''}>${v}</option>`;
+    }
+    return out;
+  }
+
+  function splitHHMM(val) {
+    const m = String(val || '').trim().match(/^(\d{1,2}):(\d{2})$/);
+    if (!m) return { h: '', m: '' };
+    return { h: m[1].padStart(2, '0'), m: m[2] };
+  }
+
+  function readTime24(hVal, mVal) {
+    const h = String(hVal || '').trim();
+    const m = String(mVal || '').trim();
+    if (!h) return '';
+    return `${h.padStart(2, '0')}:${m ? m.padStart(2, '0') : '00'}`;
+  }
+
+  function formatDateTimeRange(ev) {
+    if (!ev) return '';
+    const sd = String(ev.date || '').trim();
+    const edRaw = String(ev.endDate || '').trim();
+    const st = String(ev.startTime || '').trim();
+    const et = String(ev.endTime || '').trim();
+    const isMulti = edRaw && sd && edRaw > sd;
+    if (isMulti) {
+      const sPart = st ? `${sd} ${st}` : sd;
+      const ePart = et ? `${edRaw} ${et}` : edRaw;
+      return `${sPart} → ${ePart}`;
+    }
+    if (st && et) return `${sd} ${st}–${et}`;
+    if (st) return `${sd} ${st}`;
+    if (et) return `${sd} 至 ${et}`;
+    return sd;
+  }
+
+  function eventCoversDate(ev, ds) {
+    const dNum = toDateNum(ds);
+    const sNum = toDateNum(ev && ev.date);
+    if (!dNum || !sNum) return false;
+    const eRaw = toDateNum(ev && ev.endDate);
+    const eNum = (eRaw && eRaw >= sNum) ? eRaw : sNum;
+    return dNum >= sNum && dNum <= eNum;
+  }
+
+  function eventCoversMonth(ev, prefix) {
+    const s = String((ev && ev.date) || '');
+    const e = String((ev && ev.endDate) || '') || s;
+    const mStart = `${prefix}-01`;
+    const mEnd = `${prefix}-31`;
+    if (!s) return false;
+    return s <= mEnd && (e >= s ? e : s) >= mStart;
   }
 
   function sortByDateTime(a, b) {
@@ -116,11 +175,13 @@
   }
   function getEffectiveStatus(ev) {
     if (ev && ev.manualStatus) return (ev.status === '✅ 已完成') ? '🏁 已結束' : (ev.status || '⏳ 未開始');
-    const dNum = toDateNum(ev && ev.date);
+    const sNum = toDateNum(ev && ev.date);
+    const eRaw = toDateNum(ev && ev.endDate);
+    const eNum = (eRaw && eRaw >= sNum) ? eRaw : sNum;
     const tNum = toDateNum(getTodayStr());
-    if (dNum && tNum) {
-      if (dNum === tNum) return '🔥 進行中';
-      if (dNum < tNum) return '🏁 已結束';
+    if (sNum && tNum) {
+      if (sNum <= tNum && tNum <= eNum) return '🔥 進行中';
+      if (eNum < tNum) return '🏁 已結束';
     }
     return (ev && ev.status === '✅ 已完成') ? '🏁 已結束' : ((ev && ev.status) || '⏳ 未開始');
   }
@@ -236,18 +297,33 @@
       `<span class="c-event-tag" style="--tag-bg:${getTagColor(t)};">${escapeHtml(t)}</span>`
     ).join('');
 
+    const stParts = splitHHMM(ev.startTime);
+    const etParts = splitHHMM(ev.endTime);
     const editHtml = isEdit ? `
       <div class="c-edit-box">
-        <div class="c-form-row">
+        <div style="font-size:11px;font-weight:700;color:#0b463d;">開始日期／時間（24h）</div>
+        <div class="c-dt-row">
           <input type="date" class="c-cal-edit-date" value="${escapeHtml(ev.date)}">
-          <select class="c-cal-edit-type">${typeOpts.map(t => `<option value="${escapeHtml(t)}" ${t === ev.type ? 'selected' : ''}>${escapeHtml(t)}</option>`).join('')}</select>
+          <div class="c-time-24h">
+            <select class="c-cal-edit-sh" aria-label="開始時">${buildHourOpts(stParts.h)}</select>
+            <span class="c-time-sep">:</span>
+            <select class="c-cal-edit-sm" aria-label="開始分">${buildMinOpts(stParts.m)}</select>
+          </div>
+        </div>
+        <div style="font-size:11px;font-weight:700;color:#0b463d;">結束日期／時間（選填，可跨日）</div>
+        <div class="c-dt-row">
+          <input type="date" class="c-cal-edit-enddate" value="${escapeHtml(ev.endDate || '')}">
+          <div class="c-time-24h">
+            <select class="c-cal-edit-eh" aria-label="結束時">${buildHourOpts(etParts.h)}</select>
+            <span class="c-time-sep">:</span>
+            <select class="c-cal-edit-em" aria-label="結束分">${buildMinOpts(etParts.m)}</select>
+          </div>
         </div>
         <div class="c-form-row">
-          <input type="time" class="c-cal-edit-start" value="${escapeHtml(ev.startTime || '')}" aria-label="開始時間" title="開始時間（選填）">
-          <input type="time" class="c-cal-edit-end" value="${escapeHtml(ev.endTime || '')}" aria-label="結束時間" title="結束時間（選填）">
+          <select class="c-cal-edit-type">${typeOpts.map(t => `<option value="${escapeHtml(t)}" ${t === ev.type ? 'selected' : ''}>${escapeHtml(t)}</option>`).join('')}</select>
+          <select class="c-cal-edit-status">${calStatuses.map(st => `<option value="${escapeHtml(st)}" ${st === getEffectiveStatus(ev) ? 'selected' : ''}>${escapeHtml(st)}</option>`).join('')}</select>
         </div>
         <input type="text" class="c-cal-edit-title" value="${escapeHtml(ev.title)}" placeholder="事項內容">
-        <select class="c-cal-edit-status">${calStatuses.map(st => `<option value="${escapeHtml(st)}" ${st === getEffectiveStatus(ev) ? 'selected' : ''}>${escapeHtml(st)}</option>`).join('')}</select>
         <div style="font-size:12px;font-weight:700;color:#0b463d;margin-top:2px;">🏷️ 標籤</div>
         ${renderEditTagPicker(editSelectedTags)}
         <div class="c-edit-actions">
@@ -265,7 +341,7 @@
             <button class="c-small-btn c-del-btn" type="button" data-cal-act="delete" data-id="${ev.id}" data-scope="${scope}">刪除</button>
           </div>
         </div>
-        <div class="c-record-meta">${escapeHtml(ev.date)}${formatTimeRange(ev) ? ` ${escapeHtml(formatTimeRange(ev))}` : ''} · 發布人：${escapeHtml(ev.author)}</div>
+        <div class="c-record-meta">${escapeHtml(formatDateTimeRange(ev))} · 發布人：${escapeHtml(ev.author)}</div>
         <div class="c-record-badges">
           <button class="c-badge c-badge-btn" type="button" data-cal-act="status" data-id="${ev.id}" data-scope="${scope}">${escapeHtml(getEffectiveStatus(ev))}</button>
         </div>
@@ -286,7 +362,7 @@
     for (let i = 0; i < firstDay; i++) html += '<div class="c-cal-cell empty"></div>';
     for (let d = 1; d <= daysInMonth; d++) {
       const ds = `${prefix}-${String(d).padStart(2, '0')}`;
-      const evs = sourceEvents.filter(ev => ev.date === ds);
+      const evs = sourceEvents.filter(ev => eventCoversDate(ev, ds));
       const dots = evs.slice(0, 4).map(ev => {
         const dotColor = ev.tags && ev.tags.length ? getTagColor(ev.tags[0]) : '#0d5c50';
         const tip = ev.tags && ev.tags.length ? `${ev.tags[0]} · ${ev.title}` : ev.title;
@@ -298,13 +374,13 @@
 
     const filterSuffix = activeTagFilter === 'all' ? '' : ` · ${activeTagFilter}`;
     document.getElementById('c-calSelectedDateLabel').textContent = `📌 ${selectedCalDate} 進度${filterSuffix}`;
-    const dayEvs = sourceEvents.filter(ev => ev.date === selectedCalDate).sort(sortByDateTime);
+    const dayEvs = sourceEvents.filter(ev => eventCoversDate(ev, selectedCalDate)).sort(sortByDateTime);
     document.getElementById('c-calDayList').innerHTML = dayEvs.length
       ? dayEvs.map(ev => renderCalItem(ev, 'day')).join('')
       : `<div class="c-empty-state">${activeTagFilter === 'all' ? '這天還沒有安排進度' : `這天沒有「${escapeHtml(activeTagFilter)}」的行程`}</div>`;
 
     document.getElementById('c-calMonthListTitle').textContent = `🗓️ 本月進度總覽${filterSuffix}`;
-    const monthEvs = sourceEvents.filter(ev => (ev.date || '').startsWith(prefix)).sort(sortByDateTime);
+    const monthEvs = sourceEvents.filter(ev => eventCoversMonth(ev, prefix)).sort(sortByDateTime);
     document.getElementById('c-calMonthList').innerHTML = monthEvs.length
       ? monthEvs.map(ev => renderCalItem(ev, 'month')).join('')
       : `<div class="c-empty-state">${activeTagFilter === 'all' ? '本月還沒有共用進度' : `本月沒有「${escapeHtml(activeTagFilter)}」的行程`}</div>`;
@@ -389,6 +465,10 @@
     const cell = e.target.closest('[data-cal-date]'); if (!cell) return;
     selectedCalDate = cell.dataset.calDate;
     document.getElementById('c-calDate').value = selectedCalDate;
+  document.getElementById('c-calStartHour').innerHTML = buildHourOpts('');
+  document.getElementById('c-calStartMin').innerHTML = buildMinOpts('');
+  document.getElementById('c-calEndHour').innerHTML = buildHourOpts('');
+  document.getElementById('c-calEndMin').innerHTML = buildMinOpts('');
     renderCalendar();
   });
 
@@ -429,16 +509,19 @@
         const ev = calendarEvents.find(c => c.id === evId); if (!ev) return;
         const card = btn.closest('.c-record-item');
         const newDate = card.querySelector('.c-cal-edit-date').value.trim();
-        const newStart = card.querySelector('.c-cal-edit-start').value.trim();
-        const newEnd = card.querySelector('.c-cal-edit-end').value.trim();
+        const newEndDate = card.querySelector('.c-cal-edit-enddate').value.trim();
+        const newStart = readTime24(card.querySelector('.c-cal-edit-sh').value, card.querySelector('.c-cal-edit-sm').value);
+        const newEnd = readTime24(card.querySelector('.c-cal-edit-eh').value, card.querySelector('.c-cal-edit-em').value);
         const newType = card.querySelector('.c-cal-edit-type').value;
         const newTitle = card.querySelector('.c-cal-edit-title').value.trim();
         const newStatus = card.querySelector('.c-cal-edit-status').value;
         if (!newDate || !newTitle) return;
-        if (newStart && newEnd && newEnd < newStart) { showMsg('結束時間不能早於開始時間！'); return; }
-        const dateChanged = (ev.date !== newDate);
+        if (newEndDate && newEndDate < newDate) { showMsg('結束日期不能早於開始日期！'); return; }
+        const isSameDay = !newEndDate || newEndDate === newDate;
+        if (isSameDay && newStart && newEnd && newEnd < newStart) { showMsg('結束時間不能早於開始時間！'); return; }
+        const dateChanged = (ev.date !== newDate || (ev.endDate || '') !== newEndDate);
         const statusChanged = (getEffectiveStatus(ev) !== newStatus);
-        ev.date = newDate; ev.startTime = newStart; ev.endTime = newEnd; ev.type = newType; ev.title = newTitle; ev.status = newStatus;
+        ev.date = newDate; ev.endDate = newEndDate; ev.startTime = newStart; ev.endTime = newEnd; ev.type = newType; ev.title = newTitle; ev.status = newStatus;
         if (statusChanged) ev.manualStatus = true;
         else if (dateChanged) ev.manualStatus = false;
         ev.tags = [...editSelectedTags];
@@ -459,12 +542,16 @@
     const title = document.getElementById('c-calTitle').value.trim();
     if (!title) { showMsg('請輸入事項內容！'); return; }
     const date = document.getElementById('c-calDate').value || selectedCalDate;
-    const startTime = document.getElementById('c-calStartTime').value.trim();
-    const endTime = document.getElementById('c-calEndTime').value.trim();
-    if (startTime && endTime && endTime < startTime) { showMsg('結束時間不能早於開始時間！'); return; }
+    const endDate = document.getElementById('c-calEndDate').value.trim();
+    const startTime = readTime24(document.getElementById('c-calStartHour').value, document.getElementById('c-calStartMin').value);
+    const endTime = readTime24(document.getElementById('c-calEndHour').value, document.getElementById('c-calEndMin').value);
+    if (endDate && endDate < date) { showMsg('結束日期不能早於開始日期！'); return; }
+    const isSameDay = !endDate || endDate === date;
+    if (isSameDay && startTime && endTime && endTime < startTime) { showMsg('結束時間不能早於開始時間！'); return; }
     calendarEvents.push(normalizeCal({
       id: generateId(),
       date,
+      endDate,
       startTime,
       endTime,
       type: document.getElementById('c-calType').value,
@@ -478,8 +565,11 @@
     saveLocalCache();
     renderAll();
     document.getElementById('c-calTitle').value = '';
-    document.getElementById('c-calStartTime').value = '';
-    document.getElementById('c-calEndTime').value = '';
+    document.getElementById('c-calEndDate').value = '';
+    document.getElementById('c-calStartHour').value = '';
+    document.getElementById('c-calStartMin').value = '';
+    document.getElementById('c-calEndHour').value = '';
+    document.getElementById('c-calEndMin').value = '';
     showMsg('已發布到共用行事曆！');
     pushCalendar();
   });

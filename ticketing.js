@@ -670,8 +670,37 @@
     }).join('');
   }
 
+  function splitIsoDateTime(iso) {
+    const m = String(iso || '').trim().match(/^(\d{4}-\d{2}-\d{2})T(\d{2}):(\d{2})/);
+    if (m) return { d: m[1], h: m[2], min: m[3] };
+    const md = String(iso || '').trim().match(/^(\d{4}-\d{2}-\d{2})/);
+    if (md) return { d: md[1], h: '', min: '' };
+    return { d: '', h: '', min: '' };
+  }
+
+  function tkHourOptions(sel) {
+    let out = `<option value="" ${!sel ? 'selected' : ''}>--</option>`;
+    for (let h = 0; h < 24; h++) {
+      const v = String(h).padStart(2, '0');
+      out += `<option value="${v}" ${sel === v ? 'selected' : ''}>${v}</option>`;
+    }
+    return out;
+  }
+
+  function tkMinOptions(sel) {
+    let out = `<option value="" ${!sel ? 'selected' : ''}>--</option>`;
+    for (let m = 0; m < 60; m++) {
+      const v = String(m).padStart(2, '0');
+      out += `<option value="${v}" ${sel === v ? 'selected' : ''}>${v}</option>`;
+    }
+    return out;
+  }
+
   function renderModalPhases() {
-    el.evPhasesContainer.innerHTML = modalPhases.map((p, idx) => `
+    el.evPhasesContainer.innerHTML = modalPhases.map((p, idx) => {
+      const s = splitIsoDateTime(p.saleTime);
+      const e = splitIsoDateTime(p.endTime);
+      return `
       <div class="bg-white border border-teal-200/80 rounded-xl p-2.5 space-y-2">
         <div class="flex items-center gap-2">
           <input type="text" data-ph-idx="${idx}" data-ph-field="name" value="${escapeHtml(p.name)}" placeholder="波次名稱（例：遠傳優先購）" class="flex-1 min-w-0 px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold text-slate-900 focus:bg-white focus:outline-none focus:ring-1 focus:ring-teal-500" />
@@ -679,19 +708,33 @@
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <div class="space-y-1.5">
           <div class="min-w-0">
-            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">開始時間</label>
-            <input type="datetime-local" data-ph-idx="${idx}" data-ph-field="saleTime" value="${escapeHtml(p.saleTime)}" class="tk-input-date px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-teal-500" />
+            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">開始日期與時間（24小時制）</label>
+            <div class="flex items-center gap-1.5">
+              <input type="date" data-ph-idx="${idx}" data-ph-dt="saleTime" data-ph-part="d" value="${escapeHtml(s.d)}" class="flex-1 min-w-0 px-2 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-teal-500" />
+              <div class="flex items-center gap-0.5 shrink-0">
+                <select data-ph-idx="${idx}" data-ph-dt="saleTime" data-ph-part="h" aria-label="開始時" class="w-[46px] px-1 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs text-center tabular-nums focus:bg-white focus:outline-none focus:ring-1 focus:ring-teal-500">${tkHourOptions(s.h)}</select>
+                <span class="text-xs font-bold text-slate-500">:</span>
+                <select data-ph-idx="${idx}" data-ph-dt="saleTime" data-ph-part="min" aria-label="開始分" class="w-[46px] px-1 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs text-center tabular-nums focus:bg-white focus:outline-none focus:ring-1 focus:ring-teal-500">${tkMinOptions(s.min)}</select>
+              </div>
+            </div>
           </div>
           <div class="min-w-0">
-            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">結束時間（選填，可跨日）</label>
-            <input type="datetime-local" data-ph-idx="${idx}" data-ph-field="endTime" value="${escapeHtml(p.endTime || '')}" min="${escapeHtml(p.saleTime || '')}" class="tk-input-date px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-teal-500" />
+            <label class="block text-[10px] font-bold text-slate-500 mb-0.5">結束日期與時間（選填，可跨日，24小時制）</label>
+            <div class="flex items-center gap-1.5">
+              <input type="date" data-ph-idx="${idx}" data-ph-dt="endTime" data-ph-part="d" value="${escapeHtml(e.d)}" min="${escapeHtml(s.d || '')}" class="flex-1 min-w-0 px-2 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-teal-500" />
+              <div class="flex items-center gap-0.5 shrink-0">
+                <select data-ph-idx="${idx}" data-ph-dt="endTime" data-ph-part="h" aria-label="結束時" class="w-[46px] px-1 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs text-center tabular-nums focus:bg-white focus:outline-none focus:ring-1 focus:ring-teal-500">${tkHourOptions(e.h)}</select>
+                <span class="text-xs font-bold text-slate-500">:</span>
+                <select data-ph-idx="${idx}" data-ph-dt="endTime" data-ph-part="min" aria-label="結束分" class="w-[46px] px-1 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs text-center tabular-nums focus:bg-white focus:outline-none focus:ring-1 focus:ring-teal-500">${tkMinOptions(e.min)}</select>
+              </div>
+            </div>
           </div>
         </div>
         <input type="text" data-ph-idx="${idx}" data-ph-field="code" value="${escapeHtml(p.code || '')}" placeholder="🔑 會員／優先購序號（選填，搶票時可一鍵複製）" class="w-full h-[38px] px-2.5 py-1.5 bg-amber-50/50 border border-amber-200 rounded-lg text-xs font-semibold text-slate-900 focus:bg-white focus:outline-none focus:ring-1 focus:ring-amber-400" />
-      </div>
-    `).join('');
+      </div>`;
+    }).join('');
     if (window.lucide) lucide.createIcons();
   }
 
@@ -813,25 +856,49 @@
 
   el.evNeedAuth.addEventListener('change', syncModalAuthUi);
 
-  // Modal phase editor events
-  el.evPhasesContainer.addEventListener('input', e => {
-    const inp = e.target.closest('[data-ph-idx]');
+  // Modal phase editor events (24-hour date + HH:MM)
+  function syncPhaseInput(e) {
+    const dtInp = e.target.closest('[data-ph-dt]');
+    if (dtInp) {
+      const idx = Number(dtInp.dataset.phIdx);
+      const field = dtInp.dataset.phDt;
+      if (!modalPhases[idx]) return;
+      const dEl = el.evPhasesContainer.querySelector(`[data-ph-idx="${idx}"][data-ph-dt="${field}"][data-ph-part="d"]`);
+      const hEl = el.evPhasesContainer.querySelector(`[data-ph-idx="${idx}"][data-ph-dt="${field}"][data-ph-part="h"]`);
+      const mEl = el.evPhasesContainer.querySelector(`[data-ph-idx="${idx}"][data-ph-dt="${field}"][data-ph-part="min"]`);
+      const dVal = dEl ? dEl.value.trim() : '';
+      const hVal = hEl ? hEl.value.trim() : '';
+      const mVal = mEl ? mEl.value.trim() : '';
+      if (dVal && hVal) {
+        modalPhases[idx][field] = `${dVal}T${hVal}:${mVal || '00'}`;
+      } else if (dVal) {
+        modalPhases[idx][field] = `${dVal}T00:00`;
+      } else {
+        modalPhases[idx][field] = '';
+      }
+      if (field === 'saleTime') {
+        const endDEl = el.evPhasesContainer.querySelector(`[data-ph-idx="${idx}"][data-ph-dt="endTime"][data-ph-part="d"]`);
+        if (endDEl) endDEl.min = dVal || '';
+        if (modalPhases[idx].endTime && modalPhases[idx].saleTime && modalPhases[idx].endTime < modalPhases[idx].saleTime) {
+          modalPhases[idx].endTime = '';
+          if (endDEl) endDEl.value = '';
+          const endHEl = el.evPhasesContainer.querySelector(`[data-ph-idx="${idx}"][data-ph-dt="endTime"][data-ph-part="h"]`);
+          const endMEl = el.evPhasesContainer.querySelector(`[data-ph-idx="${idx}"][data-ph-dt="endTime"][data-ph-part="min"]`);
+          if (endHEl) endHEl.value = '';
+          if (endMEl) endMEl.value = '';
+        }
+      }
+      return;
+    }
+    const inp = e.target.closest('[data-ph-field]');
     if (!inp) return;
     const idx = Number(inp.dataset.phIdx);
     const field = inp.dataset.phField;
     if (!modalPhases[idx]) return;
     modalPhases[idx][field] = inp.value;
-    if (field === 'saleTime') {
-      const endInp = el.evPhasesContainer.querySelector(`[data-ph-idx="${idx}"][data-ph-field="endTime"]`);
-      if (endInp) {
-        endInp.min = inp.value || '';
-        if (endInp.value && inp.value && endInp.value < inp.value) {
-          endInp.value = '';
-          modalPhases[idx].endTime = '';
-        }
-      }
-    }
-  });
+  }
+  el.evPhasesContainer.addEventListener('input', syncPhaseInput);
+  el.evPhasesContainer.addEventListener('change', syncPhaseInput);
 
   el.evPhasesContainer.addEventListener('click', e => {
     const del = e.target.closest('[data-ph-del]');

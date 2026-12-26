@@ -12,11 +12,13 @@
     if (!ev) return '⏳ 未開始';
     const raw = ev.status === '✅ 已完成' ? '🏁 已結束' : (ev.status || '⏳ 未開始');
     if (ev.manualStatus) return raw;
-    const dNum = calDateNum(ev.date);
+    const sNum = calDateNum(ev.date);
+    const eRaw = calDateNum(ev.endDate);
+    const eNum = (eRaw && eRaw >= sNum) ? eRaw : sNum;
     const tNum = calDateNum(calTodayStr());
-    if (dNum && tNum) {
-      if (dNum === tNum) return '🔥 進行中';
-      if (dNum < tNum) return '🏁 已結束';
+    if (sNum && tNum) {
+      if (sNum <= tNum && tNum <= eNum) return '🔥 進行中';
+      if (eNum < tNum) return '🏁 已結束';
     }
     return raw;
   }
@@ -567,16 +569,22 @@
 
     todoEl.innerHTML = pending.slice(0, 5).map(ev => {
       let badge = ev.date || '';
-      if (ev.date) {
-        const diff = Math.round((new Date(ev.date + 'T00:00:00') - todayDate) / 86400000);
-        if (diff === 0) badge = '今天！';
-        else if (diff > 0) badge = `${ev.date}（${diff} 天後）`;
-        else badge = `${ev.date}（已過期）`;
-      }
       const st = String(ev.startTime || '').trim();
       const et = String(ev.endTime || '').trim();
-      const timeStr = (st && et) ? `${st}–${et}` : (st || (et ? `至 ${et}` : ''));
-      if (timeStr) badge = badge ? `${badge} ${timeStr}` : timeStr;
+      const ed = String(ev.endDate || '').trim();
+      const isMulti = ed && ev.date && ed > ev.date;
+      if (isMulti) {
+        badge = `${ev.date}${st ? ' ' + st : ''} → ${ed}${et ? ' ' + et : ''}`;
+      } else {
+        if (ev.date) {
+          const diff = Math.round((new Date(ev.date + 'T00:00:00') - todayDate) / 86400000);
+          if (diff === 0) badge = '今天！';
+          else if (diff > 0) badge = `${ev.date}（${diff} 天後）`;
+          else badge = `${ev.date}（已過期）`;
+        }
+        const timeStr = (st && et) ? `${st}–${et}` : (st || (et ? `至 ${et}` : ''));
+        if (timeStr) badge = badge ? `${badge} ${timeStr}` : timeStr;
+      }
       const tags = Array.isArray(ev.tags) ? ev.tags.filter(Boolean) : [];
       const tagHtml = tags.map(t =>
         `<span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-[10px] font-bold text-white leading-tight" style="background:${getTagColor(t)}">${esc(t)}</span>`

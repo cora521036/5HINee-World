@@ -46,8 +46,29 @@
 
       <div class="c-cal-add-box">
         <h3>➕ 新增共用進度／搶票</h3>
+        <div class="c-form-group">
+          <label for="c-calDate">開始日期與時間（24小時制，時間選填）</label>
+          <div class="c-dt-row">
+            <input type="date" id="c-calDate">
+            <div class="c-time-24h" aria-label="開始時間">
+              <select id="c-calStartHour" aria-label="開始時"></select>
+              <span class="c-time-sep">:</span>
+              <select id="c-calStartMin" aria-label="開始分"></select>
+            </div>
+          </div>
+        </div>
+        <div class="c-form-group">
+          <label for="c-calEndDate">結束日期與時間（選填，可跨日）</label>
+          <div class="c-dt-row">
+            <input type="date" id="c-calEndDate">
+            <div class="c-time-24h" aria-label="結束時間">
+              <select id="c-calEndHour" aria-label="結束時"></select>
+              <span class="c-time-sep">:</span>
+              <select id="c-calEndMin" aria-label="結束分"></select>
+            </div>
+          </div>
+        </div>
         <div class="c-form-row">
-          <div class="c-form-group"><label for="c-calDate">日期</label><input type="date" id="c-calDate"></div>
           <div class="c-form-group">
             <label for="c-calType">類型</label>
             <select id="c-calType">
@@ -62,13 +83,6 @@
               <option value="📦 抵台／到貨">📦 抵台／到貨</option>
             </select>
           </div>
-        </div>
-        <div class="c-form-row">
-          <div class="c-form-group"><label for="c-calStartTime">開始時間（選填）</label><input type="time" id="c-calStartTime"></div>
-          <div class="c-form-group"><label for="c-calEndTime">結束時間（選填）</label><input type="time" id="c-calEndTime"></div>
-        </div>
-        <div class="c-form-row">
-          <div class="c-form-group"><label for="c-calTitle">事項內容</label><input type="text" id="c-calTitle" placeholder="例如：泰民演唱會搶票"></div>
           <div class="c-form-group">
             <label for="c-calStatus">目前狀態</label>
             <select id="c-calStatus">
@@ -77,6 +91,10 @@
               <option value="🏁 已結束">🏁 已結束</option>
             </select>
           </div>
+        </div>
+        <div class="c-form-group">
+          <label for="c-calTitle">事項內容</label>
+          <input type="text" id="c-calTitle" placeholder="例如：泰民演唱會搶票">
         </div>
 
         <!-- 各自標籤選擇 -->
