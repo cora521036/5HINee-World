@@ -36,9 +36,20 @@
   let activeOutfitId = '';
   let modalColors = [];
   let modalPhotoData = '';
+  let quickPhotoData = '';
   let pendingConfirmAction = null;
 
   const el = {
+    quickPhotoModal: document.getElementById('quickPhotoModal'),
+    closeQuickModalBtn: document.getElementById('closeQuickModalBtn'),
+    cancelQuickModalBtn: document.getElementById('cancelQuickModalBtn'),
+    quickPhotoForm: document.getElementById('quickPhotoForm'),
+    quickPreviewWrap: document.getElementById('quickPreviewWrap'),
+    quickPreviewImg: document.getElementById('quickPreviewImg'),
+    quickRemovePhotoBtn: document.getElementById('quickRemovePhotoBtn'),
+    quickUploadLabel: document.getElementById('quickUploadLabel'),
+    quickPhotoInput: document.getElementById('quickPhotoInput'),
+    quickNotes: document.getElementById('quickNotes'),
     coverView: document.getElementById('coverView'),
     detailView: document.getElementById('detailView'),
     backToCoverBtn: document.getElementById('backToCoverBtn'),
@@ -350,13 +361,13 @@
 
         <div class="pt-1">
           <button type="button" id="detailInlineEditBtn" class="w-full py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-teal-700 hover:bg-teal-800 shadow-xs cursor-pointer">
-            ${o.photo ? '編輯穿搭內容／更換照片' : '補上穿搭照／編輯內容'}
+            ${o.photo ? '更換照片／編輯心得' : '上傳穿搭照／寫心得'}
           </button>
         </div>
       </div>`;
 
     const inlineEdit = document.getElementById('detailInlineEditBtn');
-    if (inlineEdit) inlineEdit.addEventListener('click', () => openEditModal(o));
+    if (inlineEdit) inlineEdit.addEventListener('click', () => openQuickPhotoModal(o));
     if (window.lucide) window.lucide.createIcons();
   }
 
@@ -412,7 +423,6 @@
            </div>`
         : `<div class="dc-thumb" style="background:${buildSwatchBanner(colors)}">
              <span class="dc-corner-badge ${isDone ? 'done' : ''}">${escapeHtml(statusText)}</span>
-             <span style="font-size:34px;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.08));">${getMemberEmoji(o.member)}</span>
              ${dotsHtml}
            </div>`;
 
@@ -624,6 +634,73 @@
     activeView = 'detail';
     render();
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  function renderQuickPreview() {
+    if (quickPhotoData) {
+      el.quickPreviewImg.src = quickPhotoData;
+      el.quickPreviewWrap.classList.remove('hidden');
+      el.quickRemovePhotoBtn.classList.remove('hidden');
+      el.quickUploadLabel.textContent = '更換穿搭照';
+    } else {
+      el.quickPreviewImg.src = '';
+      el.quickPreviewWrap.classList.add('hidden');
+      el.quickRemovePhotoBtn.classList.add('hidden');
+      el.quickUploadLabel.textContent = '選擇穿搭照（自動壓縮）';
+    }
+  }
+
+  function openQuickPhotoModal(outfit) {
+    if (!outfit) return;
+    quickPhotoData = outfit.photo || '';
+    el.quickNotes.value = outfit.notes || '';
+    renderQuickPreview();
+    el.quickPhotoModal.classList.remove('hidden');
+    if (window.lucide) window.lucide.createIcons();
+  }
+
+  function closeQuickPhotoModal() {
+    el.quickPhotoModal.classList.add('hidden');
+  }
+
+  el.closeQuickModalBtn.addEventListener('click', closeQuickPhotoModal);
+  el.cancelQuickModalBtn.addEventListener('click', closeQuickPhotoModal);
+  el.quickPhotoModal.addEventListener('click', e => {
+    if (e.target.dataset.closeModal === 'quickPhotoModal') closeQuickPhotoModal();
+  });
+  el.quickRemovePhotoBtn.addEventListener('click', () => {
+    quickPhotoData = '';
+    renderQuickPreview();
+  });
+  el.quickPhotoInput.addEventListener('change', async e => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    try {
+      quickPhotoData = await compressImage(file);
+      renderQuickPreview();
+      showToast('已壓縮並載入照片');
+    } catch (err) {
+      showToast('照片讀取失敗，請換一張試試', 'error');
+    } finally {
+      el.quickPhotoInput.value = '';
+    }
+  });
+  el.quickPhotoForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const outfit = outfits.find(o => o.id === activeOutfitId);
+    if (!outfit) return;
+    const prevPhoto = outfit.photo;
+    const prevNotes = outfit.notes;
+    outfit.photo = quickPhotoData || '';
+    outfit.notes = el.quickNotes.value.trim();
+    if (!saveOutfits()) {
+      outfit.photo = prevPhoto;
+      outfit.notes = prevNotes;
+      return;
+    }
+    closeQuickPhotoModal();
+    render();
+    showToast('已儲存照片與心得！');
   });
 
   renderMemberSelect();
