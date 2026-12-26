@@ -6,7 +6,7 @@
   const CUSTOM_TAGS_KEY = 'shinee_cal_custom_tags_v1';
 
   const calTypes = ['🎤 演唱會', '🎪 拼盤', '🎂 生日', '🎫 搶票', '🎟️ 領票／取票', '📝 代購開團', '✈️ 韓國發貨', '💰 二補下單', '📦 抵台／到貨'];
-  const calStatuses = ['⏳ 未開始', '🔥 進行中', '✅ 已完成', '🏁 已結束'];
+  const calStatuses = ['⏳ 未開始', '🔥 進行中', '🏁 已結束'];
 
   const PRESET_TAGS = [
     { name: '💎 SHINee', color: '#0d9488' },
@@ -82,7 +82,7 @@
       date: ev.date || getTodayStr(),
       type: ev.type || '🎫 搶票',
       title: ev.title || '',
-      status: ev.status || '⏳ 未開始',
+      status: (ev.status === '✅ 已完成' ? '🏁 已結束' : (ev.status || '⏳ 未開始')),
       author: ev.author || currentUser || '訪客',
       tags: Array.isArray(ev.tags) ? ev.tags.map(t => String(t).trim()).filter(Boolean) : [],
       manualStatus: Boolean(ev.manualStatus)
@@ -94,14 +94,14 @@
     return Number(String(d || '').replace(/[^0-9]/g, '').slice(0, 8)) || 0;
   }
   function getEffectiveStatus(ev) {
-    if (ev && ev.manualStatus) return ev.status || '⏳ 未開始';
+    if (ev && ev.manualStatus) return (ev.status === '✅ 已完成') ? '🏁 已結束' : (ev.status || '⏳ 未開始');
     const dNum = toDateNum(ev && ev.date);
     const tNum = toDateNum(getTodayStr());
     if (dNum && tNum) {
       if (dNum === tNum) return '🔥 進行中';
-      if (dNum < tNum) return (ev.status === '✅ 已完成') ? '✅ 已完成' : '🏁 已結束';
+      if (dNum < tNum) return '🏁 已結束';
     }
-    return (ev && ev.status) || '⏳ 未開始';
+    return (ev && ev.status === '✅ 已完成') ? '🏁 已結束' : ((ev && ev.status) || '⏳ 未開始');
   }
 
   function calEndpoint() { return `${FIREBASE_BASE_URL}/wallet/calendar.json`; }

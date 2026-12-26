@@ -1,6 +1,26 @@
 (function () {
   const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
   const CAL_KEY = 'shinee_calendar';
+  function calDateNum(d) {
+    return Number(String(d || '').replace(/[^0-9]/g, '').slice(0, 8)) || 0;
+  }
+  function calTodayStr() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+  function getCalEffectiveStatus(ev) {
+    if (!ev) return '⏳ 未開始';
+    const raw = ev.status === '✅ 已完成' ? '🏁 已結束' : (ev.status || '⏳ 未開始');
+    if (ev.manualStatus) return raw;
+    const dNum = calDateNum(ev.date);
+    const tNum = calDateNum(calTodayStr());
+    if (dNum && tNum) {
+      if (dNum === tNum) return '🔥 進行中';
+      if (dNum < tNum) return '🏁 已結束';
+    }
+    return raw;
+  }
+
   const USER_KEY = 'shinee_current_user';
   const RECORDS_KEY = 'shinee_records';
   const EX_KEY = 'shinee_exchange_cover_v4';
@@ -278,7 +298,7 @@
       try { return JSON.parse(localStorage.getItem(CAL_KEY) || '[]') || []; } catch (e) { return []; }
     })();
     const future = list
-      .filter(ev => ev && ev.status !== '✅ 已完成' && /^\d{4}-\d{2}-\d{2}$/.test(String(ev.date || '')))
+      .filter(ev => ev && getCalEffectiveStatus(ev) !== '🏁 已結束' && /^\d{4}-\d{2}-\d{2}$/.test(String(ev.date || '')))
       .filter(ev => /演唱會|見面會|簽售/.test(String(ev.type || '')))
       .map(ev => ({
         date: ev.date,
@@ -529,7 +549,7 @@
     const todoEl = document.getElementById('h-todoList');
 
     const pending = calEvents
-      .filter(ev => ev.status !== '✅ 已完成')
+      .filter(ev => getCalEffectiveStatus(ev) !== '🏁 已結束')
       .sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
 
     if (!pending.length) {
@@ -559,7 +579,7 @@
             <div class="text-sm font-extrabold text-slate-800 truncate">${esc(ev.title)}</div>
             <div class="text-xs text-teal-700 mt-0.5">${esc(badge)}</div>
           </div>
-          <span class="shrink-0 text-xs font-bold px-2.5 py-1 rounded-lg bg-white border border-teal-200 text-teal-800">${esc(ev.status || '⏳ 未開始')}</span>
+          <span class="shrink-0 text-xs font-bold px-2.5 py-1 rounded-lg bg-white border border-teal-200 text-teal-800">${esc(getCalEffectiveStatus(ev))}</span>
         </div>
       `;
     }).join('');
