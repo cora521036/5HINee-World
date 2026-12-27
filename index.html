@@ -33,12 +33,32 @@
         <button data-hub-tab="home" type="button" class="hub-home-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-teal-600 text-white shadow-xs">
           🏠 首頁
         </button>
+        <button id="hubBellBtn" type="button" aria-label="重要提醒中心" class="relative inline-flex items-center justify-center w-9 h-9 rounded-full border border-teal-200 bg-teal-50/80 text-teal-900 hover:bg-teal-100 transition-colors cursor-pointer">
+          <i data-lucide="bell" class="w-4 h-4"></i>
+          <span id="hubBellBadge" class="hidden absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[10px] font-extrabold leading-[18px] text-center shadow-xs">0</span>
+        </button>
         <button id="hubMenuOpenBtn" type="button" aria-label="開啟功能選單" class="inline-flex items-center justify-center w-9 h-9 rounded-full border border-teal-200 bg-teal-50/80 text-teal-900 hover:bg-teal-100 transition-colors cursor-pointer">
           <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
       </div>
     </div>
   </nav>
+
+  <!-- 🔔 重要提醒中心 Modal -->
+  <div id="hubBellModal" class="hidden fixed inset-0 z-50 flex items-start justify-center pt-16 px-3 bg-slate-900/40 backdrop-blur-[2px]" role="dialog" aria-modal="true" aria-label="重要提醒中心">
+    <div class="w-full max-w-md bg-white rounded-3xl border border-teal-200 shadow-xl overflow-hidden max-h-[76vh] flex flex-col">
+      <div class="px-4 py-3 border-b border-teal-100 bg-gradient-to-r from-[#d4f7ee] to-[#f2fcf9] flex items-center justify-between">
+        <div>
+          <div class="text-sm font-extrabold text-teal-950">🔔 重要提醒中心</div>
+          <div class="text-[11px] font-semibold text-teal-700">自動彙整今天與 3 天內的行事曆、搶票、抽選與穿搭</div>
+        </div>
+        <button id="hubBellCloseBtn" type="button" class="w-8 h-8 rounded-full flex items-center justify-center text-teal-900 hover:bg-white/70 cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="hubBellList" class="p-3.5 space-y-2 overflow-y-auto flex-1"></div>
+    </div>
+  </div>
 
   <!-- 側邊滑出選單遮罩 -->
   <div id="hubDrawerBackdrop" class="hub-backdrop hidden" aria-hidden="true"></div>
