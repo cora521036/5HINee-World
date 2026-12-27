@@ -1,4 +1,4 @@
-const CACHE_NAME = 'shinee-hub-v24';
+const CACHE_NAME = 'shinee-hub-v25';
 const CORE_ASSETS = [
   './',
   './apple-touch-icon.png',
