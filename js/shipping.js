@@ -920,4 +920,130 @@
       }
     });
   }
+
+  // 💸 拆帳／團購分攤計算機
+  const spCurrency = document.getElementById('spCurrency');
+  const spRate = document.getElementById('spRate');
+  const spShippingFee = document.getElementById('spShippingFee');
+  const spSplitMode = document.getElementById('spSplitMode');
+  const spRowsEl = document.getElementById('spRows');
+  const spResultBox = document.getElementById('spResultBox');
+  const spAddRowBtn = document.getElementById('spAddRowBtn');
+  const spCopyBtn = document.getElementById('spCopyBtn');
+  const spResetBtn = document.getElementById('spResetBtn');
+
+  let spMembers = [
+    { name: '我', item: '', amount: '' },
+    { name: '朋友 A', item: '', amount: '' }
+  ];
+  let spLastSummaryText = '';
+
+  function spEsc(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function renderSpRows() {
+    if (!spRowsEl) return;
+    spRowsEl.innerHTML = spMembers.map((m, i) => `
+      <div class="grid grid-cols-12 gap-1.5 items-center">
+        <input type="text" data-sp-idx="${i}" data-sp-f="name" value="${spEsc(m.name)}" placeholder="暱稱" class="col-span-3 px-2 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold focus:bg-white focus:outline-none focus:ring-1 focus:ring-teal-400" />
+        <input type="text" data-sp-idx="${i}" data-sp-f="item" value="${spEsc(m.item)}" placeholder="品項（選填）" class="col-span-4 px-2 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-teal-400" />
+        <input type="number" step="1" min="0" data-sp-idx="${i}" data-sp-f="amount" value="${spEsc(m.amount)}" placeholder="原幣金額" class="col-span-4 px-2 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs font-bold text-right focus:bg-white focus:outline-none focus:ring-1 focus:ring-teal-400" />
+        <button type="button" data-sp-del="${i}" class="col-span-1 text-center text-slate-400 hover:text-rose-500 font-bold text-sm cursor-pointer" title="移除">×</button>
+      </div>
+    `).join('');
+  }
+
+  function calcSpResult() {
+    if (!spResultBox) return;
+    const cur = spCurrency?.value || 'KRW';
+    const rate = parseFloat(spRate?.value) || 0;
+    const ship = parseFloat(spShippingFee?.value) || 0;
+    const mode = spSplitMode?.value || 'equal';
+    const active = spMembers.filter(m => (m.name || '').trim() || parseFloat(m.amount) > 0);
+    const totalOrig = active.reduce((s, m) => s + (parseFloat(m.amount) || 0), 0);
+
+    if (!active.length || (totalOrig <= 0 && ship <= 0)) {
+      spResultBox.innerHTML = '<div class="text-slate-500 text-center py-1">輸入團員金額或運費後，這裡會自動算出每人應付台幣 ✨</div>';
+      spLastSummaryText = '';
+      return;
+    }
+
+    const lines = [];
+    const htmlRows = active.map(m => {
+      const amt = parseFloat(m.amount) || 0;
+      const itemTwd = Math.round(amt * rate);
+      const shareShip = mode === 'ratio' && totalOrig > 0
+        ? Math.round(ship * (amt / totalOrig))
+        : Math.round(ship / active.length);
+      const total = itemTwd + shareShip;
+      const name = (m.name || '團員').trim();
+      const itemNote = (m.item || '').trim() ? `（${m.item.trim()}）` : '';
+      lines.push(`• ${name}${itemNote}：NT$ ${total.toLocaleString()}（商品 ${itemTwd.toLocaleString()} + 運費 ${shareShip.toLocaleString()}）`);
+      return `<div class="flex items-center justify-between gap-2 py-1 border-b border-teal-100/80 last:border-0">
+        <span class="font-bold truncate">${spEsc(name)}${spEsc(itemNote)}</span>
+        <span class="font-extrabold text-teal-800 shrink-0">NT$ ${total.toLocaleString()} <span class="text-[10px] font-semibold text-slate-500">(${itemTwd}+${shareShip})</span></span>
+      </div>`;
+    });
+
+    const grandTwd = Math.round(totalOrig * rate) + Math.round(ship);
+    spResultBox.innerHTML = `${htmlRows.join('')}
+      <div class="pt-1 flex items-center justify-between text-xs font-extrabold text-teal-950">
+        <span>總計（${cur} 匯率 ${rate}）</span>
+        <span>NT$ ${grandTwd.toLocaleString()}</span>
+      </div>`;
+    spLastSummaryText = `📦 團購拆帳明細（${cur} 匯率 ${rate}｜總運費 NT$ ${Math.round(ship).toLocaleString()}）\n` + lines.join('\n') + `\n總計：NT$ ${grandTwd.toLocaleString()}`;
+  }
+
+  if (spRowsEl) {
+    spCurrency?.addEventListener('change', () => {
+      if (spCurrency.value === 'KRW') spRate.value = '0.024';
+      else if (spCurrency.value === 'JPY') spRate.value = '0.22';
+      else spRate.value = '1';
+      calcSpResult();
+    });
+    [spRate, spShippingFee, spSplitMode].forEach(el => el?.addEventListener('input', calcSpResult));
+    spSplitMode?.addEventListener('change', calcSpResult);
+    spRowsEl.addEventListener('input', e => {
+      const inp = e.target.closest('[data-sp-idx]');
+      if (!inp) return;
+      const idx = Number(inp.dataset.spIdx);
+      const f = inp.dataset.spF;
+      if (spMembers[idx]) { spMembers[idx][f] = inp.value; calcSpResult(); }
+    });
+    spRowsEl.addEventListener('click', e => {
+      const del = e.target.closest('[data-sp-del]');
+      if (!del) return;
+      if (spMembers.length <= 1) return;
+      spMembers.splice(Number(del.dataset.spDel), 1);
+      renderSpRows();
+      calcSpResult();
+    });
+    spAddRowBtn?.addEventListener('click', () => {
+      spMembers.push({ name: `朋友 ${String.fromCharCode(64 + spMembers.length)}`, item: '', amount: '' });
+      renderSpRows();
+      calcSpResult();
+    });
+    spResetBtn?.addEventListener('click', () => {
+      spMembers = [{ name: '我', item: '', amount: '' }, { name: '朋友 A', item: '', amount: '' }];
+      if (spShippingFee) spShippingFee.value = '0';
+      renderSpRows();
+      calcSpResult();
+    });
+    spCopyBtn?.addEventListener('click', async () => {
+      if (!spLastSummaryText) { showToast('請先輸入金額再複製喔', 'info'); return; }
+      try {
+        await navigator.clipboard.writeText(spLastSummaryText);
+        showToast('已複製拆帳明細！');
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = spLastSummaryText;
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+        showToast('已複製拆帳明細！');
+      }
+    });
+    renderSpRows();
+    calcSpResult();
+  }
+
 })();

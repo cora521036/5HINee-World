@@ -695,4 +695,129 @@
   }
   renderSpecialBanner(today);
 
+
+  // 📸 倒數桌布卡片產生器
+  const cdPosterBtn = document.getElementById('h-cdPosterBtn');
+  const cdPosterModal = document.getElementById('h-cdPosterModal');
+  const cdPosterCloseBtn = document.getElementById('h-cdPosterCloseBtn');
+  const cdCanvas = document.getElementById('h-cdCanvas');
+  const cdPreviewImg = document.getElementById('h-cdPreviewImg');
+  const cdDownloadBtn = document.getElementById('h-cdDownloadBtn');
+  let cdRatio = '9x16';
+
+  function drawCountdownPoster() {
+    if (!cdCanvas || !cdPreviewImg) return;
+    const title = (document.getElementById('h-nextTitle')?.textContent || 'SHINee WORLD').trim();
+    const meta = (document.getElementById('h-nextMeta')?.textContent || '').trim();
+    const daysRaw = (document.getElementById('h-nextDays')?.textContent || '--').trim();
+    const W = 1080;
+    const H = cdRatio === '9x16' ? 1920 : 1350;
+    cdCanvas.width = W;
+    cdCanvas.height = H;
+    const ctx = cdCanvas.getContext('2d');
+
+    // Pearl Aqua gradient background
+    const grad = ctx.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, '#0f766e');
+    grad.addColorStop(0.45, '#5eead4');
+    grad.addColorStop(1, '#e6faf5');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Soft decorative circles
+    ctx.fillStyle = 'rgba(255,255,255,0.18)';
+    ctx.beginPath(); ctx.arc(W * 0.15, H * 0.18, 220, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(W * 0.88, H * 0.82, 260, 0, Math.PI * 2); ctx.fill();
+
+    // Inner glass card
+    const cardW = W - 150;
+    const cardH = cdRatio === '9x16' ? 920 : 820;
+    const cardX = 75;
+    const cardY = (H - cardH) / 2;
+    ctx.fillStyle = 'rgba(255,255,255,0.92)';
+    const r = 48;
+    ctx.beginPath();
+    ctx.moveTo(cardX + r, cardY);
+    ctx.lineTo(cardX + cardW - r, cardY);
+    ctx.quadraticCurveTo(cardX + cardW, cardY, cardX + cardW, cardY + r);
+    ctx.lineTo(cardX + cardW, cardY + cardH - r);
+    ctx.quadraticCurveTo(cardX + cardW, cardY + cardH, cardX + cardW - r, cardY + cardH);
+    ctx.lineTo(cardX + r, cardY + cardH);
+    ctx.quadraticCurveTo(cardX, cardY + cardH, cardX, cardY + cardH - r);
+    ctx.lineTo(cardX, cardY + r);
+    ctx.quadraticCurveTo(cardX, cardY, cardX + r, cardY);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#0f766e';
+    ctx.font = 'bold 34px "PingFang TC", "Noto Sans TC", sans-serif';
+    ctx.fillText('💎 5HINee WORLD', W / 2, cardY + 110);
+
+    // Big D-day number
+    const numLabel = daysRaw === '0' || daysRaw === '今天' ? 'D-DAY' : `D-${daysRaw}`;
+    ctx.fillStyle = '#0d9488';
+    ctx.font = '900 180px "PingFang TC", "Noto Sans TC", sans-serif';
+    ctx.fillText(numLabel, W / 2, cardY + (cdRatio === '9x16' ? 370 : 340));
+
+    ctx.fillStyle = '#115e59';
+    ctx.font = 'bold 38px "PingFang TC", "Noto Sans TC", sans-serif';
+    ctx.fillText(daysRaw === '0' ? '就是今天見面 ✨' : `倒數 ${daysRaw} 天見面`, W / 2, cardY + (cdRatio === '9x16' ? 450 : 415));
+
+    // Divider
+    ctx.fillStyle = '#99f6e4';
+    ctx.fillRect(W / 2 - 120, cardY + (cdRatio === '9x16' ? 515 : 475), 240, 5);
+
+    // Event title (wrapped cleanly to max 2 lines)
+    ctx.fillStyle = '#0f172a';
+    ctx.font = '800 50px "PingFang TC", "Noto Sans TC", sans-serif';
+    const maxChars = 16;
+    const tLines = [];
+    for (let i = 0; i < title.length && tLines.length < 2; i += maxChars) {
+      tLines.push(title.slice(i, i + maxChars));
+    }
+    tLines.forEach((ln, i) => {
+      ctx.fillText(ln, W / 2, cardY + (cdRatio === '9x16' ? 620 : 570) + i * 70);
+    });
+
+    // Meta line
+    if (meta) {
+      ctx.fillStyle = '#475569';
+      ctx.font = '600 34px "PingFang TC", "Noto Sans TC", sans-serif';
+      ctx.fillText(meta, W / 2, cardY + (cdRatio === '9x16' ? 790 : 730));
+    }
+
+    cdPreviewImg.src = cdCanvas.toDataURL('image/png');
+  }
+
+  if (cdPosterBtn && cdPosterModal) {
+    cdPosterBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      drawCountdownPoster();
+      cdPosterModal.classList.remove('hidden');
+    });
+    cdPosterCloseBtn?.addEventListener('click', () => cdPosterModal.classList.add('hidden'));
+    cdPosterModal.addEventListener('click', (e) => {
+      if (e.target === cdPosterModal) cdPosterModal.classList.add('hidden');
+    });
+    document.querySelectorAll('.h-cd-ratio-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        cdRatio = btn.dataset.cdRatio;
+        document.querySelectorAll('.h-cd-ratio-btn').forEach(b => {
+          const act = b.dataset.cdRatio === cdRatio;
+          b.classList.toggle('bg-teal-600', act);
+          b.classList.toggle('text-white', act);
+          b.classList.toggle('text-teal-800', !act);
+        });
+        drawCountdownPoster();
+      });
+    });
+    cdDownloadBtn?.addEventListener('click', () => {
+      const a = document.createElement('a');
+      a.href = cdCanvas.toDataURL('image/png');
+      a.download = `5HINee_countdown_${cdRatio}.png`;
+      a.click();
+    });
+  }
+
 })();
