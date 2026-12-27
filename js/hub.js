@@ -287,10 +287,18 @@
     return alerts.sort((a, b) => a.sort - b.sort || (a.urgent ? -1 : 1));
   }
 
+  const BELL_READ_DATE_KEY = 'shinee_bell_read_date';
+  function getTodayKey() {
+    const n = new Date();
+    return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`;
+  }
+
   function refreshBell() {
     if (!hubBellBadge || !hubBellList) return;
     const alerts = collectAlerts();
-    if (alerts.length > 0) {
+    let readToday = false;
+    try { readToday = localStorage.getItem(BELL_READ_DATE_KEY) === getTodayKey(); } catch (e) {}
+    if (alerts.length > 0 && !readToday) {
       hubBellBadge.textContent = alerts.length > 9 ? '9+' : String(alerts.length);
       hubBellBadge.classList.remove('hidden');
     } else {
@@ -317,6 +325,7 @@
 
   if (hubBellBtn && hubBellModal) {
     hubBellBtn.addEventListener('click', () => {
+      try { localStorage.setItem(BELL_READ_DATE_KEY, getTodayKey()); } catch (e) {}
       refreshBell();
       hubBellModal.classList.remove('hidden');
       if (window.lucide) lucide.createIcons();
