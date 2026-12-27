@@ -44,35 +44,6 @@
     return `${prefix}已過`;
   }
 
-  function downloadLotIcs(title, dateStr, label) {
-    if (!dateStr) return;
-    const d = String(dateStr).replace(/-/g, '');
-    const dt = new Date(dateStr + 'T00:00:00');
-    dt.setDate(dt.getDate() + 1);
-    const nextD = `${dt.getFullYear()}${String(dt.getMonth()+1).padStart(2,'0')}${String(dt.getDate()).padStart(2,'0')}`;
-    const summary = `${label}：${title || '簽售／抽選'}`.replace(/[\r\n]+/g, ' ');
-    const ics = [
-      'BEGIN:VCALENDAR',
-      'VERSION:2.0',
-      'PRODID:-//5HINee World//ZH-HANT',
-      'BEGIN:VEVENT',
-      `UID:lot-${Date.now()}@5hineeworld`,
-      `DTSTART;VALUE=DATE:${d}`,
-      `DTEND;VALUE=DATE:${nextD}`,
-      `SUMMARY:${summary}`,
-      'END:VEVENT',
-      'END:VCALENDAR'
-    ].join('\r\n');
-    const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `${label}-${(title || 'lottery').replace(/[\\/:*?"<>|]/g, '_')}.ics`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-    showToast(`已匯出「${label}」到行事曆`);
-  }
 
   function _dateNum(s) {
     const m = String(s || '').trim().match(/^(\d{4})[-\/](\d{1,2})[-\/](\d{1,2})/);
@@ -113,8 +84,8 @@
             <div class="flex items-center gap-1 shrink-0"><button type="button" data-lt-to-cal="${esc(item.id)}" class="px-2 py-1 rounded-lg text-[11px] font-bold text-teal-800 bg-teal-50 border border-teal-200 hover:bg-teal-100 cursor-pointer" title="直接加入 Hub 行事曆">＋行事曆</button><button type="button" data-lt-del="${esc(item.id)}" class="px-2 py-1 rounded-lg text-[11px] font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 cursor-pointer">刪除</button></div>
           </div>
           <div class="flex flex-wrap gap-2 text-[11px] font-semibold text-teal-800">
-            ${item.deadline ? `<span class="inline-flex items-center gap-1">🗓️ 截止 ${esc(item.deadline)}${dl ? `（${dl}）` : ''}<button type="button" data-lt-ics-dl="${esc(item.id)}" class="px-1.5 py-0.5 rounded-full text-[10px] bg-teal-50 border border-teal-200 cursor-pointer" title="截止日加入行事曆">📅</button></span>` : ''}
-            ${item.announce ? `<span class="inline-flex items-center gap-1">📣 公布 ${esc(item.announce)}${an ? `（${an}）` : ''}<button type="button" data-lt-ics-an="${esc(item.id)}" class="px-1.5 py-0.5 rounded-full text-[10px] bg-teal-50 border border-teal-200 cursor-pointer" title="開獎日加入行事曆">📅</button></span>` : ''}
+            ${item.deadline ? `<span class="inline-flex items-center gap-1">🗓️ 截止 ${esc(item.deadline)}${dl ? `（${dl}）` : ''}</span>` : ''}
+            ${item.announce ? `<span class="inline-flex items-center gap-1">📣 公布 ${esc(item.announce)}${an ? `（${an}）` : ''}</span>` : ''}
           </div>
           ${item.note ? `<div class="text-xs text-slate-600 bg-slate-50 rounded-xl px-3 py-1.5">${esc(item.note)}</div>` : ''}
         </div>
@@ -140,18 +111,6 @@
           showToast('行事曆已有相同行程');
         }
       } catch (err) { showToast('加入失敗'); }
-      return;
-    }
-    const dlBtn = e.target.closest('[data-lt-ics-dl]');
-    if (dlBtn) {
-      const it = items.find(x => x.id === dlBtn.dataset.ltIcsDl);
-      if (it) downloadLotIcs(it.title, it.deadline, '抽選截止');
-      return;
-    }
-    const anBtn = e.target.closest('[data-lt-ics-an]');
-    if (anBtn) {
-      const it = items.find(x => x.id === anBtn.dataset.ltIcsAn);
-      if (it) downloadLotIcs(it.title, it.announce, '抽選公布');
       return;
     }
   });

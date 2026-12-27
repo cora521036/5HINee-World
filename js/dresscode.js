@@ -109,10 +109,28 @@
   }
 
   let cloudSync = null;
+  function getLocalStorageUsageMB() {
+    try {
+      let total = 0;
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i) || '';
+        const v = localStorage.getItem(k) || '';
+        total += k.length + v.length;
+      }
+      return (total * 2) / (1024 * 1024);
+    } catch (e) { return 0; }
+  }
+
   function saveOutfits(skipCloud = false) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(outfits));
       if (!skipCloud && cloudSync) cloudSync.schedulePush();
+      if (!skipCloud) {
+        const usedMB = getLocalStorageUsageMB();
+        if (usedMB >= 4.0) {
+          showToast(`提醒：本機空間已用約 ${usedMB.toFixed(1)} MB（上限約 5 MB），建議適時備份並清理舊照片`, 'info');
+        }
+      }
       return true;
     } catch (e) {
       showToast('本機空間不足，建議移除較大的照片再試', 'error');
@@ -267,7 +285,7 @@
         const img = new Image();
         img.onerror = () => reject(new Error('無法解析圖片'));
         img.onload = () => {
-          const maxSide = 720;
+          const maxSide = 640;
           let { width, height } = img;
           if (width > maxSide || height > maxSide) {
             const ratio = Math.min(maxSide / width, maxSide / height);
@@ -281,7 +299,7 @@
           ctx.fillStyle = '#ffffff';
           ctx.fillRect(0, 0, width, height);
           ctx.drawImage(img, 0, 0, width, height);
-          resolve(canvas.toDataURL('image/jpeg', 0.68));
+          resolve(canvas.toDataURL('image/jpeg', 0.62));
         };
         img.src = reader.result;
       };
