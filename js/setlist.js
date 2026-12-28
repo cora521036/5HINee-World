@@ -235,7 +235,7 @@
     "date": "2026-04-03",
     "venue": "台北 台大體育館",
     "songs": "Gradation\nDot dot dot (...)\nConfidence\nX, Oh Why?\nTough Love\n— ENCORE —\nPromise you\nShine On You",
-    "stops": "2026-04-03｜台北 台大體育館\n2026-04-11｜首爾 KBS Arena\n2026-04-18｜香港\n2026-04-24｜日本\n2026-04-25｜日本\n2026-04-26｜日本\n2026-05-13｜東京 NHK Hall\n2026-05-14｜東京 NHK Hall"
+    "stops": "2026-04-03｜台北 台大體育館\n2026-04-11｜首爾 KBS Arena\n2026-04-18｜香港 AXA Dreamland\n2026-04-24｜大阪 ORIX Theater\n2026-04-25｜大阪 ORIX Theater\n2026-04-26｜大阪 ORIX Theater\n2026-05-13｜東京 NHK Hall\n2026-05-14｜東京 NHK Hall"
   },
   {
     "id": "sl-ow-percent-encore-2026",
@@ -275,7 +275,7 @@
     "date": "2024-10-05",
     "venue": "首爾 奧林匹克手球競技場",
     "songs": "Hola!\nMaestro\nOn the way\nCough\nRain On Me\nUroko (Motohiro Hata cover)\nLove Like Oxygen\nNo Parachute\nBeat Drum\nShape of My Heart\nFocus\n— ENCORE —\nView\nStand by Me\nAll Day",
-    "stops": "2024-10-05｜首爾 奧林匹克手球競技場\n2024-10-06｜首爾 奧林匹克手球競技場\n2024-11-02｜台北 TICC\n2024-11-21｜神奈川\n2024-11-22｜神奈川"
+    "stops": "2024-10-05｜首爾 奧林匹克手球競技場\n2024-10-06｜首爾 奧林匹克手球競技場\n2024-11-02｜台北 TICC\n2024-11-21｜橫濱 太平洋橫濱國立大廳\n2024-11-22｜橫濱 太平洋橫濱國立大廳"
   },
   {
     "id": "sl-ow-guess-2024",
@@ -474,7 +474,7 @@
     "date": "2017-08-25",
     "venue": "首爾 奧林匹克廳",
     "songs": "Rise (이카루스)\nDrip Drop\nGuess Who\nSexuality\nThirsty\nExperience\nDo It Baby (Korean Ver.)\nFlame of Love (Korean Ver.)\nPress Your Number\nOne By One\nAce\nPlay Me (소나타)\nI'm Crying (Korean Ver.)\nRomeo+Juliette\nSoldier\nWicked\nPretty Boy\nTIGER (Korean Ver.)\nDanger\nDOOR (Korean Ver.)\nGoodbye (Korean Ver.)\nLove\nHypnosis",
-    "stops": "2017-08-25｜首爾 奧林匹克廳 (Olympic Hall)\n2017-08-26｜首爾 奧林匹克廳 (Olympic Hall)\n2017-08-27｜首爾 奧林匹克廳 (Olympic Hall)\n2017-10-14｜首爾 蠶室體育館 <on track>\n2017-10-15｜首爾 蠶室體育館 <on track>\n2017-11-25｜日本場次\n2017-11-26｜日本場次"
+    "stops": "2017-08-25｜首爾 奧林匹克廳 (Olympic Hall)\n2017-08-26｜首爾 奧林匹克廳 (Olympic Hall)\n2017-08-27｜首爾 奧林匹克廳 (Olympic Hall)\n2017-10-14｜首爾 蠶室體育館 <on track>\n2017-10-15｜首爾 蠶室體育館 <on track>\n2017-11-19｜橫濱 橫濱體育館\n2017-11-25｜神戶 神戶世界紀念館\n2017-11-26｜神戶 神戶世界紀念館"
   },
   {
     "id": "sl-jh-inspired-2017",
@@ -566,7 +566,7 @@
     const s = seedById.get(it.id);
     if (!s) return it;
     let next = it;
-    if (s.stops && (!it.stops || /[～~]|期間共|｜(日本|澳門|菲律賓|台灣|新加坡|日本場次)$/.test(it.stops) || s.stops.split('\n').length > it.stops.split('\n').length)) { next = { ...next, stops: s.stops }; hydratedChanged = true; }
+    if (s.stops && (!it.stops || /[～~]|期間共|｜(日本|香港|神奈川|澳門|菲律賓|台灣|新加坡|日本場次)$/.test(it.stops) || s.stops.split('\n').length > it.stops.split('\n').length)) { next = { ...next, stops: s.stops }; hydratedChanged = true; }
     if (s.venue && s.venue !== it.venue && it.venue && (it.venue.includes('（') || ['東京', '日本 巡演', '日本 7 都市體育館'].includes(it.venue))) { next = { ...next, venue: s.venue }; hydratedChanged = true; }
     if (s.date && !it.date) { next = { ...next, date: s.date }; hydratedChanged = true; }
     return next;
