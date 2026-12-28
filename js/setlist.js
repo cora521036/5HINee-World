@@ -153,7 +153,7 @@
     "member": "SHINee",
     "type": "🎤 演唱會",
     "date": "2012-04-25",
-    "venue": "日本 7 都市體育館",
+    "venue": "福岡馬林麥瑟展覽館（日本 7 都市 20 場）",
     "songs": "Lucifer (Japanese ver.)\nAmigo (Japanese ver.)\nJuliette (Japanese ver.)\nThe SHINee World (Japanese ver.)\nAlways Love\nHello (Japanese ver.)\nReplay -君は僕のeverything-\nGet Up! (Taemin solo)\nTurn Up The Music (Minho solo)\nFriend (Onew solo)\nFirework / Hair / Judas (Key solo)\nDriver's High (Jonghyun solo)\nSeesaw\nSherlock (Japanese ver.)\nLove Like Oxygen (Japanese ver.)\nBetter\nAmazing Grace\nHyeya (Y Si Fuera Ella) (Jonghyun)\nStart\nJoJo\nStranger (Japanese ver.)\nReady or Not\nRing Ding Dong\nTo Your Heart\nLucifer (Japanese ver. High Part)\nKiss Kiss Kiss\n— ENCORE —\nStand By Me (Japanese ver.)\nBodyguard (Japanese ver.)\nKeeping Love Again",
     "stops": "2012-04-25｜福岡 Marine Messe Fukuoka\n2012-04-29｜札幌 Makomanai Ice Arena\n2012-05-03｜名古屋 Nippon Gaishi Hall\n2012-05-04｜名古屋 Nippon Gaishi Hall\n2012-05-05｜名古屋 Nippon Gaishi Hall\n2012-05-08｜大阪 Osaka-jō Hall\n2012-05-09｜大阪 Osaka-jō Hall\n2012-05-10｜大阪 Osaka-jō Hall\n2012-05-12｜神戶 World Memorial Hall\n2012-05-13｜神戶 World Memorial Hall\n2012-05-26｜大阪 Osaka-jō Hall\n2012-05-27｜大阪 Osaka-jō Hall\n2012-05-30｜東京 Yoyogi National Gymnasium\n2012-05-31｜東京 Yoyogi National Gymnasium\n2012-06-02｜東京 Yoyogi National Gymnasium\n2012-06-03｜東京 Yoyogi National Gymnasium\n2012-06-23｜東京 Yoyogi National Gymnasium\n2012-06-24｜東京 Yoyogi National Gymnasium\n2012-06-30｜廣島 Hiroshima Green Arena\n2012-07-01｜廣島 Hiroshima Green Arena"
   },
@@ -223,7 +223,7 @@
     "member": "溫流",
     "type": "🎤 演唱會",
     "date": "2026-09-22",
-    "venue": "東京",
+    "venue": "東京體育館 Main Arena",
     "songs": "TOUGH LOVE (Rock Ver.)\nFlex on me\nLily\nWalk With You\nOn the way\nWalk in the Rain\nAsu eno Tegami (明日への手紙)\nDICE\nConversation\nTic Tac Toe\nBeat Drum\nFocus\nCaffeine\nLie\nX, Oh Why?\nO (Circle)\nMistaken\n— ENCORE —\nBoy\nWinner\nANIMALS\nTOUGH LOVE",
     "stops": "2026-09-22｜東京 Tokyo Metropolitan Gymnasium Main Arena\n2026-09-23｜東京 Tokyo Metropolitan Gymnasium Main Arena\n2026-10-03｜台北 Taipei International Convention Center (TICC)\n2026-10-30｜首爾 Olympic Hall\n2026-10-31｜首爾 Olympic Hall\n2026-11-01｜首爾 Olympic Hall"
   },
@@ -285,7 +285,7 @@
     "date": "2024-05-17",
     "venue": "首爾 世宗大學大洋廳",
     "songs": "O (Circle)\nSign\nAs It Was (Harry Styles cover)\nLove Like Oxygen\nStarry Night\nIn the whale\nAlways\nAll Day\nDICE",
-    "stops": "2024-05-17｜首爾 世宗大學大洋廳\n2024-05-18｜首爾 世宗大學大洋廳\n2024-06-04｜日本\n2024-06-05｜日本\n2024-06-06｜日本\n2024-06-07｜日本\n2024-06-08｜日本\n2024-06-23｜澳門\n2024-07-04｜菲律賓\n2024-07-13｜台灣\n2024-07-21｜新加坡"
+    "stops": "2024-05-17｜首爾 世宗大學大洋廳\n2024-05-18｜首爾 世宗大學大洋廳\n2024-06-04｜大阪 國際會議場\n2024-06-05｜大阪 國際會議場\n2024-06-07｜橫濱 Buntai\n2024-06-08｜橫濱 Buntai\n2024-06-23｜澳門 百老匯舞台\n2024-07-04｜馬尼拉 New Frontier Theater\n2024-07-13｜高雄 高雄流行音樂中心\n2024-07-21｜新加坡 聖淘沙名勝世界宴會廳\n2024-07-27｜吉隆坡 Plenary Hall"
   },
   {
     "id": "sl-ow-o-new-note-2023",
@@ -303,7 +303,7 @@
     "member": "溫流",
     "type": "🎤 演唱會",
     "date": "2022-07-08",
-    "venue": "日本 巡演",
+    "venue": "東京 日本武道館（日本巡演）",
     "songs": "Yoake no Sekai\nOn the Way\nLife Is...\nLighthouse\nIn the Whale\nLove Phobia\nBeauty\nSign\nTimepiece\nUroko\nYasashii Kiss o Shite\nEverything\nSunshine\nLife Goes On\n— ENCORE —\nDice\nD×D×D + Get The Treasure + Kimi no Seide\nOsoku Okita Asa ni\nDance Whole Day\nKirakira",
     "stops": "2022-07-08｜東京 Nippon Budokan\n2022-07-09｜東京 Nippon Budokan\n2022-08-14｜福岡 Fukuoka Sunpalace Hall\n2022-08-18｜愛知 Nagoya Congress Center Century Hall\n2022-08-22｜大阪 Festival Hall\n2022-08-23｜大阪 Festival Hall\n2022-09-10｜東京 Yoyogi National Stadium\n2022-09-11｜東京 Yoyogi National Stadium"
   },
@@ -454,7 +454,7 @@
     "date": "2019-03-15",
     "venue": "首爾 SK 奧林匹克手球競技場",
     "songs": "Identity\nWANT\nDrip Drop\nArtistic Groove\nSonata (Play Me)\nAce\nOne By One\nHOLY WATER\nHeaven\nShadow\nGuess Who\nSexuality\nInto The Rhythm\nPretty Boy\nNever Forever\nDay and Night\nPress Your Number\nGoodbye (Korean Ver.)\nHypnosis\nMonologue\nSoldier\nMOVE\n— ENCORE —\nSherlock + Danger\nI think it's love\nTruth",
-    "stops": "2019-03-15｜首爾 SK 奧林匹克手球競技場\n2019-03-16｜首爾 SK 奧林匹克手球競技場\n2019-03-17｜首爾 SK 奧林匹克手球競技場\n2019-12-28｜日本場次\n2019-12-29｜日本場次\n2019-12-31｜日本場次"
+    "stops": "2019-03-15｜首爾 SK 奧林匹克手球競技場\n2019-03-16｜首爾 SK 奧林匹克手球競技場\n2019-03-17｜首爾 SK 奧林匹克手球競技場\n2019-12-28｜橫濱體育館\n2019-12-29｜橫濱體育館\n2019-12-31｜大阪城展演廳"
   },
   {
     "id": "sl-tm-sirius-2018",
@@ -566,8 +566,8 @@
     const s = seedById.get(it.id);
     if (!s) return it;
     let next = it;
-    if (s.stops && (!it.stops || /[～~]|期間共/.test(it.stops) || s.stops.split('\n').length > it.stops.split('\n').length)) { next = { ...next, stops: s.stops }; hydratedChanged = true; }
-    if (s.venue && s.venue !== it.venue && it.venue && it.venue.includes('（')) { next = { ...next, venue: s.venue }; hydratedChanged = true; }
+    if (s.stops && (!it.stops || /[～~]|期間共|｜(日本|澳門|菲律賓|台灣|新加坡|日本場次)$/.test(it.stops) || s.stops.split('\n').length > it.stops.split('\n').length)) { next = { ...next, stops: s.stops }; hydratedChanged = true; }
+    if (s.venue && s.venue !== it.venue && it.venue && (it.venue.includes('（') || ['東京', '日本 巡演', '日本 7 都市體育館'].includes(it.venue))) { next = { ...next, venue: s.venue }; hydratedChanged = true; }
     if (s.date && !it.date) { next = { ...next, date: s.date }; hydratedChanged = true; }
     return next;
   });
@@ -982,12 +982,12 @@
 
   renderList();
 
-  if (typeof window.ShineeSync === 'function') {
-    cloudSync = window.ShineeSync({
+  if (window.ShineeSync) {
+    cloudSync = window.ShineeSync.create({
       moduleName: 'setlist',
       mountSelector: '#hub-setlist',
       getData: () => list,
-      setData: (d) => {
+      applyData: (d) => {
         if (Array.isArray(d)) {
           list = d;
           const ids = new Set(list.map(x => x.id));
