@@ -114,6 +114,17 @@
         <div id="b-tab-stats" class="b-tab-content">
           <div id="b-yearWrapped" class="b-wrapped-card"></div>
           <div class="b-total-box"><div>我的累積總花費</div><div id="b-total" class="b-total-amount">NT$ 0</div></div>
+          <div id="b-ratioCard" class="b-ratio-card">
+            <div class="b-ratio-head">
+              <span class="b-ratio-title">📊 花費比例</span>
+              <div class="b-ratio-tabs">
+                <button type="button" data-ratio-mode="member" class="b-ratio-btn active">依成員</button>
+                <button type="button" data-ratio-mode="category" class="b-ratio-btn">依分類</button>
+              </div>
+            </div>
+            <div id="b-ratioBar" class="b-ratio-bar"></div>
+            <div id="b-ratioLegend" class="b-ratio-legend"></div>
+          </div>
           <h3>📅 各年度統計</h3>
           <div id="b-yearStats" class="b-stats-grid two-col"></div>
           <h3>💎 成員統計</h3>

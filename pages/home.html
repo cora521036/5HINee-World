@@ -245,6 +245,19 @@
           <button type="button" data-cd-ratio="9x16" class="h-cd-ratio-btn px-3 py-1 rounded-full text-xs font-extrabold bg-teal-600 text-white cursor-pointer">9:16 桌布</button>
           <button type="button" data-cd-ratio="4x5" class="h-cd-ratio-btn px-3 py-1 rounded-full text-xs font-extrabold text-teal-800 cursor-pointer">4:5 限動/貼文</button>
         </div>
+        <div class="flex flex-wrap items-center justify-center gap-2 w-full">
+          <button type="button" data-cd-theme="aqua" title="珍珠湖水綠" class="h-cd-theme-btn w-6 h-6 rounded-full border-2 border-teal-700 ring-2 ring-teal-300 cursor-pointer" style="background:linear-gradient(135deg,#0f766e,#5eead4);"></button>
+          <button type="button" data-cd-theme="onew" title="溫流綠" class="h-cd-theme-btn w-6 h-6 rounded-full border-2 border-white shadow-xs cursor-pointer" style="background:linear-gradient(135deg,#059669,#6ee7b7);"></button>
+          <button type="button" data-cd-theme="jonghyun" title="鐘鉉藍" class="h-cd-theme-btn w-6 h-6 rounded-full border-2 border-white shadow-xs cursor-pointer" style="background:linear-gradient(135deg,#0284c7,#7dd3fc);"></button>
+          <button type="button" data-cd-theme="key" title="KEY 紫" class="h-cd-theme-btn w-6 h-6 rounded-full border-2 border-white shadow-xs cursor-pointer" style="background:linear-gradient(135deg,#7c3aed,#d8b4fe);"></button>
+          <button type="button" data-cd-theme="minho" title="珉豪橘" class="h-cd-theme-btn w-6 h-6 rounded-full border-2 border-white shadow-xs cursor-pointer" style="background:linear-gradient(135deg,#ea580c,#fdba74);"></button>
+          <button type="button" data-cd-theme="taemin" title="泰民黃" class="h-cd-theme-btn w-6 h-6 rounded-full border-2 border-white shadow-xs cursor-pointer" style="background:linear-gradient(135deg,#ca8a04,#fde047);"></button>
+          <label class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-white border border-teal-200 text-teal-800 hover:bg-teal-50 cursor-pointer">
+            🖼️ 自訂底圖
+            <input id="h-cdBgInput" type="file" accept="image/*" class="hidden" />
+          </label>
+          <button id="h-cdBgClearBtn" type="button" class="hidden px-2 py-1 rounded-full text-[11px] font-bold bg-rose-50 border border-rose-200 text-rose-600 cursor-pointer">清除底圖</button>
+        </div>
         <canvas id="h-cdCanvas" class="hidden"></canvas>
         <img id="h-cdPreviewImg" src="" alt="倒數卡片預覽" class="w-full max-h-[52vh] object-contain rounded-2xl shadow-md border border-teal-100" />
         <p class="text-[11px] text-slate-500 text-center">手機若無法直接下載，長按上方圖片就能儲存到相簿 ✨</p>

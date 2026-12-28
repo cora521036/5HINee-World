@@ -30,6 +30,18 @@
           </button>
         </section>
 
+        <!-- 進場前 1 分鐘快速檢查卡 -->
+        <section class="bg-white rounded-2xl border border-teal-200 p-4 shadow-xs space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold text-teal-950 flex items-center gap-1.5"><span>⚡</span><span>進場前 1 分鐘快速檢查</span></h3>
+              <p class="text-[11px] font-semibold text-teal-700 mt-0.5"><span id="c-quickCount">0 / 6</span> · 勾完就能安心進場</p>
+            </div>
+            <button id="c-quickResetBtn" type="button" class="px-2.5 py-1 rounded-full text-[11px] font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 cursor-pointer transition-colors">重置</button>
+          </div>
+          <div id="c-quickGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+        </section>
+
         <!-- 預設範本區 -->
         <div class="space-y-2">
           <h3 class="text-sm font-extrabold text-teal-950">⚙️ 我的預設範本（新行程會自動套用）</h3>
