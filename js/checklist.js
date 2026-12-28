@@ -770,6 +770,51 @@
     renderDetail();
   });
 
+  // 進場前 1 分鐘快速檢查卡（獨立本機記憶，不干擾行程範本）
+  const QUICK_KEY = 'shinee_quick_entry_check_v1';
+  const QUICK_ITEMS = [
+    { id: 'q_ticket', label: '🎫 票券 / QR' },
+    { id: 'q_id', label: '🪪 證件 / 護照' },
+    { id: 'q_stick', label: '💎 手燈＋電池' },
+    { id: 'q_power', label: '🔋 行動電源' },
+    { id: 'q_ex', label: '🎁 交換應援物' },
+    { id: 'q_bag', label: '💧 水 / 面紙' }
+  ];
+  let quickChecked = {};
+  try {
+    const rawQ = localStorage.getItem(QUICK_KEY);
+    if (rawQ) quickChecked = JSON.parse(rawQ) || {};
+  } catch (e) {}
+  function saveQuick() {
+    try { localStorage.setItem(QUICK_KEY, JSON.stringify(quickChecked)); } catch (e) {}
+  }
+  function renderQuick() {
+    const grid = document.getElementById('c-quickGrid');
+    const countEl = document.getElementById('c-quickCount');
+    if (!grid || !countEl) return;
+    const done = QUICK_ITEMS.filter(it => quickChecked[it.id]).length;
+    countEl.textContent = done === QUICK_ITEMS.length ? `${done} / ${QUICK_ITEMS.length} ✅ 準備完成！` : `${done} / ${QUICK_ITEMS.length}`;
+    grid.innerHTML = QUICK_ITEMS.map(it => {
+      const on = Boolean(quickChecked[it.id]);
+      return `<button type="button" data-q-id="${it.id}" class="px-3 py-2.5 rounded-xl border text-xs font-bold text-left flex items-center gap-1.5 transition-all cursor-pointer ${on ? 'bg-teal-600 border-teal-600 text-white shadow-xs' : 'bg-teal-50/50 border-teal-100 text-teal-950 hover:border-teal-300'}"><span class="shrink-0">${on ? '✓' : '○'}</span><span class="truncate">${it.label}</span></button>`;
+    }).join('');
+  }
+  document.getElementById('c-quickGrid')?.addEventListener('click', e => {
+    const b = e.target.closest('[data-q-id]');
+    if (!b) return;
+    const id = b.dataset.qId;
+    quickChecked[id] = !quickChecked[id];
+    saveQuick();
+    renderQuick();
+  });
+  document.getElementById('c-quickResetBtn')?.addEventListener('click', () => {
+    quickChecked = {};
+    saveQuick();
+    renderQuick();
+    showToast('已重置快速檢查');
+  });
+  renderQuick();
+
   render();
   if (window.ShineeSync) {
     cloudSync = window.ShineeSync.create({

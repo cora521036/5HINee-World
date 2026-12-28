@@ -703,7 +703,19 @@
   const cdCanvas = document.getElementById('h-cdCanvas');
   const cdPreviewImg = document.getElementById('h-cdPreviewImg');
   const cdDownloadBtn = document.getElementById('h-cdDownloadBtn');
+  const cdBgInput = document.getElementById('h-cdBgInput');
+  const cdBgClearBtn = document.getElementById('h-cdBgClearBtn');
   let cdRatio = '9x16';
+  let cdTheme = 'aqua';
+  let cdBgImg = null;
+  const CD_THEMES = {
+    aqua: ['#0f766e', '#5eead4', '#e6faf5', '#0d9488', '#115e59', '#99f6e4'],
+    onew: ['#059669', '#6ee7b7', '#ecfdf5', '#047857', '#065f46', '#a7f3d0'],
+    jonghyun: ['#0284c7', '#7dd3fc', '#f0f9ff', '#0369a1', '#075985', '#bae6fd'],
+    key: ['#7c3aed', '#c4b5fd', '#f5f3ff', '#6d28d9', '#5b21b6', '#ddd6fe'],
+    minho: ['#ea580c', '#fdba74', '#fff7ed', '#c2410c', '#9a3412', '#fed7aa'],
+    taemin: ['#ca8a04', '#fde047', '#fefce8', '#a16207', '#854d0e', '#fef08a']
+  };
 
   function drawCountdownPoster() {
     if (!cdCanvas || !cdPreviewImg) return;
@@ -716,13 +728,23 @@
     cdCanvas.height = H;
     const ctx = cdCanvas.getContext('2d');
 
-    // Pearl Aqua gradient background
-    const grad = ctx.createLinearGradient(0, 0, W, H);
-    grad.addColorStop(0, '#0f766e');
-    grad.addColorStop(0.45, '#5eead4');
-    grad.addColorStop(1, '#e6faf5');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, W, H);
+    const th = CD_THEMES[cdTheme] || CD_THEMES.aqua;
+    if (cdBgImg) {
+      // Draw custom photo with object-cover math
+      const iw = cdBgImg.width, ih = cdBgImg.height;
+      const scale = Math.max(W / iw, H / ih);
+      const dw = iw * scale, dh = ih * scale;
+      ctx.drawImage(cdBgImg, (W - dw) / 2, (H - dh) / 2, dw, dh);
+      ctx.fillStyle = 'rgba(15, 23, 42, 0.28)';
+      ctx.fillRect(0, 0, W, H);
+    } else {
+      const grad = ctx.createLinearGradient(0, 0, W, H);
+      grad.addColorStop(0, th[0]);
+      grad.addColorStop(0.45, th[1]);
+      grad.addColorStop(1, th[2]);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+    }
 
     // Soft decorative circles
     ctx.fillStyle = 'rgba(255,255,255,0.18)';
@@ -750,22 +772,22 @@
     ctx.fill();
 
     ctx.textAlign = 'center';
-    ctx.fillStyle = '#0f766e';
+    ctx.fillStyle = th[3];
     ctx.font = 'bold 34px "PingFang TC", "Noto Sans TC", sans-serif';
     ctx.fillText('💎 5HINee WORLD', W / 2, cardY + 110);
 
     // Big D-day number
     const numLabel = daysRaw === '0' || daysRaw === '今天' ? 'D-DAY' : `D-${daysRaw}`;
-    ctx.fillStyle = '#0d9488';
+    ctx.fillStyle = th[3];
     ctx.font = '900 180px "PingFang TC", "Noto Sans TC", sans-serif';
     ctx.fillText(numLabel, W / 2, cardY + (cdRatio === '9x16' ? 370 : 340));
 
-    ctx.fillStyle = '#115e59';
+    ctx.fillStyle = th[4];
     ctx.font = 'bold 38px "PingFang TC", "Noto Sans TC", sans-serif';
     ctx.fillText(daysRaw === '0' ? '就是今天見面 ✨' : `倒數 ${daysRaw} 天見面`, W / 2, cardY + (cdRatio === '9x16' ? 450 : 415));
 
     // Divider
-    ctx.fillStyle = '#99f6e4';
+    ctx.fillStyle = th[5];
     ctx.fillRect(W / 2 - 120, cardY + (cdRatio === '9x16' ? 515 : 475), 240, 5);
 
     // Event title (wrapped cleanly to max 2 lines)
@@ -811,6 +833,40 @@
         });
         drawCountdownPoster();
       });
+    });
+    document.querySelectorAll('.h-cd-theme-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        cdTheme = btn.dataset.cdTheme;
+        document.querySelectorAll('.h-cd-theme-btn').forEach(b => {
+          const act = b.dataset.cdTheme === cdTheme;
+          b.classList.toggle('border-teal-700', act);
+          b.classList.toggle('ring-2', act);
+          b.classList.toggle('ring-teal-300', act);
+          b.classList.toggle('border-white', !act);
+        });
+        drawCountdownPoster();
+      });
+    });
+    cdBgInput?.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          cdBgImg = img;
+          cdBgClearBtn?.classList.remove('hidden');
+          drawCountdownPoster();
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+      cdBgInput.value = '';
+    });
+    cdBgClearBtn?.addEventListener('click', () => {
+      cdBgImg = null;
+      cdBgClearBtn.classList.add('hidden');
+      drawCountdownPoster();
     });
     cdDownloadBtn?.addEventListener('click', () => {
       const a = document.createElement('a');

@@ -287,6 +287,8 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
         document.getElementById('b-yearStats').innerHTML = mkCards(yearTotals);
         document.getElementById('b-memberStats').innerHTML = mkCards(memberTotals);
         document.getElementById('b-categoryStats').innerHTML = mkCards(categoryTotals);
+        window.__shineeBudgetTotals = { memberTotals, categoryTotals };
+        renderRatioBar();
       }
 
       function switchTab(tabName) {
@@ -478,6 +480,51 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
           reader.readAsText(file, 'UTF-8');
         });
       }
+
+      let ratioMode = 'member';
+      const RATIO_COLORS = {
+        '💎 SHINee': '#0d9488',
+        '🐰 溫流': '#10b981',
+        '🐶 鐘鉉': '#0ea5e9',
+        '🐹 KEY': '#a855f7',
+        '🐿️ 珉豪': '#f97316',
+        '🐥 泰民': '#eab308'
+      };
+      const RATIO_FALLBACK = ['#0d9488', '#14b8a6', '#f97316', '#a855f7', '#0ea5e9', '#eab308', '#ec4899', '#64748b'];
+
+      function renderRatioBar() {
+        const barEl = document.getElementById('b-ratioBar');
+        const legEl = document.getElementById('b-ratioLegend');
+        const store = window.__shineeBudgetTotals;
+        if (!barEl || !legEl || !store) return;
+        const src = ratioMode === 'category' ? store.categoryTotals : store.memberTotals;
+        const entries = Object.entries(src || {}).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
+        const total = entries.reduce((s, [, v]) => s + v, 0);
+        if (!entries.length || total <= 0) {
+          barEl.innerHTML = '';
+          legEl.innerHTML = '<span style="font-size:11px;color:#64748b;">目前還沒有花費紀錄 ✨</span>';
+          return;
+        }
+        barEl.innerHTML = entries.map(([k, v], i) => {
+          const pct = (v / total) * 100;
+          const color = RATIO_COLORS[k] || RATIO_FALLBACK[i % RATIO_FALLBACK.length];
+          return `<div class="b-ratio-seg" style="width:${pct.toFixed(2)}%;background:${color};" title="${escapeHtml(k)} ${pct.toFixed(1)}%"></div>`;
+        }).join('');
+        legEl.innerHTML = entries.map(([k, v], i) => {
+          const pct = Math.round((v / total) * 100);
+          const color = RATIO_COLORS[k] || RATIO_FALLBACK[i % RATIO_FALLBACK.length];
+          return `<span class="b-ratio-pill"><span class="b-ratio-dot" style="background:${color};"></span><span>${escapeHtml(k)} ${pct}%</span></span>`;
+        }).join('');
+      }
+
+      document.querySelectorAll('.b-ratio-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          ratioMode = btn.dataset.ratioMode || 'member';
+          document.querySelectorAll('.b-ratio-btn').forEach(b => b.classList.toggle('active', b.dataset.ratioMode === ratioMode));
+          renderRatioBar();
+        });
+      });
+
 })();
 
     

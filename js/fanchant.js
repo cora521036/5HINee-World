@@ -1031,9 +1031,74 @@
       "note": "4th Mini Album < Sherlock > 2012/03/21",
       "stanzas": [
         [
-          "應援詞／歌詞整理中，之後補上 💎"
+          "SHINee's Back [SHINee's Back], SHINee's Back [SHINee's Back],||SHINee's Back [SHINee's Back], SHINee's Back [SHINee's Back],",
+          "SHINee's Back {Back Back Back Back}||SHINee's Back {Back Back Back Back}"
+        ],
+        [
+          "(1, 2, 3, 4, 5, 6, 7, 8 - 27초부터)||(1, 2, 3, 4, 5, 6, 7, 8 - 27秒開始)",
+          "[이태민 이진기 김종현 김기범 최민호 셜록 빛나는 샤이니]||[李泰民 李珍基 金鐘鉉 金起範 崔珉豪 歇洛克 比那嫩 蝦依尼]"
+        ],
+        [
+          "지금부터 all stop 어느 누구라 해도||機根布頭 all stop 歐呢 怒股拉 嘿豆",
+          "이 현장을 벗어나선 안 돼 명백한 이 사건 속에 긴장하지 마||依 ㄏyon獎屋 波搜那搜 安 推 myong貝韓 依 撒苟 搜ge 金獎哈機 媽",
+          "난 밀실 안에서 더 자유로워 이미||難 米西 安內搜 豆 價優囉wo 依米"
+        ],
+        [
+          "너의 떨린 숨결 하나까지 놓치지 않아||諾耶 豆林 私gyo 哈那嘎機 諾起機 安阿",
+          "은밀하게 노린 심장의 보석||嗯米哈ge 諾林 西獎耶 波搜",
+          "너의 불안한 그 시선까지 꿰뚫었어 난||諾耶 布蘭韓 科 西搜嘎機 gwe都囉搜 難",
+          "용의선상의 널 찾아냈어 난 {Freeze!}||用依搜尚耶 諾 洽價內搜 難 {Freeze!}"
+        ],
+        [
+          "아무것도 모른단 얼굴로 넌||阿姆溝豆 莫魯丹 歐股囉 諾",
+          "내 맘을 흔들어 기회를 노려||內 媽木 ㄏ恩都囉 起會魯 諾ryo",
+          "두 개의 답 (두 개의 답)||都 ge耶 答 (都 ge耶 答)",
+          "긴 밤 {불꽃처럼} 터져 Baby||金 吧m {布勾chyo龍} 頭jyo Baby"
+        ],
+        [
+          "{Oh I'm curious yeah} 사진 속 네가 {순간 미소지어} 왜||{Oh I'm curious yeah} 撒珍 搜 內嘎 {私乾 米搜機歐} we",
+          "Oh I'm so curious yeah [샤이니], I'm so curious yeah [샤이니]||Oh I'm so curious yeah [蝦依尼], I'm so curious yeah [蝦依尼]"
+        ],
+        [
+          "하루에도 수백 번씩 널 떠올리다 떨쳐내다||哈魯欸豆 私貝 崩西 諾 豆歐李搭 豆chyo內搭",
+          "내 머릿속을 채운 의문 네가 원한 것이 뭔가||內 莫李搜股 切運 依悶 內嘎 wo韓 溝西 悶嘎"
+        ],
+        [
+          "소리도 없이 흘러 드는 이 순간이 내 맘에||搜李豆 歐西 ㄏ魯 都嫩 依 私乾依 內 媽梅",
+          "소용돌이쳐||搜用豆李chyo"
+        ],
+        [
+          "{Oh I'm curious yeah} 사진 속 네가 {순간 걸어나와} 왜||{Oh I'm curious yeah} 撒珍 搜 內嘎 {私乾 溝囉那哇} we",
+          "Oh I'm so curious yeah [샤이니], I'm so curious yeah [샤이니]||Oh I'm so curious yeah [蝦依尼], I'm so curious yeah [蝦依尼]"
+        ],
+        [
+          "지금 내 앞에 너는 실재하지 않아 분명 알지만 너를 심문하겠어||機根 內 阿pe 諾嫩 西傑哈機 安阿 布myong 阿機媽 諾魯 西悶哈ge搜",
+          "내가 원한 대답 너는 알고 있어 네 입술이||內嘎 wo韓 ㄉㄟ答 諾嫩 阿溝 依搜 內 依私李",
+          "빛났다 사라져 [빛나는 샤이니]||比那搭 撒拉jyo [比那嫩 蝦依尼]"
+        ],
+        [
+          "어쩜 넌 이미 알았는지 모르지 내 마음은||歐jyo 諾 依米 阿拉嫩機 莫魯機 內 媽屋木",
+          "애초부터 굳게 잠기지 않았었지 네게만은||欸chyo布頭 股ge 獎起機 安阿搜機 內ge媽嫩"
+        ],
+        [
+          "범인은 이 안에 있어||波米嫩 依 安內 依搜",
+          "아무도 나갈 수 없어||阿姆豆 那嘎 私 歐搜",
+          "너와 나 어떤 누구도||諾哇 那 歐豆 怒股豆",
+          "너의 모든 것들에 다||諾耶 莫都 苟都咧 搭",
+          "증거를 난 발견했어||金溝魯 難 吧gyon嘿搜",
+          "너를 꼭 찾아내겠어 (터져 Baby)||諾魯 勾 洽價內ge搜 (頭jyo Baby)"
+        ],
+        [
+          "{Oh I'm curious yeah} 사진 속 네가 {순간 걸어나와} 왜||{Oh I'm curious yeah} 撒珍 搜 內嘎 {私乾 溝囉那哇} we",
+          "Oh I'm so curious yeah [샤이니], I'm so curious yeah [샤이니]||Oh I'm so curious yeah [蝦依尼], I'm so curious yeah [蝦依尼]"
+        ],
+        [
+          "Tonight SHINee's in the house wo ho||Tonight SHINee's in the house wo ho",
+          "So give it up give it up give it up for SHINee [샤이니]||So give it up give it up give it up for SHINee [蝦依尼]",
+          "Give it up give it up give it up for SHINee [샤이니]||Give it up give it up give it up for SHINee [蝦依尼]"
         ]
-      ]
+      ],
+      "type": "fanchant"
     },
     {
       "id": "clue",
@@ -1081,9 +1146,91 @@
       "note": "4th Mini Album < Sherlock > 2012/03/21",
       "stanzas": [
         [
-          "應援詞／歌詞整理中，之後補上 💎"
+          "낯선 그 얼굴로 다가왔던||那搜 科 歐股囉 搭嘎哇豆",
+          "첫눈에 모든 걸 빼앗겼던||切怒內 莫都 苟 bbe阿gyo豆",
+          "난 변해버렸어 넌 모두 바꿔버렸어||難 pyon嘿波ryo搜 諾 莫都 吧gwo波ryo搜",
+          "오 {랄랄랄랄랄랄 랄랄랄라}||歐 {拉拉拉拉拉拉 拉拉拉拉}"
+        ],
+        [
+          "(1, 2) [샤이니] (1, 2) [샤이니]||(1, 2) [蝦依尼] (1, 2) [蝦依尼]"
+        ],
+        [
+          "복잡한 내 머리 속||布加判 內 莫李 搜",
+          "어지럽게 흔들려도 [uh~uh~uh!]||歐機囉ge ㄏ恩都ryo豆 [uh~uh~uh!]",
+          "그 틈 사이 딱 하나||科 特m 撒依 搭 哈那",
+          "반짝거리는 건 바로 너 [uh~uh~uh!]||半價溝李嫩 苟 吧囉 諾 [uh~uh~uh!]"
+        ],
+        [
+          "누굴 위해 {사는지} 뭐를 위해 {가는지}||怒股 威嘿 {撒嫩機} mo魯 威嘿 {嘎嫩機}",
+          "너무 선명한 너무 확실한 그런 {콘트롤}||諾姆 搜myong韓 諾姆 hwak西韓 科龍 {Control}",
+          "너만 알아줘 그것뿐이면 {돼}||諾媽 阿拉jwo 科苟布尼myon {推}",
+          "미치도록 원했던 한 사람 {너}||米起豆囉 wo嘿豆 韓 撒拉m {諾}"
+        ],
+        [
+          "Can't get you out of my head||Can't get you out of my head",
+          "널 원해||諾 wo嘿",
+          "천 번을 생각해봐도 그래||切 崩屋 seng嘎ke吧豆 科咧",
+          "마지막의 끝에 누가 널 지키는지 봐||媽機媽k耶 科ㄉㄟ 怒嘎 諾 機起嫩機 吧",
+          "오 {랄랄랄랄랄랄 랄랄랄라}||歐 {拉拉拉拉拉拉 拉拉拉拉}"
+        ],
+        [
+          "(1, 2) [샤이니] (1, 2) [샤이니]||(1, 2) [蝦依尼] (1, 2) [蝦依尼]"
+        ],
+        [
+          "머린 차가워져 가슴은 더욱 뜨거워져 [uh~uh~uh!]||莫林 洽嘎wojyo 嘎私木 豆屋 都溝wojyo [uh~uh~uh!]",
+          "시계 태엽 돌아가듯 끝은 정해져 있어 [uh~uh~uh!]||西gye ㄉㄟyo 豆拉嘎都 科疼 jong嘿jyo 依搜 [uh~uh~uh!]"
+        ],
+        [
+          "누굴 위해 {사는지} 뭐를 위해 {가는지}||怒股 威嘿 {撒嫩機} mo魯 威嘿 {嘎嫩機}",
+          "너무 선명한 너무 확실한 그런 {콘트롤}||諾姆 搜myong韓 諾姆 hwak西韓 科龍 {Control}",
+          "너만 알아줘 그것뿐이면 {돼}||諾媽 阿拉jwo 科苟布尼myon {推}",
+          "미치도록 원했던 한 사람 {너}||米起豆囉 wo嘿豆 韓 撒拉m {諾}"
+        ],
+        [
+          "Can't get you out of my head||Can't get you out of my head",
+          "널 원해||諾 wo嘿",
+          "천 번을 생각해봐도 그래||切 崩屋 seng嘎ke吧豆 科咧",
+          "마지막의 끝에 누가 널 지키는지 봐||媽機媽k耶 科ㄉㄟ 怒嘎 諾 機起嫩機 吧",
+          "오 {랄랄랄랄랄랄 랄랄랄라}||歐 {拉拉拉拉拉拉 拉拉拉拉}"
+        ],
+        [
+          "[이진기 김종현 김기범 최민호 이태민 빛나는 샤/이/니]||[李珍基 金鐘鉉 金起範 崔珉豪 李泰民 比那嫩 蝦/依/尼]"
+        ],
+        [
+          "어두운 거리에 불이 켜져 오고||歐都屋 溝李欸 布李 kyo jyo 歐溝",
+          "다시 너를 찾아 헤매고 있어||搭西 諾魯 洽價 嘿梅溝 依搜",
+          "낯선 어둠만 손에 남아있어||那搜 歐都m媽 搜內 那媽依搜"
+        ],
+        [
+          "내 눈을 스쳐 간 뒷모습에||內 怒怒 私chyo 乾 推莫私貝",
+          "다음이란 기약 없는 말 뿐||搭屋米蘭 起ya 歐嫩 媽 布",
+          "앞뒤가 다른 모습에도 가급적||阿推嘎 搭魯 莫私貝豆 嘎科jok",
+          "증오에 취해 시선 고정||金歐欸 chui嘿 西搜 溝jong",
+          "폭풍 속을 마주치는 너에게 맞춰||波普m 搜股 媽主起嫩 諾欸ge 媽chwo",
+          "본능이 시키는 대로 널 찾아||崩嫩依 西起嫩 ㄉㄟ囉 諾 洽價"
+        ],
+        [
+          "낯선 그 얼굴로 다가왔던||那搜 科 歐股囉 搭嘎哇豆",
+          "첫눈에 모든걸 빼앗겼던||切怒內 莫都苟 bbe阿gyo豆",
+          "난 변해버렸어 넌 모두 바꿔버렸어||難 pyon嘿波ryo搜 諾 莫都 吧gwo波ryo搜",
+          "오 {랄랄랄랄랄랄 랄랄랄라}||歐 {拉拉拉拉拉拉 拉拉拉拉}"
+        ],
+        [
+          "Can't get you out of my head||Can't get you out of my head",
+          "널 원해||諾 wo嘿",
+          "천 번을 생각해봐도 그래||切 崩屋 seng嘎ke吧豆 科咧",
+          "마지막의 끝에 누가 널 지키는지 봐||媽機媽k耶 科ㄉㄟ 怒嘎 諾 機起嫩機 吧",
+          "오 {랄랄랄랄랄랄 랄랄랄라}||歐 {拉拉拉拉拉拉 拉拉拉拉}"
+        ],
+        [
+          "(1, 2) [샤이니] (1, 2) [샤이니]||(1, 2) [蝦依尼] (1, 2) [蝦依尼]"
+        ],
+        [
+          "낯선 그 얼굴이 더 이상||那搜 科 歐股李 豆 依尚",
+          "낯설지 않아져 [uh~uh~uh!]||那搜機 安阿jyo [uh~uh~uh!]"
         ]
-      ]
+      ],
+      "type": "fanchant"
     },
     {
       "id": "honesty",
@@ -1111,9 +1258,80 @@
       "note": "3rd Album Chapter 1 < Dream Girl - The Misconceptions of You > 2013/02/19",
       "stanzas": [
         [
-          "應援詞／歌詞整理中，之後補上 💎"
+          "(1, 2) [이진기 김종현 김기범 이태민 최민호]||(1, 2) [李珍基 金鐘鉉 金起範 李泰民 崔珉豪]"
+        ],
+        [
+          "SHINee's Back||SHINee's Back",
+          "어디서부터 시작됐는지 그게 중요한 게 아냐||歐低搜布頭 西加推嫩機 科ge 中要韓 ge 阿nya",
+          "지금 내 눈엔 너무 완벽한 네 모습만 보이는 걸||機根 內 怒嫩 諾姆 完pyo韓 內 莫私媽 波依嫩 苟",
+          "회색 빛 이 세상에 네 입술만 붉게 빛나||會se 比 依 塞尚欸 內 依私媽 布ge 比那",
+          "입을 맞추려던 그 순간 또 꿈에서 깨네 에||依布 媽秋ryo豆 科 私乾 豆 古梅搜 gge內 欸"
+        ],
+        [
+          "아직도 네 얼굴이 이렇게 생생한데||阿機豆 內 歐股李 依囉ke seng seng韓ㄉㄟ",
+          "잡았던 손의 온기가 이렇게 따스한데||價吧豆 搜內 翁起嘎 依囉ke 搭私韓ㄉㄟ",
+          "밤이면 내게 다가와 아침이 되면 사라져||吧米myon 內ge 搭嘎哇 阿起米 推myon 撒拉jyo",
+          "매일 이렇게 똑같이 너를 보낼 순 없는데||梅依 依囉ke 豆嘎起 諾魯 波內 私 歐嫩ㄉㄟ"
+        ],
+        [
+          "{Baby} 모두 꿈인 걸 알지만||{Baby} 莫都 古米 苟 阿機媽",
+          "{Baby} 오 제발 날 떠나지 말아||{Baby} 歐 傑吧 那 豆那機 媽拉"
+        ],
+        [
+          "{Dream Girl} 손에 잡힐 듯 잡히지 않는||{Dream Girl} 搜內 價皮 都 價皮機 安嫩",
+          "{Dream Girl} 매일 밤 이렇게 널 기다려||{Dream Girl} 梅依 吧m 依囉ke 諾 起搭ryo",
+          "Dream Girl 달콤히 사랑을 속삭이고||Dream Girl 搭口m希 撒拉屋 搜撒起溝",
+          "아침이 되면 사라질 {Dream Girl}||阿起米 推myon 撒拉機 {Dream Girl}"
+        ],
+        [
+          "잠깐만 멈춰서 이건 꿈이 {아닌데}||獎乾媽 莫m chwo搜 依苟 古米 {阿尼ㄉㄟ}",
+          "눈부신 그 미소 이건 네가 {확실해}||怒布西 科 米搜 依苟 內嘎 {hwak西嘿}",
+          "심장이 날 시켜 몰래 너를 {따라가}||西獎依 那 西kyo 莫咧 諾魯 {搭拉嘎}",
+          "코너를 돈 순간 꿈처럼 넌 {사라져} Oh||口諾魯 豆 私乾 古chyo龍 諾 {撒拉jyo} Oh"
+        ],
+        [
+          "꿈 속의 네 얼굴이 매일 밤 똑같은데||古 搜k耶 內 歐股李 梅依 吧m 豆嘎疼ㄉㄟ",
+          "좀 더 가까워질 때도 이젠 된 것 같은데||終 豆 嘎嘎wo機 ㄉㄟ豆 依jen 推 苟 嘎疼ㄉㄟ",
+          "살짝 미소만 흘리고 그대로 너는 사라져||撒價 米搜媽 ㄏ李溝 科ㄉㄟ囉 諾嫩 撒拉jyo",
+          "매일 이렇게 똑같이 너를 보낼 순 없는데||梅依 依囉ke 豆嘎起 諾魯 波內 私 歐嫩ㄉㄟ"
+        ],
+        [
+          "{Baby} 모두 꿈인 걸 알지만||{Baby} 莫都 古米 苟 阿機媽",
+          "{Baby} 오 제발 날 떠나지 말아||{Baby} 歐 傑吧 那 豆那機 媽拉"
+        ],
+        [
+          "{Dream Girl} 손에 잡힐 듯 잡히지 않는||{Dream Girl} 搜內 價皮 都 價皮機 安嫩",
+          "{Dream Girl} 매일 밤 이렇게 널 기다려||{Dream Girl} 梅依 吧m 依囉ke 諾 起搭ryo",
+          "Dream Girl 달콤히 사랑을 속삭이고||Dream Girl 搭口m希 撒拉屋 搜撒起溝",
+          "아침이 되면 사라질 {Dream Girl}||阿起米 推myon 撒拉機 {Dream Girl}"
+        ],
+        [
+          "너 없는 하루가 두려워 내일이면 또 잊겠지만||諾 歐嫩 哈魯嘎 都ryowo 內依李myon 豆 依ge機媽",
+          "애타게 붙잡아봐도 아무런 약속 없이 넌 내 곁을 떠나||欸他ge 布價吧吧豆 阿姆龍 ya搜 歐西 諾 內 gyo特 豆那"
+        ],
+        [
+          "그대 눈빛 그대 입술 보는 느낌 You're so beautiful||科ㄉㄟ 怒比 科ㄉㄟ 依私 波嫩 嫩起m You're so beautiful",
+          "한 순간도 네게 눈을 뗄 수 없어||韓 私乾豆 內ge 怒怒 ㄉㄟ 私 歐搜",
+          "그 어떤 표현도 너한테는 뺄 수 없어||科 歐豆 pyo hyon豆 諾韓ㄉㄟ嫩 bbe 私 歐搜",
+          "머리부터 발끝까지 그댄 One and only girl||莫李布頭 吧科嘎機 科ㄉㄟ One and only girl",
+          "하나부터 백까지 부드럽게 대하지||哈那布頭 貝嘎機 布都囉ge ㄉㄟ哈機",
+          "그대가 날 택하는 날에 이 세상은 Stop (Ohohoh~)||科ㄉㄟ嘎 那 ㄉㄟ嘎嫩 那咧 依 塞尚屋 Stop (Ohohoh~)",
+          "You're my world||You're my world"
+        ],
+        [
+          "{Dream Girl} 손에 잡힐 듯 잡히지 않는||{Dream Girl} 搜內 價皮 都 價皮機 安嫩",
+          "{Dream Girl} 매일 밤 이렇게 널 기다려||{Dream Girl} 梅依 吧m 依囉ke 諾 起搭ryo",
+          "Dream Girl 달콤히 사랑을 속삭이고 (사랑을 속삭여~)||Dream Girl 搭口m希 撒拉屋 搜撒起溝 (撒拉屋 搜撒gyo~)",
+          "아침이 되면 사라질 Dream Girl||阿起米 推myon 撒拉機 Dream Girl"
+        ],
+        [
+          "Dream Girl 손에 잡힐 듯 잡히지 않는||Dream Girl 搜內 價皮 都 價皮機 安嫩",
+          "Dream Girl 매일 밤 이렇게 널 기다려||Dream Girl 梅依 吧m 依囉ke 諾 起搭ryo",
+          "Dream Girl 우리의 사랑을 기억하고||Dream Girl 屋李耶 撒拉屋 起歐哈溝",
+          "밤이 깊으면 찾아올 {Dream Girl}||吧米 起普myon 洽價歐 {Dream Girl}"
         ]
-      ]
+      ],
+      "type": "fanchant"
     },
     {
       "id": "hitchhiking",
@@ -1161,9 +1379,77 @@
       "note": "3rd Album Chapter 1 < Dream Girl - The Misconceptions of You > 2013/02/19",
       "stanzas": [
         [
-          "應援詞／歌詞整理中，之後補上 💎"
+          "(1, 2, 3, 4, 5, 6, 7) [이진기 김종현 김기범 최민호 이태민 빛나는 샤/이/니]||(1, 2, 3, 4, 5, 6, 7) [李珍基 金鐘鉉 金起範 崔珉豪 李泰民 比那嫩 蝦/依/尼]"
+        ],
+        [
+          "날 놓지 않는 눈빛이 있어||那 諾起 安嫩 怒比起 依搜",
+          "눈물이 살짝 맺혀 아름다워 Your Eyes||怒姆李 撒價 梅chyo 阿魯m搭wo Your Eyes"
+        ],
+        [
+          "그 두 눈 속엔 슬픔도 있어||科 都 怒 搜gen 私普m豆 依搜",
+          "그게 뭔지 다 알고 싶어||科ge mo機 搭 阿溝 西波",
+          "너의 모든 걸 감싸 안을게||諾耶 莫都 苟 乾撒 阿嫩ge",
+          "입술이 닿는 이 순간||依私李 搭嫩 依 私乾"
+        ],
+        [
+          "{아름다워}||{阿魯m搭wo}",
+          "네 상처까지도 나에게 줘||內 尚chyo嘎機豆 那欸ge jwo",
+          "{아름다워}||{阿魯m搭wo}",
+          "너의 그 존재가 아름다워 Girl||諾耶 科 終傑嘎 阿魯m搭wo Girl"
+        ],
+        [
+          "너를 모두 안을게||諾魯 莫都 阿嫩ge",
+          "너의 모든 걸 모든 걸||諾耶 莫都 苟 莫都 苟",
+          "내가 감싸 안을게||內嘎 乾撒 阿嫩ge",
+          "너의 모든 걸 You're my Girl||諾耶 莫都 苟 You're my Girl"
+        ],
+        [
+          "알아 어색하단 걸||阿拉 歐塞哈丹 苟",
+          "가까이 더 다가와줘||嘎嘎依 豆 搭嘎哇jwo",
+          "내 귓가에 다 속삭여줘||內 gui嘎欸 搭 搜撒gyojwo",
+          "너의 얘길 들을게||諾耶 耶起 都魯ge"
+        ],
+        [
+          "{아름다워}||{阿魯m搭wo}",
+          "네 상처까지도 나에게 줘||內 尚chyo嘎機豆 那欸ge jwo",
+          "넌 {아름다워}||諾 {阿魯m搭wo}",
+          "내 품에 안기면 다 괜찮아져||內 普梅 安起myon 搭 gwen恰那jyo",
+          "{아름다워}||{阿魯m搭wo}",
+          "널 안고 싶은 걸 나에게 와줘||諾 安溝 西普 苟 那欸ge 哇jwo",
+          "{아름다워}||{阿魯m搭wo}",
+          "너의 그 존재가 아름다워 Girl||諾耶 科 終傑嘎 阿魯m搭wo Girl"
+        ],
+        [
+          "내 맘 가장자리까지||內 媽 嘎獎價李嘎機",
+          "행복의 물결이 끝없이 안겨||hen波k耶 姆gyo李 科豆西 安gyo",
+          "그대 미소 마주 하면||科ㄉㄟ 米搜 媽主 哈myon",
+          "한없이 감격해 놀라운 축복해||韓歐西 乾gyo嘿 諾拉屋 秋波嘿",
+          "존재만으로는 보여주긴 부족해||終傑媽嫩囉嫩 波yojwo起 布jo嘿",
+          "달콤한 열망 수줍은 숨결||搭口m韓 yo媽 私主奔 私gyo",
+          "서로를 향하던 미세한 움직임에도||搜囉魯 hyang哈豆 米塞韓 翁機起梅豆",
+          "넌 {아름다워}||諾 {阿魯m搭wo}"
+        ],
+        [
+          "I can listen to you girl||I can listen to you girl",
+          "너의 모든 걸 모든 걸||諾耶 莫都 苟 莫都 苟",
+          "너를 감싸 안을게||諾魯 乾撒 阿嫩ge",
+          "너의 모든 걸 You're my girl||諾耶 莫都 苟 You're my girl"
+        ],
+        [
+          "{아름다워}||{阿魯m搭wo}",
+          "네 상처까지도 나에게 줘||內 尚chyo嘎機豆 那欸ge jwo",
+          "{아름다워}||{阿魯m搭wo}",
+          "내 품에 안기면 다 괜찮아져||內 普梅 安起myon 搭 gwen恰那jyo"
+        ],
+        [
+          "I can listen to you girl||I can listen to you girl",
+          "너의 모든 걸 모든 걸||諾耶 莫都 苟 莫都 苟",
+          "너를 감싸 안을게||諾魯 乾撒 阿嫩ge",
+          "너의 모든 걸 You're my girl||諾耶 莫都 苟 You're my girl",
+          "너의 그 존재가 아름다워||諾耶 科 終傑嘎 阿魯m搭wo"
         ]
-      ]
+      ],
+      "type": "fanchant"
     },
     {
       "id": "dynamite",
@@ -1201,9 +1487,113 @@
       "note": "3rd Album Chapter 2 < Why So Serious? - The Misconceptions of Me > 2013/04/26",
       "stanzas": [
         [
-          "應援詞／歌詞整理中，之後補上 💎"
+          "SHINee Oh~~~ [이진기 김종현 김기범 최민호 이태민 빛나는 샤/이/니]||SHINee Oh~~~ [李珍基 金鐘鉉 金起範 崔珉豪 李泰民 比那嫩 蝦/依/尼]"
+        ],
+        [
+          "자정 막 지난 새벽||價jong 媽 機那 塞byo",
+          "진흙 속 눈 뜬 무언가||真ㄏ 搜 怒 都 姆歐嘎",
+          "모두 나를 무서워했지||莫都 那魯 姆搜wo嘿機",
+          "앞으로 뻗은 두 팔||阿普囉 bbo疼 都 怕",
+          "난 살아있는 워킹데드||難 撒拉依嫩 wo起ㄉㄟ都",
+          "그 숨은 차가웠지||科 私木 洽嘎wo機"
+        ],
+        [
+          "숨 쉬는 게 지겨워질 쯤||私m 須嫩 ge 機gyowo機 jjeum",
+          "그 때 {그대 발견}||科 ㄉㄟ {科ㄉㄟ 吧gyon}",
+          "So shocked||So shocked"
+        ],
+        [
+          "{Why So Serious}||{Why So Serious}",
+          "로미오와 줄리엣||囉米歐哇 朱李欸",
+          "슬픈 러브스토리가 아 아니야||私普 囉布私豆李嘎 阿 阿尼ya",
+          "다 잘 될 거야||搭 價 推 溝ya",
+          "결국 해피 엔딩을 아는||gyo股 嘿皮 en丁屋 阿嫩",
+          "넌 연애소설 매니악||諾 yon欸搜搜 梅尼阿"
+        ],
+        [
+          "먼지만 풀썩대던 심장||mo機媽 普搜ㄉㄟ豆 西獎",
+          "엔진을 Re New||en機怒 Re New",
+          "핏기 없던 나의 입술이||皮起 歐豆 那耶 依私李",
+          "다시 {붉은 컬러 루즈}||搭西 {布根 扣囉 魯主}"
+        ],
+        [
+          "Baby 날 어떻게 생각해||Baby 那 歐豆ke seng嘎ke",
+          "Baby 어떻게 생각해||Baby 歐豆ke seng嘎ke",
+          "난 무섭지 않아요||難 姆搜機 阿那yo",
+          "So {get in get in}||So {get in get in}"
+        ],
+        [
+          "이 긴 어둠이 언제부터였는지||依 金 歐都米 歐傑布頭yo嫩機",
+          "기억도 안 나네 대충 백 년 전||起歐豆 安 那內 ㄉㄟ秋 貝 nyon jon",
+          "그냥 그댈 본 날부터 시작이다||科냥 科ㄉㄟ 波 那布頭 西加依搭",
+          "이제부턴 그게 더 중요하니까||依傑布頭 科ge 豆 中요哈尼嘎"
+        ],
+        [
+          "이런 좀비 영화||依龍 終比 yonghwa",
+          "어디서 본 것 같은데||歐低搜 波 苟 嘎疼ㄉㄟ",
+          "Oh no 이건 특별해||Oh no 依苟 特byo嘿"
+        ],
+        [
+          "비틀대는 걸음으로 걷자||比疼ㄉㄟ嫩 溝魯m屋囉 苟價",
+          "그게 우리 {사랑 방식}||科ge 屋李 {撒拉 邦西}"
+        ],
+        [
+          "{Why So Serious}||{Why So Serious}",
+          "로미오와 줄리엣||囉米歐哇 朱李欸",
+          "슬픈 러브스토리가 아 아니야||私普 囉布私豆李嘎 阿 阿尼ya",
+          "다 잘 될 거야||搭 價 推 溝ya",
+          "결국 해피 엔딩을 아는||gyo股 嘿皮 en丁屋 阿嫩",
+          "넌 연애소설 매니악||諾 yon欸搜搜 梅尼阿"
+        ],
+        [
+          "먼지만 풀썩대던 심장||mo機媽 普搜ㄉㄟ豆 西獎",
+          "엔진을 Re New||en機怒 Re New",
+          "핏기 없던 나의 입술이||皮起 歐豆 那耶 依私李",
+          "다시 {붉은 컬러 루즈}||搭西 {布根 扣囉 魯主}"
+        ],
+        [
+          "Baby 날 어떻게 생각해||Baby 那 歐豆ke seng嘎ke",
+          "Baby 어떻게 생각해||Baby 歐豆ke seng嘎ke",
+          "{우린 다르지 않아}||{屋林 搭魯機 阿那}",
+          "벌써 닮아가고 있는걸||波搜 搭媽嘎溝 依嫩苟"
+        ],
+        [
+          "해 지면 나와 거리를||嘿 機myon 那哇 溝李魯",
+          "허우적대며 헤매||吼屋jokㄉㄟmyo 嘿梅",
+          "뇌 따윈 없이 보이겠지만||nwe 搭溫 歐西 波依ge機媽",
+          "다들 고민 있겠지||搭都 溝米 依ge機",
+          "See 휴머니즘 그런 거 몰라||See hyu mo尼金 科龍 溝 莫拉",
+          "그냥 널 사랑하게 돼||科냥 諾 撒拉哈ge 推",
+          "내 피는 다시 뜨거워져||內 皮嫩 搭西 都溝wojyo",
+          "그 모든 이유는 그대 {Come on}||科 莫都 依屋嫩 科ㄉㄟ {Come on}"
+        ],
+        [
+          "다음 씬의 클라이막스 막 시작 돼||搭屋 西耶 科拉依媽私 媽 西加 推",
+          "이 음악이 더욱 더 커지면||依 ㄜ馬起 豆屋 豆 口機myon",
+          "우린 살아있어 Tonight||屋林 撒拉依搜 Tonight"
+        ],
+        [
+          "{Why So Serious}||{Why So Serious}",
+          "로미오와 줄리엣||囉米歐哇 朱李欸",
+          "슬픈 러브스토리가 아 아니야||私普 囉布私豆李嘎 阿 阿尼ya",
+          "다 잘 될 거야||搭 價 推 溝ya",
+          "결국 해피 엔딩을 아는||gyo股 嘿皮 en丁屋 阿嫩",
+          "넌 연애소설 매니악||諾 yon欸搜搜 梅尼阿"
+        ],
+        [
+          "먼지만 풀썩대던 심장||mo機媽 普搜ㄉㄟ豆 西獎",
+          "엔진을 Re New||en機怒 Re New",
+          "핏기 없던 나의 입술이||皮起 歐豆 那耶 依私李",
+          "다시 {붉은 컬러 루즈}||搭西 {布根 扣囉 魯主}"
+        ],
+        [
+          "Baby 날 어떻게 생각해||Baby 那 歐豆ke seng嘎ke",
+          "Baby 어떻게 생각해||Baby 歐豆ke seng嘎ke",
+          "{우린 다르지 않아}||{屋林 搭魯機 阿那}",
+          "벌써 닮아가고 있는걸||波搜 搭媽嘎溝 依嫩苟"
         ]
-      ]
+      ],
+      "type": "fanchant"
     },
     {
       "id": "shine-medusa-i",
@@ -1301,9 +1691,80 @@
       "note": "5th Mini Album < Everybody > 2013/10/14",
       "stanzas": [
         [
-          "應援詞／歌詞整理中，之後補上 💎"
+          "(Wow!)||(Wow!)",
+          "Everybody Wake up [김기범] (Wake up) 해가 뜬다 [최민호 김종현]||Everybody Wake up [金起範] (Wake up) 嘿嘎 都搭 [崔珉豪 金鐘鉉]",
+          "Everybody (1, 2) [이진기] 해가 뜬다 [이태민 샤이니]||Everybody (1, 2) [李珍基] 嘿嘎 都搭 [李泰民 蝦依尼]",
+          "Everybody [샤이니 샤이니] Every-Everybody [샤이니 샤이니]||Everybody [蝦依尼 蝦依尼] Every-Everybody [蝦依尼 蝦依尼]",
+          "Everybody {Everybody} Every-Everybody 잠든 이 밤을 깨워||Everybody {Everybody} Every-Everybody 獎疼 依 吧木 ggewo"
+        ],
+        [
+          "늘 어른스런 가면 뒤에 가려져 있는||嫩 歐魯私龍 嘎myon 推欸 嘎ryojyo 依嫩",
+          "소녀의 눈빛과 같은 반짝임 눈부셔||搜nyo耶 怒比gwa 嘎疼 半價起 怒布syo",
+          "한 번쯤 철없이 굴고 싶었을 걸||韓 崩m cho歐西 股溝 西波私 苟",
+          "네 가슴 안에 사는 너를 닮은 그 애처럼||內 嘎私 安內 撒嫩 諾魯 搭木 科 欸chyo龍"
+        ],
+        [
+          "이 밤의 틈새를 파고 든 순간||依 吧梅 特塞魯 怕溝 都 私乾",
+          "처음 듣는 리듬이 널 찾아 간 시간||chyo屋 都嫩 李疼米 諾 洽價 乾 西乾",
+          "난 마치 피리 부는 사내처럼||難 媽起 皮李 布嫩 撒內chyo龍",
+          "넌 마치 꿈을 꾸는 아이처럼||諾 媽起 古木 古嫩 阿依chyo龍",
+          "자 모두 함께 나를 따라 발을 맞춰 (1, 2, 3) [Oh!]||價 莫都 漢ge 那魯 搭拉 吧魯 媽chwo (1, 2, 3) [Oh!]"
+        ],
+        [
+          "Everybody {Everybody} Every-Everybody 네 맘을 흔들어||Everybody {Everybody} Every-Everybody 內 媽木 ㄏ恩都囉",
+          "Everybody [샤이니 샤이니] Every-Everybody [샤이니 샤이니]||Everybody [蝦依尼 蝦依尼] Every-Everybody [蝦依尼 蝦依尼]",
+          "Everybody {Everybody} Every-Everybody 잠든 이 밤을 깨워||Everybody {Everybody} Every-Everybody 獎疼 依 吧木 ggewo"
+        ],
+        [
+          "질서정연 할 이유는 없어||機搜jongyon 哈 依屋嫩 歐搜",
+          "감출 수 없는 흥분에 휘파람을 불어||乾秋 私 歐嫩 ㄏ布內 hwi怕拉木 布囉",
+          "거리를 가득 채운 저마다의 빛||溝李魯 嘎都 切運 jyo媽搭耶 比",
+          "계속 이어져 어디까지 갈지 나도 몰라||gye搜 依歐jyo 歐低嘎機 嘎機 那豆 莫拉"
+        ],
+        [
+          "최면에 걸린 듯 움직일 그 때||chwe myon欸 溝林 都 翁機起 科 ㄉㄟ",
+          "강렬한 멜로디 널 불러 낼 그 때||乾ryo韓 梅囉低 諾 布囉 內 科 ㄉㄟ",
+          "난 마치 피리 부는 사내처럼||難 媽起 皮李 布嫩 撒內chyo龍",
+          "넌 마치 자유로운 아이처럼||諾 媽起 價優囉屋 阿依chyo龍",
+          "넌 누구보다 화려하게 아름다워 (1, 2, 3) [Oh!]||諾 怒股波搭 hwa ryo哈ge 阿魯m搭wo (1, 2, 3) [Oh!]"
+        ],
+        [
+          "Everybody {Everybody} Every-Everybody 네 맘을 흔들어||Everybody {Everybody} Every-Everybody 內 媽木 ㄏ恩都囉",
+          "Everybody [샤이니 샤이니] Every-Everybody [샤이니 샤이니]||Everybody [蝦依尼 蝦依尼] Every-Everybody [蝦依尼 蝦依尼]",
+          "Everybody {Everybody} Every-Everybody 잠든 이 밤을 깨워||Everybody {Everybody} Every-Everybody 獎疼 依 吧木 ggewo"
+        ],
+        [
+          "Yeah||Yeah",
+          "Everybody Wake up ({Wake up}) 해가 뜬다 No one (No one)||Everybody Wake up ({Wake up}) 嘿嘎 都搭 No one (No one)",
+          "Everybody Wake up ({Wake up}) 해가 뜬다 No one (No one)||Everybody Wake up ({Wake up}) 嘿嘎 都搭 No one (No one)",
+          "Everybody Wake up ({Wake up}) 해가 뜬다 No one (No one)||Everybody Wake up ({Wake up}) 嘿嘎 都搭 No one (No one)"
+        ],
+        [
+          "아침이 와 다시 어른의 지친 가면을 써||阿起米 哇 搭西 歐魯耶 機七 嘎myo怒 搜",
+          "우리만의 비밀스러운 밤을 간직한 채||屋李媽耶 比米私囉屋 吧木 乾機韓 切",
+          "(Everybody Every-Everybody)||(Everybody Every-Everybody)",
+          "잠든 이 밤을 깨워||獎疼 依 吧木 ggewo"
+        ],
+        [
+          "Everybody {Everybody} Every-Everybody 네 맘을 흔들어||Everybody {Everybody} Every-Everybody 內 媽木 ㄏ恩都囉",
+          "Everybody {Everybody} Every-Everybody 잠든 이 밤을 깨워||Everybody {Everybody} Every-Everybody 獎疼 依 吧木 ggewo",
+          "Everybody Every-Everybody||Everybody Every-Everybody",
+          "Everybody Everybody Every-Everybody 잠든 네 맘을 깨워||Everybody Everybody Every-Everybody 獎疼 內 媽木 ggewo"
+        ],
+        [
+          "Everybody [샤이니 샤이니] Every-Everybody [샤이니 샤이니]||Everybody [蝦依尼 蝦依尼] Every-Everybody [蝦依尼 蝦依尼]",
+          "Everybody Everybody||Everybody Everybody",
+          "Every-Everybody 잠든 네 맘을 깨워||Every-Everybody 獎疼 內 媽木 ggewo"
+        ],
+        [
+          "[이진기 김종현 김기범 최민호 이태민 샤이니 Everybody]||[李珍基 金鐘鉉 金起範 崔珉豪 李泰民 蝦依尼 Everybody]"
+        ],
+        [
+          "Everybody {Wake up} (Wake up) 해가 뜬다||Everybody {Wake up} (Wake up) 嘿嘎 都搭",
+          "Everybody {Wake up} (Wake up)||Everybody {Wake up} (Wake up)"
         ]
-      ]
+      ],
+      "type": "fanchant"
     },
     {
       "id": "symptoms",
@@ -1371,9 +1832,88 @@
       "note": "4th Album < Odd > 2015/05/18",
       "stanzas": [
         [
-          "應援詞／歌詞整理中，之後補上 💎"
+          "My eyes were looking for you So I find you||My eyes were looking for you So I find you",
+          "Well I know you're there||Well I know you're there",
+          "{Show me your eyes Don't hide}||{Show me your eyes Don't hide}"
+        ],
+        [
+          "어쩐지 넌 좀 뭔가 달랐어||歐jyon機 諾 終 mo嘎 搭拉搜",
+          "(내가 넌) 이럴 줄 알았어||(內嘎 諾) 依囉 朱 阿拉搜",
+          "남들관 다른 좀 특별한 뭔가를||難都gwan 搭魯 終 特byo韓 mo嘎魯",
+          "분명 넌 갖고 있을 줄 알았어||布myong 諾 嘎溝 依私 朱 阿拉搜"
+        ],
+        [
+          "Hey 뻔한 소리 같지만 {잠깐만 날 봐} 봐 겁먹지마||Hey bbe韓 搜李 嘎機媽 {獎乾媽 那 吧} 吧 溝mo機媽",
+          "알아 알아 넌 방어적 태도 (취해)||阿拉 阿拉 諾 邦歐jok ㄉㄟ豆 (chui嘿)",
+          "이해해 당연해 어찌 날 믿겠어||依嘿嘿 湯yon嘿 歐機 那 米ge搜",
+          "오묘해 너의 눈빛이 또 네 눈동자||歐myo嘿 諾耶 怒比起 豆 內 怒東價",
+          "(오묘해 너의 눈빛이 또 네 눈동자)||(歐myo嘿 諾耶 怒比起 豆 內 怒東價)",
+          "오해 말아 {매력적이야}||歐嘿 媽拉 {梅ryok jok依ya}",
+          "결국 이 곳 모든 시선 독차지 한 것도||gyo股 依 溝 莫都 西搜 豆洽機 韓 溝豆"
+        ],
+        [
+          "Oh you [샤] My eyes on you [이] My eyes on you [니]||Oh you [蝦] My eyes on you [依] My eyes on you [尼]",
+          "Odd-eyed It's you [Love]||Odd-eyed It's you [Love]",
+          "좀 더 네 모습을 내게 보여줘 (줘 줘 줘) 숨기지 말아줘||終 豆 內 莫私布 內ge 波yojwo (jwo jwo jwo) 私m起機 媽拉jwo",
+          "My eyes on you Odd-eyed It's you [샤이니]||My eyes on you Odd-eyed It's you [蝦依尼]"
+        ],
+        [
+          "알듯 말듯 해 비밀이 가득해||阿都 媽都 嘿 比米李 嘎都嘿",
+          "눈에 보이는 걸로 판단하기엔||怒內 波依嫩 苟囉 潘丹哈起en",
+          "무린 듯 해 짐작하기엔 (무린 듯 해 짐작하기엔)||姆林 都 嘿 機m價哈起en (姆林 都 嘿 機m價哈起en)",
+          "반전 있는 스릴러 같아||班jon 依嫩 私李囉 嘎他",
+          "신 스틸러 같이 (Yeah) {있으면 피해 다들 널 피}한 이유||西 私提囉 嘎起 (Yeah) {依私myon 皮嘿 搭都 諾 皮}韓 依屋",
+          "질투 시기 같은 거니까 외로워 마||機都 西起 嘎疼 溝尼嘎 we囉wo 媽"
+        ],
+        [
+          "말 안 해도 돼 너의 두 눈이 (Yeah Yeah-yeah)||媽 安 嘿豆 推 諾耶 都 怒尼 (Yeah Yeah-yeah)",
+          "이미 다 알려줬어 네 비밀 (이미 다 알려줬어 네 비밀)||依米 搭 阿ryojwo搜 內 比米 (依米 搭 阿ryojwo搜 內 比米)"
+        ],
+        [
+          "천천히 고갤 (고갤) 들어 나와 눈 맞춰 줘 (줘)||切切希 溝ge (溝ge) 都囉 那哇 怒 媽chwo jwo (jwo)",
+          "결국 이 곳 모든 시선 독차지한 것도||gyo股 依 溝 莫都 西搜 豆洽機韓 溝豆"
+        ],
+        [
+          "Oh you [샤] My eyes on you [이] My eyes on you [니]||Oh you [蝦] My eyes on you [依] My eyes on you [尼]",
+          "Odd-eyed It's you [Love]||Odd-eyed It's you [Love]",
+          "좀 더 네 모습을 내게 보여줘 (줘 줘 줘) 숨기지 말아줘||終 豆 內 莫私布 內ge 波yojwo (jwo jwo jwo) 私m起機 媽拉jwo",
+          "My eyes on you Odd-eyed It's you [샤이니]||My eyes on you Odd-eyed It's you [蝦依尼]"
+        ],
+        [
+          "My-My-My eyes on you 튀는 듯||My-My-My eyes on you tui嫩 都",
+          "은근한 너의 눈 난생 처음 본 Odd-eyed It's you||嗯根韓 諾耶 怒 難seng chyo屋 波 Odd-eyed It's you"
+        ],
+        [
+          "숨길 필요 없어 떨림이 그대로 전해져도 돼 (My-My-My Hoo)||私m起 皮ryo 歐搜 豆李米 科ㄉㄟ囉 jen嘿jyo豆 推 (My-My-My Hoo)",
+          "Eyes on you 튀는 듯 은근한 너의 눈||Eyes on you tui嫩 都 嗯根韓 諾耶 怒",
+          "난생 처음 본 Odd-eyed It's you||難seng chyo屋 波 Odd-eyed It's you",
+          "(My eyes on you Let me have a guess Uh Uh Uh More More Turn it up)||(My eyes on you Let me have a guess Uh Uh Uh More More Turn it up)"
+        ],
+        [
+          "오 난 색다른 니 모습에 더 끌린 걸||歐 難 se搭魯 尼 莫私貝 豆 科林 苟"
+        ],
+        [
+          "Oh you [샤] My eyes on you [이] My eyes on you [니]||Oh you [蝦] My eyes on you [依] My eyes on you [尼]",
+          "Odd-eyed It's you [Love]||Odd-eyed It's you [Love]"
+        ],
+        [
+          "My-My-My eyes on you 튀는 듯||My-My-My eyes on you tui嫩 都",
+          "은근한 너의 눈 난생 처음 본 Odd-eyed It's you||嗯根韓 諾耶 怒 難seng chyo屋 波 Odd-eyed It's you"
+        ],
+        [
+          "My-My-My-My-My eyes on you||My-My-My-My-My eyes on you",
+          "My-My-My-Oh My (You-you-you)||My-My-My-Oh My (You-you-you)"
+        ],
+        [
+          "My eyes on you 튀는 듯||My eyes on you tui嫩 都",
+          "은근한 너의 눈 난생 처음 본 Odd-eyed It's you||嗯根韓 諾耶 怒 難seng chyo屋 波 Odd-eyed It's you"
+        ],
+        [
+          "My-My-My-My-My eyes on you||My-My-My-My-My eyes on you",
+          "My eyes on you Odd-eyed It's you (1, 2) [샤이니]||My eyes on you Odd-eyed It's you (1, 2) [蝦依尼]"
         ]
-      ]
+      ],
+      "type": "fanchant"
     },
     {
       "id": "love-sick",
@@ -1381,17 +1921,165 @@
       "note": "4th Album < Odd > 2015/05/18",
       "stanzas": [
         [
-          "應援詞／歌詞整理中，之後補上 💎"
+          "넌 너무 예뻤지 알고는 있니 [샤이니]||諾 諾姆 耶bbo機 阿溝嫩 依尼 [蝦依尼]",
+          "여전히 내 삶의 Everything [이진기]||yo jyo希 內 撒梅 Everything [李珍基]",
+          "벌써 몇 년이야||波搜 myo nyon依ya",
+          "동생 같다 내게 장난만 하던||東seng 嘎搭 內ge 獎那媽 哈豆",
+          "네가 변해서||內嘎 pyon嘿搜",
+          "이젠 내 여자가 됐어 [이태민]||依jen 內 yo價嘎 推搜 [李泰民]"
+        ],
+        [
+          "닫혔던 너의 창에 그 긴 시간 틈에||搭chyo豆 諾耶 洽欸 科 金 西乾 特梅",
+          "겨울 가고 봄이 와 [김기범]||gyo屋 嘎溝 波米 哇 [金起範]",
+          "넌 꽃이야||諾 勾起ya",
+          "초록빛 잎사귀 적셔온 빗물 [김종현]||chyo囉比 依撒gui jok syo歐 比姆 [金鐘鉉]",
+          "널 마시고 느끼고 뭘 해도 목말라 [최민호]||諾 媽西溝 嫩起溝 mo 嘿豆 莫媽拉 [崔珉豪]"
+        ],
+        [
+          "Woo baby I'm {Love sick girl}||Woo baby I'm {Love sick girl}",
+          "왜지 여전히 널 보면 난 아파||we機 yo jyo希 諾 波myon 難 阿怕",
+          "{사랑만} 깊어져 미쳤어||{撒拉媽} 起波jyo 米chyo搜",
+          "I need a doctor||I need a doctor",
+          "아니면 입술에 흘려줘||阿尼myon 依私咧 ㄏryojwo",
+          "너란 달디단 그 시럽||諾蘭 搭低丹 科 西囉"
+        ],
+        [
+          "아쉬워 어쩔 줄 모르던 내가 [샤이니]||阿須wo 歐jyo 朱 莫魯豆 內嘎 [蝦依尼]",
+          "든든한 행복한 너의 남자 [김종현]||都都韓 hen波韓 諾耶 難價 [金鐘鉉]",
+          "이상하지 근데 며칠 널 못 볼 땐||依尚哈機 根ㄉㄟ myo七 諾 莫 波 ㄉㄟ",
+          "괜한 집착에 시달려||gwen韓 機洽ge 西搭ryo",
+          "못나게 자꾸 약해져 [최민호]||莫那ge 價股 ya嘿jyo [崔珉豪]"
+        ],
+        [
+          "다들 헤어질 거라 감당 못할 거라||搭都 嘿歐機 溝拉 乾湯 莫哈 溝拉",
+          "우리 얘긴 늘 Issue [이진기]||屋李 耶起 嫩 Issue [李珍基]",
+          "참 놀라워||洽 諾拉wo",
+          "시간은 이리도 쏜살같은 걸 [이태민]||西乾屋 依李豆 搜撒嘎疼 苟 [李泰民]",
+          "널 마시고 느끼고 뭘 해도 목말라 [김기범]||諾 媽西溝 嫩起溝 mo 嘿豆 莫媽拉 [金起範]"
+        ],
+        [
+          "Woo baby I'm {Love sick girl}||Woo baby I'm {Love sick girl}",
+          "왜지 여전히 널 보면 난 아파||we機 yo jyo希 諾 波myon 難 阿怕",
+          "{사랑만} 깊어져 미쳤어||{撒拉媽} 起波jyo 米chyo搜",
+          "I need a doctor||I need a doctor",
+          "아니면 입술에 흘려줘||阿尼myon 依私咧 ㄏryojwo",
+          "너란 달디단 그 시럽||諾蘭 搭低丹 科 西囉"
+        ],
+        [
+          "You know I like it I love it||You know I like it I love it",
+          "{반짝}하고 넌 빛났지||{半價}哈溝 諾 比那機",
+          "가슴이 소리쳐 와 사랑하고 있어 [샤이니]||嘎私米 搜李chyo 哇 撒拉哈溝 依搜 [蝦依尼]"
+        ],
+        [
+          "뭐를 생각하니 나만 보라 했지||mo魯 seng嘎哈尼 那媽 波拉 嘿機",
+          "넌 행복해하기만 해||諾 hen波嘿哈起媽 嘿",
+          "우리 많이 웃고 걸었던||屋李 媽尼 屋溝 溝囉豆",
+          "추억과 꿈에 너무 따뜻해||秋歐gwa 古梅 諾姆 搭都嘿"
+        ],
+        [
+          "Woo baby I'm {Love sick girl}||Woo baby I'm {Love sick girl}",
+          "왜지 여전히 널 보면 난 아파||we機 yo jyo希 諾 波myon 難 阿怕",
+          "{사랑만} 깊어져 미쳤어||{撒拉媽} 起波jyo 米chyo搜",
+          "I need a doctor||I need a doctor",
+          "아니면 입술에 흘려줘||阿尼myon 依私咧 ㄏryojwo",
+          "너란 달디단 그 시럽||諾蘭 搭低丹 科 西囉"
+        ],
+        [
+          "You know I like it I love it||You know I like it I love it",
+          "{반짝}하고 넌 빛났지||{半價}哈溝 諾 比那機",
+          "널 놓치지 않을래 사랑하고 있어 [샤이니]||諾 諾起機 阿嫩咧 撒拉哈溝 依搜 [蝦依尼]"
+        ],
+        [
+          "Got me sick I'm sick I'm so good||Got me sick I'm sick I'm so good",
+          "{반짝} 내 안에 빛나지||{半價} 內 安內 比那機",
+          "너의 창에 영원할 시간에||諾耶 洽欸 yongwo哈 西乾欸"
         ]
-      ]
+      ],
+      "type": "fanchant"
     },
     {
       "id": "view",
       "title": "View",
       "note": "4th Album < Odd > 2015/05/18",
+      "type": "fanchant",
       "stanzas": [
         [
-          "應援詞／歌詞整理中，之後補上 💎"
+          "모두 할 말을 잃지 Like you||摸度 哈 媽勒 依機 Like you",
+          "4차원 이상의 기적의 View||撒洽won 依商耶 起九ge View",
+          "달콤히 찍어 문 빛의 퐁듀||搭扣米 機go 門 比切 pong dyu",
+          "보이기 시작한 음의 색도||波依起 西價勘 恩梅 seng 都"
+        ],
+        [
+          "예민해진 걸 느껴||耶敏嘿金 go 嫩gyo",
+          "뚜렷한 색감과 여섯 번째 감각||度ryo探 seng 甘gwa yo sou bon jje 甘嘎",
+          "Tonight is the night||Tonight is the night",
+          "좀 거칠어도 좋아||窮 go七lo都 酒阿",
+          "더 민감히 굴어봐||都 敏甘米 孤lo bwa",
+          "더는 숨기지 말아줘||都嫩 孫起機 媽拉jwo"
+        ],
+        [
+          "너무 아름다운 [다운 다운 다운 View]||諾姆 阿冷搭溫 [Down Down Down View]",
+          "너무 아름다운 [다운 다운 다운 View]||諾姆 阿冷搭溫 [Down Down Down View]",
+          "더 보여줘 [다음 다음 다음 다음 View]||都 波yo jwo [搭恩 搭恩 搭恩 搭恩 View]",
+          "너무 아름다운 [다운 다운 다운 View]||諾姆 阿冷搭溫 [Down Down Down View]"
+        ],
+        [
+          "너무 아름다운 [샤] 다운 [이] 다운 [니] (그곳으로)||諾姆 阿冷搭溫 [蝦] Down [依] Down [尼] (科勾斯囉)",
+          "너무 아름다운 [샤] 다운 [이] 다운 [니] (데려가 줘)||諾姆 阿冷搭溫 [蝦] Down [依] Down [尼] (te ryo嘎 jwo)",
+          "너무 아름다운 [샤] 다운 [이] 다운 [니] (더 보여줘)||諾姆 阿冷搭溫 [蝦] Down [依] Down [尼] (都 波yo jwo)",
+          "너무 아름다운 [다운 다운 다운 View]||諾姆 阿冷搭溫 [Down Down Down View]"
+        ],
+        [
+          "저 하늘을 곱게 접는||jyo 哈嫩勒 gop ge chop 嫩",
+          "이 바다를 병에 담는 시간도||依 把搭勒 pyong欸 搭嫩 西乾都",
+          "편히 걷는 꿈들을 이뤄 난||pyon希 go 嫩 滾度勒 依lo 難",
+          "By my side||By my side"
+        ],
+        [
+          "상상한 게 뭐든 전부 보여 줄게||商商韓 ge mo盾 jon布 波yo 珠ge",
+          "이제 말해봐 Yeah yeah||依je 媽雷bwa Yeah yeah"
+        ],
+        [
+          "예민해진 걸 느껴||耶敏嘿金 go 嫩gyo",
+          "은근한 촉감과 끝없어진 감각||恩根韓 chok甘gwa ge o搜金 甘嘎",
+          "Tonight is the night||Tonight is the night"
+        ],
+        [
+          "이상하대도 좋아||依商哈te都 酒阿",
+          "잠들었던 감각의 한계를||洽度lo豆 甘嘎ge 韓gye勒",
+          "넘어선 그 순간||諾mo son 科 孫乾",
+          "Yeah yeah yeah||Yeah yeah yeah"
+        ],
+        [
+          "너무 아름다운 [다운 다운 다운 View]||諾姆 阿冷搭溫 [Down Down Down View]",
+          "너무 아름다운 [다운 다운 다운 View] (더 새롭게 날 홀려)||諾姆 阿冷搭溫 [Down Down Down View] (都 se lo ge 那 ho lyo)",
+          "더 보여줘 [다음 다음 다음 다음 View]||都 波yo jwo [搭恩 搭恩 搭恩 搭恩 View]",
+          "너무 아름다운 [다운 다운 다운 View]||諾姆 阿冷搭溫 [Down Down Down View]"
+        ],
+        [
+          "너무 아름다운 [샤] 다운 [이] 다운 [니] (그곳으로)||諾姆 阿冷搭溫 [蝦] Down [依] Down [尼] (科勾斯囉)",
+          "너무 아름다운 [샤] 다운 [이] 다운 [니] (데려가 줘)||諾姆 阿冷搭溫 [蝦] Down [依] Down [尼] (te ryo嘎 jwo)",
+          "너무 아름다운 [샤] 다운 [이] 다운 [니] (더 보여줘)||諾姆 阿冷搭溫 [蝦] Down [依] Down [尼] (都 波yo jwo)",
+          "너무 아름다운 [다운 다운 다운 View] 다-다-다운 뷰||諾姆 阿冷搭溫 [Down Down Down View] da-da-Down View"
+        ],
+        [
+          "지루함에 익숙해져||機魯哈梅 依書kay jyo",
+          "특별함을 잊었잖아||特byo拉姆 依jo價那",
+          "이제 천천히 고개를 들어 줘||依je chon chon希 勾ge勒 度lo jwo",
+          "내 두 눈에 입 맞춰||內 度 努內 依 媽chwo"
+        ],
+        [
+          "너무 아름[다운 다운 다운] 그곳으로||諾姆 阿冷[Down Down Down] 科勾斯囉",
+          "너무 아름[다운 다운 다운] 그곳으로 (그곳으로) 데려가 줘 (데려가 줘)||諾姆 阿冷[Down Down Down] 科勾斯囉 (科勾斯囉) te ryo嘎 jwo (te ryo嘎 jwo)"
+        ],
+        [
+          "누구든 처음이겠지 Like you||努古盾 cho恩米ge機 Like you",
+          "I feel a thousand senses||I feel a thousand senses",
+          "별빛의 향과 맛을 본 것도||byo比切 hyang gwa 媽斯 bon go都",
+          "I'll never leave you lonely||I'll never leave you lonely",
+          "향기의 무게를 느낀 것도||hyang gi耶 姆ge勒 嫩金 go都",
+          "I won't let you down||I won't let you down",
+          "소리의 색과 모양 본 것도 [샤이니]||搜li耶 seng gwa mo yang bon go都 [蝦依尼]"
         ]
       ]
     },
@@ -4987,9 +5675,132 @@
       "note": "1st Mini Album < CHASE > 2022/12/06",
       "stanzas": [
         [
-          "應援詞／歌詞整理中，之後補上 💎"
+          "(1, 2, 3, 4) [최/민/호 놓/아/줘]||(1, 2, 3, 4) [崔/珉/豪 諾/阿/jwo]",
+          "며칠째||myo七jje",
+          "긴 악몽에서 깨||金 阿m夢欸搜 gge",
+          "Ay 가빠져버린 호흡에||Ay 嘎吧jyo波林 吼喝貝",
+          "숨을 고르네 깊게||私木 溝魯內 起ge"
+        ],
+        [
+          "자꾸만 반복돼||價股媽 潘波推",
+          "흐린 안개 속 멀리||ㄏ林 安ge 搜 mo李",
+          "달아나는 네 모습||搭拉那嫩 內 莫私",
+          "Chase you [Chase you]||Chase you [Chase you]"
+        ],
+        [
+          "빛나던 너와 나의 이름이||比那豆 諾哇 那耶 依魯米",
+          "향길 잃은 자리에||hyang起 依魯 價李欸",
+          "난 그저 멍하니 [최민호]||難 科jyo mo哈尼 [崔珉豪]",
+          "Yeah yeah||Yeah yeah"
+        ],
+        [
+          "네가 날 부르던 목소리||內嘎 那 布魯豆 莫搜李",
+          "다 잊은 것처럼 왜||搭 依真 溝chyo龍 we",
+          "희미해져||希米嘿jyo"
+        ],
+        [
+          "눈을 뜨면 또 꿈 {(꿈)}||怒怒 豆myon 豆 古 {(古)}",
+          "끝을 모른단 듯이||科疼 莫魯丹 都西",
+          "I keep||I keep",
+          "{Running running}||{Running running}",
+          "{Running running Run}||{Running running Run}",
+          "{Running running}||{Running running}",
+          "{Running running Run}||{Running running Run}"
+        ],
+        [
+          "넌 {(넌)} 등을 돌린 채 멀리||諾 {(諾)} 疼屋 豆林 切 mo李",
+          "Just keep||Just keep",
+          "{Running running}||{Running running}",
+          "{Running running Run}||{Running running Run}",
+          "{Running running}||{Running running}",
+          "{Running running Run}||{Running running Run}"
+        ],
+        [
+          "여기서 나 멈춰||yo起搜 那 莫m chwo",
+          "널 지우다가도||諾 機屋搭嘎豆",
+          "새어 나온 기억에||塞歐 那翁 起歐ge",
+          "보란 듯이 내몰리네 Yeah||波蘭 都西 內莫李內 Yeah"
+        ],
+        [
+          "Don't hold me now||Don't hold me now",
+          "당연하던 그 눈빛과||湯yon哈豆 科 怒比gwa",
+          "내게 남겨둔 희망||內ge 難gyo都 希媽",
+          "돌아서는 날 막아||豆拉搜嫩 那 媽嘎"
+        ],
+        [
+          "우리의 모든 장면들이||屋李耶 莫都 獎myon都李",
+          "어질러진 자리에||歐機囉真 價李欸",
+          "난 그저 멍하니 [최민호]||難 科jyo mo哈尼 [崔珉豪]",
+          "Yeah yeah||Yeah yeah"
+        ],
+        [
+          "수많은 너와 내 기억이||私媽嫩 諾哇 內 起歐起",
+          "매일 밤 날 쫓아와||梅依 吧m 那 jo恰哇",
+          "아프게 해||阿普ge 嘿"
+        ],
+        [
+          "눈을 뜨면 또 꿈 {(꿈)}||怒怒 豆myon 豆 古 {(古)}",
+          "끝을 모른단 듯이||科疼 莫魯丹 都西",
+          "I keep||I keep",
+          "{Running running}||{Running running}",
+          "{Running running Run}||{Running running Run}",
+          "{Running running}||{Running running}",
+          "{Running running Run}||{Running running Run}"
+        ],
+        [
+          "넌 {(넌)} 등을 돌린 채 멀리||諾 {(諾)} 疼屋 豆林 切 mo李",
+          "Just keep||Just keep",
+          "{Running running}||{Running running}",
+          "{Running running Run}||{Running running Run}",
+          "{Running running}||{Running running}",
+          "{Running running Run}||{Running running Run}"
+        ],
+        [
+          "So please don't chase me||So please don't chase me",
+          "[So please don't chase me]||[So please don't chase me]",
+          "놓아줘||諾阿jwo",
+          "놓아줘 나를||諾阿jwo 那魯",
+          "멈추고 싶어||莫m 秋溝 西波",
+          "놓아줘||諾阿jwo",
+          "놓아줘 나를||諾阿jwo 那魯"
+        ],
+        [
+          "애써 외면해봐도||欸搜 we myon嘿吧豆",
+          "밤은 찾아와 지독히||吧木 洽價哇 機豆希",
+          "내게||內ge"
+        ],
+        [
+          "내내 반복된 꿈속||內內 潘波推 古搜",
+          "나만 여전히 제자리||那媽 yo jyo希 傑價李",
+          "I can't leave||I can't leave"
+        ],
+        [
+          "눈을 뜨면 또 꿈 {(꿈)}||怒怒 豆myon 豆 古 {(古)}",
+          "끝을 모른단 듯이||科疼 莫魯丹 都西",
+          "I keep||I keep",
+          "{Running running}||{Running running}",
+          "{Running running Run}||{Running running Run}",
+          "{Running running}||{Running running}",
+          "{Running running Run}||{Running running Run}"
+        ],
+        [
+          "더 {(더)} 좁히지 못 해 멀리||豆 {(豆)} jo皮機 莫 嘿 mo李",
+          "Just keep||Just keep",
+          "{Running running}||{Running running}",
+          "{Running running Run}||{Running running Run}",
+          "{Running running}||{Running running}",
+          "{Running running Run}||{Running running Run}"
+        ],
+        [
+          "모두 뒤로한 채 넌||莫都 推囉韓 切 諾",
+          "자꾸 달아나 저 멀리 [최/민/호]||價股 搭拉那 jyo mo李 [崔/珉/豪]"
+        ],
+        [
+          "너를 사랑한 이윤||諾魯 撒拉韓 依運",
+          "멀리 흩어져 아득히 [최/민/호]||mo李 ㄏ頭jyo 阿都希 [崔/珉/豪]"
         ]
-      ]
+      ],
+      "type": "fanchant"
     },
     {
       "id": "runaway-feat-gemini",
@@ -5047,9 +5858,109 @@
       "note": "1st Album < CALL BACK > 2024/11/04",
       "stanzas": [
         [
-          "應援詞／歌詞整理中，之後補上 💎"
+          "(1, 2, 3, 4, 5, 6, 7) [최민호 CALL BACK]||(1, 2, 3, 4, 5, 6, 7) [崔珉豪 CALL BACK]",
+          "이건 내 진심의 {고백}||依苟 內 真西梅 {溝貝}",
+          "알잖아 빈말 따윈 {못 해}||阿價那 比媽 搭溫 {莫 嘿}",
+          "이미 넌 내 Only wanna||依米 諾 內 Only wanna",
+          "여름밤 꿈처럼||yo魯吧m 古chyo龍",
+          "한 줄기 빛처럼||韓 주起 比chyo龍",
+          "{Deep in my 품}||{Deep in my 普m}"
+        ],
+        [
+          "난 원래 고민보다 {먼저}||難 wo咧 溝米波搭 {mo jyo}",
+          "깊이 더 맘을 {던져}||起皮 豆 媽木 {豆 jyo}",
+          "이끌리는 대로 전부 아낌없이||依科李嫩 ㄉㄟ囉 jen布 阿起m歐西",
+          "보여주고 말지 사랑마저도 [최민호]||波yo主溝 媽機 撒拉媽jyo豆 [崔珉豪]"
+        ],
+        [
+          "전화를 걸긴||jen哇魯 溝起",
+          "늦은 열두 시||嫩真 yo都 西",
+          "울린 벨소리||屋林 貝搜李",
+          "Will it be, will it be, will it be you?||Will it be, will it be, will it be you?"
+        ],
+        [
+          "{Na nanana nanana}||{Na nanana nanana}",
+          "Gotta call back||Gotta call back",
+          "{Na nanana nanana}||{Na nanana nanana}",
+          "널 놓치기 전에||諾 諾起起 jyo內",
+          "{Na nanana nanana}||{Na nanana nanana}",
+          "Gotta call back||Gotta call back",
+          "Na nanana nanana||Na nanana nanana",
+          "갈게 너의 곁에 [최민호 CALL BACK]||嘎ge 諾耶 gyoㄉㄟ [崔珉豪 CALL BACK]"
+        ],
+        [
+          "이미 널 향해서 {기운}||依米 諾 hyang嘿搜 {起運}",
+          "눈 마주친 순간 {Prism}||怒 媽主七 私乾 {Prism}",
+          "가보지 못한 그 어디든 {Ride}||嘎波機 莫韓 科 歐低疼 {Ride}",
+          "달릴수록 빛날||搭李私囉 比那",
+          "긴 밤을 Feels right [YA]||金 吧木 Feels right [YA]",
+          "쏟아져 내리는 Starry||搜搭jyo 內李嫩 Starry",
+          "밤새 단둘이 Counting||吧m塞 丹都李 Counting",
+          "{10, 9, 8, 7, 6, 5, 4, 3, 2, 1}||{10, 9, 8, 7, 6, 5, 4, 3, 2, 1}",
+          "Girl got me fallin'||Girl got me fallin'"
+        ],
+        [
+          "Yeah 속도를 올려||Yeah 搜豆魯 歐ryo",
+          "끝없이 Running||科豆西 Running",
+          "느껴져 왠지||嫩gyojyo wen機",
+          "{Will it be, will it be you?}||{Will it be, will it be you?}"
+        ],
+        [
+          "집어 든 차 키||機波 都 洽 키",
+          "꽉 쥔 내 손이||gwa jwin 內 搜尼",
+          "전하는 떨림||jen哈嫩 豆林",
+          "Will it be, will it be, will it be you?||Will it be, will it be, will it be you?"
+        ],
+        [
+          "{Na nanana nanana}||{Na nanana nanana}",
+          "Gotta call back||Gotta call back",
+          "{Na nanana nanana}||{Na nanana nanana}",
+          "널 놓치기 전에||諾 諾起起 jyo內",
+          "{Na nanana nanana}||{Na nanana nanana}",
+          "Gotta call back||Gotta call back",
+          "{Na nanana nanana}||{Na nanana nanana}",
+          "갈게 너의 곁에 [최민호 CALL BACK]||嘎ge 諾耶 gyoㄉㄟ [崔珉豪 CALL BACK]"
+        ],
+        [
+          "Will it be, will it be, will it be you?||Will it be, will it be, will it be you?",
+          "확신해 우린||hwak西嘿 屋林",
+          "Will it be, will it be, will it be you?||Will it be, will it be, will it be you?",
+          "서로를 원해 Yeah||搜囉魯 wo嘿 Yeah"
+        ],
+        [
+          "지금 네 맘이||機根 內 媽米",
+          "느껴져 이미||嫩gyojyo 依米",
+          "들리는 Heartbeat||都李嫩 Heartbeat",
+          "{Will it be, will it be you?}||{Will it be, will it be you?}"
+        ],
+        [
+          "망설임 없이||媽搜林 歐西",
+          "널 향해 Running||諾 hyang嘿 Running",
+          "내 품에 안긴||內 普梅 安起",
+          "Will it be, will it be, will it be you?||Will it be, will it be, will it be you?"
+        ],
+        [
+          "{Na nanana nanana}||{Na nanana nanana}",
+          "Gotta call back||Gotta call back",
+          "{Na nanana nanana}||{Na nanana nanana}",
+          "널 놓치기 전에||諾 諾起起 jyo內",
+          "{Na nanana nanana}||{Na nanana nanana}",
+          "Gotta call back||Gotta call back",
+          "{Na nanana nanana}||{Na nanana nanana}",
+          "갈게 너의 곁에 [최민호 최민호 최민호]||嘎ge 諾耶 gyoㄉㄟ [崔珉豪 崔珉豪 崔珉豪]"
+        ],
+        [
+          "Gotta call back [최민호 최민호]||Gotta call back [崔珉豪 崔珉豪]",
+          "Will it be, will it be you?||Will it be, will it be you?",
+          "지금 네게 Call back [최민호 최민호 최민호]||機根 內ge Call back [崔珉豪 崔珉豪 崔珉豪]"
+        ],
+        [
+          "Gotta call back [최민호 최민호]||Gotta call back [崔珉豪 崔珉豪]",
+          "Will it be, will it be you?||Will it be, will it be you?",
+          "받아 줘 내 {Call back}||吧搭 jwo 內 {Call back}"
         ]
-      ]
+      ],
+      "type": "fanchant"
     },
     {
       "id": "slow-down",
@@ -5077,9 +5988,112 @@
       "note": "1st Album < CALL BACK > 2024/11/04",
       "stanzas": [
         [
-          "應援詞／歌詞整理中，之後補上 💎"
+          "(1, 2, 3) [최/민/호]||(1, 2, 3) [崔/珉/豪]",
+          "대체 뭘 지키기 위해||ㄉㄟ切 mo 機起起 威嘿",
+          "혼자 버텼는지도||紅價 波tyo嫩機豆",
+          "희미해진 Scene에||希米嘿真 Scene欸",
+          "의미 같은 건 없어||依米 嘎疼 苟 歐搜"
+        ],
+        [
+          "무너진 맘의 밑단||姆諾真 媽梅 米丹",
+          "딱히 거슬리지 않아||搭希 溝私李機 安阿",
+          "네 웃음이 날||內 屋私米 那",
+          "웃게 하지 못해||屋ge 哈機 莫嘿"
+        ],
+        [
+          "쏟아지는 Heavy rain [최]||搜搭機嫩 Heavy rain [崔]",
+          "밀려들어 In my head [민]||米ryo都囉 In my head [珉]",
+          "널 씻겨내려 대 [호]||諾 西gyo內ryo ㄉㄟ [豪]"
+        ],
+        [
+          "멈춰 둔 {Screen}||莫m chwo 都 {Screen}",
+          "안에 담긴 너와 내 얘긴||安內 丹起 諾哇 內 耶起",
+          "예상했던 꽉 닫힌 {Ending}||耶尚嘿豆 gwa 搭希 {Ending}",
+          "Not insane, did you run away||Not insane, did you run away",
+          "무던하게 널 떠나||姆豆哈ge 諾 豆那"
+        ],
+        [
+          "저 어두운 {Screen}||jyo 歐都屋 {Screen}",
+          "뒤에 남긴 미련도 없이||推欸 難起 米ryon豆 歐西",
+          "맘의 문도 꽉 닫힐 {Ending}||媽梅 悶豆 gwa 搭希 {Ending}",
+          "Love 뭐든 지겨워 이제||Love mo疼 機gyowo 依傑",
+          "Haven {일지 몰라}||Haven {依機 莫拉}",
+          "You came and left me [Ah]||You came and left me [Ah]"
+        ],
+        [
+          "Since you came and left me [Ah]||Since you came and left me [Ah]",
+          "Haven {일지 몰라}||Haven {依機 莫拉}",
+          "You came and left me||You came and left me"
+        ],
+        [
+          "뻔한 거짓의 증거||bbe韓 溝機k耶 金溝",
+          "앞뒤 안 맞는 네 말||阿推 安 媽嫩 內 媽",
+          "화나기보단 우스워||hwa那起波丹 屋私wo",
+          "묻고 싶지도 않아||姆溝 西機豆 安阿"
+        ],
+        [
+          "준비된 눈물 연기||真比推 怒姆 yon起",
+          "우습도록 티가 나||屋私豆囉 提嘎 那",
+          "그렇게 넌 끝까지||科囉ke 諾 科嘎機",
+          "그저 너밖에 몰라||科jyo 諾吧ge 莫拉"
+        ],
+        [
+          "소중했던 모든 게 [최]||搜中嘿豆 莫都 ge [崔]",
+          "부서져 두 발 아래 [민]||布搜jyo 都 吧 阿咧 [珉]",
+          "이젠 다 뒤로해 [호]||依jen 搭 推囉嘿 [豪]"
+        ],
+        [
+          "멈춰 둔 {Screen}||莫m chwo 都 {Screen}",
+          "안에 담긴 너와 내 얘긴||安內 丹起 諾哇 內 耶起",
+          "예상했던 꽉 닫힌 {Ending}||耶尚嘿豆 gwa 搭希 {Ending}",
+          "Not insane, did you run away||Not insane, did you run away",
+          "무던하게 널 떠나||姆豆哈ge 諾 豆那"
+        ],
+        [
+          "저 어두운 {Screen}||jyo 歐都屋 {Screen}",
+          "뒤에 남긴 미련도 없이||推欸 難起 米ryon豆 歐西",
+          "맘의 문도 꽉 닫힐 {Ending}||媽梅 悶豆 gwa 搭希 {Ending}",
+          "Love 뭐든 지겨워 이제||Love mo疼 機gyowo 依傑",
+          "Haven {일지 몰라}||Haven {依機 莫拉}",
+          "You came and left me [Ah]||You came and left me [Ah]"
+        ],
+        [
+          "Since you came and left me [Ah]||Since you came and left me [Ah]",
+          "Haven {일지 몰라}||Haven {依機 莫拉}",
+          "You came and left me||You came and left me"
+        ],
+        [
+          "Forget me [최/민/호] 부디 Forget me [영/원/히]||Forget me [崔/珉/豪] 布低 Forget me [永/元/希]",
+          "Forget me [사랑/해] 제발 Forget me oh, oh||Forget me [撒拉/嘿] 傑吧 Forget me oh, oh"
+        ],
+        [
+          "닫아 둔 {Screen}||搭搭 都 {Screen}",
+          "안에 담긴 너와 내 얘긴||安內 丹起 諾哇 內 耶起",
+          "속편조차 {없어 알잖니}||搜pyonjo恰 {歐搜 阿價尼}",
+          "Not insane, did you run away||Not insane, did you run away",
+          "상관없어 모두 다||尚gwan歐搜 莫都 搭"
+        ],
+        [
+          "저 공허한 {Screen}||jyo 溝吼韓 {Screen}",
+          "위에 아름다웠던 연인||威欸 阿魯m搭wo豆 yon依",
+          "씁쓸하게 {웃게 되겠지}||私私哈ge {屋ge 推ge機}",
+          "Love 더는 지겨워 이제||Love 豆嫩 機gyowo 依傑",
+          "Heaven {이길 바라}||Heaven {依起 吧拉}",
+          "You came and left me [Ah]||You came and left me [Ah]"
+        ],
+        [
+          "Since you came and left me [Ah]||Since you came and left me [Ah]",
+          "Heaven {이길 바라}||Heaven {依起 吧拉}",
+          "You came and left me [Ah]||You came and left me [Ah]"
+        ],
+        [
+          "Heaven {같아 내겐}||Heaven {嘎他 內gen}",
+          "You came and left me [Ah]||You came and left me [Ah]",
+          "Heaven {같아 이미}||Heaven {嘎他 依米}",
+          "You came and left me||You came and left me"
         ]
-      ]
+      ],
+      "type": "fanchant"
     },
     {
       "id": "something-about-u",
@@ -5528,9 +6542,123 @@
       "note": "2nd Mini Album < Make it hot > 2026/09/07",
       "stanzas": [
         [
-          "應援詞／歌詞整理中，之後補上 💎"
+          "I wonder if you'll love me||I wonder if you'll love me",
+          "{now, now, now, now}||{now, now, now, now}",
+          "I wonder if you'll love me||I wonder if you'll love me",
+          "{now, now, now, now}||{now, now, now, now}",
+          "네가 없는 텅 빈 밤이||內嘎 歐嫩 通 比 吧米",
+          "{Round, round and round}||{Round, round and round}",
+          "I wonder if you'll love me||I wonder if you'll love me",
+          "I wonder if you'll love me [최민호]||I wonder if you'll love me [崔珉豪]"
+        ],
+        [
+          "긴 태양도 떠난 도시 속에 [L]||金 ㄉㄟ洋豆 豆那 豆西 搜ge [L]",
+          "우두커니 홀로 서 있곤 해 [O]||屋都口尼 吼囉 搜 依苟 嘿 [O]",
+          "길 없이 흐르듯 헤매다||起 歐西 ㄏ魯都 嘿梅搭",
+          "문득 맴돌아 [V]||悶都 梅m豆拉 [V]",
+          "짙어진 이 밤 [E] 사이||機豆真 依 吧m [E] 撒依"
+        ],
+        [
+          "왠지 네가 떠올라||wen機 內嘎 豆歐拉",
+          "뜨거워진 한숨까지||都溝wo真 韓私m嘎機",
+          "달려가 달려가 {멀리}||搭ryo嘎 搭ryo嘎 {mo李}",
+          "그대로 그대로 {멀리}||科ㄉㄟ囉 科ㄉㄟ囉 {mo李}"
+        ],
+        [
+          "I wonder if you'll love me||I wonder if you'll love me",
+          "{now, now, now, now}||{now, now, now, now}",
+          "I wonder if you'll love me||I wonder if you'll love me",
+          "{now, now, now, now}||{now, now, now, now}",
+          "네가 없는 텅 빈 밤이||內嘎 歐嫩 通 比 吧米",
+          "{Round, round and round}||{Round, round and round}",
+          "I wonder if you'll love me||I wonder if you'll love me",
+          "I wonder if you'll love me||I wonder if you'll love me"
+        ],
+        [
+          "I wonder if you'll||I wonder if you'll",
+          "Lo-Love me now [Love]||Lo-Love me now [Love]",
+          "Lo-Love me now [Love]||Lo-Love me now [Love]",
+          "Lo-Love me now [Love me now]||Lo-Love me now [Love me now]"
+        ],
+        [
+          "I wonder if you'll||I wonder if you'll",
+          "Lo-Love me now [Love me now]||Lo-Love me now [Love me now]",
+          "Lo-Love me now [Love]||Lo-Love me now [Love]",
+          "Lo-Love me now [최민호]||Lo-Love me now [崔珉豪]"
+        ],
+        [
+          "I wonder if you'll||I wonder if you'll"
+        ],
+        [
+          "우연히 떠오른 장면들 속 [L]||屋yon希 豆歐魯 獎myon都 搜 [L]",
+          "네 기억들이 날 스칠수록 [O]||內 起歐都李 那 私七私囉 [O]",
+          "한 번쯤 미소를 띄우다||韓 崩m 米搜魯 豆屋搭",
+          "다시 달려 난 [V]||搭西 搭ryo 難 [V]",
+          "밀려온 바람 [E] 사이||米ryo歐 吧拉m [E] 撒依"
+        ],
+        [
+          "괜히 네가 차올라||gwen希 內嘎 洽歐拉",
+          "헝클어진 추억까지||吼科囉真 秋歐嘎機",
+          "달려가 달려가 {멀리}||搭ryo嘎 搭ryo嘎 {mo李}",
+          "그대로 그대로 {멀리}||科ㄉㄟ囉 科ㄉㄟ囉 {mo李}"
+        ],
+        [
+          "I wonder if you'll love me||I wonder if you'll love me",
+          "{now, now, now, now}||{now, now, now, now}",
+          "I wonder if you'll love me||I wonder if you'll love me",
+          "{now, now, now, now}||{now, now, now, now}",
+          "네가 없는 텅 빈 밤이||內嘎 歐嫩 通 比 吧米",
+          "{Round, round and round}||{Round, round and round}",
+          "I wonder if you'll love me||I wonder if you'll love me",
+          "I wonder if you'll love me [최민호]||I wonder if you'll love me [崔珉豪]"
+        ],
+        [
+          "I wonder if you'll||I wonder if you'll",
+          "Lo-Love me now [Love]||Lo-Love me now [Love]",
+          "Lo-Love me now [Love]||Lo-Love me now [Love]",
+          "Lo-Love me now [Love me now]||Lo-Love me now [Love me now]"
+        ],
+        [
+          "I wonder if you'll||I wonder if you'll",
+          "Lo-Love me now [Love]||Lo-Love me now [Love]",
+          "Lo-Love me now [Love]||Lo-Love me now [Love]",
+          "Lo-Love me now [Love me now]||Lo-Love me now [Love me now]"
+        ],
+        [
+          "I wonder if you'll love me||I wonder if you'll love me",
+          "{now, now, now, now}||{now, now, now, now}",
+          "I wonder if you'll love me||I wonder if you'll love me",
+          "{now, now, now, now}||{now, now, now, now}",
+          "네가 없는 텅 빈 밤이||內嘎 歐嫩 通 比 吧米",
+          "{Round, round and round}||{Round, round and round}",
+          "I wonder if you'll love me||I wonder if you'll love me",
+          "I wonder if you'll love me [최민호]||I wonder if you'll love me [崔珉豪]"
+        ],
+        [
+          "I wonder if you'll||I wonder if you'll",
+          "Lo-Love me now [Love]||Lo-Love me now [Love]",
+          "Lo-Love me now [Love]||Lo-Love me now [Love]",
+          "Lo-Love me now [Love me now]||Lo-Love me now [Love me now]"
+        ],
+        [
+          "I wonder if you'll||I wonder if you'll",
+          "Lo-Love me now [Love]||Lo-Love me now [Love]",
+          "Lo-Love me now [Love]||Lo-Love me now [Love]",
+          "Lo-Love me now [최민호]||Lo-Love me now [崔珉豪]"
+        ],
+        [
+          "I wonder if you'll love me||I wonder if you'll love me",
+          "[사/랑/할/게/최/민/호]||[撒/拉/哈/ge/崔/珉/豪]"
+        ],
+        [
+          "I wonder if you'll love me||I wonder if you'll love me",
+          "[럽/미/나/우/최/민/호]||[Love/me/now/崔/珉/豪]"
+        ],
+        [
+          "I wonder if you'll love me||I wonder if you'll love me"
         ]
-      ]
+      ],
+      "type": "fanchant"
     },
     {
       "id": "time-1-1",

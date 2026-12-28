@@ -21,7 +21,7 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
       let selectedCoverMember = '';
       let currentFilter = 'all';
       let searchQuery = '';
-      let sortMode = 'pending_first';
+      let sortMode = 'priority_first';
       let pendingConfirmAction = null;
       let syncConfig = loadSyncConfig();
       let syncEventSource = null;
@@ -99,6 +99,10 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
         itemProvider: document.getElementById('itemProvider'),
         providerMeBtn: document.getElementById('providerMeBtn'),
         providerUsBtn: document.getElementById('providerUsBtn'),
+        itemPriority: document.getElementById('itemPriority'),
+        priorityHighBtn: document.getElementById('priorityHighBtn'),
+        priorityNormalBtn: document.getElementById('priorityNormalBtn'),
+        priorityLowBtn: document.getElementById('priorityLowBtn'),
         myItemGroup: document.getElementById('myItemGroup'),
         myItemLabel: document.getElementById('myItemLabel'),
         myItem: document.getElementById('myItem'),
@@ -157,6 +161,43 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
         if (el.myItemLabel) {
           el.myItemLabel.textContent = isUs ? '我們給對方的應援' : '我給對方的應援';
         }
+      }
+
+      const PRIORITY_RANK = { high: 0, normal: 1, low: 2 };
+      const PRIORITY_META = {
+        high: { label: '🔥 優先', short: '🔥優先', cls: 'bg-rose-100 text-rose-700 border border-rose-200 hover:bg-rose-200/70', words: '優先 緊急 重要 第一' },
+        normal: { label: '一般', short: '一般', cls: 'bg-slate-100 text-slate-600 border border-slate-200 hover:bg-slate-200/70', words: '一般 普通' },
+        low: { label: '佛系', short: '佛系', cls: 'bg-sky-50 text-sky-700 border border-sky-200 hover:bg-sky-100', words: '佛系 隨緣 後面' }
+      };
+      function getPriority(item) {
+        const p = item && item.priority;
+        return (p === 'high' || p === 'low') ? p : 'normal';
+      }
+      function setItemPriority(priority) {
+        const p = (priority === 'high' || priority === 'low') ? priority : 'normal';
+        if (el.itemPriority) el.itemPriority.value = p;
+        const map = [
+          [el.priorityHighBtn, 'high', 'bg-white text-rose-700 shadow-sm'],
+          [el.priorityNormalBtn, 'normal', 'bg-white text-slate-800 shadow-sm'],
+          [el.priorityLowBtn, 'low', 'bg-white text-sky-700 shadow-sm']
+        ];
+        map.forEach(([btn, key, activeCls]) => {
+          if (!btn) return;
+          btn.className = p === key
+            ? `px-2.5 py-1.5 rounded-lg text-xs font-semibold transition-all ${activeCls}`
+            : 'px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all text-slate-600 hover:text-slate-900';
+        });
+      }
+      function comparePriorityFirst(a, b) {
+        if (Boolean(a.exchanged) !== Boolean(b.exchanged)) return a.exchanged ? 1 : -1;
+        const pr = PRIORITY_RANK[getPriority(a)] - PRIORITY_RANK[getPriority(b)];
+        if (pr !== 0) return pr;
+        const hasA = typeof a.sortOrder === 'number' && !Number.isNaN(a.sortOrder);
+        const hasB = typeof b.sortOrder === 'number' && !Number.isNaN(b.sortOrder);
+        if (hasA && hasB && a.sortOrder !== b.sortOrder) return a.sortOrder - b.sortOrder;
+        if (hasA !== hasB) return hasA ? -1 : 1;
+        const tc = (a.meetTime || '99:99').localeCompare(b.meetTime || '99:99');
+        return tc !== 0 ? tc : (b.createdAt || 0) - (a.createdAt || 0);
       }
 
       function loadState() {
@@ -441,8 +482,10 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
           if (currentFilter === 'provider_us' && (isClaimItem(i) || getProvider(i) !== 'us')) return false;
           if (!q) return true;
           const kindWord = isClaimItem(i) ? '純領取 領取 不給交換' : (getProvider(i) === 'us' ? '交換 我們提供 我們給' : '交換 我提供 我給');
-          return [i.name, i.member, i.url, i.myItem, i.theirItem, i.meetTime, i.meetLocation, i.notes, kindWord].join(' ').toLowerCase().includes(q);
+          const priWord = PRIORITY_META[getPriority(i)].words;
+          return [i.name, i.member, i.url, i.myItem, i.theirItem, i.meetTime, i.meetLocation, i.notes, kindWord, priWord].join(' ').toLowerCase().includes(q);
         }).sort((a, b) => {
+          if (sortMode === 'priority_first') return comparePriorityFirst(a, b);
           if (sortMode === 'pending_first') {
             if (a.exchanged !== b.exchanged) return a.exchanged ? 1 : -1;
             const tc = (a.meetTime || '99:99').localeCompare(b.meetTime || '99:99');
@@ -457,7 +500,8 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
           el.emptyTitle.textContent = (tabItems.length > 0 && (searchQuery || currentFilter !== 'all')) ? '找不到符合篩選條件的紀錄' : `「${activeTab.name}」目前還沒有紀錄`;
         } else {
           el.emptyState.classList.add('hidden');
-          el.exchangeList.innerHTML = items.map(item => {
+          const canReorder = sortMode === 'priority_first' && !q;
+          el.exchangeList.innerHTML = items.map((item, idx) => {
             const isDone = Boolean(item.exchanged);
             const isClaim = isClaimItem(item);
             const safeUrl = normalizeUrl(item.url);
@@ -482,16 +526,26 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
               ? `<div class="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2"><div class="flex items-center gap-2 min-w-0 flex-1"><span class="px-2 py-0.5 rounded-md text-[11px] font-semibold shrink-0 ${platform.cls}">${platform.label}</span><a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="text-xs text-teal-600 hover:underline truncate">${escapeHtml(safeUrl)}</a></div><div class="flex items-center gap-1.5 shrink-0"><button type="button" data-action="copy-url" data-id="${escapeHtml(item.id)}" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 bg-slate-100 hover:bg-slate-200"><i data-lucide="copy" class="w-3.5 h-3.5"></i><span>複製</span></button><a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-white bg-teal-600 hover:bg-teal-700"><i data-lucide="external-link" class="w-3.5 h-3.5"></i><span>開啟網址</span></a></div></div>`
               : `<div class="mt-3 pt-2.5 border-t border-slate-100 text-xs text-slate-400">${isClaim ? '尚未填寫發放人網址' : '尚未填寫交換人網址'}</div>`;
 
+            const pri = getPriority(item);
+            const priMeta = PRIORITY_META[pri];
+            const priBadge = `<button type="button" data-action="cycle-priority" data-id="${escapeHtml(item.id)}" title="點擊切換優先順序" class="px-2 py-0.5 rounded-full text-[11px] font-semibold transition-colors cursor-pointer ${priMeta.cls}">${priMeta.label}</button>`;
+            const prevSameGroup = idx > 0 && Boolean(items[idx - 1].exchanged) === isDone && getPriority(items[idx - 1]) === pri;
+            const nextSameGroup = idx < items.length - 1 && Boolean(items[idx + 1].exchanged) === isDone && getPriority(items[idx + 1]) === pri;
+            const reorderBtns = canReorder && !isDone
+              ? `<button type="button" data-action="move-up" data-id="${escapeHtml(item.id)}" title="上移" aria-label="上移"${prevSameGroup ? '' : ' disabled'} class="p-1.5 rounded-lg transition-colors ${prevSameGroup ? 'text-slate-500 hover:text-teal-700 hover:bg-teal-50' : 'text-slate-200 cursor-not-allowed'}"><i data-lucide="chevron-up" class="w-4 h-4"></i></button><button type="button" data-action="move-down" data-id="${escapeHtml(item.id)}" title="下移" aria-label="下移"${nextSameGroup ? '' : ' disabled'} class="p-1.5 rounded-lg transition-colors ${nextSameGroup ? 'text-slate-500 hover:text-teal-700 hover:bg-teal-50' : 'text-slate-200 cursor-not-allowed'}"><i data-lucide="chevron-down" class="w-4 h-4"></i></button>`
+              : '';
             const kindBadge = isClaim ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-purple-100 text-purple-700">🎁 純領取</span>` : (getProvider(item) === 'us' ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">👥 我們提供</span>` : `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-teal-50 text-teal-700 border border-teal-200">👤 我提供</span>`);
             const statusText = isClaim ? (isDone ? '已領取' : '待領取') : (isDone ? '已交換' : '待交換');
             const cardBorder = isDone
               ? 'bg-slate-50/90 border-slate-200 opacity-80'
-              : (isClaim ? 'bg-white border-purple-200 hover:border-purple-400 shadow-sm' : 'bg-white border-teal-100 hover:border-teal-400 shadow-sm');
+              : (pri === 'high'
+                ? 'bg-white border-rose-300 ring-1 ring-rose-100 hover:border-rose-400 shadow-sm'
+                : (isClaim ? 'bg-white border-purple-200 hover:border-purple-400 shadow-sm' : 'bg-white border-teal-100 hover:border-teal-400 shadow-sm'));
             const checkBtnClass = isDone
               ? (isClaim ? 'bg-purple-500 border-purple-500 text-white' : 'bg-teal-500 border-teal-500 text-white')
               : (isClaim ? 'bg-white border-slate-300 text-transparent hover:border-purple-500' : 'bg-white border-slate-300 text-transparent hover:border-teal-500');
 
-            return `<article class="rounded-2xl border p-4 transition-all ${cardBorder}"><div class="flex items-start gap-3.5"><button type="button" data-action="toggle" data-id="${escapeHtml(item.id)}" class="tap-target mt-0.5 w-11 h-11 rounded-xl border-2 flex items-center justify-center shrink-0 cursor-pointer ${checkBtnClass}"><i data-lucide="check" class="w-5 h-5 stroke-[3]"></i></button><div class="min-w-0 flex-1"><div class="flex items-start justify-between gap-2"><div class="min-w-0 flex items-center gap-2 flex-wrap"><h3 class="text-base font-bold ${isDone ? 'line-through text-slate-500' : 'text-slate-900'} break-all">${escapeHtml(item.name)}</h3>${item.member ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-teal-100 text-teal-800">${getMemberEmoji(item.member)} ${escapeHtml(item.member)}</span>` : ''}${kindBadge}<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${isDone ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">${statusText}</span></div><div class="flex items-center gap-1 shrink-0"><button type="button" data-action="edit" data-id="${escapeHtml(item.id)}" class="p-2 rounded-lg text-slate-400 hover:text-teal-600 hover:bg-teal-50"><i data-lucide="pencil" class="w-4 h-4"></i></button><button type="button" data-action="delete" data-id="${escapeHtml(item.id)}" class="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div></div>${meta.length ? `<div class="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">${meta.join('')}</div>` : ''}${summary}${item.notes ? `<p class="mt-2 text-xs text-slate-600 bg-slate-100/80 rounded-lg px-2.5 py-1.5">${escapeHtml(item.notes)}</p>` : ''}${urlHtml}</div></div></article>`;
+            return `<article class="rounded-2xl border p-4 transition-all ${cardBorder}"><div class="flex items-start gap-3.5"><button type="button" data-action="toggle" data-id="${escapeHtml(item.id)}" class="tap-target mt-0.5 w-11 h-11 rounded-xl border-2 flex items-center justify-center shrink-0 cursor-pointer ${checkBtnClass}"><i data-lucide="check" class="w-5 h-5 stroke-[3]"></i></button><div class="min-w-0 flex-1"><div class="flex items-start justify-between gap-2"><div class="min-w-0 flex items-center gap-2 flex-wrap"><h3 class="text-base font-bold ${isDone ? 'line-through text-slate-500' : 'text-slate-900'} break-all">${escapeHtml(item.name)}</h3>${priBadge}${item.member ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-teal-100 text-teal-800">${getMemberEmoji(item.member)} ${escapeHtml(item.member)}</span>` : ''}${kindBadge}<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${isDone ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">${statusText}</span></div><div class="flex items-center gap-0.5 shrink-0">${reorderBtns}<button type="button" data-action="edit" data-id="${escapeHtml(item.id)}" class="p-2 rounded-lg text-slate-400 hover:text-teal-600 hover:bg-teal-50"><i data-lucide="pencil" class="w-4 h-4"></i></button><button type="button" data-action="delete" data-id="${escapeHtml(item.id)}" class="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div></div>${meta.length ? `<div class="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">${meta.join('')}</div>` : ''}${summary}${item.notes ? `<p class="mt-2 text-xs text-slate-600 bg-slate-100/80 rounded-lg px-2.5 py-1.5">${escapeHtml(item.notes)}</p>` : ''}${urlHtml}</div></div></article>`;
           }).join('');
         }
       }
@@ -510,6 +564,7 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
         el.itemExchanged.checked = false;
         setItemModalKind(currentFilter === 'claim' ? 'claim' : 'exchange', false);
         setItemProvider(currentFilter === 'provider_us' ? 'us' : 'me');
+        setItemPriority('normal');
         el.itemModal.classList.remove('hidden');
       }
       function openEditModal(id) {
@@ -522,6 +577,7 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
         el.itemExchanged.checked = Boolean(item.exchanged);
         setItemModalKind(isClaimItem(item) ? 'claim' : 'exchange', true);
         setItemProvider(getProvider(item));
+        setItemPriority(getPriority(item));
         el.itemModal.classList.remove('hidden');
       }
       function openAddTabModal() {
@@ -576,6 +632,9 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
       el.kindClaimBtn.addEventListener('click', () => setItemModalKind('claim', Boolean(el.editItemId.value)));
       if (el.providerMeBtn) el.providerMeBtn.addEventListener('click', () => setItemProvider('me'));
       if (el.providerUsBtn) el.providerUsBtn.addEventListener('click', () => setItemProvider('us'));
+      if (el.priorityHighBtn) el.priorityHighBtn.addEventListener('click', () => setItemPriority('high'));
+      if (el.priorityNormalBtn) el.priorityNormalBtn.addEventListener('click', () => setItemPriority('normal'));
+      if (el.priorityLowBtn) el.priorityLowBtn.addEventListener('click', () => setItemPriority('low'));
 
       el.openAddModalBtn.addEventListener('click', openAddModal);
       el.mobileFabBtn.addEventListener('click', openAddModal);
@@ -589,6 +648,7 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
         const isClaim = kind === 'claim';
         const payload = {
           kind,
+          priority: el.itemPriority ? getPriority({ priority: el.itemPriority.value }) : 'normal',
           provider: isClaim ? 'me' : ((el.itemProvider && el.itemProvider.value === 'us') ? 'us' : 'me'),
           name,
           member: el.memberTag.value,
@@ -620,6 +680,30 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
         }
         else if (btn.dataset.action === 'edit') openEditModal(item.id);
         else if (btn.dataset.action === 'delete') openConfirmModal('確定要刪除這筆紀錄嗎？', `即將刪除「${item.name}」的紀錄。`, () => { activeTab.items = activeTab.items.filter(i => i.id !== item.id); saveState(); render(); showToast('已刪除該筆紀錄'); });
+        else if (btn.dataset.action === 'cycle-priority') {
+          const order = ['normal', 'high', 'low'];
+          const cur = getPriority(item);
+          const next = order[(order.indexOf(cur) + 1) % order.length];
+          item.priority = next;
+          delete item.sortOrder;
+          saveState(); render();
+          showToast(`已調整「${item.name}」為「${PRIORITY_META[next].label}」`, next === 'high' ? 'success' : 'info');
+        }
+        else if (btn.dataset.action === 'move-up' || btn.dataset.action === 'move-down') {
+          const dir = btn.dataset.action === 'move-up' ? -1 : 1;
+          const group = activeTab.items
+            .filter(i => Boolean(i.exchanged) === Boolean(item.exchanged) && getPriority(i) === getPriority(item))
+            .sort(comparePriorityFirst);
+          const pos = group.findIndex(i => i.id === item.id);
+          const swapPos = pos + dir;
+          if (pos !== -1 && swapPos >= 0 && swapPos < group.length) {
+            const temp = group[pos];
+            group[pos] = group[swapPos];
+            group[swapPos] = temp;
+            group.forEach((g, idx) => { g.sortOrder = idx; });
+            saveState(); render();
+          }
+        }
         else if (btn.dataset.action === 'copy-url') copyText(normalizeUrl(item.url), isClaim ? '已複製發放人網址' : '已複製交換人網址');
       });
 
@@ -628,12 +712,14 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
       el.sortSelect.addEventListener('change', e => { sortMode = e.target.value; render(); });
       el.filterTabs.forEach(btn => btn.addEventListener('click', () => { currentFilter = btn.dataset.filter; render(); }));
       el.copyPendingSummaryBtn.addEventListener('click', () => {
-        const activeTab = getActiveTab(); const pending = activeTab.items.filter(i => !i.exchanged);
+        const activeTab = getActiveTab(); const pending = activeTab.items.filter(i => !i.exchanged).sort(comparePriorityFirst);
         if (!pending.length) { showToast('目前沒有待處理的項目', 'success'); return; }
         const lines = pending.map((i, idx) => {
+          const pri = getPriority(i);
+          const priTag = pri === 'high' ? '[🔥優先] ' : (pri === 'low' ? '[佛系] ' : '');
           const tag = isClaimItem(i) ? '[純領取]' : (getProvider(i) === 'us' ? '[交換・我們提供]' : '[交換・我提供]');
           const itemDetail = isClaimItem(i) && i.theirItem ? ` - ${i.theirItem}` : '';
-          return `${idx + 1}. ${tag} ${i.name}${i.meetTime ? ` (${i.meetTime})` : ''}${itemDetail}${i.url ? ` - ${i.url}` : ''}`;
+          return `${idx + 1}. ${priTag}${tag} ${i.name}${i.meetTime ? ` (${i.meetTime})` : ''}${itemDetail}${i.url ? ` - ${i.url}` : ''}`;
         });
         copyText(`【${state.eventTitle} - ${activeTab.name}｜待處理 ${pending.length} 筆】\n` + lines.join('\n'), `已複製 ${pending.length} 筆待處理清單`);
       });

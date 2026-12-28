@@ -6,6 +6,26 @@
 window.SHINEE_COLLECTION_DATA = {
   series: [
     {
+      id: 's-shiny-foundation',
+      year: 2026,
+      date: '2026/12',
+      member: 'JONGHYUN',
+      title: '閃光基金會 · BIDDAM（재단법인 빛이나）',
+      emoji: '✨',
+      bg: '#ffffff',
+      img: '../images/shiny_foundation_cover.jpg'
+    },
+    {
+      id: 's-from-all-of-us-2026',
+      year: 2026,
+      date: '2026/12/22',
+      member: 'ALL',
+      title: 'FROM ALL OF US: KEYBOARD DIY EVENT',
+      emoji: '🎄',
+      bg: '#f0f9ff',
+      img: '../images/fromallofus_cover.jpg'
+    },
+    {
       id: 's-sg-2027',
       year: 2027,
       date: '2026/12/24',
@@ -37,6 +57,13 @@ window.SHINEE_COLLECTION_DATA = {
     }
   ],
   items: [
+    // 閃光基金會 · BIDDAM（재단법인 빛이나）
+    { id: 'sf-dear-days',     series: 's-shiny-foundation', member: 'JONGHYUN', cat: '周邊', title: 'Dear, Days - MINI POSTER BOOK（20 張）', emoji: '🖼️', img: '../images/shiny_dear_days.jpg' },
+    { id: 'sf-handcream-set', series: 's-shiny-foundation', member: 'JONGHYUN', cat: '周邊', title: 'BIDDAM 香氛護手霜組（April & December）', emoji: '🧴', img: '../images/shiny_handcream_set.jpg' },
+
+    // FROM ALL OF US: KEYBOARD DIY EVENT (2026/12/22 - 2027/01/22)
+    { id: 'faou-pouch-shinee', series: 's-from-all-of-us-2026', member: 'ALL', cat: '周邊', title: 'Christmas DIY 鍵盤收納包（SHINee ver.）', emoji: '🎄', img: '../images/fromallofus_shinee_pouch.jpg' },
+
     // 2027 Season's Greetings
     { id: 'sg27-ow-a',   series: 's-sg-2027',       member: 'ONEW',   cat: '小卡', title: '配置小卡 A（溫流）',   emoji: '🐰', img: '../images/sg2027_onew_a.jpg' },
     { id: 'sg27-ky-a',   series: 's-sg-2027',       member: 'KEY',    cat: '小卡', title: '配置小卡 A（KEY）',    emoji: '🐹', img: '../images/sg2027_key_a.jpg' },

@@ -284,6 +284,32 @@
       }
     } catch (e) {}
 
+    // 5. 記帳本未結清／待二補彙總
+    try {
+      const user = localStorage.getItem('shinee_current_user') || '';
+      if (user) {
+        const recs = JSON.parse(localStorage.getItem(`shinee_records_${user}`) || '[]');
+        if (Array.isArray(recs)) {
+          const unpaid = recs.filter(r => r && r.settled !== '✅ 已結清');
+          if (unpaid.length > 0) {
+            const sum = unpaid.reduce((s, r) => s + (Number(r.price) || 0) + (Number(r.extra) || 0), 0);
+            alerts.push({
+              tab: 'budget',
+              sort: 99,
+              icon: '💰',
+              source: '記帳本待付款',
+              title: `${unpaid.length} 筆未結清／待二補項目`,
+              date: `合計約 NT$ ${sum.toLocaleString()}`,
+              time: '',
+              badge: '去查看',
+              urgent: false,
+              isBudget: true
+            });
+          }
+        }
+      }
+    } catch (e) {}
+
     return alerts.sort((a, b) => a.sort - b.sort || (a.urgent ? -1 : 1));
   }
 
@@ -309,7 +335,7 @@
       return;
     }
     hubBellList.innerHTML = alerts.map(a => `
-      <button type="button" data-alert-tab="${escHub(a.tab)}" class="w-full text-left flex items-center justify-between gap-2.5 p-3 rounded-2xl border transition-all cursor-pointer ${a.urgent ? 'bg-rose-50/70 border-rose-200 hover:bg-rose-50' : 'bg-teal-50/50 border-teal-100 hover:bg-teal-50'}">
+      <button type="button" data-alert-tab="${escHub(a.tab)}" class="w-full text-left flex items-center justify-between gap-2.5 p-3 rounded-2xl border transition-all cursor-pointer ${a.isBudget ? 'bg-amber-50/80 border-amber-200 hover:bg-amber-50' : a.urgent ? 'bg-rose-50/70 border-rose-200 hover:bg-rose-50' : 'bg-teal-50/50 border-teal-100 hover:bg-teal-50'}">
         <div class="min-w-0 flex-1">
           <div class="flex items-center gap-1.5 text-[10px] font-bold text-teal-700">
             <span>${a.icon}</span>
@@ -318,7 +344,7 @@
           </div>
           <div class="text-xs sm:text-sm font-extrabold text-slate-900 truncate mt-0.5">${escHub(a.title)}</div>
         </div>
-        <span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-extrabold ${a.urgent ? 'bg-rose-500 text-white' : 'bg-teal-600 text-white'}">${escHub(a.badge)}</span>
+        <span class="shrink-0 px-2 py-0.5 rounded-full text-[10px] font-extrabold ${a.isBudget ? 'bg-amber-500 text-white' : a.urgent ? 'bg-rose-500 text-white' : 'bg-teal-600 text-white'}">${escHub(a.badge)}</span>
       </button>
     `).join('');
   }

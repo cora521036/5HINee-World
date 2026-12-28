@@ -937,6 +937,8 @@
     { name: '朋友 A', item: '', amount: '' }
   ];
   let spLastSummaryText = '';
+  let spFirstEntry = null;
+  const spToBudgetBtn = document.getElementById('spToBudgetBtn');
 
   function spEsc(s) {
     return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -966,11 +968,13 @@
     if (!active.length || (totalOrig <= 0 && ship <= 0)) {
       spResultBox.innerHTML = '<div class="text-slate-500 text-center py-1">輸入團員金額或運費後，這裡會自動算出每人應付台幣 ✨</div>';
       spLastSummaryText = '';
+      spFirstEntry = null;
       return;
     }
 
     const lines = [];
-    const htmlRows = active.map(m => {
+    spFirstEntry = null;
+    const htmlRows = active.map((m, idx) => {
       const amt = parseFloat(m.amount) || 0;
       const itemTwd = Math.round(amt * rate);
       const shareShip = mode === 'ratio' && totalOrig > 0
@@ -979,6 +983,7 @@
       const total = itemTwd + shareShip;
       const name = (m.name || '團員').trim();
       const itemNote = (m.item || '').trim() ? `（${m.item.trim()}）` : '';
+      if (idx === 0) spFirstEntry = { name, item: (m.item || '').trim() || `團購拆帳（${cur}）`, itemTwd, shareShip };
       lines.push(`• ${name}${itemNote}：NT$ ${total.toLocaleString()}（商品 ${itemTwd.toLocaleString()} + 運費 ${shareShip.toLocaleString()}）`);
       return `<div class="flex items-center justify-between gap-2 py-1 border-b border-teal-100/80 last:border-0">
         <span class="font-bold truncate">${spEsc(name)}${spEsc(itemNote)}</span>
@@ -1041,6 +1046,72 @@
         document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
         showToast('已複製拆帳明細！');
       }
+    });
+    spToBudgetBtn?.addEventListener('click', async () => {
+      if (!spFirstEntry || (spFirstEntry.itemTwd <= 0 && spFirstEntry.shareShip <= 0)) {
+        showToast('請先在第一列輸入你的金額喔', 'info');
+        return;
+      }
+      let user = '';
+      try { user = localStorage.getItem('shinee_current_user') || ''; } catch (e) {}
+      if (!user) {
+        const input = window.prompt('請輸入記帳本暱稱以匯入這筆紀錄：', '');
+        if (!input || !input.trim()) return;
+        user = input.trim();
+        try { localStorage.setItem('shinee_current_user', user); } catch (e) {}
+      }
+      spToBudgetBtn.disabled = true;
+      const key = `shinee_records_${user}`;
+      const safeUser = encodeURIComponent(user.replace(/[^a-zA-Z0-9_\u4e00-\u9fa5-]/g, '_'));
+      const budgetUrl = `https://fanchant-80108-default-rtdb.firebaseio.com/wallet/users/${safeUser}.json`;
+      let list = [];
+      let cloudReady = false;
+      try {
+        const res = await fetch(budgetUrl);
+        if (res.ok) {
+          const remote = await res.json();
+          if (Array.isArray(remote)) list = remote;
+          cloudReady = true;
+        }
+      } catch (e) {}
+      if (!cloudReady) {
+        try { list = JSON.parse(localStorage.getItem(key) || '[]') || []; } catch (e) { list = []; }
+      }
+      const now = new Date();
+      const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      list.unshift({
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        owner: user,
+        date: today,
+        member: '💎 SHINee',
+        category: '🛍️ 周邊',
+        source: '團購拆帳',
+        payMethod: '💰 匯款',
+        settled: '🔸 未結清',
+        progress: '📝 已跟團',
+        item: spFirstEntry.item,
+        price: spFirstEntry.itemTwd,
+        extra: spFirstEntry.shareShip,
+        tracking: ''
+      });
+      const totalAmt = (spFirstEntry.itemTwd + spFirstEntry.shareShip).toLocaleString();
+      try { localStorage.setItem(key, JSON.stringify(list)); } catch (e) {}
+      if (cloudReady) {
+        try {
+          const putRes = await fetch(budgetUrl, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(list)
+          });
+          if (putRes.ok) showToast(`已記到記帳本並同步：NT$ ${totalAmt} ✨`);
+          else showToast(`已暫存本機（雲端寫入失敗）：NT$ ${totalAmt}`, 'info');
+        } catch (e) {
+          showToast(`已暫存本機（目前離線）：NT$ ${totalAmt}`, 'info');
+        }
+      } else {
+        showToast(`已暫存本機（目前離線）：NT$ ${totalAmt}`, 'info');
+      }
+      spToBudgetBtn.disabled = false;
     });
     renderSpRows();
     calcSpResult();

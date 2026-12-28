@@ -81,7 +81,7 @@
               </div>
               <div class="text-sm font-extrabold text-slate-900 break-words">${esc(item.title)}</div>
             </div>
-            <div class="flex items-center gap-1 shrink-0"><button type="button" data-lt-to-cal="${esc(item.id)}" class="px-2 py-1 rounded-lg text-[11px] font-bold text-teal-800 bg-teal-50 border border-teal-200 hover:bg-teal-100 cursor-pointer" title="直接加入 Hub 行事曆">＋行事曆</button><button type="button" data-lt-del="${esc(item.id)}" class="px-2 py-1 rounded-lg text-[11px] font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 cursor-pointer">刪除</button></div>
+            <div class="flex items-center gap-1 shrink-0 flex-wrap justify-end"><button type="button" data-lt-edit="${esc(item.id)}" class="px-2 py-1 rounded-lg text-[11px] font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 cursor-pointer" title="修改此筆紀錄">編輯</button><button type="button" data-lt-to-cal="${esc(item.id)}" class="px-2 py-1 rounded-lg text-[11px] font-bold text-teal-800 bg-teal-50 border border-teal-200 hover:bg-teal-100 cursor-pointer" title="直接加入 Hub 行事曆">＋行事曆</button><button type="button" data-lt-del="${esc(item.id)}" class="px-2 py-1 rounded-lg text-[11px] font-bold text-rose-600 bg-rose-50 hover:bg-rose-100 cursor-pointer">刪除</button></div>
           </div>
           <div class="flex flex-wrap gap-2 text-[11px] font-semibold text-teal-800">
             ${item.deadline ? `<span class="inline-flex items-center gap-1">🗓️ 截止 ${esc(item.deadline)}${dl ? `（${dl}）` : ''}</span>` : ''}
@@ -93,24 +93,67 @@
     }).join('');
   }
 
-  document.getElementById('lt-list').addEventListener('click', e => {
+  const CAL_CLOUD_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com/wallet/calendar.json';
+  document.getElementById('lt-list').addEventListener('click', async e => {
     const calBtn = e.target.closest('[data-lt-to-cal]');
     if (calBtn) {
       const it = items.find(x => x.id === calBtn.dataset.ltToCal);
       if (!it) return;
       const d = it.status === 'won' ? (it.announce || it.deadline) : (it.deadline || it.announce);
       if (!d) { showToast('請先填寫截止或公布日期'); return; }
+      calBtn.disabled = true;
+      const title = `${it.status === 'won' ? '🎉 [已中選] ' : ''}${it.title}`;
+      const author = localStorage.getItem('shinee_current_user') || '訪客';
+      let list = [];
+      let cloudReady = false;
       try {
-        const list = JSON.parse(localStorage.getItem('shinee_calendar') || '[]') || [];
-        const title = `${it.status === 'won' ? '🎉 [已中選] ' : ''}${it.title}`;
-        if (!list.some(ev => ev.date === d && ev.title === title)) {
-          list.push({ id: 'cal-' + Date.now(), date: d, type: '🎫 搶票', title, status: '⏳ 未開始', author: localStorage.getItem('shinee_current_user') || '訪客', tags: [] });
-          localStorage.setItem('shinee_calendar', JSON.stringify(list));
-          showToast('已加入 Hub 行事曆！');
-        } else {
-          showToast('行事曆已有相同行程');
+        const res = await fetch(CAL_CLOUD_URL);
+        if (res.ok) {
+          const cData = await res.json();
+          if (Array.isArray(cData)) list = cData;
+          else if (cData && Array.isArray(cData.events)) list = cData.events;
+          cloudReady = true;
         }
-      } catch (err) { showToast('加入失敗'); }
+      } catch (err) {}
+      if (!cloudReady) {
+        try { list = JSON.parse(localStorage.getItem('shinee_calendar') || '[]') || []; } catch (err) { list = []; }
+      }
+      if (list.some(ev => ev && ev.date === d && ev.title === title)) {
+        showToast('共用行事曆已有相同行程');
+        calBtn.disabled = false;
+        return;
+      }
+      const newEv = {
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        date: d,
+        endDate: '',
+        type: '🎫 搶票',
+        title,
+        status: '⏳ 未開始',
+        author,
+        startTime: '',
+        endTime: '',
+        tags: [],
+        manualStatus: false
+      };
+      list.push(newEv);
+      try { localStorage.setItem('shinee_calendar', JSON.stringify(list)); } catch (err) {}
+      if (cloudReady) {
+        try {
+          const putRes = await fetch(CAL_CLOUD_URL, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(list)
+          });
+          if (putRes.ok) showToast('已加入共用行事曆並同步！');
+          else showToast('已存本機，雲端寫入失敗');
+        } catch (err) {
+          showToast('已存本機（目前離線）');
+        }
+      } else {
+        showToast('已存本機（目前離線，稍後再同步）');
+      }
+      calBtn.disabled = false;
       return;
     }
   });
@@ -120,12 +163,40 @@
     activeFilter = b.dataset.ltFilter;
     render();
   });
+  function resetEditMode() {
+    const form = document.getElementById('lt-form');
+    document.getElementById('lt-edit-id').value = '';
+    document.getElementById('lt-form-title').textContent = '＋ 新增簽售／抽選／應募';
+    document.getElementById('lt-submit-btn').textContent = '加入紀錄';
+    document.getElementById('lt-cancel-btn').classList.add('hidden');
+    form.classList.remove('ring-2', 'ring-teal-300');
+    form.reset();
+  }
+  function startEdit(item) {
+    const form = document.getElementById('lt-form');
+    document.getElementById('lt-edit-id').value = item.id;
+    document.getElementById('lt-title').value = item.title || '';
+    document.getElementById('lt-type').value = item.type || '🎟️ 演唱會福利抽選';
+    document.getElementById('lt-deadline').value = item.deadline || '';
+    document.getElementById('lt-announce').value = item.announce || '';
+    document.getElementById('lt-qty').value = item.qty || '';
+    document.getElementById('lt-status').value = item.status || 'prep';
+    document.getElementById('lt-note').value = item.note || '';
+    document.getElementById('lt-form-title').textContent = '✏️ 編輯簽售／抽選／應募';
+    document.getElementById('lt-submit-btn').textContent = '儲存修改';
+    document.getElementById('lt-cancel-btn').classList.remove('hidden');
+    form.classList.add('ring-2', 'ring-teal-300');
+    form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => { document.getElementById('lt-announce').focus(); }, 250);
+  }
+  document.getElementById('lt-cancel-btn').addEventListener('click', resetEditMode);
+
   document.getElementById('lt-form').addEventListener('submit', e => {
     e.preventDefault();
     const title = document.getElementById('lt-title').value.trim();
     if (!title) return;
-    items.unshift({
-      id: 'lot-' + Date.now(),
+    const editId = document.getElementById('lt-edit-id').value;
+    const payload = {
       title,
       type: document.getElementById('lt-type').value,
       deadline: document.getElementById('lt-deadline').value || '',
@@ -133,9 +204,21 @@
       qty: document.getElementById('lt-qty').value.trim(),
       status: document.getElementById('lt-status').value || 'prep',
       note: document.getElementById('lt-note').value.trim()
-    });
+    };
+    if (editId) {
+      const idx = items.findIndex(x => x.id === editId);
+      if (idx !== -1) {
+        items[idx] = { ...items[idx], ...payload };
+        save();
+        resetEditMode();
+        render();
+        showToast('已儲存修改！');
+        return;
+      }
+    }
+    items.unshift({ id: 'lot-' + Date.now(), ...payload });
     save();
-    e.target.reset();
+    resetEditMode();
     render();
     showToast('已加入紀錄！');
   });
@@ -150,10 +233,17 @@
       }
       return;
     }
+    const ed = e.target.closest('[data-lt-edit]');
+    if (ed) {
+      const item = items.find(x => x.id === ed.dataset.ltEdit);
+      if (item) startEdit(item);
+      return;
+    }
     const del = e.target.closest('[data-lt-del]');
     if (del) {
       const item = items.find(x => x.id === del.dataset.ltDel);
       if (!item || !confirm(`確定刪除「${item.title}」嗎？`)) return;
+      if (document.getElementById('lt-edit-id').value === item.id) resetEditMode();
       items = items.filter(x => x.id !== item.id);
       save();
       render();
