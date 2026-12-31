@@ -213,6 +213,10 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
         return structuredClone(defaultState);
       }
 
+      function getAutoUserName() {
+        try { return (localStorage.getItem('shinee_current_user') || '').trim(); } catch (err) { return ''; }
+      }
+
       function loadSyncConfig() {
         try {
           const raw = localStorage.getItem(SYNC_CONFIG_KEY);
@@ -221,6 +225,10 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
             if (parsed && parsed.dbUrl && parsed.roomId) return parsed;
           }
         } catch (err) {}
+        const autoUser = getAutoUserName();
+        if (autoUser) {
+          return { dbUrl: DEFAULT_DB_URL, roomId: autoUser, enabled: true, autoUser: true };
+        }
         return { dbUrl: DEFAULT_DB_URL, roomId: '', enabled: false };
       }
 
@@ -231,6 +239,10 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
       function getRoomEndpoint() {
         if (!syncConfig.enabled || !syncConfig.dbUrl || !syncConfig.roomId) return '';
         const base = syncConfig.dbUrl.replace(/\/+$/, '');
+        if (syncConfig.autoUser) {
+          const safeUser = encodeURIComponent(syncConfig.roomId.replace(/[^a-zA-Z0-9_\u4e00-\u9fa5-]/g, '_'));
+          return `${base}/hub/users/${safeUser}/exchange.json`;
+        }
         const safeRoom = encodeURIComponent(syncConfig.roomId.replace(/[^a-zA-Z0-9_-]/g, '_'));
         return `${base}/rooms/${safeRoom}.json`;
       }
@@ -238,8 +250,8 @@ const FIREBASE_BASE_URL = 'https://fanchant-80108-default-rtdb.firebaseio.com';
       function updateSyncUi(statusMsg, isError = false) {
         if (syncConfig.enabled && syncConfig.dbUrl && syncConfig.roomId) {
           el.syncStatusDot.className = isError ? 'w-2 h-2 rounded-full bg-rose-500' : 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
-          el.syncBtnLabel.textContent = `已同步：${syncConfig.roomId}`;
-          el.syncStatusText.textContent = statusMsg || `已連線房間「${syncConfig.roomId}」（即時同步中）`;
+          el.syncBtnLabel.textContent = syncConfig.autoUser ? `自動同步：${syncConfig.roomId}` : `已同步：${syncConfig.roomId}`;
+          el.syncStatusText.textContent = statusMsg || (syncConfig.autoUser ? `已依暱稱「${syncConfig.roomId}」自動雲端同步` : `已連線房間「${syncConfig.roomId}」（即時同步中）`);
           el.syncStatusBanner.className = isError ? 'rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs text-rose-700' : 'rounded-xl bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 text-xs text-emerald-800';
           el.disconnectSyncBtn.classList.remove('hidden');
         } else {

@@ -785,8 +785,9 @@
     const rawQ = localStorage.getItem(QUICK_KEY);
     if (rawQ) quickChecked = JSON.parse(rawQ) || {};
   } catch (e) {}
-  function saveQuick() {
+  function saveQuick(skipCloud = false) {
     try { localStorage.setItem(QUICK_KEY, JSON.stringify(quickChecked)); } catch (e) {}
+    if (!skipCloud && cloudSync) cloudSync.schedulePush();
   }
   function renderQuick() {
     const grid = document.getElementById('c-quickGrid');
@@ -820,11 +821,16 @@
     cloudSync = window.ShineeSync.create({
       moduleName: 'checklist',
       mountSelector: 'main, #coverView, section',
-      getData: () => ({ templates, trips }),
+      getData: () => ({ templates, trips, quickChecked }),
       applyData: (cloud) => {
         if (cloud && typeof cloud === 'object') {
           if (Array.isArray(cloud.templates)) { templates = cloud.templates; saveTemplates(true); }
           if (Array.isArray(cloud.trips)) { trips = cloud.trips; saveTrips(true); }
+          if (cloud.quickChecked && typeof cloud.quickChecked === 'object' && !Array.isArray(cloud.quickChecked)) {
+            quickChecked = cloud.quickChecked;
+            saveQuick(true);
+            renderQuick();
+          }
           render();
         }
       }

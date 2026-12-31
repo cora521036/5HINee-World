@@ -487,47 +487,239 @@
     e.currentTarget.textContent = on ? '↻ 直向' : '↻ 橫向滿版';
   });
 
-  // 年度追星回顧卡 Wrapped
+  // 年度追星回顧卡 Wrapped（整合觀演護照 + 歌單 + 年度花費 + 圖鑑 + PNG 下載）
   const wrappedModal = document.getElementById('h-wrappedModal');
   let wrapYear = String(new Date().getFullYear());
-  function renderWrapped() {
+  let lastWrapData = null;
+
+  function computeWrappedData() {
     const { badges, unlockedCnt, pilVisited, exDone, rank } = computeAchievements();
+    const seenKeys = new Set();
+    const memCount = {};
+    const regionCount = { '台灣': 0, '韓國': 0, '日本': 0 };
+    const venueCount = {};
+    let showsInYear = 0;
+
+    function addShow(dateStr, titleStr, memberStr, regionStr, venueStr) {
+      const ds = String(dateStr || '').slice(0, 10);
+      if (wrapYear !== 'ALL' && !ds.startsWith(wrapYear)) return;
+      const normTitle = String(titleStr || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+      const key = ds + '|' + normTitle.slice(0, 24);
+      if (seenKeys.has(key)) return;
+      seenKeys.add(key);
+      showsInYear++;
+      const mem = memberStr || 'SHINee';
+      memCount[mem] = (memCount[mem] || 0) + 1;
+      if (regionStr && regionCount[regionStr] !== undefined) regionCount[regionStr]++;
+      if (venueStr && String(venueStr).trim()) {
+        const v = String(venueStr).trim();
+        venueCount[v] = (venueCount[v] || 0) + 1;
+      }
+    }
+
+    // 1) 觀演護照
+    let passportShows = [];
+    try { passportShows = JSON.parse(localStorage.getItem(PASSPORT_KEY) || '[]') || []; } catch (e) {}
+    for (const s of (Array.isArray(passportShows) ? passportShows : [])) {
+      if (s.status === 'upcoming') continue;
+      addShow(s.date, s.title, s.member, s.region, s.venue);
+    }
+
+    // 2) 歌單「我去過」
     let setlists = [];
     try { setlists = JSON.parse(localStorage.getItem(SETLIST_KEY) || '[]') || []; } catch (e) {}
-    let showsInYear = 0;
-    const memCount = {};
     for (const it of (Array.isArray(setlists) ? setlists : [])) {
       const stopLines = String(it.stops || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean);
       const valid = new Set(stopLines);
       const picked = stopLines.length
         ? (Array.isArray(it.attendedStops) ? it.attendedStops.filter(s => valid.has(s)) : [])
         : (it.attended ? [String(it.date || '')] : []);
-      const filtered = wrapYear === 'ALL' ? picked : picked.filter(s => s.startsWith(wrapYear));
-      if (filtered.length) {
-        showsInYear += filtered.length;
-        memCount[it.member] = (memCount[it.member] || 0) + filtered.length;
+      for (const stop of picked) {
+        const parts = String(stop).split(/[｜|]/);
+        const ds = (parts[0] || it.date || '').trim();
+        const vn = (parts[1] || it.venue || '').trim();
+        let rg = '';
+        if (/台北|臺北|高雄|林口|桃園|台中|TICC|台大|小巨蛋/.test(vn)) rg = '台灣';
+        else if (/東京|大阪|橫濱|横浜|埼玉|名古屋|福岡|日本|Tokyo|Osaka/.test(vn)) rg = '日本';
+        else if (/首爾|서울|釜山|仁川|KSPO|KBS|高尺|Korea|Seoul/.test(vn)) rg = '韓國';
+        addShow(ds, it.title, it.member, rg, vn);
       }
     }
-    const topMem = Object.entries(memCount).sort((a, b) => b[1] - a[1])[0];
+
+    // 3) 記帳（依所選年份過濾）
     let spend = 0;
     try {
       const user = localStorage.getItem(USER_KEY) || '';
       if (user) {
         const recs = JSON.parse(localStorage.getItem(`${RECORDS_KEY}_${user}`) || '[]') || [];
-        spend = recs.reduce((s, r) => s + (Number(r.price) || 0) + (Number(r.extra) || 0), 0);
+        spend = recs.reduce((sum, r) => {
+          const rDate = String(r.date || '');
+          if (wrapYear !== 'ALL' && rDate && !rDate.startsWith(wrapYear)) return sum;
+          return sum + (Number(r.price) || 0) + (Number(r.extra) || 0);
+        }, 0);
       }
     } catch (e) {}
 
-    document.getElementById('h-wrapTitle').textContent = wrapYear === 'ALL' ? '歷年追星總回顧' : `${wrapYear} 追星回顧`;
-    document.getElementById('h-wrapRank').textContent = rank;
-    document.getElementById('h-wrapShows').textContent = String(showsInYear);
-    document.getElementById('h-wrapTopMem').textContent = topMem ? `${topMem[0]} (${topMem[1]})` : '待解鎖';
-    document.getElementById('h-wrapBadges').textContent = `${unlockedCnt} / ${badges.length}`;
-    document.getElementById('h-wrapPil').textContent = String(pilVisited);
-    document.getElementById('h-wrapEx').textContent = String(exDone);
-    document.getElementById('h-wrapSpend').textContent = `💰 累積追星花費：NT$ ${spend.toLocaleString()}`;
+    // 4) 圖鑑已收數
+    let colOwned = 0;
+    try {
+      const st = JSON.parse(localStorage.getItem('shinee_collection_status_v1') || '{}') || {};
+      colOwned = Object.values(st).filter(v => v === 'owned' || v === 'collected' || v === true).length;
+    } catch (e) {}
+
+    const memRanking = Object.entries(memCount).sort((a, b) => b[1] - a[1]);
+    const topMem = memRanking[0] || null;
+    const topVenue = Object.entries(venueCount).sort((a, b) => b[1] - a[1])[0] || null;
+
+    return {
+      title: wrapYear === 'ALL' ? '歷年追星總回顧' : `${wrapYear} 追星回顧`,
+      rank, showsInYear, memRanking, topMem, topVenue, regionCount,
+      badgesCount: `${unlockedCnt} / ${badges.length}`,
+      pilVisited, exDone, spend, colOwned
+    };
+  }
+
+  function renderWrapped() {
+    const d = computeWrappedData();
+    lastWrapData = d;
+    document.getElementById('h-wrapTitle').textContent = d.title;
+    document.getElementById('h-wrapRank').textContent = d.rank;
+    document.getElementById('h-wrapShows').textContent = String(d.showsInYear);
+    document.getElementById('h-wrapTopMem').textContent = d.topMem ? `${d.topMem[0]} (${d.topMem[1]})` : '待解鎖';
+    const tvEl = document.getElementById('h-wrapTopVenue');
+    if (tvEl) tvEl.textContent = d.topVenue ? d.topVenue[0].slice(0, 10) : '-';
+    const colEl = document.getElementById('h-wrapCollection');
+    if (colEl) colEl.textContent = `${d.colOwned} 張`;
+    document.getElementById('h-wrapBadges').textContent = d.badgesCount;
+    document.getElementById('h-wrapPil').textContent = String(d.pilVisited);
+    document.getElementById('h-wrapEx').textContent = String(d.exDone);
+    const spendLabel = wrapYear === 'ALL' ? '累積追星花費' : `${wrapYear} 追星花費`;
+    document.getElementById('h-wrapSpend').textContent = `💰 ${spendLabel}：NT$ ${d.spend.toLocaleString()}`;
+
+    const regEl = document.getElementById('h-wrapRegions');
+    if (regEl) {
+      const regPills = [
+        ['🇹🇼 台灣', d.regionCount['台灣']],
+        ['🇰🇷 韓國', d.regionCount['韓國']],
+        ['🇯🇵 日本', d.regionCount['日本']]
+      ].filter(([, c]) => c > 0);
+      regEl.innerHTML = regPills.length
+        ? regPills.map(([lbl, c]) => `<span class="h-wrap-pill">${lbl} ${c}</span>`).join('')
+        : '<span class="h-wrap-pill">尚無地區場次紀錄</span>';
+    }
+
+    const memEl = document.getElementById('h-wrapMembers');
+    if (memEl) {
+      memEl.innerHTML = d.memRanking.slice(0, 3)
+        .map(([m, c], i) => `<span class="h-wrap-pill">${['🥇','🥈','🥉'][i]} ${m} ${c} 場</span>`).join('');
+    }
+
     document.querySelectorAll('[data-wrap-year]').forEach(b => b.classList.toggle('active', b.dataset.wrapYear === wrapYear));
   }
+
+  function downloadWrappedPng() {
+    const d = lastWrapData || computeWrappedData();
+    const W = 1080, H = 1920;
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    const grad = ctx.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, '#042f2e');
+    grad.addColorStop(0.45, '#0f766e');
+    grad.addColorStop(1, '#5eead4');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    const glow = ctx.createRadialGradient(W * 0.5, 580, 60, W * 0.5, 580, 560);
+    glow.addColorStop(0, 'rgba(255,255,255,0.20)');
+    glow.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = 'rgba(236,253,245,0.88)';
+    ctx.font = '700 34px "PingFang TC","Noto Sans TC",sans-serif';
+    ctx.fillText('💎 5HINee WORLD WRAPPED', W / 2, 190);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '900 76px "PingFang TC","Noto Sans TC",sans-serif';
+    ctx.fillText(d.title, W / 2, 290);
+
+    ctx.fillStyle = 'rgba(255,255,255,0.22)';
+    ctx.beginPath(); ctx.roundRect(W / 2 - 190, 330, 380, 66, 33); ctx.fill();
+    ctx.fillStyle = '#f0fdfa';
+    ctx.font = '800 34px "PingFang TC","Noto Sans TC",sans-serif';
+    ctx.fillText(d.rank, W / 2, 375);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '900 220px "Inter","PingFang TC",sans-serif';
+    ctx.fillText(String(d.showsInYear), W / 2, 620);
+    ctx.fillStyle = 'rgba(236,253,245,0.92)';
+    ctx.font = '700 40px "PingFang TC","Noto Sans TC",sans-serif';
+    ctx.fillText('場現場見面紀錄', W / 2, 685);
+
+    const regText = [
+      d.regionCount['台灣'] ? `台灣 ${d.regionCount['台灣']}` : '',
+      d.regionCount['韓國'] ? `韓國 ${d.regionCount['韓國']}` : '',
+      d.regionCount['日本'] ? `日本 ${d.regionCount['日本']}` : ''
+    ].filter(Boolean).join('  ·  ') || '準備迎接下一場見面 ✨';
+    ctx.fillStyle = '#ccfbf1';
+    ctx.font = '700 34px "PingFang TC","Noto Sans TC",sans-serif';
+    ctx.fillText(regText, W / 2, 760);
+
+    if (d.memRanking.length) {
+      const mText = d.memRanking.slice(0, 3).map(([m, c], i) => `${['🥇','🥈','🥉'][i]} ${m} ${c}`).join('   ');
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 36px "PingFang TC","Noto Sans TC",sans-serif';
+      ctx.fillText(mText, W / 2, 835);
+    }
+
+    const cards = [
+      ['最常見面', d.topMem ? `${d.topMem[0]} (${d.topMem[1]})` : '待解鎖'],
+      ['最常去場館', d.topVenue ? d.topVenue[0].slice(0, 10) : '-'],
+      ['圖鑑已收', `${d.colOwned} 張`],
+      ['解鎖徽章', d.badgesCount],
+      ['聖地踩點', String(d.pilVisited)],
+      ['應援完成', String(d.exDone)]
+    ];
+    const cw = 420, ch = 175, gapX = 40, gapY = 34;
+    const startX = (W - (cw * 2 + gapX)) / 2;
+    const startY = 920;
+    cards.forEach(([lbl, val], idx) => {
+      const col = idx % 2, row = Math.floor(idx / 2);
+      const x = startX + col * (cw + gapX);
+      const y = startY + row * (ch + gapY);
+      ctx.fillStyle = 'rgba(255,255,255,0.16)';
+      ctx.beginPath(); ctx.roundRect(x, y, cw, ch, 28); ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 44px "PingFang TC","Noto Sans TC",sans-serif';
+      ctx.fillText(val, x + cw / 2, y + 86);
+      ctx.fillStyle = '#ccfbf1';
+      ctx.font = '600 28px "PingFang TC","Noto Sans TC",sans-serif';
+      ctx.fillText(lbl, x + cw / 2, y + 136);
+    });
+
+    const spendLbl = wrapYear === 'ALL' ? '累積追星花費' : `${wrapYear} 追星花費`;
+    ctx.fillStyle = 'rgba(4,47,46,0.45)';
+    ctx.beginPath(); ctx.roundRect(100, 1560, W - 200, 110, 28); ctx.fill();
+    ctx.fillStyle = '#f0fdfa';
+    ctx.font = '800 40px "PingFang TC","Noto Sans TC",sans-serif';
+    ctx.fillText(`💰 ${spendLbl}：NT$ ${d.spend.toLocaleString()}`, W / 2, 1630);
+
+    ctx.fillStyle = 'rgba(240,253,250,0.85)';
+    ctx.font = '600 28px "PingFang TC","Noto Sans TC",sans-serif';
+    ctx.fillText('5HINee World Hub · Always Shining Together 💎', W / 2, 1790);
+
+    const a = document.createElement('a');
+    a.href = canvas.toDataURL('image/png');
+    a.download = `5HINee_Wrapped_${wrapYear}.png`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  }
+  document.getElementById('h-wrapDownloadBtn')?.addEventListener('click', downloadWrappedPng);
+
   document.getElementById('h-wrappedBtn')?.addEventListener('click', () => {
     renderWrapped();
     wrappedModal?.classList.remove('hidden');

@@ -52,8 +52,19 @@
     return [];
   }
 
-  function saveCustomTags() {
+  function customTagsEndpoint() { return `${FIREBASE_BASE_URL}/wallet/calendar_custom_tags.json`; }
+  function saveCustomTags(skipCloud = false) {
     try { localStorage.setItem(CUSTOM_TAGS_KEY, JSON.stringify(customTags)); } catch (e) {}
+    if (!skipCloud) pushCustomTags();
+  }
+  async function pushCustomTags() {
+    try {
+      await fetch(customTagsEndpoint(), {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(customTags)
+      });
+    } catch (e) {}
   }
 
   function getAllKnownTags() {
@@ -216,10 +227,22 @@
   async function fetchCloudSync(showToast = false) {
     setSyncStatus('🔄 同步中...');
     try {
-      const res = await fetch(calEndpoint());
+      const [res, tRes] = await Promise.all([
+        fetch(calEndpoint()),
+        fetch(customTagsEndpoint()).catch(() => null)
+      ]);
       const cData = await res.json();
       if (Array.isArray(cData) && cData.length) calendarEvents = cData.map(normalizeCal);
       else if (cData && Array.isArray(cData.events) && cData.events.length) calendarEvents = cData.events.map(normalizeCal);
+      if (tRes && tRes.ok) {
+        const tData = await tRes.json();
+        if (Array.isArray(tData)) {
+          customTags = Array.from(new Set(tData.filter(t => t && typeof t === 'string')));
+          saveCustomTags(true);
+        } else if (customTags.length) {
+          pushCustomTags();
+        }
+      }
       saveLocalCache();
       renderAll();
       const now = new Date();
@@ -334,8 +357,10 @@
           </div>
         </div>
         <div class="c-record-meta">${escapeHtml(formatDateTimeRange(ev))} · 發布人：${escapeHtml(ev.author)}</div>
-        <div class="c-record-badges">
+        <div class="c-record-badges" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
           <button class="c-badge c-badge-btn" type="button" data-cal-act="status" data-id="${ev.id}" data-scope="${scope}">${escapeHtml(getEffectiveStatus(ev))}</button>
+          ${/搶票|領票|取票/.test(ev.type || '') ? `<button class="c-small-btn" type="button" data-cal-act="to-ticketing" data-id="${ev.id}" style="background:#e6faf5;color:#0d5c50;border:1px solid #99e2d2;">🎫 建入搶票</button>` : ''}
+          ${/演唱會|拼盤/.test(ev.type || '') ? `<button class="c-small-btn" type="button" data-cal-act="to-setlist" data-id="${ev.id}" style="background:#e6faf5;color:#0d5c50;border:1px solid #99e2d2;">📋 看歌單</button>` : ''}
         </div>
         ${editHtml}
       </div>`;
@@ -526,7 +551,35 @@
         editingCalId = null; editingCalScope = ''; editSelectedTags = [];
         saveLocalCache(); renderAll(); pushCalendar();
       }
-      if (act === 'delete') {
+      if (act === 'to-ticketing') {
+      const ev = calendarEvents.find(x => x.id === id);
+      if (!ev) return;
+      const joinedTags = Array.isArray(ev.tags) ? ev.tags.join(' ') : '';
+      let member = 'SHINee';
+      const hint = joinedTags + ' ' + (ev.title || '');
+      if (/溫流|ONEW/i.test(hint)) member = '溫流';
+      else if (/鐘鉉|JONGHYUN/i.test(hint)) member = '鐘鉉';
+      else if (/KEY|起範/i.test(hint)) member = 'KEY';
+      else if (/珉豪|MINHO/i.test(hint)) member = '珉豪';
+      else if (/泰民|TAEMIN/i.test(hint)) member = '泰民';
+      const draft = { title: ev.title || '', date: ev.date || '', startTime: ev.startTime || '', member };
+      try { localStorage.setItem('shinee_ticketing_draft', JSON.stringify(draft)); } catch (err) {}
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: 'hub-navigate', tab: 'ticketing' }, '*');
+      } else {
+        window.location.href = 'ticketing.html';
+      }
+      return;
+    }
+    if (act === 'to-setlist') {
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: 'hub-navigate', tab: 'setlist' }, '*');
+      } else {
+        window.location.href = 'setlist.html';
+      }
+      return;
+    }
+        if (act === 'delete') {
         const targetEv = calendarEvents.find(c => c.id === evId);
         if (!confirm(`確定要刪除共用行事曆的「${targetEv ? targetEv.title : '此項目'}」嗎？`)) return;
         calendarEvents = calendarEvents.filter(c => c.id !== evId);

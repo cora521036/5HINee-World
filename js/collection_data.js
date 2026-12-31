@@ -53,11 +53,10 @@ window.SHINEE_COLLECTION_DATA = {
       title: 'Replay (1st Mini Album)',
       emoji: '💿',
       bg: '#f8fafc',
-      img: '../images/replay_2008_kr.png'
+      img: '../images/replay_2008_kr.jpg'
     }
   ],
-  items: [
-    // 閃光基金會 · BIDDAM（재단법인 빛이나）
+  items: [    // 閃光基金會 · BIDDAM（재단법인 빛이나）
     { id: 'sf-dear-days',     series: 's-shiny-foundation', member: 'JONGHYUN', cat: '周邊', title: 'Dear, Days - MINI POSTER BOOK（20 張）', emoji: '🖼️', img: '../images/shiny_dear_days.jpg' },
     { id: 'sf-handcream-set', series: 's-shiny-foundation', member: 'JONGHYUN', cat: '周邊', title: 'BIDDAM 香氛護手霜組（April & December）', emoji: '🧴', img: '../images/shiny_handcream_set.jpg' },
 
@@ -73,7 +72,12 @@ window.SHINEE_COLLECTION_DATA = {
     { id: 'sg27-ky-b',   series: 's-sg-2027',       member: 'KEY',    cat: '小卡', title: '配置小卡 B（KEY）',    emoji: '🐹', img: '../images/sg2027_key_b.jpg' },
     { id: 'sg27-mh-b',   series: 's-sg-2027',       member: 'MINHO',  cat: '小卡', title: '配置小卡 B（珉豪）',   emoji: '🐿️', img: '../images/sg2027_minho_b.jpg' },
     { id: 'sg27-tm-b',   series: 's-sg-2027',       member: 'TAEMIN', cat: '小卡', title: '配置小卡 B（泰民）',   emoji: '🐥', img: '../images/sg2027_taemin_b.jpg' },
-    { id: 'sg27-kt4u',   series: 's-sg-2027',       member: 'ALL',    cat: '小卡', title: 'Ktown4u 特典卡組',     emoji: '🃏', img: '../images/sg2027_kt4u_set.jpg' },
+    // 2027 Season's Greetings「THE AMP ROOM」後續 MD
+    { id: 'sg27-amp-photo-set', series: 's-sg-2027',       member: 'ALL',    cat: '周邊', title: 'PHOTO SET（四格照 2 張／明信片 4 張／摺疊海報 1 張）', emoji: '🖼️', img: '../images/sg2027_amp_photo_set.jpg' },
+    { id: 'sg27-amp-rtc-a',     series: 's-sg-2027',       member: 'ALL',    cat: '小卡', title: 'RANDOM TRADING CARD A ver.（隨機 2 張）', emoji: '🃏', img: '../images/sg2027_amp_rtc_a.jpg' },
+    { id: 'sg27-amp-rtc-b',     series: 's-sg-2027',       member: 'ALL',    cat: '小卡', title: 'RANDOM TRADING CARD B ver.（隨機 2 張）', emoji: '🃏', img: '../images/sg2027_amp_rtc_b.jpg' },
+    { id: 'sg27-amp-id-holder', series: 's-sg-2027',       member: 'ALL',    cat: '周邊', title: 'ID PHOTO HOLDER SET（壓克力卡套＋證件照 2 張）', emoji: '🪪', img: '../images/sg2027_amp_id_holder.jpg' },
+    { id: 'sg27-amp-raglan',    series: 's-sg-2027',       member: 'ALL',    cat: '周邊', title: 'SHINee RAGLAN LONG SLEEVE SET（插肩長袖＋小卡 1 張）', emoji: '👕', img: '../images/sg2027_amp_raglan.jpg' },
 
     // SHINee x KWANGYA@SEOUL MD
     { id: 'kw-box-onew',   series: 's-kwangya-seoul', member: 'ONEW',   cat: '周邊', title: '壓克力展示盒（溫流）', emoji: '🐰', img: '../images/kwangya_box_onew.jpg' },
@@ -88,7 +92,7 @@ window.SHINEE_COLLECTION_DATA = {
     { id: 'kw-group-oct',  series: 's-kwangya-seoul', member: 'ALL',    cat: '周邊', title: '團體八角磁鐵',         emoji: '💎', img: '../images/kwangya_group_octagon.jpg' },
 
     // Replay (1st Mini Album)
-    { id: 'rep-ab-kr',     series: 's-replay-2008',   member: 'ALL',    cat: '專輯', title: '韓版專輯',             emoji: '💿', img: '../images/replay_2008_kr.png' },
-    { id: 'rep-ab-tw',     series: 's-replay-2008',   member: 'ALL',    cat: '專輯', title: '台壓專輯',             emoji: '💿', img: '../images/replay_2008_tw.png' }
+    { id: 'rep-ab-kr',     series: 's-replay-2008',   member: 'ALL',    cat: '專輯', title: '韓版專輯',             emoji: '💿', img: '../images/replay_2008_kr.jpg' },
+    { id: 'rep-ab-tw',     series: 's-replay-2008',   member: 'ALL',    cat: '專輯', title: '台壓專輯',             emoji: '💿', img: '../images/replay_2008_tw.jpg' }
   ]
 };

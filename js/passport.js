@@ -465,7 +465,31 @@
   });
 
   render();
-  if (window.ShineeSync) {
+  try {
+    const rawDraft = localStorage.getItem('shinee_passport_draft');
+    if (rawDraft) {
+      localStorage.removeItem('shinee_passport_draft');
+      const d = JSON.parse(rawDraft);
+      if (d && typeof d === 'object') {
+        editingId = null;
+        modalTitle.textContent = '新增觀演紀錄（已從歌單帶入）';
+        titleInput.value = d.title || '';
+        memberInput.value = d.member || 'SHINee';
+        regionInput.value = ['台灣', '韓國', '日本'].includes(d.region) ? d.region : '台灣';
+        statusInput.value = d.status === 'upcoming' ? 'upcoming' : 'seen';
+        dateInput.value = d.date || '';
+        typeInput.value = d.type || '🎤 演唱會';
+        venueInput.value = d.venue || '';
+        seatInput.value = '';
+        priceInput.value = '';
+        friendInput.value = '';
+        noteInput.value = '';
+        modal.classList.remove('hidden');
+        setTimeout(() => seatInput.focus(), 120);
+      }
+    }
+  } catch (e) {}
+    if (window.ShineeSync) {
     cloudSync = window.ShineeSync.create({
       moduleName: 'passport',
       mountSelector: '#hub-passport',

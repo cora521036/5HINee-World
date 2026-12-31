@@ -915,6 +915,33 @@
       window.location.href = 'fanchant.html';
     }
   });
+  document.getElementById('sl-toPassportBtn')?.addEventListener('click', () => {
+    const it = list.find(x => x.id === currentDetailId);
+    if (!it) return;
+    const rawVenue = String(it.venue || '');
+    let region = '台灣';
+    if (/東京|大阪|橫濱|横浜|埼玉|名古屋|福岡|神戶|札幌|日本|Tokyo|Osaka|Yokohama|Saitama|Nagoya|Fukuoka|Dome|Arena/i.test(rawVenue) && !/台北|臺北|高雄|林口|桃園|台中|KBS|KSPO|高尺|首爾|釜山|仁川/i.test(rawVenue)) region = '日本';
+    else if (/首爾|서울|釜山|부산|仁川|인천|韓國|Korea|Seoul|KSPO|KBS|Gocheok|高尺|蠶室|잠실|奧林匹克|올림픽/i.test(rawVenue)) region = '韓國';
+    const dStr = it.date || '';
+    const today = new Date();
+    const todayStr = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+    const status = (dStr && dStr > todayStr) ? 'upcoming' : 'seen';
+    const draft = {
+      title: it.title || '',
+      member: it.member || 'SHINee',
+      date: dStr,
+      venue: rawVenue,
+      region,
+      status,
+      type: it.type || '🎤 演唱會'
+    };
+    try { localStorage.setItem('shinee_passport_draft', JSON.stringify(draft)); } catch (e) {}
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: 'hub-navigate', tab: 'passport' }, '*');
+    } else {
+      window.location.href = 'passport.html';
+    }
+  });
   document.getElementById('sl-backBtn').addEventListener('click', closeDetail);
   document.getElementById('sl-stopsList').addEventListener('click', e => {
     const b = e.target.closest('[data-sl-stop-idx]');

@@ -222,8 +222,30 @@
       }
     }
 
+    let lastPullAt = 0;
+    function safeAutoPull() {
+      if (!getUser()) return;
+      const now = Date.now();
+      if (now - lastPullAt < 15000) return;
+      lastPullAt = now;
+      pull();
+    }
+    function flushPendingPush() {
+      if (pushTimer) {
+        clearTimeout(pushTimer);
+        pushTimer = null;
+        pushNow();
+      }
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') flushPendingPush();
+      else if (document.visibilityState === 'visible') safeAutoPull();
+    });
+    window.addEventListener('pagehide', flushPendingPush);
+    window.addEventListener('online', () => { flushPendingPush(); safeAutoPull(); });
+
     mountBar();
-    if (getUser()) pull();
+    if (getUser()) { lastPullAt = Date.now(); pull(); }
 
     return { pull, pushNow, schedulePush, setStatus, updateUserLabel };
   }

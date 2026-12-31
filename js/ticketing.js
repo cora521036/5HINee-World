@@ -1136,7 +1136,24 @@
   });
 
   render();
-  startCountdownLoop();
+  try {
+    const rawDraft = localStorage.getItem('shinee_ticketing_draft');
+    if (rawDraft) {
+      localStorage.removeItem('shinee_ticketing_draft');
+      const d = JSON.parse(rawDraft);
+      if (d && typeof d === 'object' && typeof openAddEventModal === 'function') {
+        openAddEventModal();
+        if (el.eventModalTitle) el.eventModalTitle.textContent = '新增搶票場次（已從行事曆帶入）';
+        if (el.evTitle) el.evTitle.value = d.title || '';
+        if (el.evMember && d.member) el.evMember.value = d.member;
+        if (d.date && Array.isArray(modalPhases) && modalPhases.length) {
+          modalPhases[0].datetime = d.startTime ? `${d.date}T${d.startTime}` : `${d.date}T12:00`;
+          if (typeof renderModalPhases === 'function') renderModalPhases();
+        }
+      }
+    }
+  } catch (e) {}
+    startCountdownLoop();
   if (window.ShineeSync) {
     cloudSync = window.ShineeSync.create({
       moduleName: 'ticketing',
